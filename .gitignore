@@ -1,0 +1,5 @@
+# Local tooling and downloaded/copyrighted sources (cited by URL in RESEARCH.md)
+.venv/
+sources/
+.backup/
+.DS_Store
