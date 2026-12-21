@@ -1,9 +1,28 @@
 # Erdős Problem #1167: partial results with proofs
 
 Status tags: **[demostrado]** = proved here in full; **[citado]** = quoted from the literature
-with a precise reference (statement number and page); **[heurístico]** = explanation only, not
-used as a proof step. Each result also says whether it is **known** (with the source) or
-**new here** (not found in EHR65, ErHa71 or EHMR84; see RESEARCH.md §2 for what was checked).
+with a precise reference (statement number and page), checked on the page images of the
+scans; **[heurístico]** = explanation only, not used as a proof step. Each result also says
+whether it is **known** (with the source), **easy** (a short combination of known results)
+or **new here** (not found in EHR65, ErHa71, EHMR84 or the later sources listed in
+RESEARCH.md §2).
+
+**What is new: Section 2.**
+* **Theorem A** is a negative stepping-up lemma from pairs to triples for colourings that
+  come from a linear order (Sierpiński-type colourings). Unlike EHMR84 Lemma 24.1 a), it
+  needs no regular target.
+* **Theorem C** applies it to singular targets. If `κ` is singular and
+  `cf κ ↛ (cf κ)^2_2`, then `2^{2^{<κ}} ↛ (κ)^3_2` and `2^{2^{<κ}} ↛ (κ,5)^4`.
+
+Consequences:
+* **Corollary D:** EHMR84 Problems 40.4 and 40.6(ii) have positive answers in ZFC.
+* **Theorem 9 (`r = 3`):** NSU now fails to be proved only in one configuration with
+  `cf κ = ω` or `cf κ` weakly compact. Before, that configuration allowed every singular `κ`.
+* **Corollary F (`r = 2`):** new cases with two singular targets. In particular, NSU holds
+  for every `λ` when `γ = 2` and both targets equal the same singular cardinal.
+
+Everything else in this file is known or an easy combination of known results. It is included
+so that the whole case analysis can be checked in one place.
 
 ## 0. Conventions and the problem
 
@@ -16,13 +35,17 @@ used as a proof step. Each result also says whether it is **known** (with the so
 * Monotonicity (used silently) [demostrado, trivial]:
   - if `μ' ≤ μ` and `μ ↛ (κ_α)^r`, then `μ' ↛ (κ_α)^r`;
   - enlarging targets or adding unused colours preserves `↛`;
-  - a colouring may be composed with any injection of colour sets.
+  - a colouring may be composed with an injection `σ` of colour sets, provided the colour
+    `σ(α)` gets a target `≥ κ_α` (the targets move with the colours, as in Lemma 2).
 * **NSU(λ, r, κ̄)** abbreviates: *if `λ ↛ (κ_α)^r_{α<γ}` then
   `2^λ ↛ (κ_α+1)^{r+1}_{α<γ}`* (cardinal addition, so `κ+1 = κ` for infinite `κ`).
   Problem #1167, as formalised in `erdos_1167` (Formal Conjectures), asks whether NSU holds
   for all `2 ≤ r < ω`, infinite `λ`, `γ ≥ 2` and `κ_α > r`. NSU is its contrapositive.
+  In EHMR84 (Definition 38.1 a), p. 234) "NSU for every `λ`" is called `ns(r+1, κ̄+1)`.
 * Throughout, `F = {α : κ_α < ω}` is the set of *finite colours* and `n_α = κ_α` for
   `α ∈ F`. Since `κ_α > r`, every `n_α ≥ r+1`. "Target" means some `κ_α`.
+* `2^{<κ} = sup_{ν<κ} 2^ν` (EHMR84 writes the weak power with an arc under `κ`; for infinite
+  `κ` it equals `Σ_{ν<κ} 2^ν`). It is *attained* if `2^{<κ} = 2^ν` for some `ν < κ`.
 * **Lexicographic order.** For a well-ordered set `D`, `2^D` is the set of `x : D → {0,1}`.
   For `x ≠ y`, `δ(x,y) = min{d : x(d) ≠ y(d)}`, and `x <_lex y` iff `x(δ(x,y)) = 0`.
   - **Fact L** [demostrado; = EHR65 11.6(ii)]. If `x <_lex y <_lex z`, then
@@ -69,7 +92,8 @@ used as a proof step. Each result also says whether it is **known** (with the so
 * **(C7)** [citado: EHR65, Lemma 5D, p. 126; = clause (3) of EHMR84 Lemma 24.1] Let `s ≥ 4`,
   `a ≥ ℵ_0`, and `c_s = 2^{s−1}+2^{s−2}−4`. If `a ↛ (b_ν)^{s−1}_{ν<m}`, then
   `2^a ↛ ((s+1)_{c_s}, (b_ν+1)_{ν<m})^s`. For `s = 4`, `c_4 = 8`. No condition on the `b_ν`.
-* **(C8)** [citado: EHR65 §13, pp. 118–124; statements 13.6 and 13.7 on p. 120]. Setting:
+* **(C8)** [citado: EHR65 §13, pp. 118–124; statements 13.6 and 13.7 on pp. 120–121].
+  Setting:
   - `V = 2^D` with `D = ω_α` an infinite initial ordinal (EHR65's `V(α)`; we only use
     `D = κ` and `D = λ`), and `≺` a well-ordering of `V`;
   - for `x ≺ y`, `η(x,y) = 0` if `x <_lex y` and `1` otherwise;
@@ -96,10 +120,40 @@ used as a proof step. Each result also says whether it is **known** (with the so
   (EHR65 Theorem 10, p. 117, is the case `cf κ > ℵ_0` only.)
 * **(C12)** [citado: Hausdorff's formula; e.g. Jech, *Set Theory* (2003), Ch. 5] For
   `n < ω`: `ℵ_{n+1}^{ℵ_0} = ℵ_{n+1} · ℵ_n^{ℵ_0}`; hence `ℵ_n^{ℵ_0} = ℵ_n · 2^{ℵ_0}`.
+* **(C13)** [citado: EHMR84, Theorem 25.1, p. 138] *"Let κ, λ≥ω and τ≥2 be cardinals, and
+  let r≥2 be an integer. Assume that κ↛(λ)^r_τ. Then κ↛(λ,(r+2)_{τ−1})^{r+1} (2) and,
+  moreover κ↛(λ,τ+r)^{r+1} (3) provided τ<ω, and κ↛(λ,r+3)^{r+2} (4) provided τ<λ."*
+  Only (3) with `τ = 2`, `r = 3` is used as a proof step, and Theorem C reproves that case.
+* **(C14)** [citado: EHMR84, Lemma 40.5, p. 249; hypothesis (1) on p. 244; iterated
+  logarithms on p. 234] Notation: `L_3(μ) = min{ρ : 2^ρ ≥ μ}`, `L^0 = κ`,
+  `L^{i+1} = L_3(L^i)`. Verbatim: *"Assume (1) [κ≥ω, r≥3, ϑ≥2, and λ_ξ>r for every ξ<ϑ].
+  Write L^i = L_3^i(κ) for any integer i. Assume, further, that 2^{<L^{r−2}} = L^{r−3} and
+  L^{r−2}↛(L^{r−2})^2_2 (12). Suppose that λ_0 ≥ L^{r−2}. Then κ↛(λ_ξ)^r_{ξ<ϑ} (13) holds
+  provided at least one of the following conditions is satisfied: (i) λ_1≥r+2; (ii)
+  L^{r−2}=L^{r−3}; (iii) cf(L^{r−2})=L^{r−2}; (iv) r=3 and
+  cf(L^{r−2})↛(cf(L^{r−2}))^2_2; (v) ϑ≥3."*
+* **(C15)** [citado: EHMR84, Theorem 29.6, p. 172, attributed to Erdős–Tarski 1961,
+  Hanf 1964, Hajnal 1964] For `κ` inaccessible or `κ = ω`, the following (among others) are
+  equivalent: *"(iii) There is an ordered set ⟨A, ≺⟩ such that |A| = κ and κ, κ* ≰
+  tp⟨A, ≺⟩"* (no subset of order type `κ` or `κ*`), and *(iv) κ ↛ (κ)^2_2*. The proof of
+  (ii)⇒(iii) builds the ordered set from a `κ`-Aronszajn tree (p. 173).
+* **(C16)** [citado: EHMR84, Corollary 21.3, p. 115] *"Assume κ≥ω. Then κ↛(κ, cf(κ)^+)^2
+  (7) is established by an ordered set."*
+* **(C17)** [citado: Shelah; stated in EHMR84 on p. 117 after Corollary 21.5 and proved there
+  as Corollary 27.4] *"if 2^{<κ}>κ and κ is singular, 2^ρ<2^{<κ} for every ρ<κ, and
+  cf(κ)→(cf(κ))^2_2, then 2^{<κ}→(κ)^2_2."*
 
-Context only (not used as proof steps): EHMR84 Corollary 25.5, p. 141: *"Let κ≥ω be such
-that κ↛(κ)^2_2. Then 2^{<κ}↛(κ,4,4)^3, 2^{<κ}↛(κ,5)^3, and, furthermore, 2^{<κ}↛(κ,r+1)^r
-for any r≥4"* (the book writes the weak power `2^{<κ} = Σ_{ρ<κ} 2^ρ` with an arc under `κ`).
+Context only (not used as proof steps):
+* EHMR84 Corollary 25.4, p. 141: *"Assume κ≥ω. Then any one of the conditions (i)
+  2^{<κ}=2^ρ for some ρ<κ, (ii) 2^{<κ}=κ>cf(κ), (iii) cf(κ)↛(cf(κ))^2_2 ensures that
+  2^{<κ}↛(κ,4)^3 holds."*
+* EHMR84 Corollary 25.5, p. 141: *"Let κ≥ω be such that κ↛(κ)^2_2. Then
+  2^{<κ}↛(κ,4,4)^3, 2^{<κ}↛(κ,5)^3, and, furthermore, 2^{<κ}↛(κ,r+1)^r for any r≥4."*
+* EHMR84 Definition 19.5, p. 107: an ordered set `⟨A, ≺⟩` with `|A| = κ` *establishes*
+  `κ ↛ (ν_0, ν_1)^2` if no subset has order type `ν_0` and none has order type `ν_1*`
+  (Sierpiński partition: colour `{x,y}` by whether `≺` agrees with a fixed well-ordering).
+* EHMR84 Theorem 21.1, pp. 114–115: ordered sums of such ordered sets again establish the
+  corresponding relations (used for the status of Lemma B).
 
 ## 1. Basic reductions
 
@@ -168,7 +222,283 @@ finite, then `λ → (κ_α)^2_{α<γ}`. In both cases the hypothesis of NSU fai
 infinite `H` with `f''[H]^2 ⊆ F`. In the second case (C3) gives an infinite `f`-homogeneous
 `H' ⊆ H` of some colour `β ∈ F`, which contains one of size `n_β`. ∎
 
-## 2. `r = 2` with a regular infinite target
+## 2. Order stepping-up (new)
+
+**Nodes and the in-order.** Let `λ` be an infinite cardinal.
+* A *node* is a function `t : α → 2` with `α < λ`; its length is `|t| = α`. For nodes `t, u`,
+  `t ⊑ u` means `u↾|t| = t`, and `t ⊏ u` means `t ⊑ u` and `t ≠ u`. For `x ∈ 2^λ`, `t ⊏ x`
+  means `x↾|t| = t`. `t⌢i` is `t` followed by `i ∈ {0,1}`. Two nodes are *comparable* if one
+  extends the other.
+* For `x ≠ y` in `2^λ` put `x ∧ y = x↾δ(x,y)`, a node of length `δ(x,y)`. By definition of
+  `<_lex`: if `x <_lex y`, then `(x∧y)⌢0 ⊏ x` and `(x∧y)⌢1 ⊏ y`; and if `t⌢0 ⊏ x` and
+  `t⌢1 ⊏ y`, then `x <_lex y` and `x ∧ y = t`.
+* **In-order.** For distinct nodes `s, s'` put `s <_in s'` iff one of the following holds:
+  - `s ⊏ s'` and `s'(|s|) = 1` ("`s'` lies right of `s`");
+  - `s' ⊏ s` and `s(|s'|) = 0` ("`s` lies left of `s'`");
+  - `s, s'` are incomparable and `s(d) = 0`, where `d` is the least place with
+    `s(d) ≠ s'(d)`.
+
+  This is a linear order. Indeed, `s <_in s'` iff the sequence `s⌢⟨½⟩` precedes `s'⌢⟨½⟩` at
+  their first difference, as sequences over `0 < ½ < 1`. Neither of these two sequences is an
+  initial segment of the other, so the first difference exists.
+* **Fact N** [demostrado, immediate]. If `s, s'` are incomparable nodes with `s <_in s'`,
+  `s ⊏ x` and `s' ⊏ y`, then `x <_lex y`: they first differ at `d`, where `x(d) = 0` and
+  `y(d) = 1`.
+
+**Theorem A (order stepping-up)** [demostrado from Fact L and Fact N]. Let `λ, κ_0, κ_1` be
+infinite cardinals. Suppose some linear order `(L, <_L)` with `|L| ≥ λ` has no well-ordered
+subset of size `κ_0` and no conversely well-ordered subset of size `κ_1`. Then
+`2^λ ↛ (κ_0, κ_1)^3`.
+
+*Status.* **New here.**
+* In the language of EHMR84 (Definition 19.5) the hypothesis says that some ordered set
+  establishes `λ ↛ (κ_0, κ_1)^2`. So Theorem A reads: *a negative relation for pairs that is
+  established by an ordered set steps up to triples, with no regularity assumption.*
+* The general Negative Stepping-up Lemma (C4) a) needs a regular infinite target. Prop. 15
+  shows why the usual colouring fails for singular targets. Theorem A avoids this by using
+  the order structure, which is transitive.
+* EHMR84 has no stepping-up statement for relations established by ordered sets. If it had
+  one, Problems 40.4 and 40.6(ii) would follow at once, as Corollary D shows.
+
+*Proof.*
+1. **Colouring.**
+   - Fix an injection `ψ : λ → L` and a well-ordering `≺` of `V = 2^λ`.
+   - Let `A ∈ [V]^3` have lex-enumeration `u <_lex v <_lex w`. Put `e_1(A) = δ(u,v)` and
+     `e_2(A) = δ(v,w)`; they are distinct by Fact L. Put `g(A) = 0` if
+     `ψ(e_1(A)) <_L ψ(e_2(A))`, and `g(A) = 1` otherwise.
+   - Let `a_0 ≺ a_1 ≺ a_2` be the `≺`-enumeration of `A`. Define `χ(A)`:
+     - `χ(A) = 1` if `a_1` is the lex-largest of the three (a *peak*);
+     - `χ(A) = 0` if `a_1` is the lex-smallest (a *valley*);
+     - `χ(A) = g(A)` if `a_0 <_lex a_1 <_lex a_2`;
+     - `χ(A) = 1 − g(A)` if `a_0 >_lex a_1 >_lex a_2`.
+   - Exactly one case applies. Suppose `H ⊆ V` is `i`-homogeneous with `|H| = κ_i`. We
+     derive a contradiction.
+2. **A monotone subset.** No 3-subset of `H` is a peak if `i = 0`, and none is a valley if
+   `i = 1`.
+   - *`i = 0`.* Let `H_1` be the set of `y ∈ H` such that `x <_lex y` for some `x ∈ H` with
+     `x ≺ y`, and let `H_0 = H ∖ H_1`.
+     - Let `y ∈ H_1` with witness `x`, and let `y ≺ z ∈ H`. Then `y <_lex z`, since
+       otherwise `{x,y,z}` is a peak. So `z ∈ H_1` (with witness `y`), and `≺` agrees with
+       `<_lex` on `H_1`.
+     - For `x ≺ y` in `H_0`, the definition of `H_0` gives `x >_lex y`. So `≺` is opposite
+       to `<_lex` on `H_0`.
+   - *`i = 1`.* Use the same argument with `<_lex` reversed and "valley" for "peak". The
+     result is a decomposition `H = H_0 ∪ H_1` where `≺` agrees with `<_lex` on one part
+     and is opposite to it on the other.
+   - As `κ_i` is infinite, one part `X` has `|X| = κ_i`. Call it *case (inc)* if `≺`
+     agrees with `<_lex` on `X`, and *case (dec)* otherwise.
+     - In case (inc), `X` is well-ordered by `<_lex`; in case (dec), it is conversely
+       well-ordered.
+     - Every `A ∈ [X]^3` has a monotone `≺`-enumeration, so `g` is constant on `[X]^3`.
+       Its value is `c = i` in case (inc) and `c = 1 − i` in case (dec).
+3. **The splitting tree.** Let `T = {x ∧ y : x ≠ y ∈ X}`.
+   - For `t ∈ T`, both `t⌢0` and `t⌢1` are initial segments of elements of `X`. Put
+     `Ψ(t) = ψ(|t|)`.
+   - **Claim 3.** Let `s, s' ∈ T` with `s <_in s'`. If `c = 0` then
+     `Ψ(s) <_L Ψ(s')`, and if `c = 1` then `Ψ(s) >_L Ψ(s')`.
+   - *(a) Comparable nodes.* Let `t ⊏ u` be in `T`.
+     - Take `y, z ∈ X` with `u⌢0 ⊏ y` and `u⌢1 ⊏ z`. Let `j = u(|t|)`, and take `x ∈ X`
+       with `t⌢(1−j) ⊏ x`. Then `x ∉ {y, z}`.
+     - If `j = 1` (`u` right of `t`, so `t <_in u`): `x <_lex y <_lex z`, with
+       `e_1 = |t|` and `e_2 = |u|`. So `g({x,y,z}) = c` says `Ψ(t) <_L Ψ(u)` if `c = 0`,
+       and `Ψ(t) >_L Ψ(u)` if `c = 1`.
+     - If `j = 0` (`u` left of `t`, so `u <_in t`): `y <_lex z <_lex x`, with
+       `e_1 = |u|` and `e_2 = |t|`. So `g = c` says `Ψ(u) <_L Ψ(t)` if `c = 0`, and
+       `Ψ(u) >_L Ψ(t)` if `c = 1`.
+     - In both cases the claim holds for the pair `{t, u}`.
+   - *(b) Incomparable nodes.* Let `s, s' ∈ T` be incomparable with `s <_in s'`.
+     - Let `d` be the least place where they differ and `m = s↾d`. Take `x, x' ∈ X` with
+       `s ⊏ x` and `s' ⊏ x'`. Then `x ∧ x' = m`, so `m ∈ T`.
+     - Since `s(d) = 0` and `s'(d) = 1`, we have `s <_in m <_in s'`, and `m` is comparable
+       with both. Apply (a) twice. ∎ (Claim 3)
+   - In particular `Ψ` is injective on `T`.
+4. **`T` is well-ordered or conversely well-ordered by `<_in`.**
+   - *Case (inc).* Put `φ(t) = min_lex {x ∈ X : t⌢1 ⊏ x}`. Let `s <_in s'`; we show
+     `φ(s) <_lex φ(s')`.
+     - If `s ⊏ s'` with `s⌢1 ⊑ s'`: take `x ∈ X` with `s'⌢0 ⊏ x`. Then `s⌢1 ⊏ x`, so
+       `φ(s) ≤_lex x <_lex φ(s')`.
+     - If `s' ⊏ s` with `s'⌢0 ⊑ s`: `s'⌢0 ⊏ φ(s)` and `s'⌢1 ⊏ φ(s')`.
+     - If `s, s'` are incomparable: Fact N.
+   - *Case (dec).* Put `φ(t) = max_lex {x ∈ X : t⌢0 ⊏ x}`. Let `s <_in s'`; again
+     `φ(s) <_lex φ(s')`.
+     - If `s ⊏ s'` with `s⌢1 ⊑ s'`: `s⌢0 ⊏ φ(s)` and `s⌢1 ⊏ φ(s')`.
+     - If `s' ⊏ s` with `s'⌢0 ⊑ s`: take `x ∈ X` with `s⌢1 ⊏ x`. Then `s'⌢0 ⊏ x`, so
+       `φ(s) <_lex x ≤_lex φ(s')`.
+     - If `s, s'` are incomparable: Fact N.
+   - So `φ` embeds `(T, <_in)` into `(X, <_lex)`. Hence `T` is well-ordered by `<_in` in
+     case (inc) and conversely well-ordered in case (dec).
+5. **`|X| ≤ |T| + 1`.**
+   - In case (inc), send each `x ∈ X` other than the lex-largest to `x ∧ x^+`, where `x^+`
+     is its lex-successor in `X`. This map is injective. Suppose
+     `x ∧ x^+ = y ∧ y^+ = t` with `x <_lex y`. Then `t⌢0 ⊏ y` and `t⌢1 ⊏ x^+`, so
+     `y <_lex x^+`, which contradicts `x <_lex y`.
+   - In case (dec), use `x ↦ x^- ∧ x`, where `x^-` is the lex-predecessor of `x` in `X`. It
+     exists for every `x` other than the least, since `X` is conversely well-ordered.
+     Injectivity is symmetric.
+   - As `κ_i` is infinite, `|T| ≥ κ_i`.
+6. **Conclusion.** By Claim 3 and step 4:
+   - `i = 0`:
+     - (inc): `c = 0`, `T` is well-ordered and `Ψ` is increasing;
+     - (dec): `c = 1`, `T` is conversely well-ordered and `Ψ` is decreasing.
+
+     Either way `Ψ[T]` is a well-ordered subset of `L`.
+   - `i = 1`:
+     - (inc): `c = 1`, `T` is well-ordered and `Ψ` is decreasing;
+     - (dec): `c = 0`, `T` is conversely well-ordered and `Ψ` is increasing.
+
+     Either way `Ψ[T]` is conversely well-ordered.
+   - `|Ψ[T]| = |T| ≥ κ_i`. So `L` has a well-ordered subset of size `κ_0` (if `i = 0`) or a
+     conversely well-ordered subset of size `κ_1` (if `i = 1`), a contradiction. ∎
+
+*Computer check* (a sanity check, not part of the proof). `checks/theorem_a_finite.py`
+replays steps 2–6 on finite analogues: strings of length `n ≤ 7`, a random ordering in place
+of `≺`, and a random `ψ`.
+* For each `χ`-homogeneous set it checks:
+  - the split into two monotone parts and the predicted constant value of `g`;
+  - Claim 3, the embedding `φ`, and `|X| = |T| + 1`;
+  - that `Ψ∘φ^{-1}` is increasing (`i = 0`) or decreasing (`i = 1`) in the ordering.
+* Runs:
+  - 11,600 random homogeneous sets of sizes 3–11;
+  - with `--exhaustive`, all 18,480,192 homogeneous sets for `n = 3` (every ordering of
+    the 8 strings, every `ψ`).
+* No assertion failed.
+
+**Lemma B (orders without long well-ordered subsets).** For a regular infinite cardinal `θ`
+let **(S_θ)** be: *the set `θ` carries a linear order with no well-ordered and no conversely
+well-ordered subset of size `θ`*.
+* (a) [demostrado from Lemma 3 and C15] For regular `θ`: (S_θ) holds iff
+  `θ ↛ (θ)^2_2`. If `θ ≤ 2^ρ` for some cardinal `ρ < θ`, then (S_θ) holds without (C15).
+  This covers every successor cardinal and, more generally, every `θ` that is not a strong
+  limit.
+* (b) [demostrado from Lemma 3] Let `κ` be singular with `θ = cf κ` and (S_θ). Then some
+  linear order `L_κ` with `|L_κ| = 2^{<κ}` has no well-ordered and no conversely
+  well-ordered subset of size `κ`.
+
+*Status.* Known in substance. (a) combines EHMR84 Lemma 19.4 and (19.14) with Theorem 29.6.
+(b) is the ordered-set clause of EHMR84 Theorem 21.1 applied as in Corollary 21.4. Proofs are
+included for completeness.
+
+*Proof.*
+1. **(a), first direction.** Given such an order `<_Θ` on `θ`, colour `{a < b}` by `0` if
+   `a <_Θ b` and by `1` otherwise. A homogeneous set of colour 0 (resp. 1) is well-ordered
+   (resp. conversely well-ordered) by `<_Θ`, so it has size `< θ`. So `θ ↛ (θ)^2_2`.
+2. **(a), converse.** Suppose `θ ↛ (θ)^2_2`. Then `θ ≠ ω` by (C3).
+   - If `θ ≤ 2^ρ` for some `ρ < θ`, then `ρ` is infinite. Pull back `<_lex` along an
+     injection `θ → 2^ρ`. By Lemma 3, well-ordered and conversely well-ordered subsets have
+     size `≤ ρ < θ`.
+   - Otherwise `θ` is an uncountable regular strong limit, i.e. inaccessible. Then (C15)
+     (iv)⇒(iii) gives (S_θ): a subset of size `θ` that is well-ordered contains one of order
+     type `θ`, and similarly for `θ*`.
+   - A successor `θ = ν^+` satisfies `θ ≤ 2^ν`.
+3. **(b).**
+   - Fix a linear order `<_Θ` on `θ` as in (S_θ), and a strictly increasing sequence of
+     infinite cardinals `(κ_j)_{j<θ}` cofinal in `κ`.
+   - Let `L_κ = {(j, x) : j < θ, x ∈ 2^{κ_j}}`. Order it by `(j,x) < (j',x')` iff
+     `j <_Θ j'`, or `j = j'` and `x <_lex x'`.
+   - `|L_κ| = Σ_{j<θ} 2^{κ_j} = 2^{<κ}`, because every `ν < κ` lies below some `κ_j` and
+     `θ < κ ≤ 2^{<κ}`.
+   - Let `W ⊆ L_κ` be well-ordered, and let `J = {j : W` meets the `j`-th fibre`}`.
+     - Choosing one element of `W` in each such fibre embeds `(J, <_Θ)` into `W`. So `J` is
+       well-ordered by `<_Θ`, hence `|J| < θ`.
+     - As `θ` is regular, `J ⊆ j_0` for some `j_0 < θ` (in the ordinal order).
+     - Each fibre of `W` is a lex-well-ordered subset of `2^{κ_j}`, of size `≤ κ_j` by
+       Lemma 3.
+     - So `|W| ≤ |j_0| · κ_{j_0} < κ`.
+   - The conversely well-ordered case is the same. ∎
+
+**Theorem C (singular targets).** Let `κ` be a singular cardinal with
+`cf κ ↛ (cf κ)^2_2`. This holds whenever `cf κ` is not a strong limit, e.g. `cf κ = ω_1`.
+It fails exactly when `cf κ` is `ω` or weakly compact. Then for every cardinal
+`λ ≤ 2^{<κ}`:
+* (i) `2^λ ↛ (κ)^3_2`;
+* (ii) `2^λ ↛ (κ, 5)^4`.
+
+In particular `2^{2^{<κ}} ↛ (κ, κ)^3` and `2^{2^{<κ}} ↛ (κ, 5)^4`.
+
+*Status.* **New here** (via Theorem A) for `λ = 2^{<κ} > κ` with `2^{<κ}` not attained.
+The other values of `λ` were known:
+* for `λ ≤ κ`, (i) follows from EHMR84 Corollary 21.3 (C16) and (C4) a);
+* for `λ ≤ 2^ν` with `ν < κ`, it follows from Cor. 3A and (C4) a).
+
+What EHMR84 has for the new case:
+* (i) with the weak power `2^{<2^{<κ}}` as base, under extra hypotheses (Lemma 40.7,
+  p. 251);
+* (i) with a third colour, e.g. `2^{2^{<ℵ_{ω_1}}} ↛ (ℵ_{ω_1}, ℵ_{ω_1}, ℵ_0)^3` (Lemma 40.3
+  (ix) c*, quoted on p. 246);
+* `(κ,6)^4` and `(κ,5,5)^4` in place of (ii) (Lemma 40.5, listed on p. 251).
+
+*Proof* [demostrado from Theorem A, Lemma B; part (ii) follows the proof of EHMR84 Theorem
+25.1 (C13)].
+1. **(i).** If `λ` is finite, then `2^λ < κ` and there is nothing to prove. Otherwise
+   apply Theorem A with `L = L_κ` from Lemma B and `κ_0 = κ_1 = κ`.
+2. **(ii).** Let `f : [2^λ]^3 → 2` witness (i). Colour a 4-set `x_0 < x_1 < x_2 < x_3` of
+   ordinals below `2^λ` by `1` if `f(x_0,x_1,x_2) = 0` and `f(x_1,x_2,x_3) = 1`, and by `0`
+   otherwise.
+3. **No 1-homogeneous 5-set.** Let `x_0 < … < x_4` be 1-homogeneous. The 4-set
+   `{x_0,…,x_3}` gives `f(x_1,x_2,x_3) = 1`, and `{x_1,…,x_4}` gives `f(x_1,x_2,x_3) = 0`.
+4. **No 0-homogeneous `Y` of size `κ`.** Suppose `Y` is one; we may assume `Y` has order
+   type `κ`.
+   - `Y` is not `f`-1-homogeneous, so take `y_0 < y_1 < y_2` in `Y` with `f = 0`.
+   - Suppose some `y_3 < y_4 < y_5` in `Y`, all above `y_2`, have `f = 1`. Put
+     `a_j = f(y_j, y_{j+1}, y_{j+2})` for `j ≤ 3`. Since `a_0 = 0` and `a_3 = 1`, some `j`
+     has `a_j = 0` and `a_{j+1} = 1`. Then `{y_j, …, y_{j+3}}` has colour 1, a
+     contradiction.
+   - So the tail `{y ∈ Y : y > y_2}`, which has size `κ`, is `f`-0-homogeneous. This
+     contradicts (i). ∎
+
+**Corollary D (EHMR84 Problems 40.4 and 40.6(ii))** [demostrado from Theorem C and Lemma
+B(a), without (C15)]. In ZFC:
+* `2^{2^{<ℵ_{ω_1}}} ↛ (ℵ_{ω_1}, ℵ_{ω_1})^3`, relation (7) of Problem 40.4;
+* `2^{2^{<ℵ_{ω_1}}} ↛ (ℵ_{ω_1}, 5)^4`, relation (17) of Problem 40.6(ii).
+
+*Proof.* `cf ℵ_{ω_1} = ω_1 ≤ 2^{ℵ_0}`, so Lemma B(a) applies with `ρ = ℵ_0`. Apply Theorem C
+with `κ = ℵ_{ω_1}` and `λ = 2^{<ℵ_{ω_1}}`. ∎
+
+*Status.* **New here.**
+* EHMR84 asks both questions under the assumptions `2^{<ℵ_{ω_1}} > ℵ_{ω_1}` and
+  `2^{2^{<ℵ_{ω_1}}} > 2^{2^{ℵ_α}}` for every `α < ω_1`. Problem 40.4 is on p. 245 and is
+  presented as *"A typical problem that remains open"*. Problem 40.6 is on p. 251, under
+  *"two typical problems that remain open"*.
+* There it says that *"(17) remains an open problem despite the relation
+  2^{<ℵ_{ω_1}}↛(ℵ_{ω_1},4)^3"*. Corollary D needs neither assumption.
+* We found no later solution (RESEARCH.md §2). Neither problem has an entry on
+  erdosproblems.com that we could find.
+
+*Remarks* [citado + heurístico].
+* **Weak power versus full power.** EHMR84 Lemma 40.7 (p. 251) *"answers a slightly simpler
+  question than that asked in Problem 40.4"*. It proves the relation with the base
+  `2^{<2^{<ℵ_{ω_1}}}`, the weak power of `2^{<ℵ_{ω_1}}`, and under the assumptions of the
+  problem.
+* **Why `cf κ` matters.** EHMR84 explains on p. 246 that the analogue of (7) for `ℵ_ω` is
+  false under the analogous assumptions. Shelah's theorem (C17) gives
+  `2^{<ℵ_ω} → (ℵ_ω, ℵ_ω)^2`, and from it the positive relation
+  `2^{2^{<ℵ_ω}} → (ℵ_ω, ℵ_ω)^3` (8).
+  - The book adds: *"The essential difference between (7) and (8) is that"* the relevant
+    cofinality is `ℵ_0` in one case and `ℵ_1` in the other, *"and while ℵ_0→(ℵ_0)^2_2
+    holds, we have ℵ_1↛(ℵ_1)^2_2"*.
+  - Theorem C turns this difference into a proof. Its hypothesis `cf κ ↛ (cf κ)^2_2` is
+    exactly what makes Shelah's (C17) inapplicable.
+  - By (C17) and Lemma B(a), (C17) and Theorem A are consistent: under the hypotheses of
+    (C17), no linear order of size `2^{<κ}` lacks well-ordered and conversely
+    well-ordered subsets of size `κ`.
+* **Effect on EHMR84 Theorem 41.1** (pp. 253–256, the book's summary for exponents
+  `r ≥ 3`). This is our reading; it is not used below.
+  - *(Exception 1)* "leads to Problem 40.4". It requires `cf L^{r−1} ↛ (cf L^{r−1})^2_2`,
+    `cf L^{r−1} < L^{r−1} < L^{r−2}`, and `2^{<L^{r−1}} = L^{r−2}` (condition (++)). There
+    the needed relation is `κ ↛ (L^{r−1}, L^{r−1})^r`.
+    - Theorem C(i) gives `L^{r−3} ↛ (L^{r−1})^3_2`, because
+      `L^{r−3} ≤ 2^{L^{r−2}} = 2^{2^{<L^{r−1}}}`.
+    - For `r ≥ 4`, (C4) c) steps this up to `κ = L^0`.
+  - *(Exception 2)* "leads to Problem 40.6". For `r ≥ 4` it needs
+    `κ ↛ (L^{r−2}, r+1)^r`, with `L^{r−2}` singular and `2^{<L^{r−2}} = L^{r−3}`.
+    - Theorem C(ii) gives `L^{r−4} ↛ (L^{r−2}, 5)^4` whenever
+      `cf L^{r−2} ↛ (cf L^{r−2})^2_2`.
+    - (C4) d) steps this up.
+  - So, after Theorem C, Exception 1 disappears. Exception 2 then requires
+    `cf L^{r−2} → (cf L^{r−2})^2_2` for every `r`, which the book already required for
+    `r = 3`.
+
+## 3. `r = 2` with a regular infinite target
 
 **Theorem 5.** Let `r = 2`, `λ ≥ ℵ_0`, `γ ≥ 2`, and `κ_α > 2` for all `α`. If some
 `κ_α` is infinite and regular, then NSU(λ, 2, κ̄) holds.
@@ -187,32 +517,25 @@ infinite `H` with `f''[H]^2 ⊆ F`. In the second case (C3) gives an infinite `f
    - Recolour `∗` as `β`. A `β`-homogeneous set of size `n_β+1 ≥ 4` would be
      `∗`-homogeneous of size `≥ 4`. ∎
 
-*Status.* Step 2 is (C4) a). Steps 3–4 cover exactly one infinite target, which is regular.
-This case is not among (C4) a)–e), and (C5) leaves one extra colour. Step 4 absorbs that
-colour, and step 3 shows that with finitely many finite colours the hypothesis is never
-satisfied. Both steps are easy consequences of known results. We found no statement of this
-case in the literature, but we do not claim it as a substantial new result.
+*Status.* **Known.**
+* Step 2 is (C4) a).
+* Step 4 is the last paragraph of Case 2 in the proof of EHMR84 Lemma 39.3 (p. 243): (24.4)
+  (= C5) plus absorption of the extra colour.
+* Step 3 is trivial.
 
-## 3. Exponent 3 → 4 (`r = 3`)
+## 4. Exponent 3 → 4 (`r = 3`)
 
 **Theorem 6 (`2^κ ↛ (κ,5)^4` for singular `κ`, in ZFC).** For every singular cardinal `κ`:
 `2^κ ↛ (κ, 5)^4`.
 
-*Status.* **New here: a ZFC version of EHR65 Theorem 13.** EHR65 Theorem 13 (p. 128) reads
-*"(∗) Let a > a′. Then a⁺ ↛ (a, 5)⁴"* (`a′ = cf a`; the mark (∗) means that the proof uses
-GCH). The colouring below is EHR65's colouring (16), and steps 2 and 3 (Case 1) follow their
-proof. The only place where they use GCH is Case 2 (p. 129): there they bound a set `Y` of
-size `a` by `|Y| ≤ 2^{a_ϱ} = a_ϱ^+ < a`. Step 3 (Case 2) below replaces this bound by
-Lemma 3, so no hypothesis on cardinal arithmetic is needed and the base is `2^κ`.
+*Status.* **Known.** It follows in two lines from EHMR84:
+* Corollary 19.8 (15), p. 109, gives `2^κ ↛ (κ)^2_{cf κ}`;
+* Theorem 25.1 (4) (C13), with `r = 2` and `τ = cf κ < κ`, then gives the claim.
 
-* EHMR84 Corollary 25.5 (with `r = 4`) gives `2^{<κ} ↛ (κ,5)^4` in ZFC. This is weaker than
-  Theorem 6 when `2^{<κ} < 2^κ`, which happens whenever `2^{<κ}` is not attained (for example
-  when `κ` is a strong limit). Indeed `cf(2^{<κ}) = cf κ ≤ κ` then, while `cf(2^κ) > κ` by
-  König, so `2^{<κ} ≠ 2^κ`.
-* We did not find the ZFC statement `2^κ ↛ (κ,5)^4` for all singular `κ` in EHR65, ErHa71
-  or EHMR84. We read EHMR84 §§ 24, 25 and 40 and searched its OCR text layer for
-  relations of the form `(κ, 5)^4`.
-* The relation `2^κ ↛ (κ,5)^4` is the one needed in Theorem 9, step 9.
+EHMR84 proves Corollary 25.5 by the same route (p. 142). The proof below is an independent
+ZFC adaptation of EHR65 Theorem 13 (p. 128), whose only use of GCH (Case 2, p. 129) is
+replaced by Lemma 3. Its colouring is EHR65's colouring (16). It is kept because it is short
+and self-contained.
 
 *Proof* [demostrado from C8, Fact L and Lemma 3].
 1. **Setup.**
@@ -258,7 +581,7 @@ Lemma 3, so no hypothesis on cardinal arithmetic is needed and the base is `2^κ
 suppose two targets `κ_{α_0}, κ_{α_1}` (`α_0 ≠ α_1`) are infinite. Then NSU(λ, 3, κ̄) holds.
 
 *Status.* **Known**: this is (C4) c) for exponent 4 (EHMR84 Lemma 24.1 c)). The proof below is
-included so that Theorem 9 can be checked from EHR65 §13 alone.
+included so that the `r = 3` case analysis can be checked from EHR65 §13 alone.
 
 *Proof* [demostrado from C8 and Fact L].
 1. **Colouring.** Let `f : [λ]^3 → γ` witness `λ ↛ (κ_α)^3`. Let `V = 2^λ`, `≺`, `η`, `K`,
@@ -349,13 +672,14 @@ included so that Theorem 9 can be checked from EHR65 §13 alone.
 **Theorem 9 (`r = 3`).** Let `λ ≥ ℵ_0`, `γ ≥ 2`, and `κ_α > 3` for all `α`. Then
 NSU(λ, 3, κ̄) holds, except possibly when all of the following hold:
 
-> (★) exactly one target `κ := κ_{α_0}` is infinite; `κ` is singular; `γ` is finite;
-> `λ = 2^{<κ} > κ`; and `2^ν < 2^{<κ}` for every `ν < κ`.
+> (★★) exactly one target `κ := κ_{α_0}` is infinite; `κ` is singular and
+> `cf κ → (cf κ)^2_2`, i.e. `cf κ` is `ω` or weakly compact; `γ = 2` and the other target
+> is `4`; `λ = 2^{<κ} > κ`; and `2^{2^ν} < 2^{2^{<κ}}` for every `ν < κ`.
 
-In (★), `κ` is not a strong limit. So NSU(λ, 3, κ̄) holds for all `λ` and `κ̄` whenever every
-singular cardinal `κ` is a strong limit or has `2^{<κ}` attained (e.g. under GCH).
+In (★★), NSU says: `2^{<κ} ↛ (κ,4)^3` implies `2^{2^{<κ}} ↛ (κ,5)^4`.
 
-*Proof* [demostrado from C1, C3, C6, C7, Prop. 1, Lemma 2, Theorem 6, Prop. 7, Lemma 8].
+*Proof* [demostrado from C1, C3, C6, C7, C14, Prop. 1, Lemma 2, Theorem C, Theorem 6,
+Prop. 7, Lemma 8].
 1. By Prop. 1 assume all `κ_α ≤ λ`.
 2. *Two or more infinite targets:* Prop. 7.
 3. *Exactly one infinite target, and it is regular:* (C6) with `s = 4`.
@@ -363,52 +687,62 @@ singular cardinal `κ` is a strong limit or has `2^{<κ}` attained (e.g. under G
    fails; if `γ` is infinite, argue as in step 6.
 5. From now on exactly one `κ_{α_0} = κ` is infinite and it is singular;
    `F = γ∖{α_0}`, and all `n_β ≥ 4`.
-6. *(d) `F` infinite.*
+6. *`F` infinite.*
    - Lemma 2 with `c = 8` frees `β_0,…,β_7 ∈ F`.
    - (C7) with `s = 4` gives a colouring of `[2^λ]^4` with 8 extra colours of target 5 and
      the colours `α ∉ {β_i}` with targets `κ_α+1`.
-   - Send the 8 extra colours to `β_0,…,β_7`, whose targets are `n_{β_i}+1 ≥ 5`. This step
-     does not use singularity.
-7. *(e) `F` finite.* Lemma 8 (with `k = |F| ≥ 1`) gives `λ ≤ 2^{<κ}`.
-8. *(e1) `λ ≤ 2^ν` for some infinite `ν < κ`.* By (C1) with `s = 3`,
-   `2^ν ↛ (ν^+, 4)^3`.
-   - By (C6) with `s = 4` and the regular target `ν^+`: `2^{2^ν} ↛ (ν^+, 5)^4`.
-   - Hence `2^λ ↛ (ν^+, 5)^4`.
-   - As `ν^+ < κ` (a singular `κ` is a limit) and some `β ∈ F` has `n_β+1 ≥ 5`, recolour
-     to get `2^λ ↛ (κ_α+1)^4_{α<γ}`.
-9. *(e2) `λ = κ`.* Theorem 6 and the same recolouring.
-10. *What is left.*
-    - If `λ < 2^{<κ} = sup_{ν<κ} 2^ν`, (e1) applies. If `2^{<κ}` is attained, as `2^ν`,
-      (e1) applies. If `λ = κ`, (e2) applies.
-    - What remains is exactly (★). If `κ` is a strong limit, `2^{<κ} = κ`, which is case
-      (e2). ∎
+   - Send the 8 extra colours to `β_0,…,β_7`, whose targets are `n_{β_i}+1 ≥ 5`.
+7. *`F` finite.* Lemma 8 (with `k = |F| ≥ 1`) gives `λ ≤ 2^{<κ}`. Fix `β ∈ F`.
+8. *`cf κ ↛ (cf κ)^2_2`.* Theorem C(ii) gives `2^λ ↛ (κ, 5)^4`. Use its two colours as
+   `α_0` and `β`; the target of `β` is `n_β+1 ≥ 5`, and the other colours are unused.
+9. *`2^λ ≤ 2^{2^ν}` for some infinite `ν < κ`.*
+   - (C1) with `s = 3` gives `2^ν ↛ (ν^+, 4)^3`.
+   - (C6) with `s = 4` and the regular target `ν^+` gives `2^{2^ν} ↛ (ν^+, 5)^4`, hence
+     `2^λ ↛ (ν^+, 5)^4`.
+   - `ν^+ < κ`, because a singular cardinal is a limit. Recolour as in step 8.
+10. *`λ = κ`.* Theorem 6 and the same recolouring.
+11. *What is left.* Now `cf κ → (cf κ)^2_2`, `λ ≠ κ`, and `2^λ > 2^{2^ν}` for every
+    `ν < κ`.
+    - If `λ < 2^{<κ}`, then `λ < 2^ν` for some `ν < κ`, and `2^λ ≤ 2^{2^ν}`. So
+      `λ = 2^{<κ} > κ` and `2^{2^ν} < 2^{2^{<κ}}` for every `ν < κ`.
+    - Put `K = 2^{2^{<κ}}` and use the notation of (C14).
+      - `L^1 = L_3(K) = 2^{<κ}`. Every `ρ < 2^{<κ}` is `< 2^ν` for some `ν < κ`, so
+        `2^ρ ≤ 2^{2^ν} < K`.
+      - `L^2 = L_3(2^{<κ}) = κ`. If `2^ρ ≥ 2^{<κ}` for some `ρ < κ`, then
+        `2^{<κ} = 2^ρ` and `K = 2^{2^ρ}`, which is excluded.
+    - Condition (12) of (C14) holds with exponent `4`: `2^{<L^2} = 2^{<κ} = L^1`, and
+      `κ ↛ (κ)^2_2` for singular `κ` (colour pairs inside the blocks of a cofinal
+      partition `0` and pairs across blocks `1`).
+    - Take `λ_0 = κ = L^2`.
+      - If `γ ≥ 3`, (C14)(v) gives `K ↛ (κ_α+1)^4_{α<γ}`.
+      - If `γ = 2` and the finite target `n` satisfies `n+1 ≥ 6`, (C14)(i) gives the same.
+    - The remaining case, `γ = 2` and `n = 4`, is (★★). ∎
 
 *Status.*
 * Steps 2–4 are known (EHMR84 Lemma 24.1 c), b), e)).
-* Steps 5–10 treat the case that (C4) leaves open for `r = 3`: exactly one infinite target,
-  and it is singular.
-  - Step 6 is an easy combination of (C7) with Lemma 2.
-  - Steps 7–10 are **new here** as a ZFC result. Their main new input is Theorem 6.
-* Under GCH, every ingredient is already in EHR65: there `2^{<κ} = κ`, so Lemma 8 forces
-  `λ = κ`, and step 9 can use EHR65 Theorem 13 instead of Theorem 6. ErHa71 (p. 20) says that
-  under GCH their discussion of these relations is "almost complete". What is new is that
-  the whole reduction works in ZFC, and that what remains is exactly (★).
+* Step 6 is known: Case 1 of the proof of EHMR84 Lemma 39.3 (p. 243) uses (24.3) (= C7) plus
+  absorption.
+* Steps 7 and 9–11 are an easy combination of known results:
+  - Lemma 8 is the Erdős–Rado ramification;
+  - step 9 is EHMR84 Lemma 40.2 (p. 244);
+  - step 10 is Theorem 6;
+  - step 11 is EHMR84 Lemma 40.5.
+* EHMR84 Theorem 41.1 records what these steps leave open as its "(Exception 2)", which
+  *"leads to Problem 40.6"* (pp. 255–256).
+* **Step 8 is new: it uses Theorem C.** It removes from the open configuration every singular
+  `κ` with `cf κ ↛ (cf κ)^2_2`. Before Theorem C, the open configuration was (★★) without
+  the condition on `cf κ`. It included `κ = ℵ_{ω_1}`, which is EHMR84 Problem 40.6(ii).
 
-**Proposition 10 ((★) is not vacuous).** Let `κ` be singular with `θ = cf κ`, and assume
-`θ ↛ (θ, 4)^3`. This holds, for instance, whenever `θ` is a successor cardinal: then
-`θ ≤ 2^ρ` with `θ = ρ^+`, and (C1) applies. Then `2^{<κ} ↛ (κ, 4)^3`.
+**Proposition 10 (the new instances are not vacuous).** Let `κ` be singular with
+`θ = cf κ`, and assume `θ ↛ (θ, 4)^3`. This holds, for instance, whenever `θ` is a successor
+cardinal: then `θ ≤ 2^ρ` with `θ = ρ^+`, and (C1) applies. Then `2^{<κ} ↛ (κ, 4)^3`.
 
-Consequently, if also `2^{<κ} > κ` and `2^{<κ}` is not attained, the hypothesis of NSU holds
-in configuration (★) with `λ = 2^{<κ}`, `γ = 2` and targets `(κ, 4)`. There NSU says
-`2^{2^{<κ}} ↛ (κ, 5)^4`. For `κ = ℵ_{ω_1}` this is exactly relation (17) of EHMR84
-Problem 40.6(ii) (p. 251), which the book lists as open; see Prop. 16(c).
+So the instances of (★★) without the condition on `cf κ` really occur. If moreover
+`2^{<κ} > κ` and `2^{2^ν} < 2^{2^{<κ}}` for all `ν < κ`, the hypothesis of NSU holds with
+`λ = 2^{<κ}`, `γ = 2` and targets `(κ, 4)`, and Theorem 9 step 8 settles it non-vacuously.
 
-*Status.* Essentially known. EHMR84 p. 251 states `2^{<ℵ_{ω_1}} ↛ (ℵ_{ω_1}, 4)^3` (from its
-Lemma 40.5, under the assumptions of Problem 40.6(ii)). It then adds: *"(17) remains an open
-problem despite the relation 2^{<ℵ_{ω_1}}↛(ℵ_{ω_1},4)^3, as the sequence ⟨ℵ_{ω_1},5⟩
-satisfies (39.8), and so Lemma 40.1 with i=r−3 is not applicable."* The short ZFC proof
-below, for every `κ` with `cf κ ↛ (cf κ, 4)^3`, is included so that Prop. 16(c) is
-self-contained.
+*Status.* **Known**: EHMR84 Corollary 25.4 (iii), p. 141 (quoted in §0), under the
+equivalent hypothesis `cf κ ↛ (cf κ)^2_2`. The short proof below is kept as an illustration.
 
 *Proof* [demostrado from C1].
 1. Fix strictly increasing infinite cardinals `(τ_i)_{i<θ}` cofinal in `κ`. Then
@@ -433,18 +767,22 @@ self-contained.
    - Otherwise `Q` lies in one block, giving a `G_i`-1-homogeneous 4-set, or meets four
      blocks, giving a `g`-1-homogeneous 4-set. Both are impossible. ∎
 
-*Remarks on (★)* [heurístico, with citations].
-* For `cf κ = ω`, the hypothesis of NSU in (★) is the failure of a Hajnal-type relation
-  `2^{<κ} → (κ, n_1, …, n_k)^3`. For `κ = ℵ_ω`, `k = 1` and `n_1 = 4`, that relation is
-  Hajnal's conjecture: EHMR84 Problem 22.2, restated on p. 142 and in Problem 40.6(i)(a);
-  erdosproblems.com/1219 records it as open, citing Komjáth 2025.
-* If such relations hold for all finite `k` and all `n_i ≥ 4`, then NSU holds vacuously in
-  (★) for that `κ`.
-* For `cf κ` a successor, Prop. 10 shows that (★) is a genuine open case, containing EHMR84
-  Problem 40.6(ii).
-* RESEARCH.md §4.5 explains why Theorem 6's argument does not reach `2^{2^{<κ}}`.
+*Remarks on (★★)* [heurístico, with citations].
+* For `cf κ = ω`, (★★) is the setting of EHMR84 Problem 40.6(i) (p. 251): *"Assume that
+  2^{<ℵ_ω}>ℵ_ω and 2^{2^{<ℵ_ω}}>2^{2^{ℵ_n}} for all n<ω. Is it true that (a)
+  2^{<ℵ_ω}→(ℵ_ω,4)^3 or (b) 2^{2^{<ℵ_ω}}→(ℵ_ω,5)^4?"*
+  - If (a) holds, NSU is vacuous there.
+  - If (a) fails and (b) holds, #1167 has a negative answer.
+  - (16)(a) was already EHMR84 Problem 22.2. It is Hajnal's conjecture, which
+    erdosproblems.com/1219 records as open, citing Komjáth 2025.
+* In (★★), EHMR84 Lemma 40.5 gives `2^{2^{<κ}} ↛ (κ,6)^4` and `2^{2^{<κ}} ↛ (κ,5,5)^4`
+  (listed for `ℵ_ω` on p. 251). So only the target pair `(κ, 5)` is missing.
+* Theorem C cannot simply be extended to `cf κ = ω` with `λ = 2^{<κ}`. Under the cardinal
+  arithmetic of (★★), Shelah's (C17) gives `2^{<κ} → (κ)^2_2`. So there is no linear order
+  for Theorem A to use, and for `ℵ_ω` the relation of Theorem C(i) is even false (relation
+  (8) on p. 246).
 
-## 4. `r = 2` with singular targets
+## 5. `r = 2` with singular targets
 
 **Lemma 11 (ramification, exponent 2).** Let `μ ≥ ℵ_0`, let `κ > μ` be a limit cardinal,
 and let `(n_α)_{α∈F'}` be finite with `|F'| ≤ μ`. If `λ ↛ (κ, (n_α)_{α∈F'})^2`, then
@@ -462,6 +800,19 @@ and let `(n_α)_{α∈F'}` be finite with `|F'| ≤ μ`. If `λ ↛ (κ, (n_α)_
    `|supp Φ_y| ≤ μ`. So `|L_ξ| ≤ |[ξ]^{≤μ}|·(1+μ)^μ ≤ max(|ξ|,μ)^μ`.
 6. Hence `λ ≤ κ·sup_{ξ<κ} max(|ξ|,μ)^μ = σ(κ,μ)`, using `κ ≤ σ(κ,μ)` since `κ` is a limit
    cardinal `> μ`. ∎
+
+**Lemma 11A (Erdős–Rado for pairs)** [demostrado from the tree of Lemma 11; classical]. For
+every infinite cardinal `κ` and every cardinal `γ < cf κ`: `(2^{<κ})^+ → (κ)^2_γ`.
+
+*Proof.*
+1. Let `f : [(2^{<κ})^+]^2 → γ`. Build the tree of Lemma 11, steps 1–2, with colour set
+   `γ`. Along `P(y) ∪ {y}`, `f(a,x) = c(a)` for `a < x`.
+2. As in (T4), a node of height `ξ` is determined by `(c(p_η))_{η<ξ} ∈ γ^ξ`. So for
+   `ξ < κ` the level `L_ξ` has at most `γ^{|ξ|} ≤ 2^{max(γ,|ξ|)} ≤ 2^{<κ}` elements.
+3. If every `|P(y)| < κ`, all heights are `< κ`. Then `(2^{<κ})^+ = ⋃_{ξ<κ} L_ξ` has size
+   `≤ κ · 2^{<κ} = 2^{<κ}`, which is false.
+4. So some `|P(y)| ≥ κ`. The map `c` splits `P(y)` into `γ < cf κ` classes, and one class
+   has size `≥ κ`. That class is `f`-homogeneous. ∎
 
 **Theorem 12 (block product).** Let `κ` be singular and `μ ≥ ℵ_0` with `cf κ ≤ 2^μ`. Then
 `2^κ ↛ (κ, (4)_μ)^3`.
@@ -520,7 +871,7 @@ and suppose exactly one target `κ := κ_{α_0}` is infinite and it is singular.
 1. `μ` is finite;
 2. `κ > λ`;
 3. `μ` is infinite and `λ ≤ 2^μ`;
-4. `μ` is infinite and `κ ≤ μ^+`;
+4. `μ` is infinite and `κ ≤ μ^+` (equivalently `κ ≤ μ`, since `κ` is singular);
 5. `μ` is infinite, `cf κ ≤ 2^μ`, and `λ = κ`;
 6. `μ` is infinite, `cf κ ≤ 2^μ`, and `ν^μ < κ` for every `ν < κ`.
 
@@ -563,15 +914,51 @@ In particular, NSU(λ, 2, κ̄) holds for every `λ`:
 *Status.*
 * Known: cases 2, 3 and 5 (Prop. 1; relation (11) on p. 142 of EHMR84; EHMR84 Cor. 25.7).
 * Easy: case 1 (Lemma 4(b)) and case 4 (Erdős–Rado).
-* **New here:** using the ramification bound (Lemma 11) to reduce every `λ` to these cases.
-  This gives case 6 and the consequences (a)–(c).
+* Case 6 and (a), (b) come from the ramification bound (Lemma 11). **Novelty not
+  confirmed.** EHMR84 develops the `r = 2` theory in §§ 17 and 35 (Lemmas 35.2–35.3 and
+  Theorem 35.4, on which its Theorem 41.1 (iii)–(v) relies). We have not checked those
+  sections in full, so we do not claim these cases as new.
+* (c) can also be obtained from EHR65 Theorem 14 (p. 129, the GCH version of Theorem 12)
+  together with Lemma 11.
 * ErHa71 (p. 20) call this configuration (`r = 2`, one singular target, all others finite)
   *"the most difficult case"*, adding *"we cannot prove the statement even assuming
-  G.C.H."*. Theorem 13 settles it:
-  - in ZFC for `κ = ℵ_ω` with countably many finite colours (b);
-  - for every strong limit `κ` with `cf κ ≤ 2^μ` (a).
-* Under GCH, (c) can also be obtained from EHR65 Theorem 14 (p. 129, the GCH version of
-  Theorem 12) together with Lemma 11. The GCH cases with `cf κ > μ^+` include #1218.
+  G.C.H."*. Under GCH, (a)–(c) together cover exactly `cf κ ≤ μ^+`. The part that stays open
+  even under GCH is `cf κ > μ^+`. It contains their Problem 1 (= #1218, Prop. 16), and
+  Theorem 13 does not touch it.
+
+**Corollary F (`r = 2`, singular targets via Theorem C).** Let `r = 2` and `κ_α > 2`.
+* (a) Suppose two targets `κ_{α_0}, κ_{α_1}` (`α_0 ≠ α_1`) are `≥ κ`, where `κ` is
+  singular with `cf κ ↛ (cf κ)^2_2`. Then NSU(λ, 2, κ̄) holds for every `λ ≤ 2^{<κ}`. If
+  moreover every target is `≤ κ` and `γ < cf κ`, it holds for every `λ`.
+* (b) If `γ = 2` and both targets equal the same singular cardinal `κ`, then
+  NSU(λ, 2, (κ,κ)) holds for every `λ`, with no condition on `cf κ`.
+
+*Proof* [demostrado from Theorem C, Lemma 11A, Cor. 3A, C4 a), C16, C17].
+1. **(a).** Theorem C(i) gives `2^λ ↛ (κ, κ)^3`. Use its two colours as `α_0` and `α_1`;
+   their targets `κ_{α_i}+1` are `≥ κ`, and the other colours are unused.
+   - Now suppose every target is `≤ κ` and `γ < cf κ`. If `λ > 2^{<κ}`, Lemma 11A gives
+     `λ → (κ)^2_γ`. Every colouring of `[λ]^2` then has a homogeneous set of size
+     `κ ≥ κ_α` in some colour `α`, so the hypothesis of NSU fails.
+2. **(b).** Assume `λ ↛ (κ,κ)^2`. Lemma 11A with `γ = 2` gives `λ ≤ 2^{<κ}`.
+   - If `cf κ ↛ (cf κ)^2_2`: part (a).
+   - If `λ ≤ 2^ν` for some infinite `ν < κ`:
+     - Cor. 3A gives `λ ↛ (ν^+, ν^+)^2`;
+     - (C4) a), with the regular target `ν^+`, gives `2^λ ↛ (ν^+, ν^+)^3`;
+     - `ν^+ < κ`, so `2^λ ↛ (κ, κ)^3`.
+   - Otherwise `λ = 2^{<κ}` and `2^ν < 2^{<κ}` for every `ν < κ`, and
+     `cf κ → (cf κ)^2_2`.
+     - If `2^{<κ} > κ`, (C17) gives `2^{<κ} → (κ)^2_2`, so the hypothesis fails.
+     - If `2^{<κ} = κ`, then `λ = κ`. (C16) gives `κ ↛ (κ, (cf κ)^+)^2`. (C4) a), with the
+       regular target `(cf κ)^+`, gives `2^κ ↛ (κ, (cf κ)^+)^3`, hence
+       `2^κ ↛ (κ,κ)^3`. ∎
+
+*Status.*
+* (a) is **new** (Theorem C).
+* In (b), only the first case is new. It contains the `r = 2` instance behind EHMR84
+  Problem 40.4: `λ = 2^{<ℵ_{ω_1}}`, targets `(ℵ_{ω_1}, ℵ_{ω_1})`, with
+  `2^{<ℵ_{ω_1}} ↛ (ℵ_{ω_1}, ℵ_{ω_1})^2` by EHMR84 Corollary 21.5 (iii).
+* The other cases of (b) are known results. Together they settle the two-colour case
+  `(κ, κ)` completely.
 
 **Proposition 14 (`r = 2`, several singular targets).** Let `r = 2`, `κ_α > 2`,
 `κ_α ≤ λ`, and suppose at least two targets are infinite and all infinite targets are
@@ -580,6 +967,9 @@ singular. Let `κ*` be the least infinite target. NSU(λ, 2, κ̄) holds if:
 * (ii) `F` is infinite and `λ ≤ 2^{|F|}`; or
 * (iii) `λ = κ_{α_1}` for some `α_1`, and `(cf λ)^+ ≤ κ_{α_0}` for some infinite target
   `α_0 ≠ α_1`.
+
+*Status.* **Easy.** (i) and (iii) are short consequences of (C4) a); (ii) is Theorem 13,
+case 3.
 
 *Proof* [demostrado from Cor. 3A, Theorem 13 case 3, (C4) a)]. In (i) and (iii) we show
 `λ ↛ (κ'_α)^2` for targets `κ'_α ≤ κ_α` with two infinite ones, one of them regular. Then
@@ -595,11 +985,9 @@ singular. Let `κ*` be the least infinite target. NSU(λ, 2, κ̄) holds if:
   - An `α_0`-homogeneous set meets each block at most once, so it has size `≤ θ`.
   - Put `κ'_{α_0} = θ^+ ≤ κ_{α_0}` and `κ'_{α_1} = λ`. ∎
 
-The case left open by Proposition 14 contains EHMR84 Problem 40.4 (Prop. 16(b)).
-
-**Proposition 15 (why stepping up `f` fails for singular targets).** Let `κ` be singular,
-`θ = cf κ`, and `κ = ⊔_{i<θ} B_i` a partition into consecutive infinite intervals with
-`|B_i| < κ`. Let `c_i = min B_i`. For `x < y` define:
+**Proposition 15 (why stepping up an arbitrary `f` fails for singular targets).** Let `κ` be
+singular, `θ = cf κ`, and `κ = ⊔_{i<θ} B_i` a partition into consecutive infinite intervals
+with `|B_i| < κ`. Let `c_i = min B_i`. For `x < y` define:
 * `f({x,y}) = 0` if `x, y` lie in the same block, or if `x = c_i` where `x ∈ B_i`,
   `y ∈ B_j`, `i < j`;
 * `f({x,y}) = 1+i` otherwise, where `x ∈ B_i`.
@@ -608,6 +996,8 @@ Then:
 1. `f` witnesses `κ ↛ (κ, (3)_θ)^2`;
 2. the stepped-up colouring `F_f(x<_lex y<_lex z) = 0` if `f({d_1,d_2}) = 0`, and
    `(t, f({d_1,d_2}))` otherwise, has a 0-homogeneous set of size `κ`.
+
+*Status.* **Easy** (an example).
 
 *Proof* [demostrado].
 1. **Part 1.**
@@ -628,86 +1018,63 @@ Then:
    - All these pairs have `f = 0`. ∎
 
 So the naive transfer of `f` fails. Theorem 12 avoids it by not using `f` at all, which
-only works when `cf κ ≤ 2^μ`. [heurístico] Richer colourings, using η-patterns or
-`≺`-orders, meet the same "comb" sets, because a triple sees only two comparable splitting
-nodes. See RESEARCH.md §4.
+only works when `cf κ ≤ 2^μ`. Theorem A avoids it when `f` comes from a linear order: then a
+comb such as `Y` is not homogeneous, because the colour of a triple records the in-order of
+its two splitting nodes, and the in-order is transitive.
 
-**Proposition 16 (#1167 contains three problems left open in EHMR84).** If NSU holds in
-every instance (a positive answer to #1167), then:
-* (a) [EHMR84 Problem 25.8, p. 144; = erdosproblems #1218] under GCH,
-  `ℵ_{β+1} ↛ (ℵ_β, (4)_{ℵ_0})^3` for `β = ω_{ω+1}`;
-* (b) [EHMR84 Problem 40.4, p. 245, relation (7)]
-  `2^{2^{<ℵ_{ω_1}}} ↛ (ℵ_{ω_1}, ℵ_{ω_1})^3`;
-* (c) [EHMR84 Problem 40.6(ii), p. 251, relation (17)]
-  `2^{2^{<ℵ_{ω_1}}} ↛ (ℵ_{ω_1}, 5)^4`.
+**Proposition 16 (#1167 contains EHMR84 Problem 25.8 = #1218).** If NSU holds in every
+instance (a positive answer to #1167), then under GCH
+`ℵ_{β+1} ↛ (ℵ_β, (4)_{ℵ_0})^3` for `β = ω_{ω+1}`. This is EHMR84 Problem 25.8 (p. 144) and
+erdosproblems #1218.
 
-EHMR84 asks (b) and (c) under extra hypotheses: `2^{<ℵ_{ω_1}} > ℵ_{ω_1}` and
-`2^{2^{<ℵ_{ω_1}}} > 2^{2^{ℵ_α}}` for `α < ω_1`. A positive answer to #1167 gives them
-outright.
+*Status.* **Known**: EHMR84 p. 144 notes that Lemma 24.1 *"is not applicable here to deduce
+(14)"*. ErHa71 (p. 20) state the same question as Problem 1 and point to it as the obstacle
+in *"the most difficult case"*. So it was already known to be an instance of #1167.
 
-*Proof* [demostrado from C1, C11, Cor. 3A, Prop. 10].
-1. **(a)** Under GCH, (C11) gives `ℵ_{ω+1} ↛ (ℵ_{ω+1}, (3)_{ℵ_0})^2`; call the witness
-   `g`.
-   - Let `κ = ℵ_β`, so `cf κ = ℵ_{ω+1}`. Write `κ = ⊔_{i<ω_{ω+1}} B_i` with `|B_i| < κ`.
-   - Colour pairs inside a block `0`, and a pair in blocks `i ≠ j` by `g({i,j})`.
-   - A 0-homogeneous set meets a `g`-0-homogeneous, hence bounded, set of blocks. So it
-     has size `< κ`. A triangle of a non-zero colour lies in three distinct blocks, where
-     `g` has none.
-   - So `κ ↛ (κ,(3)_{ℵ_0})^2`. This is relation (16) on p. 144 of EHMR84, which the book
-     derives from (15) via its Corollary 21.2. NSU with `λ = κ` and `r = 2`, together with
-     `2^κ = κ^+`, gives the claim.
-   - EHMR84 p. 144 adds: *"but Lemma 24.1 is not applicable here to deduce (14)"*. ErHa71
-     (p. 20) states the same question as Problem 1 and points to it as the obstacle in
-     "the most difficult case". So (a) was already known to be an instance of #1167.
-2. **(b)** Let `κ = ℵ_{ω_1}` and `θ = ω_1`.
-   - Corollary 3A with `ν = ℵ_0` gives `ω_1 ↛ (ω_1)^2_2`, since `ω_1 ≤ 2^{ℵ_0}`; call the
-     witness `g`.
-   - Cut `2^{<κ}` into the blocks `B_i` of Prop. 10 (`i < ω_1`).
-   - Colour a pair inside `B_i` by the Sierpiński colouring of `2^{ℵ_i} ⊇ B_i`
-     (Cor. 3A). Colour a pair in blocks `i ≠ j` by `g({i,j})`.
-   - Let `H` be homogeneous. The blocks it meets form a `g`-homogeneous set, hence a
-     countable and bounded one, and `|H ∩ B_i| ≤ ℵ_i`. So `|H| < ℵ_{ω_1}`.
-   - Thus `2^{<ℵ_{ω_1}} ↛ (ℵ_{ω_1}, ℵ_{ω_1})^2` in ZFC, with `ℵ_{ω_1} ≤ 2^{<ℵ_{ω_1}}`. NSU
-     with `r = 2` gives (7).
-3. **(c)** Prop. 10 with `κ = ℵ_{ω_1}` (`ω_1` is a successor) gives
-   `2^{<ℵ_{ω_1}} ↛ (ℵ_{ω_1}, 4)^3`. NSU with `r = 3` gives (17). ∎
+*Proof* [demostrado from C11].
+1. Under GCH, (C11) gives `ℵ_{ω+1} ↛ (ℵ_{ω+1}, (3)_{ℵ_0})^2`; call the witness `g`.
+2. Let `κ = ℵ_β`, so `cf κ = ℵ_{ω+1}`. Write `κ = ⊔_{i<ω_{ω+1}} B_i` with `|B_i| < κ`.
+3. Colour pairs inside a block `0`, and a pair in blocks `i ≠ j` by `g({i,j})`.
+4. A 0-homogeneous set meets a `g`-0-homogeneous, hence bounded, set of blocks. So it has
+   size `< κ`. A triangle of a non-zero colour lies in three distinct blocks, where `g` has
+   none.
+5. So `κ ↛ (κ,(3)_{ℵ_0})^2`. This is relation (16) on p. 144 of EHMR84, which the book
+   derives from (15) via its Corollary 21.2. NSU with `λ = κ` and `r = 2`, together with
+   `2^κ = κ^+`, gives the claim. ∎
 
-EHMR84 (p. 251) also notes that *"(7) implies (17) in view of (25.3) in Theorem 25.1"*, so
-(b) implies (c). For (b) the book explains (p. 246) why the analogous relation for `ℵ_ω`
-follows from Shelah's Corollary 27.4, while for `ℵ_{ω_1}` it does not: there
-`cf = ℵ_1` and `ℵ_1 ↛ (ℵ_1)^2_2`.
+The previous version of this file also listed EHMR84 Problems 40.4 and 40.6(ii) here, as
+instances of #1167 that a positive answer would settle. Corollary D now proves both.
 
-So a complete positive solution of #1167 would settle three problems posed in EHMR84:
-* Problem 25.8 (= #1218; already EHR65 Problem 2 and ErHa71 Problem 1);
-* Problems 40.4 and 40.6(ii).
+[heurístico] So a complete positive solution of #1167 would settle Problem 25.8 (= #1218;
+already EHR65 Problem 2 and ErHa71 Problem 1). erdosproblems.com/1218 listed it as open on
+2026-12-21 (RESEARCH.md §1). A negative solution would need a model of a positive relation,
+for example one where (16)(a) of Problem 40.6 fails and (16)(b) holds. We know of no method
+for producing such models (RESEARCH.md §4).
 
-We found no later solution of any of them, and #1218 is listed as open on
-erdosproblems.com. [heurístico] A negative solution would need a model of a positive
-relation, such as `2^{2^{<κ}} → (κ,5)^4`, or `ℵ_{β+1} → (ℵ_β,(4)_{ℵ_0})^3` under GCH. We
-know of no method for producing such models (RESEARCH.md §4).
-
-## 5. Summary of what is settled
+## 6. Summary of what is settled
 
 | Case (all `κ_α ≤ λ`; otherwise Prop. 1) | Status |
 |---|---|
 | `r ≥ 4` | known: EHMR84 Lemma 24.1 d), e) |
-| `r = 3`, ≥ 2 infinite targets | known: EHMR84 Lemma 24.1 c); reproved in Prop. 7 |
-| `r = 3`, one infinite target, regular | known: EHMR84 Lemma 24.1 b) (= EHR65 5B) |
-| `r = 3`, no infinite target | known: EHMR84 Lemma 24.1 e) |
-| `r = 3`, one singular target, infinitely many finite colours | easy: (C7) + Lemma 2 (Theorem 9, step 6) |
-| `r = 3`, one singular target, finitely many finite colours, not (★) | **new** in ZFC: Theorem 9, steps 7–10, via Theorem 6 (under GCH: EHR65 Thm 13 + Lemma 8) |
-| `r = 3`, configuration (★) | open; not vacuous (Prop. 10); contains EHMR84 Problem 40.6(ii) |
-| `r = 2`, no infinite target | known: EHMR84 Lemma 24.1 e) |
-| `r = 2`, ≥ 2 infinite targets, one regular | known: EHMR84 Lemma 24.1 a) |
-| `r = 2`, exactly one infinite target, regular | easy: (C5) + Lemmas 2, 4 (Theorem 5); not listed in (C4) |
+| `r = 3`, ≥ 2 infinite targets | known: Lemma 24.1 c); reproved in Prop. 7 |
+| `r = 3`, one infinite target, regular | known: Lemma 24.1 b) (= EHR65 5B) |
+| `r = 3`, no infinite target | known: Lemma 24.1 e); `γ` infinite as in Theorem 9 step 6 |
+| `r = 3`, one singular target, infinitely many finite colours | known: EHMR84 Lemma 39.3, Case 1 (Theorem 9, step 6) |
+| `r = 3`, one singular target `κ`, finitely many finite colours, `cf κ ↛ (cf κ)^2_2` | **new**: Theorem 9, step 8 (Theorem C) |
+| `r = 3`, one singular target `κ`, finitely many finite colours, `cf κ → (cf κ)^2_2`, not (★★) | easy from known results: Theorem 9, steps 9–11 (EHMR84 Lemmas 40.2, 40.5; Cor. 19.8 + Thm. 25.1) |
+| `r = 3`, configuration (★★) (`cf κ` is `ω` or weakly compact) | open: EHMR84 Thm 41.1 (Exception 2); for `ℵ_ω` the setting of Problem 40.6(i) |
+| `r = 2`, no infinite target | known: Lemma 24.1 e) |
+| `r = 2`, ≥ 2 infinite targets, one regular | known: Lemma 24.1 a) |
+| `r = 2`, exactly one infinite target, regular | known: EHMR84 Lemma 39.3, Case 2 (Theorem 5) |
+| `r = 2`, two targets `≥ κ`, `κ` singular, `cf κ ↛ (cf κ)^2_2`, `λ ≤ 2^{<κ}` | **new**: Corollary F(a) |
+| `r = 2`, `γ = 2`, both targets equal to a singular `κ` | settled for every `λ` (Corollary F(b)); new only where Theorem C is used |
+| `r = 2`, ≥ 2 infinite targets, all singular, other cases | partial (Prop. 14, Corollary F); open in general |
 | `r = 2`, one singular target `κ`, `μ` finite colours, `μ` finite | easy: the hypothesis never holds (Lemma 4(b)) |
-| same, `μ ≥ ℵ_0`, and `λ ≤ 2^μ` or `κ ≤ μ^+` | known tools: Theorem 13, cases 3–4 |
+| same, `μ ≥ ℵ_0`, and `λ ≤ 2^μ` or `κ ≤ μ` | known tools: Theorem 13, cases 3–4 |
 | same, `μ ≥ ℵ_0`, `cf κ ≤ 2^μ`, `λ = κ` | known: EHMR84 Cor. 25.7 (= Theorem 12) |
-| same, `μ ≥ ℵ_0`, `cf κ ≤ 2^μ`, `ν^μ < κ` for all `ν < κ` | **new**: Theorem 13, case 6 |
-| same: `κ` strong limit with `cf κ ≤ 2^μ`; or `κ = ℵ_ω`, `μ = ℵ_0` (ZFC); or GCH and `cf κ ≤ μ^+` | **new** in ZFC: Theorem 13 (a), (b); (c) is essentially EHR65 Thm 14 |
-| same, `μ ≥ ℵ_0`, `cf κ ≤ 2^μ`, `κ > μ^+`, `max(κ, 2^μ) < λ ≤ σ(κ,μ)`, not case 6 | open |
+| same, `μ ≥ ℵ_0`: Theorem 13 case 6 and (a), (b) | proved here; novelty not confirmed (EHMR84 §§ 17, 35 not checked) |
+| same, `μ ≥ ℵ_0`, `cf κ ≤ 2^μ`, `κ > μ`, `max(κ, 2^μ) < λ ≤ σ(κ,μ)`, not case 6 | open |
 | same, `μ ≥ ℵ_0`, `cf κ > 2^μ`, `κ ≤ λ ≤ σ(κ,μ)` | open; contains #1218 = EHMR84 Problem 25.8 |
-| `r = 2`, ≥ 2 infinite targets, all singular | partial (Prop. 14); contains EHMR84 Problem 40.4 |
 
 ## References
 
@@ -725,5 +1092,5 @@ know of no method for producing such models (RESEARCH.md §4).
 * [Jech] T. Jech, *Set Theory*, 3rd millennium ed., Springer 2003 (Hausdorff's formula,
   Ch. 5).
 * [Ko25b] P. Komjáth, *The Erdős–Hajnal problem list*, Bull. Symb. Log. 31 (2025) 418–461
-  (not read; cited through erdosproblems.com).
+  (closed access; not read; cited through erdosproblems.com).
 * erdosproblems.com/1167, /1218, /1219; Formal Conjectures `ErdosProblems/1167.lean`.
