@@ -47,6 +47,10 @@ PDF es la página del libro más 2.**
 | 138 (140) | «THEOREM 25.1. Let κ, λ ≥ ω and τ ≥ 2 be cardinals» | Herramienta. |
 | 172 (174) | «THEOREM 29.6» y, en la lista, «(iii) There is an ordered set» | Herramienta (cardinales inaccesibles). |
 | 249 (251) | «LEMMA 40.5» | Herramienta del caso r = 3. |
+| 145 (147) | «COROLLARY 25.9» y, debajo, «is not applicable here, and fails to confirm the expected relation» | El resultado ya conocido que más se parece al nuestro: lo consigue, pero con colores de más. Nuestro teorema los quita. |
+| 229 (231) | «37. SIERPIŃSKI PARTITIONS» | El libro estudia la misma condición que nuestro Teorema A, pero solo para parejas. |
+| 98 (100) | «COROLLARY 17.6» | Un lema que usamos (el 11A) ya estaba aquí. Lo citamos como conocido. |
+| 222 (224) | «(14) is sufficient for (15) to hold provided» | Contiene otro lema nuestro (el 11). Por eso el Teorema 13 no se presenta como nuevo. |
 
 ### Los artículos de 1965 y 1971
 
@@ -91,6 +95,9 @@ texto de la prueba y los PDF, con el encargo de intentar romperla.
   de «nuevo» no lo eran. Se corrigieron, y entonces apareció el resultado nuevo de verdad
   (el Teorema A).
 - [`notes/review3.md`](notes/review3.md): revisión del Teorema A y de sus consecuencias.
+  No encontró ningún error matemático. Pidió precisar qué parte exacta es nueva, citar un
+  resultado parecido del libro (p. 145) y dar la fuente de un lema conocido. Todo se hizo;
+  el detalle está en el §5.4 de `RESEARCH.md`.
 
 ## 5. Qué es nuestro y qué no
 
@@ -99,7 +106,10 @@ texto de la prueba y los PDF, con el encargo de intentar romperla.
     resultado sobre tríos;
   - sus consecuencias, que resuelven dos problemas que el libro de 1984 dejó abiertos
     (40.4 y 40.6(ii));
-  - con ello, dos avances en el 1167: casi todo el caso r = 3 y un caso nuevo de r = 2.
+  - con ello, dos avances en el 1167. En r = 3 cierra el caso que el libro de 1984 dejaba
+    abierto para todos los cardinales singulares salvo dos familias (los de cofinalidad ω,
+    como ℵ_ω, y los de cofinalidad débilmente compacta). En r = 2 añade un caso nuevo. El
+    resto de lo que se demuestra en `proof.md` ya se conocía, y allí está marcado así.
 - **No es nuestro:** los casos que ya resolvió el libro de 1984, las herramientas citadas y
   el resultado de DotCSV sobre el 1218.
 - **Sigue abierto:** el problema completo. En r = 3 queda un caso concreto. En r = 2 queda

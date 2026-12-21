@@ -44,6 +44,7 @@ the book knows, with two exceptional configurations that lead to its Problems 40
 | 2026-12-21 (evening) | `teorth/erdosproblems` (`data/problems.yaml`) | #1167: open, last update 2026-01-23. #1218: open. #1219: "proved (Lean)", via Shelah's 1975 theorem; its question is the pair relation `2^{<ℵ_ω} → (ℵ_ω)^2`, not Hajnal's conjecture. |
 | 2026-12-21 (evening) | mathmining.xyz (page code) | `gemOf`: a submission with verdict VERIFIED or PARTIAL is a ruby unless it settles the problem (emerald) or is an exposition. Rubies of one miner on one problem are worth 2, 1, 1, then 0.5 and 0.3; UNVERIFIED and REFUTED give nothing. |
 | 2026-12-21 (evening) | arXiv API (math.LO: "stepping up", "negative partition", "partition relation" + singular, "ordered set" + "partition relation") | New since the morning: Todorcevic–Zhang, *Stepping up to higher dimensions*, arXiv 2611.35292 (2026-11-25): strong colourings `[ω_3]^4 → ω` via walks. Different setting (strong colourings at `ω_3`, no singular cardinals, no ordered sets); no overlap. |
+| 2026-12-21 (night) | GitHub `1337isnot1337/solved-conjectures` issues #1146 (#1168) and #1153 (#1218) | Read after review 3 cited them. Both reservations were released on 2026-12-14 with the problems unresolved. #1153 studies tree colourings for #1218 and reduces it to an open condition (Z) on a pair colouring. Neither issue is about #1167 itself, ordered sets or Problems 40.4/40.6. |
 | 2026-12-21 | Komjáth 2025 (Cambridge page) | Only the abstract and reference list are open; the reference list cites EHMR84. The list covers the Erdős–Hajnal problem lists, not the problems of the EHMR84 book. |
 
 ## 2. Landscape and novelty checks
@@ -68,6 +69,18 @@ Further relevant known results (all checked on the page images of the scans):
   `2^ρ ≥ cf κ` ("pseudo negative stepping-up").
 * EHMR84 Theorem 20.2 (p. 110): if `κ` is singular and `2^κ = κ^+`, then
   `κ^+ ↛ (κ^+,(3)_{cf κ})^2` (bipartite form).
+* EHMR84 Corollary 25.9 (p. 145): `2^{2^{<κ}} ↛ (κ,κ,(4)_ρ)^3` when `2^ρ ≥ cf κ` and
+  `2^σ < 2^{<κ}` for all `σ < κ`. This is the closest antecedent of Theorem C(i): it has `ρ`
+  extra colours of target 4. Just below, the book notes that Lemma 24.1 *"is not applicable
+  here"* for `ℵ_{ω_1}` (found by review 3, M2).
+* EHMR84 Corollary 17.6 (p. 98), relation (24): `(λ^{<ρ})^+ → (λ^{<ρ},(ρ)_{τ_1},(σ)_{τ_2})^2`.
+  It contains proof.md Lemma 11A, as does Hajnal–Larson 2010, Theorem 2.9 (review 3, M3).
+* EHMR84 Theorem 35.4 b)(ii) (p. 222): the book's sufficient condition for positive `r = 2`
+  relations whose largest target is below the base. It contains proof.md Lemma 11 (checked
+  on 2026-12-21, night), so Theorem 13 is an easy combination of known results.
+* EHMR84 §37 (pp. 229–232, *Sierpiński partitions*): the relation `κ →^S (ρ,σ)^2`
+  (Definition 37.2) is the negation of the hypothesis of Theorem A. The section treats
+  pairs only.
 
 [ErHa71, p. 20] (Problem 2) says that the hardest case is `r = 2`, one singular target and
 all others finite: "we cannot prove the statement even assuming G.C.H. (see Problem 1)".
@@ -101,12 +114,22 @@ five listed cases:
     105–118, 122, 141–142, 158–159, 215–245, among them Definition 38.1 (p. 234), Lemma
     39.3 (pp. 242–243) and Lemma 40.2 (p. 244).
   - Read in the OCR text layer: §§ 19–22 (pp. 105–120), pp. 133–137 (rest of §24, Lemma
-    24.2), §§ 38–41 (pp. 233–260).
-  - Read in the OCR text layer: pp. 133–137 (rest of §24, Lemma 24.2), 244–252 (§40),
-    and the parts of Chapter V on ordered sets.
+    24.2), §35 (pp. 215–224: Lemmas 35.2–35.3, Theorem 35.4 and its proof), §§ 38–41
+    (pp. 233–260), Section 7 (p. 45, the logarithm `L_λ(κ)`), and the parts of Chapter V
+    on ordered sets.
+  - Read on the page images after review 3 (its renders, kept in `sources/review3/img/`):
+    pp. 98 (Corollary 17.6), 141 (Corollary 25.4), 145 (Corollary 25.9), 229 (§37,
+    Definition 37.2), and Hajnal–Larson 2010, p. 12 (Theorems 2.9 and 2.11).
   - Searches of the whole OCR text layer: relations with superscript 4 and target 5; every
-    occurrence of "ordered set" and "established by" (pp. 105–117 and 175 only; none in
-    §§ 24–25 or Chapter IX).
+    occurrence of "ordered set" and "established by". They occur on pp. 105–116 and 175
+    (Chapter V), on pp. 229–230 (§37, Sierpiński partitions, pairs only) and in unrelated
+    places (Specker types on pp. 326–327, the bibliography and the index); none in §§ 24–25
+    or Chapter IX. An earlier version of this line missed §37; review 3 found it.
+* Review 3 (§5.4) read on the page images §§ 16–17, 19, 21, 23–25, 29, 37, 38–41 and
+  51–53 of EHMR84 and Hajnal–Larson 2010, and ran 7 web searches (negative stepping-up for
+  ordered sets or singular cardinals, "Problem 40.4/40.6", Sierpiński partitions,
+  "established by an ordered set", `2^{2^{<κ}}` with `(κ,κ)^3`). It found no earlier
+  source for Theorem A, for Theorem C in its new region or for Corollary D.
 * Novelty of Theorem A and Corollary D (2026-12-21):
   - EHMR84 lists Problems 40.4 and 40.6(ii) as open. Lemma 40.7 solves only a weaker
     weak-power version. Hajnal–Larson, *Partition relations* (Handbook of Set Theory, 2010)
@@ -165,21 +188,28 @@ or *new*.
     no conversely well-ordered subset of size `κ_1`, then `2^λ ↛ (κ_0,κ_1)^3`. No
     regularity is needed.
   - Theorem C: for singular `κ` with `cf κ ↛ (cf κ)^2_2` (e.g. `cf κ = ω_1`) and every
-    `λ ≤ 2^{<κ}`: `2^λ ↛ (κ)^3_2` and `2^λ ↛ (κ,5)^4`.
+    `λ ≤ 2^{<κ}`: `2^λ ↛ (κ)^3_2` and `2^λ ↛ (κ,5)^4`. It is new only for
+    `λ = 2^{<κ} > κ` with `2^{2^ν} < 2^{2^{<κ}}` for every `ν < κ` (review 3, M1); for the
+    other `λ` both relations were known. The closest known result is EHMR84 Corollary 25.9,
+    with extra colours.
   - Corollary D: EHMR84 Problems 40.4 and 40.6(ii), open since 1984, have positive answers
     in ZFC, without the book's extra hypotheses.
 * **`r = 3`** (Theorem 9). NSU holds except in (★★): exactly one infinite target `κ`,
   singular with `cf κ = ω` or weakly compact; `γ = 2` with finite target 4; `λ = 2^{<κ} > κ`;
   `2^{2^ν} < 2^{2^{<κ}}` for every `ν < κ`.
   - The new step is step 8 (Theorem C). Everything else is known or easy (EHMR84 Lemmas
-    39.3, 40.2, 40.5; Corollary 19.8 + Theorem 25.1).
+    39.3, 40.2, 40.5; Corollary 19.8 + Theorem 25.1). Steps 9–11 do not depend on `cf κ`,
+    so what step 8 adds is the configuration of (★★) with `cf κ ↛ (cf κ)^2_2`.
   - Before Theorem C the open configuration contained every singular `κ`.
 * **`r = 2`** (Corollary F, Theorem 13, Prop. 14).
-  - New: two targets `≥ κ` with `κ` singular, `cf κ ↛ (cf κ)^2_2` and `λ ≤ 2^{<κ}`. With
-    known results this settles the two-colour case where both targets equal the same singular
+  - New: two targets `≥ κ` with `κ` singular, `cf κ ↛ (cf κ)^2_2` and `λ = 2^{<κ} > κ`,
+    `2^{2^ν} < 2^{2^{<κ}}` for every `ν < κ` (the smaller `λ` were known). With known
+    results this settles the two-colour case where both targets equal the same singular
     `κ`, for every `λ`.
-  - Theorem 13 (one singular target): case 6 and (a), (b) are proved here, but their novelty
-    is not confirmed (EHMR84 §§ 17 and 35 not checked). They are not claimed.
+  - Theorem 13 (one singular target): an easy combination of known results. Its case 6 and
+    (a), (b) rest on Lemma 11, which is a special case of EHMR84 Theorem 35.4 b)(ii)
+    (checked on 2026-12-21, night). Not claimed; it is kept because it locates the open
+    part. So there is no third independent partial result for a separate submission.
 * **Retracted novelty claims** (review 2, §5.3): Theorem 6 (`2^κ ↛ (κ,5)^4` in ZFC) is
   EHMR84 Cor. 19.8 + Thm 25.1(4). Theorem 9 steps 7, 9–11 are in EHMR84 §40. Theorem 5,
   step 4 is in Lemma 39.3. Prop. 10 is Cor. 25.4(iii).
@@ -329,7 +359,28 @@ cited pages myself:
 ### 5.4 Independent review 3 (subagent; given only the proof text)
 
 Launched 2026-12-21 on the new §2 and the rewritten parts (Theorem 9, Corollary F, Lemma
-11A, Prop. 16), with a novelty search. Result: pending.
+11A, Prop. 16), with a novelty search. Saved verbatim in `notes/review3.md`.
+
+Verdict: no mathematical error and no major finding. Theorem A was re-derived step by step
+and checked with an independent exhaustive finite script (0 failures; three mutated
+colourings are caught, so the test has power). Lemma B, Theorem C, Corollary D, Theorem 9,
+Corollary F and Prop. 16 are correct. Three minor findings and six nits, all applied after
+checking each source on the page images myself:
+* M1: the new region of Theorem C is `λ = 2^{<κ} > κ` with `2^{2^ν} < 2^{2^{<κ}}` for every
+  `ν < κ` ("not attained" alone is not enough: by Easton's theorem `2^{2^{<κ}}` can equal
+  some `2^{2^ν}`). Fixed in the statuses of Theorem C, Theorem 9 (step 8) and Corollary F,
+  and in the table.
+* M2: EHMR84 Corollary 25.9 (p. 145) is now cited as the closest antecedent (proof.md
+  Theorem A and Theorem C statuses; §2.1 here).
+* M3: Lemma 11A is now marked known (EHMR84 Corollary 17.6, p. 98; Hajnal–Larson 2010,
+  Theorem 2.9). Corollary 3A now cites (19.14), p. 108.
+* N1–N6: page of the proof of Theorem 29.6 and the book's "(vi)" misprint; "any of the
+  conditions"; (C13) is not a proof step; the circular remark after Corollary D rewritten
+  with Lemma 19.4; the book's base `κ` versus our `K` in (C14); the injectivity argument in
+  Theorem A, step 5.
+* Not verified by the reviewer, because erdosproblems.com asks AI agents not to read it:
+  the note on #1219 (checked by us in the `teorth/erdosproblems` database, §1) and the
+  README's statement about DotCSV (checked on erdosproblemaday.com and GitHub, §1).
 
 ## 6. Log (2026-12-21)
 
@@ -366,3 +417,9 @@ Launched 2026-12-21 on the new §2 and the rewritten parts (Theorem 9, Corollary
   are Unicode, because the site's KaTeX does not render `$…$`. They were rendered with
   CommonMark (markdown-it): no stray HTML or emphasis.
 * README.md and COMPROBACIONES.md rewritten for the current results.
+* Night: Theorem 13 checked against EHMR84 §35. Lemma 11 is a special case of Theorem 35.4
+  b)(ii) (p. 222), so Theorem 13 is an easy combination of known results; no third
+  submission.
+* Review 3 received (`notes/review3.md`): no errors; M1–M3 and N1–N6 applied (§5.4).
+  Issues #1146 and #1153 of the competitor's repository read (§1): released, unresolved,
+  no overlap.

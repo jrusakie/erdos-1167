@@ -25,6 +25,10 @@ from it, and full proofs. We work with the Formal Conjectures statement (`γ ≥
    `ω` nor weakly compact. Then for every `λ ≤ 2^{<κ}`:
    - `2^λ ↛ (κ)^3_2`;
    - `2^λ ↛ (κ, 5)^4`.
+
+   This is new for `λ = 2^{<κ} > κ` with `2^{2^ν} < 2^{2^{<κ}}` for every `ν < κ`; for the
+   other `λ` both relations were known. The closest known result, EHMR84 Corollary 25.9
+   (p. 145), gives `2^{2^{<κ}} ↛ (κ, κ, (4)_ρ)^3`, with `ρ` extra colours.
 3. **Corollary D.** In ZFC:
    - `2^{2^{<ℵ_{ω_1}}} ↛ (ℵ_{ω_1}, ℵ_{ω_1})^3`;
    - `2^{2^{<ℵ_{ω_1}}} ↛ (ℵ_{ω_1}, 5)^4`.
@@ -41,10 +45,12 @@ from it, and full proofs. We work with the Formal Conjectures statement (`γ ≥
   - `λ = 2^{<κ} > κ`, and `2^{2^ν} < 2^{2^{<κ}}` for every `ν < κ`.
 
   Before Theorem C, this configuration allowed every singular `κ` (EHMR84 Theorem 41.1,
-  "Exception 2").
+  "Exception 2"). What is new here is exactly that configuration with
+  `cf κ ↛ (cf κ)^2_2`; the rest of `r = 3` was known.
 * **`r = 2` (Corollary F).**
   - If two targets are `≥ κ`, with `κ` singular and `cf κ ↛ (cf κ)^2_2`, the implication
-    holds for every `λ ≤ 2^{<κ}`.
+    holds for every `λ ≤ 2^{<κ}`. This is new for `λ = 2^{<κ}` in the region of Theorem C;
+    smaller `λ` were known.
   - The two-colour case `(κ, κ)` holds for every singular `κ` and every `λ`.
 * **Literal reading (classical, Prop. 1).** If some `κ_α > λ`, the premise fails, so only
   `κ_α ≤ λ` matters.

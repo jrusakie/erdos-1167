@@ -12,7 +12,10 @@ RESEARCH.md §2).
   come from a linear order (Sierpiński-type colourings). Unlike EHMR84 Lemma 24.1 a), it
   needs no regular target.
 * **Theorem C** applies it to singular targets. If `κ` is singular and
-  `cf κ ↛ (cf κ)^2_2`, then `2^{2^{<κ}} ↛ (κ)^3_2` and `2^{2^{<κ}} ↛ (κ,5)^4`.
+  `cf κ ↛ (cf κ)^2_2`, then `2^{2^{<κ}} ↛ (κ)^3_2` and `2^{2^{<κ}} ↛ (κ,5)^4`. This is new
+  only when `2^{<κ} > κ` and `2^{2^ν} < 2^{2^{<κ}}` for every `ν < κ`; otherwise both
+  relations follow from known results. The closest known result, EHMR84 Corollary 25.9,
+  gives `2^{2^{<κ}} ↛ (κ, κ, (4)_ρ)^3` with `ρ` extra colours.
 
 Consequences:
 * **Corollary D:** EHMR84 Problems 40.4 and 40.6(ii) have positive answers in ZFC.
@@ -123,10 +126,12 @@ so that the whole case analysis can be checked in one place.
 * **(C13)** [citado: EHMR84, Theorem 25.1, p. 138] *"Let κ, λ≥ω and τ≥2 be cardinals, and
   let r≥2 be an integer. Assume that κ↛(λ)^r_τ. Then κ↛(λ,(r+2)_{τ−1})^{r+1} (2) and,
   moreover κ↛(λ,τ+r)^{r+1} (3) provided τ<ω, and κ↛(λ,r+3)^{r+2} (4) provided τ<λ."*
-  Only (3) with `τ = 2`, `r = 3` is used as a proof step, and Theorem C reproves that case.
+  It is not used as a proof step: Theorem C(ii) reproves case (3) with `τ = 2`, `r = 3`,
+  and (4) is cited only in the status of Theorem 6.
 * **(C14)** [citado: EHMR84, Lemma 40.5, p. 249; hypothesis (1) on p. 244; iterated
   logarithms on p. 234] Notation: `L_3(μ) = min{ρ : 2^ρ ≥ μ}`, `L^0 = κ`,
-  `L^{i+1} = L_3(L^i)`. Verbatim: *"Assume (1) [κ≥ω, r≥3, ϑ≥2, and λ_ξ>r for every ξ<ϑ].
+  `L^{i+1} = L_3(L^i)`. Here `κ` is the book's base cardinal; in Theorem 9, step 11, the base
+  is our `K`. Verbatim: *"Assume (1) [κ≥ω, r≥3, ϑ≥2, and λ_ξ>r for every ξ<ϑ].
   Write L^i = L_3^i(κ) for any integer i. Assume, further, that 2^{<L^{r−2}} = L^{r−3} and
   L^{r−2}↛(L^{r−2})^2_2 (12). Suppose that λ_0 ≥ L^{r−2}. Then κ↛(λ_ξ)^r_{ξ<ϑ} (13) holds
   provided at least one of the following conditions is satisfied: (i) λ_1≥r+2; (ii)
@@ -135,8 +140,9 @@ so that the whole case analysis can be checked in one place.
 * **(C15)** [citado: EHMR84, Theorem 29.6, p. 172, attributed to Erdős–Tarski 1961,
   Hanf 1964, Hajnal 1964] For `κ` inaccessible or `κ = ω`, the following (among others) are
   equivalent: *"(iii) There is an ordered set ⟨A, ≺⟩ such that |A| = κ and κ, κ* ≰
-  tp⟨A, ≺⟩"* (no subset of order type `κ` or `κ*`), and *(iv) κ ↛ (κ)^2_2*. The proof of
-  (ii)⇒(iii) builds the ordered set from a `κ`-Aronszajn tree (p. 173).
+  tp⟨A, ≺⟩"* (no subset of order type `κ` or `κ*`), and *(iv) κ ↛ (κ)^2_2* (the book
+  prints this item as "(vi)", a misprint for (iv)). The proof of (ii)⇒(iii), due to Hanf,
+  builds the ordered set from a `κ`-Aronszajn tree (pp. 174–175).
 * **(C16)** [citado: EHMR84, Corollary 21.3, p. 115] *"Assume κ≥ω. Then κ↛(κ, cf(κ)^+)^2
   (7) is established by an ordered set."*
 * **(C17)** [citado: Shelah; stated in EHMR84 on p. 117 after Corollary 21.5 and proved there
@@ -144,7 +150,7 @@ so that the whole case analysis can be checked in one place.
   cf(κ)→(cf(κ))^2_2, then 2^{<κ}→(κ)^2_2."*
 
 Context only (not used as proof steps):
-* EHMR84 Corollary 25.4, p. 141: *"Assume κ≥ω. Then any one of the conditions (i)
+* EHMR84 Corollary 25.4, p. 141: *"Assume κ≥ω. Then any of the conditions (i)
   2^{<κ}=2^ρ for some ρ<κ, (ii) 2^{<κ}=κ>cf(κ), (iii) cf(κ)↛(cf(κ))^2_2 ensures that
   2^{<κ}↛(κ,4)^3 holds."*
 * EHMR84 Corollary 25.5, p. 141: *"Let κ≥ω be such that κ↛(κ)^2_2. Then
@@ -207,7 +213,8 @@ well-ordered by `<_lex`, then `|X| ≤ max(|D|, ℵ_0)`.
 6. By induction, `|X_d| ≤ max(|D_{<d}|, ℵ_0)`. Hence
    `|X| ≤ 1 + Σ_{d∈D} |X_d| ≤ max(|D|, ℵ_0)`. ∎
 
-**Corollary 3A (Sierpiński colouring)** [demostrado from Lemma 3; classical]. For infinite
+**Corollary 3A (Sierpiński colouring)** [demostrado from Lemma 3; known: EHMR84 relation
+(19.14), p. 108, after Sierpiński]. For infinite
 `ν`: `2^ν ↛ (ν^+)^2_2`. *Proof.* Fix a well-ordering `≺` of `2^ν` and colour `{x ≺ y}` by
 `η(x,y)`. A homogeneous set is, in its `≺`-enumeration, lex-increasing or lex-decreasing, so
 it is lex-well-ordered or conversely well-ordered and has size `≤ ν` by Lemma 3. ∎
@@ -259,6 +266,12 @@ subset of size `κ_0` and no conversely well-ordered subset of size `κ_1`. Then
   the order structure, which is transitive.
 * EHMR84 has no stepping-up statement for relations established by ordered sets. If it had
   one, Problems 40.4 and 40.6(ii) would follow at once, as Corollary D shows.
+  - Its Section 37 (*Sierpiński partitions*, pp. 229–232) studies exactly this hypothesis
+    (the negation of its relation `κ →^S (ρ, σ)^2`, Definition 37.2), but only for pairs.
+  - For triples with singular targets it reaches such relations only with extra colours:
+    Corollary 25.9 (p. 145) gives `2^{2^{<κ}} ↛ (κ, κ, (4)_ρ)^3` by "pseudo stepping-up".
+  - The Negative Stepping Up Lemma in Hajnal–Larson [HL10] (Theorem 2.11) also needs a
+    regular infinite target when it steps up pairs with infinite targets (its condition 1).
 
 *Proof.*
 1. **Colouring.**
@@ -331,7 +344,7 @@ subset of size `κ_0` and no conversely well-ordered subset of size `κ_1`. Then
    - In case (inc), send each `x ∈ X` other than the lex-largest to `x ∧ x^+`, where `x^+`
      is its lex-successor in `X`. This map is injective. Suppose
      `x ∧ x^+ = y ∧ y^+ = t` with `x <_lex y`. Then `t⌢0 ⊏ y` and `t⌢1 ⊏ x^+`, so
-     `y <_lex x^+`, which contradicts `x <_lex y`.
+     `x <_lex y <_lex x^+`, contrary to the choice of `x^+` as the lex-successor of `x`.
    - In case (dec), use `x ↦ x^- ∧ x`, where `x^-` is the lex-predecessor of `x` in `X`. It
      exists for every `x` other than the least, since `X` is conversely well-ordered.
      Injectivity is symmetric.
@@ -415,12 +428,24 @@ It fails exactly when `cf κ` is `ω` or weakly compact. Then for every cardinal
 
 In particular `2^{2^{<κ}} ↛ (κ, κ)^3` and `2^{2^{<κ}} ↛ (κ, 5)^4`.
 
-*Status.* **New here** (via Theorem A) for `λ = 2^{<κ} > κ` with `2^{<κ}` not attained.
-The other values of `λ` were known:
+*Status.* **New here** (via Theorem A) only for `λ = 2^{<κ} > κ` with
+`2^{2^ν} < 2^{2^{<κ}}` for every `ν < κ` (which forces `2^{<κ}` not to be attained). These
+are the hypotheses of EHMR84 Problems 40.4 and 40.6, written for a general `κ`. The other
+values of `λ` were known:
 * for `λ ≤ κ`, (i) follows from EHMR84 Corollary 21.3 (C16) and (C4) a);
-* for `λ ≤ 2^ν` with `ν < κ`, it follows from Cor. 3A and (C4) a).
+* for `λ ≤ 2^ν` with `ν < κ`, it follows from Cor. 3A and (C4) a);
+* if `2^λ ≤ 2^{2^ν}` for some infinite `ν < κ`, then (i) and (ii) follow from
+  `2^{2^ν} ↛ (ν^+, ν^+)^3` (Cor. 3A and (C4) a)) and `2^{2^ν} ↛ (ν^+, 5)^4` ((C1) and (C6),
+  as in Theorem 9, step 9), because `ν^+ < κ`. By Easton's theorem this can happen with
+  `2^{<κ}` not attained, so "not attained" alone does not make the case new.
 
 What EHMR84 has for the new case:
+* (i) with extra colours: Corollary 25.9, p. 145, *"Let κ≥ω and 2^ρ≥cf(κ), and assume that
+  2^σ<2^{<κ} for any cardinal σ<κ. Then 2^{2^{<κ}}↛(κ,κ,(4)_ρ)^3."* It is proved by
+  "pseudo stepping-up" (Theorem 25.6). Just below, the book notes that for `ℵ_{ω_1}` the
+  Negative Stepping-up Lemma 24.1 *"is not applicable here, and fails to confirm the
+  expected relation"*. Theorem C(i) needs no extra colours; in exchange it needs
+  `cf κ ↛ (cf κ)^2_2`.
 * (i) with the weak power `2^{<2^{<κ}}` as base, under extra hypotheses (Lemma 40.7,
   p. 251);
 * (i) with a third colour, e.g. `2^{2^{<ℵ_{ω_1}}} ↛ (ℵ_{ω_1}, ℵ_{ω_1}, ℵ_0)^3` (Lemma 40.3
@@ -478,9 +503,10 @@ with `κ = ℵ_{ω_1}` and `λ = 2^{<ℵ_{ω_1}}`. ∎
     holds, we have ℵ_1↛(ℵ_1)^2_2"*.
   - Theorem C turns this difference into a proof. Its hypothesis `cf κ ↛ (cf κ)^2_2` is
     exactly what makes Shelah's (C17) inapplicable.
-  - By (C17) and Lemma B(a), (C17) and Theorem A are consistent: under the hypotheses of
-    (C17), no linear order of size `2^{<κ}` lacks well-ordered and conversely
-    well-ordered subsets of size `κ`.
+  - This is consistent with (C17). Under its hypotheses `2^{<κ} → (κ)^2_2`. A linear order
+    of size `2^{<κ}` with no well-ordered and no conversely well-ordered subset of size `κ`
+    would establish `2^{<κ} ↛ (κ, κ)^2` (EHMR84 Lemma 19.4). So the order that Theorem A
+    needs does not exist there.
 * **Effect on EHMR84 Theorem 41.1** (pp. 253–256, the book's summary for exponents
   `r ≥ 3`). This is our reading; it is not used below.
   - *(Exception 1)* "leads to Problem 40.4". It requires `cf L^{r−1} ↛ (cf L^{r−1})^2_2`,
@@ -705,7 +731,8 @@ Prop. 7, Lemma 8].
     `ν < κ`.
     - If `λ < 2^{<κ}`, then `λ < 2^ν` for some `ν < κ`, and `2^λ ≤ 2^{2^ν}`. So
       `λ = 2^{<κ} > κ` and `2^{2^ν} < 2^{2^{<κ}}` for every `ν < κ`.
-    - Put `K = 2^{2^{<κ}}` and use the notation of (C14).
+    - Put `K = 2^{2^{<κ}}` and use the notation of (C14), with the book's base `κ`
+      replaced by our `K`.
       - `L^1 = L_3(K) = 2^{<κ}`. Every `ρ < 2^{<κ}` is `< 2^ν` for some `ν < κ`, so
         `2^ρ ≤ 2^{2^ν} < K`.
       - `L^2 = L_3(2^{<κ}) = κ`. If `2^ρ ≥ 2^{<κ}` for some `ρ < κ`, then
@@ -732,6 +759,10 @@ Prop. 7, Lemma 8].
 * **Step 8 is new: it uses Theorem C.** It removes from the open configuration every singular
   `κ` with `cf κ ↛ (cf κ)^2_2`. Before Theorem C, the open configuration was (★★) without
   the condition on `cf κ`. It included `κ = ℵ_{ω_1}`, which is EHMR84 Problem 40.6(ii).
+* Steps 9–11 do not look at `cf κ`. So what step 8 adds to the known results is exactly
+  that configuration: `γ = 2`, other target `4`, `λ = 2^{<κ} > κ` and
+  `2^{2^ν} < 2^{2^{<κ}}` for every `ν < κ`, now with `cf κ ↛ (cf κ)^2_2`. Every other case
+  that step 8 covers is also covered by steps 9–11.
 
 **Proposition 10 (the new instances are not vacuous).** Let `κ` be singular with
 `θ = cf κ`, and assume `θ ↛ (θ, 4)^3`. This holds, for instance, whenever `θ` is a successor
@@ -803,8 +834,22 @@ and let `(n_α)_{α∈F'}` be finite with `|F'| ≤ μ`. If `λ ↛ (κ, (n_α)_
 6. Hence `λ ≤ κ·sup_{ξ<κ} max(|ξ|,μ)^μ = σ(κ,μ)`, using `κ ≤ σ(κ,μ)` since `κ` is a limit
    cardinal `> μ`. ∎
 
-**Lemma 11A (Erdős–Rado for pairs)** [demostrado from the tree of Lemma 11; classical]. For
-every infinite cardinal `κ` and every cardinal `γ < cf κ`: `(2^{<κ})^+ → (κ)^2_γ`.
+*Status.* **Known.** It is a special case of EHMR84 Theorem 35.4 b)(ii), p. 222.
+* The book's logarithm is `L_κ(λ) = min{ρ : ν^ρ ≥ λ for some ν < κ}` (Section 7, p. 45).
+* If `λ > σ(κ,μ)`, then `κ < λ` and `L_κ(λ) > μ`. So the sequence `⟨κ, (ω)_μ⟩`, which
+  dominates `⟨κ, (n_α)_{α∈F'}⟩`, satisfies the book's conditions (3)–(8) of Lemma 35.3 with
+  the book's `ρ = L_κ(λ)`, `α = 0`, `σ = ω`, `β = μ` and `τ = 0`.
+* Case (ii) of Theorem 35.4 b) (target below the base) then gives `λ → (κ, (ω)_μ)^2`.
+
+The proof above is the standard Erdős–Rado tree. It is kept because Lemma 11A uses it.
+
+**Lemma 11A (Erdős–Rado for pairs)** [demostrado from the tree of Lemma 11]. For every
+infinite cardinal `κ` and every cardinal `γ < cf κ`: `(2^{<κ})^+ → (κ)^2_γ`.
+
+*Status.* **Known.** EHMR84 Corollary 17.6, relation (24), p. 98, with `λ = 3`, `ρ = κ`,
+`τ_1 = γ` and `τ_2 = 0`, gives `(2^{<κ})^+ → (2^{<κ}, (κ)_γ)^2`. (The book's under-tilde
+denotes the weak power, and `3^{<κ} = 2^{<κ}`.) Hajnal–Larson [HL10], Theorem 2.9 with
+`r = 2`, gives even `(2^{<κ})^+ → (κ+1)^2_γ`. The short proof is kept for completeness.
 
 *Proof.*
 1. Let `f : [(2^{<κ})^+]^2 → γ`. Build the tree of Lemma 11, steps 1–2, with colour set
@@ -916,10 +961,10 @@ In particular, NSU(λ, 2, κ̄) holds for every `λ`:
 *Status.*
 * Known: cases 2, 3 and 5 (Prop. 1; relation (11) on p. 142 of EHMR84; EHMR84 Cor. 25.7).
 * Easy: case 1 (Lemma 4(b)) and case 4 (Erdős–Rado).
-* Case 6 and (a), (b) come from the ramification bound (Lemma 11). **Novelty not
-  confirmed.** EHMR84 develops the `r = 2` theory in §§ 17 and 35 (Lemmas 35.2–35.3 and
-  Theorem 35.4, on which its Theorem 41.1 (iii)–(v) relies). We have not checked those
-  sections in full, so we do not claim these cases as new.
+* Case 6 and (a), (b) are an easy combination of known results: Lemma 11 is a special case
+  of EHMR84 Theorem 35.4 b)(ii) (p. 222; see the status of Lemma 11), and the rest is
+  Prop. 1 and Cor. 25.7. So Theorem 13 is not new. It is included because it locates the
+  open part.
 * (c) can also be obtained from EHR65 Theorem 14 (p. 129, the GCH version of Theorem 12)
   together with Lemma 11.
 * ErHa71 (p. 20) call this configuration (`r = 2`, one singular target, all others finite)
@@ -955,8 +1000,11 @@ In particular, NSU(λ, 2, κ̄) holds for every `λ`:
        `2^κ ↛ (κ,κ)^3`. ∎
 
 *Status.*
-* (a) is **new** (Theorem C).
-* In (b), only the first case is new. It contains the `r = 2` instance behind EHMR84
+* (a) is **new** only where Theorem C is: `λ = 2^{<κ} > κ` with `2^{2^ν} < 2^{2^{<κ}}` for
+  every `ν < κ`. For the other `λ ≤ 2^{<κ}` it follows from known results, as in the status
+  of Theorem C. Its last sentence adds only Lemma 11A, which is known.
+* In (b), only the first case can be new, and only in the same region. It contains the
+  `r = 2` instance behind EHMR84
   Problem 40.4: `λ = 2^{<ℵ_{ω_1}}`, targets `(ℵ_{ω_1}, ℵ_{ω_1})`, with
   `2^{<ℵ_{ω_1}} ↛ (ℵ_{ω_1}, ℵ_{ω_1})^2` by EHMR84 Corollary 21.5 (iii).
 * The other cases of (b) are known results. Together they settle the two-colour case
@@ -1062,19 +1110,19 @@ for producing such models (RESEARCH.md §4).
 | `r = 3`, one infinite target, regular | known: Lemma 24.1 b) (= EHR65 5B) |
 | `r = 3`, no infinite target | known: Lemma 24.1 e); `γ` infinite as in Theorem 9 step 6 |
 | `r = 3`, one singular target, infinitely many finite colours | known: EHMR84 Lemma 39.3, Case 1 (Theorem 9, step 6) |
-| `r = 3`, one singular target `κ`, finitely many finite colours, `cf κ ↛ (cf κ)^2_2` | **new**: Theorem 9, step 8 (Theorem C) |
+| `r = 3`, one singular target `κ`, finitely many finite colours, `cf κ ↛ (cf κ)^2_2` | settled: Theorem 9, step 8 (Theorem C). **New** only for `γ = 2`, other target 4, `λ = 2^{<κ} > κ`, `2^{2^ν} < 2^{2^{<κ}}` for all `ν < κ`; the rest also follows from steps 9–11 |
 | `r = 3`, one singular target `κ`, finitely many finite colours, `cf κ → (cf κ)^2_2`, not (★★) | easy from known results: Theorem 9, steps 9–11 (EHMR84 Lemmas 40.2, 40.5; Cor. 19.8 + Thm. 25.1) |
 | `r = 3`, configuration (★★) (`cf κ` is `ω` or weakly compact) | open: EHMR84 Thm 41.1 (Exception 2); for `ℵ_ω` the setting of Problem 40.6(i) |
 | `r = 2`, no infinite target | known: Lemma 24.1 e) |
 | `r = 2`, ≥ 2 infinite targets, one regular | known: Lemma 24.1 a) |
 | `r = 2`, exactly one infinite target, regular | known: EHMR84 Lemma 39.3, Case 2 (Theorem 5) |
-| `r = 2`, two targets `≥ κ`, `κ` singular, `cf κ ↛ (cf κ)^2_2`, `λ ≤ 2^{<κ}` | **new**: Corollary F(a) |
-| `r = 2`, `γ = 2`, both targets equal to a singular `κ` | settled for every `λ` (Corollary F(b)); new only where Theorem C is used |
+| `r = 2`, two targets `≥ κ`, `κ` singular, `cf κ ↛ (cf κ)^2_2`, `λ ≤ 2^{<κ}` | settled: Corollary F(a). **New** only for `λ = 2^{<κ} > κ` with `2^{2^ν} < 2^{2^{<κ}}` for all `ν < κ`; smaller `λ` are known |
+| `r = 2`, `γ = 2`, both targets equal to a singular `κ` | settled for every `λ` (Corollary F(b)); new only where Theorem C is new (`cf κ ↛ (cf κ)^2_2`, `λ = 2^{<κ} > κ`, `2^{2^ν} < 2^{2^{<κ}}` for all `ν < κ`) |
 | `r = 2`, ≥ 2 infinite targets, all singular, other cases | partial (Prop. 14, Corollary F); open in general |
 | `r = 2`, one singular target `κ`, `μ` finite colours, `μ` finite | easy: the hypothesis never holds (Lemma 4(b)) |
 | same, `μ ≥ ℵ_0`, and `λ ≤ 2^μ` or `κ ≤ μ` | known tools: Theorem 13, cases 3–4 |
 | same, `μ ≥ ℵ_0`, `cf κ ≤ 2^μ`, `λ = κ` | known: EHMR84 Cor. 25.7 (= Theorem 12) |
-| same, `μ ≥ ℵ_0`: Theorem 13 case 6 and (a), (b) | proved here; novelty not confirmed (EHMR84 §§ 17, 35 not checked) |
+| same, `μ ≥ ℵ_0`: Theorem 13 case 6 and (a), (b) | easy from known results: EHMR84 Theorem 35.4 b)(ii) (contains Lemma 11) and Cor. 25.7 |
 | same, `μ ≥ ℵ_0`, `cf κ ≤ 2^μ`, `κ > μ`, `max(κ, 2^μ) < λ ≤ σ(κ,μ)`, not case 6 | open |
 | same, `μ ≥ ℵ_0`, `cf κ > 2^μ`, `κ ≤ λ ≤ σ(κ,μ)` | open; contains #1218 = EHMR84 Problem 25.8 |
 
@@ -1091,6 +1139,8 @@ for producing such models (RESEARCH.md §4).
   relation `κ → (κ,ω)^2` is due to Erdős–Dushnik–Miller.
 * [ER56] P. Erdős, R. Rado, *A partition calculus in set theory*, Bull. AMS 62 (1956)
   427–489.
+* [HL10] A. Hajnal, J. A. Larson, *Partition relations*, in: M. Foreman, A. Kanamori (eds.),
+  *Handbook of Set Theory*, Springer 2010 (Theorem 2.9, the Erdős–Rado theorem).
 * [Jech] T. Jech, *Set Theory*, 3rd millennium ed., Springer 2003 (Hausdorff's formula,
   Ch. 5).
 * [Ko25b] P. Komjáth, *The Erdős–Hajnal problem list*, Bull. Symb. Log. 31 (2025) 418–461
