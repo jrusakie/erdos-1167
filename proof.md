@@ -773,8 +773,10 @@ equivalent hypothesis `cf κ ↛ (cf κ)^2_2`. The short proof below is kept as 
   2^{<ℵ_ω}→(ℵ_ω,4)^3 or (b) 2^{2^{<ℵ_ω}}→(ℵ_ω,5)^4?"*
   - If (a) holds, NSU is vacuous there.
   - If (a) fails and (b) holds, #1167 has a negative answer.
-  - (16)(a) was already EHMR84 Problem 22.2. It is Hajnal's conjecture, which
-    erdosproblems.com/1219 records as open, citing Komjáth 2025.
+  - (16)(a) was already EHMR84 Problem 22.2. It is Hajnal's conjecture. A remark on
+    erdosproblems.com/1219 records it as open, citing Komjáth 2025. Problem #1219 itself
+    is the pair relation `2^{<ℵ_ω} → (ℵ_ω)^2`, which Shelah proved (C17); the community
+    database lists it as proved, with a Lean proof.
 * In (★★), EHMR84 Lemma 40.5 gives `2^{2^{<κ}} ↛ (κ,6)^4` and `2^{2^{<κ}} ↛ (κ,5,5)^4`
   (listed for `ℵ_ω` on p. 251). So only the target pair `(κ, 5)` is missing.
 * Theorem C cannot simply be extended to `cf κ = ω` with `λ = 2^{<κ}`. Under the cardinal

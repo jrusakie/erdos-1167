@@ -1,70 +1,103 @@
-# Erdős Problem #1167 (the negative stepping-up lemma): partial results
+# Erdős Problem #1167: a stepping-up lemma for ordered sets, and what it settles
 
-Let `2 ≤ r < ω`, let `λ` be an infinite cardinal, `γ ≥ 2`, and let `κ_α > r` (`α < γ`) be
-cardinals. Erdős, Hajnal and Rado asked whether `2^λ → (κ_α+1)^{r+1}_{α<γ}` implies
-`λ → (κ_α)^r_{α<γ}` (cardinal addition, so `κ+1 = κ` for infinite `κ`).
+Problem #1167 (Erdős–Hajnal–Rado) asks the following. Let `2 ≤ r < ω`, let `λ` be an
+infinite cardinal, `γ ≥ 2`, and let `κ_α > r` (`α < γ`) be cardinals. Does
+`2^λ → (κ_α+1)^{r+1}_{α<γ}` imply `λ → (κ_α)^r_{α<γ}`? (Cardinal addition, so `κ+1 = κ`
+for infinite `κ`.)
+
 Sources: [erdosproblems.com/1167](https://www.erdosproblems.com/1167); `erdos_1167` in
-[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures); EHR65 §13.1;
-ErHa71 Problem 2; EHMR84 §24.
+[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures); EHR65 §13;
+ErHa71 Problem 2; EHMR84 Ch. IX.
 
-We work with the statement `erdos_1167` (`γ ≥ 2`, every `κ_α > r`). The question remains
-open; this repository contains partial results. Everything is in ZFC unless stated.
+The question is open. This repository contains a new lemma, the partial results that follow
+from it, and full proofs. We work with the Formal Conjectures statement (`γ ≥ 2`, every
+`κ_α > r`). Everything is in ZFC.
 
-## Results
+## What is new
 
-Full statements, proofs and references: [`proof.md`](proof.md). Each step there is
-labelled *demostrado* (proved), *citado* (quoted, with page) or *heurístico*. Each result
-is also labelled *known*, *easy* (a short combination of known results) or *new*.
+1. **Theorem A (order stepping-up).** Let `λ, κ_0, κ_1` be infinite. Suppose a linear
+   order of size `≥ λ` has no well-ordered subset of size `κ_0` and no conversely
+   well-ordered subset of size `κ_1`. Then `2^λ ↛ (κ_0, κ_1)^3`.
+   - No regularity is needed.
+   - The Negative Stepping-up Lemma of EHMR84 (Lemma 24.1 a)) needs a regular infinite
+     target.
+2. **Theorem C.** Let `κ` be singular with `cf κ ↛ (cf κ)^2_2`, that is, `cf κ` is neither
+   `ω` nor weakly compact. Then for every `λ ≤ 2^{<κ}`:
+   - `2^λ ↛ (κ)^3_2`;
+   - `2^λ ↛ (κ, 5)^4`.
+3. **Corollary D.** In ZFC:
+   - `2^{2^{<ℵ_{ω_1}}} ↛ (ℵ_{ω_1}, ℵ_{ω_1})^3`;
+   - `2^{2^{<ℵ_{ω_1}}} ↛ (ℵ_{ω_1}, 5)^4`.
 
-1. **Literal reading (classical, Prop. 1).** If some `κ_α > λ`, the hypothesis is false
-   (EHR65 Theorem 11), so only `κ_α ≤ λ` matters.
-2. **`r = 3` (new, Theorem 9).** The implication holds for `r = 3` except possibly in one
-   configuration (★):
-   - exactly one infinite target `κ`, which is singular and not a strong limit;
-   - finitely many colours;
-   - `λ = 2^{<κ} > κ` with `2^{<κ}` not attained.
+   These are EHMR84 Problems 40.4 and 40.6(ii). The book (1984) lists them as open, under
+   extra assumptions that Corollary D does not need.
 
-   The new ingredient is Theorem 6: `2^κ ↛ (κ,5)^4` for every singular `κ`. This is EHR65
-   Theorem 13 (which assumes GCH) proved without GCH. In particular the implication holds for
-   every `r ≥ 3` whenever every singular cardinal is a strong limit or has `2^{<κ}` attained,
-   e.g. under GCH. (★) is not vacuous; for `κ = ℵ_{ω_1}` it contains EHMR84 Problem 40.6(ii).
-3. **`r = 2`, exactly one infinite target, singular (new, Theorem 13).** ErHa71 call this "the
-   most difficult case". Let `μ` be the number of finite targets.
-   - The hypothesis forces `λ ≤ sup_{ν<κ} ν^μ` (Lemma 11).
-   - This reduces the problem to two known relations: `λ ≤ 2^μ` (EHMR84 (11), p. 142) and
-     `λ = κ` (EHMR84 Cor. 25.7).
-   - Settled cases, in ZFC: `κ = ℵ_ω` with countably many finite colours; every strong limit
-     `κ` with `cf κ ≤ 2^μ`; more generally `cf κ ≤ 2^μ` with `ν^μ < κ` for all `ν < κ`.
-   - Under GCH: `cf κ ≤ μ^+`.
-   - The remaining cases contain #1218 (= EHMR84 Problem 25.8).
-4. **`r = 2`, other cases (easy, Theorem 5 and Prop. 14).**
-   - Exactly one infinite target, which is regular: settled. This case is not among the
-     cases listed in EHMR84 Lemma 24.1.
-   - Several infinite targets, all singular: some cases settled.
-5. **Why a complete answer is out of reach (Prop. 16).** A positive answer to #1167 would
-   imply three relations left open in EHMR84: Problem 25.8 (= #1218), Problem 40.4 and
-   Problem 40.6(ii). The premises of the last two are proved in ZFC.
+## What it settles in #1167
 
-## How to check
+* **`r = 3` (Theorem 9).** The implication holds, except possibly in one configuration
+  (★★):
+  - the only infinite target `κ` is singular with `cf κ = ω` or `cf κ` weakly compact;
+  - `γ = 2` and the other target is 4;
+  - `λ = 2^{<κ} > κ`, and `2^{2^ν} < 2^{2^{<κ}}` for every `ν < κ`.
 
-- [`COMPROBACIONES.md`](COMPROBACIONES.md) (in Spanish): checks that need no mathematics.
-  It covers the status pages, and for every citation the page and a literal quote.
-- [`notes/`](notes/): the reports of the two independent referees.
-- [`RESEARCH.md`](RESEARCH.md): the research log. It includes the status checks, how
-  novelty was checked, the routes that failed and why.
+  Before Theorem C, this configuration allowed every singular `κ` (EHMR84 Theorem 41.1,
+  "Exception 2").
+* **`r = 2` (Corollary F).**
+  - If two targets are `≥ κ`, with `κ` singular and `cf κ ↛ (cf κ)^2_2`, the implication
+    holds for every `λ ≤ 2^{<κ}`.
+  - The two-colour case `(κ, κ)` holds for every singular `κ` and every `λ`.
+* **Literal reading (classical, Prop. 1).** If some `κ_α > λ`, the premise fails, so only
+  `κ_α ≤ λ` matters.
 
-There is no Lean formalization. The results rest on the Erdős–Hajnal–Rado machinery of
-EHR65 §13 (the sets `K_{t…t}`, 13.6, 13.7) and on cardinal arithmetic with singular
-cardinals. Neither is available in Mathlib, so a faithful formalization would be a project
-of its own.
+Everything else in [`proof.md`](proof.md) is known (with the source) or an easy combination
+of known results, and is labelled so.
+
+## What remains open
+
+* `r = 3`: configuration (★★). For `κ = ℵ_ω` it is the setting of EHMR84 Problem 40.6(i),
+  which is linked to Hajnal's conjecture `2^{<ℵ_ω} → (ℵ_ω, 4)^3`. That conjecture is
+  recorded as open in a remark on the page of #1219; #1219 itself, the pair relation
+  `2^{<ℵ_ω} → (ℵ_ω)^2`, is Shelah's theorem.
+* `r = 2`: one singular target with infinitely many finite colours. This contains EHMR84
+  Problem 25.8 (= #1218), which is open under GCH. DotCSV proved #1218 under GCH plus a
+  square principle (erdosproblemaday.com submission `wzv9xk`).
+
+## Files
+
+* [`proof.md`](proof.md): statements and proofs.
+  - Each step is labelled *demostrado* (proved), *citado* (quoted, with page) or
+    *heurístico*.
+  - Each result is labelled *known*, *easy* or *new*.
+* [`checks/theorem_a_finite.py`](checks/theorem_a_finite.py): a finite sanity check of
+  the proof of Theorem A. It needs Python 3 and nothing else.
+* [`RESEARCH.md`](RESEARCH.md): the research log. It covers status checks, the novelty
+  search, the routes that failed and the reviews.
+* [`notes/`](notes/): the reports of the independent referees.
+* [`COMPROBACIONES.md`](COMPROBACIONES.md): checks that need no mathematics (in Spanish).
+
+## How to run the check
+
+```
+python3 checks/theorem_a_finite.py                # about 1 second
+python3 checks/theorem_a_finite.py --exhaustive   # about 5 minutes
+```
+
+Both runs should end with `all assertions passed`.
+- The quick run checks 11,600 random homogeneous sets.
+- The exhaustive run also checks all 18,480,192 homogeneous sets for strings of length 3.
+
+A finite check is not a proof. It tests the steps of the argument on finite analogues.
+
+There is no Lean formalization yet.
 
 ## How this was made
 
-The research, the proofs, the literature search and the write-up were done by Claude Opus
-5.5 (Anthropic), working in Claude Code, at the request of Juan Rusakiewicz (@jrusakie).
+Claude Opus 5.5 (Anthropic) did the research, the proofs, the literature search and the
+write-up. It worked in Claude Code at the request of Juan Rusakiewicz (@jrusakie).
+
 Each version of `proof.md` was reviewed by a separate Claude Opus 5.5 instance acting as an
-adversarial referee (`notes/`), and every reported problem was addressed. The work has not
-been peer reviewed by humans.
+adversarial referee (`notes/`), and every reported problem was addressed. No other model
+family was available for review. The work has not been reviewed by human experts.
 
 ## References
 

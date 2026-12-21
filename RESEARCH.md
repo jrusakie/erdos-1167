@@ -37,6 +37,13 @@ the book knows, with two exceptional configurations that lead to its Problems 40
 | 2026-12-21 | arXiv math.LO ("negative stepping-up", "stepping down", "Erdős 1167") | Only old papers. Related, not overlapping: arXiv 2502.16625 (Garti–Hayut–Shelah 2025, consistency of `λ^+ ↛ (λ^+,(3)_θ)^2` above a strong limit). |
 | 2026-12-21 | JSP catalog | Not identified. Palomar abstracts mention IDs such as "JSP-000842"; no public catalog entry for #1167 found. |
 | 2026-12-21 | GitHub `1337isnot1337/solved-conjectures` issue #1091 | A "working reservation" on #1167, opened 2026-11-27, with no update since. It claims "palette"-type partial results: `r ≥ 3` with infinite palettes, and `r = 2` with infinite upper tails. It says *"The singular one-infinite-target pair case remains open here."* The same account holds #1218 (issue #1153) and #1168 (issue #1146). Nothing about Problems 40.4/40.6 or ordered sets. |
+| 2026-12-21 (evening) | erdosproblems.com `robots.txt` | It disallows AI agents, `Claude-User` included, and erdosproblemaday says the site asked AI agents not to read it on 2026-11-19. From this check on we no longer fetch erdosproblems.com. The final look at /1167 is left to Juan (COMPROBACIONES.md §1). The earlier rows of this table were read before we noticed this. |
+| 2026-12-21 (evening) | erdosproblemaday.com/problem/1167 | "OPEN", database updated 2026-01-23; "Nobody has sent us an attempt yet". |
+| 2026-12-21 (evening) | erdosproblemaday.com/submissions | 779 received, 200 published, none for #1167. DotCSV (OpenAI Codex) has published partial submissions on #1218 (`wzv9xk`: #1218 under GCH plus a square principle; verdict PARTIAL) and #1168 (`6dts3p`, PARTIAL). |
+| 2026-12-21 (evening) | GitHub `dotcsv/ErdosProblems` | Folders 1094, 1168, 1170, 1175, 1192, 1210, 1218 and others; no 1167. Last push 2026-12-21 17:34 UTC. This is the most likely competitor on #1167. |
+| 2026-12-21 (evening) | `teorth/erdosproblems` (`data/problems.yaml`) | #1167: open, last update 2026-01-23. #1218: open. #1219: "proved (Lean)", via Shelah's 1975 theorem; its question is the pair relation `2^{<ℵ_ω} → (ℵ_ω)^2`, not Hajnal's conjecture. |
+| 2026-12-21 (evening) | mathmining.xyz (page code) | `gemOf`: a submission with verdict VERIFIED or PARTIAL is a ruby unless it settles the problem (emerald) or is an exposition. Rubies of one miner on one problem are worth 2, 1, 1, then 0.5 and 0.3; UNVERIFIED and REFUTED give nothing. |
+| 2026-12-21 (evening) | arXiv API (math.LO: "stepping up", "negative partition", "partition relation" + singular, "ordered set" + "partition relation") | New since the morning: Todorcevic–Zhang, *Stepping up to higher dimensions*, arXiv 2611.35292 (2026-11-25): strong colourings `[ω_3]^4 → ω` via walks. Different setting (strong colourings at `ω_3`, no singular cardinals, no ordered sets); no overlap. |
 | 2026-12-21 | Komjáth 2025 (Cambridge page) | Only the abstract and reference list are open; the reference list cites EHMR84. The list covers the Erdős–Hajnal problem lists, not the problems of the EHMR84 book. |
 
 ## 2. Landscape and novelty checks
@@ -136,7 +143,9 @@ right. This is classical and claimed as nothing new. See proof.md, Prop. 1.
   holds a reservation on it (§1).
 * **`r = 3` with `cf κ = ω`.** Here #1167 is tied to EHMR84 Problem 40.6(i). The book asks
   whether `2^{<ℵ_ω} → (ℵ_ω,4)^3` or `2^{2^{<ℵ_ω}} → (ℵ_ω,5)^4`. If the first fails and the
-  second holds, #1167 has a negative answer. The first is Hajnal's conjecture (#1219, open).
+  second holds, #1167 has a negative answer. The first is Hajnal's conjecture, open; it is
+  recorded in a remark on the page of #1219, whose own question (the pair relation) Shelah
+  proved.
 * **Negative direction.** A negative answer needs a model of a positive relation of this
   kind. We know of no method for building such models (§4.4).
 * Problems 40.4 and 40.6(ii), listed here before as further obstacles, are now solved by
@@ -237,7 +246,7 @@ on its level.
 * Inside-block bounds at regular `τ_i^+` hold but do not add up to less than `κ`.
 * EHMR84 p. 251 explains the same failure in its own terms: `⟨ℵ_{ω_1},5⟩` satisfies its
   condition (39.8), so its Lemma 40.1 does not apply.
-* Settling (★) seems to need either Hajnal's conjecture (#1219) or a new construction.
+* Settling (★) seems to need either Hajnal's conjecture (remark on #1219) or a new construction.
 
 ### 4.6 What worked: use the order, not the colouring
 
@@ -257,9 +266,19 @@ on its level.
 
 **Decision (2026-12-21, revised).** Routes 4.1–4.5 are stuck, and the full problem contains
 #1218 (§3.2). Route 4.6 produced a genuinely new partial result. The submission is
-therefore "A verified partial result" on #1167, built on Theorem A. Theorem A and its
-consequences for #1167 form one argument, so they go into one submission. The `r = 2`
-results of Theorem 13 are not submitted, because their novelty is not confirmed.
+therefore "A verified partial result" on #1167, built on Theorem A. The `r = 2` results of
+Theorem 13 are not submitted, because their novelty is not confirmed.
+
+**Decision (2026-12-21, evening): two submissions.** The brief asks for one submission per
+independent partial result. Theorem A gives two distinct cases of #1167, and each contains
+its own open problem of the book:
+* `r = 3`: Theorem 9 step 8, through Theorem C(ii). Its flagship instance is Problem
+  40.6(ii).
+* `r = 2`: Corollary F, through Theorem C(i). Its flagship instance is Problem 40.4.
+
+They share Theorem A. Each submission states this, repeats the lemma so that it can be
+read alone, and points to the other. The book notes on p. 251 that (7) implies (17); the
+`r = 3` submission says so too.
 
 ## 5. Reviews
 
@@ -340,3 +359,10 @@ Launched 2026-12-21 on the new §2 and the rewritten parts (Theorem 9, Corollary
 * Theorem C and Corollary D: EHMR84 Problems 40.4 and 40.6(ii) in ZFC. Literature and
   online searches found no earlier solution (§2.2).
 * proof.md rewritten with the new §2 and all review-2 fixes; review 3 launched.
+* Evening re-check (§1): erdosproblems.com excludes AI agents (no longer read);
+  DotCSV's #1218 and #1168 submissions; no attempt on #1167 anywhere we can see; #1219 is
+  Shelah's theorem (wording fixed in proof.md, README, RESEARCH).
+* Submission texts drafted (local, `submission/`, not in the repository). Inline formulas
+  are Unicode, because the site's KaTeX does not render `$…$`. They were rendered with
+  CommonMark (markdown-it): no stray HTML or emphasis.
+* README.md and COMPROBACIONES.md rewritten for the current results.
