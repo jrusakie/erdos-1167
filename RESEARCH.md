@@ -18,6 +18,10 @@ Contrapositive form, used throughout:
 Sources: erdosproblems.com/1167; [ErHa71, p. 20, Problem 2]; [EHMR84]; [EHR65, §§ 5, 13];
 Komjáth, *The Erdős–Hajnal problem list*, BSL 2025 (paywalled, not read).
 
+In EHMR84 (Definition 38.1 a), p. 234) "NSU for every `λ`" is the property `ns(r+1, κ̄+1)`.
+Chapter IX (§§ 38–41) studies it systematically. Theorem 41.1 (pp. 253–256) summarises what
+the book knows, with two exceptional configurations that lead to its Problems 40.4 and 40.6.
+
 ## 1. Status checks
 
 | Date | Where | Result |
@@ -32,6 +36,8 @@ Komjáth, *The Erdős–Hajnal problem list*, BSL 2025 (paywalled, not read).
 | 2026-12-21 | lefttosolve.com, `lefttosolve2/open-math-agents` (71,044 files) | No #1167 files or claims. |
 | 2026-12-21 | arXiv math.LO ("negative stepping-up", "stepping down", "Erdős 1167") | Only old papers. Related, not overlapping: arXiv 2502.16625 (Garti–Hayut–Shelah 2025, consistency of `λ^+ ↛ (λ^+,(3)_θ)^2` above a strong limit). |
 | 2026-12-21 | JSP catalog | Not identified. Palomar abstracts mention IDs such as "JSP-000842"; no public catalog entry for #1167 found. |
+| 2026-12-21 | GitHub `1337isnot1337/solved-conjectures` issue #1091 | A "working reservation" on #1167, opened 2026-11-27, with no update since. It claims "palette"-type partial results: `r ≥ 3` with infinite palettes, and `r = 2` with infinite upper tails. It says *"The singular one-infinite-target pair case remains open here."* The same account holds #1218 (issue #1153) and #1168 (issue #1146). Nothing about Problems 40.4/40.6 or ordered sets. |
+| 2026-12-21 | Komjáth 2025 (Cambridge page) | Only the abstract and reference list are open; the reference list cites EHMR84. The list covers the Erdős–Hajnal problem lists, not the problems of the EHMR84 book. |
 
 ## 2. Landscape and novelty checks
 
@@ -60,17 +66,52 @@ Further relevant known results (all checked on the page images of the scans):
 all others finite: "we cannot prove the statement even assuming G.C.H. (see Problem 1)".
 Problem 1 there is erdosproblems #1218.
 
+EHMR84 Chapter IX (read after review 2; quotes in proof.md §0) goes much further than the
+five listed cases:
+* Lemma 39.3 (pp. 242–243): NSU holds for `r = 3` except when there is exactly one infinite
+  target, which is singular, and finitely many colours (its exception (8)). For `r = 2` it
+  holds except in its exception (9).
+* Lemmas 40.2, 40.3, 40.5, 40.7 (pp. 244–252) settle most of exception (8) for specific
+  `λ`.
+* Theorem 41.1 (pp. 253–256): "(Exception 1)" leads to Problem 40.4 and "(Exception 2)" to
+  Problem 40.6.
+* For `r = 3` (our numbering), what the book leaves open is (★★) of proof.md Theorem 9
+  without the condition on `cf κ`. Review 2 pointed this out (§5.3).
+* Relations "established by an ordered set" (Definition 19.5, p. 107; Sierpiński
+  partitions) and their ordered sums (Theorem 21.1, pp. 114–115) are standard tools in the
+  book. The book has no stepping-up lemma for them. Our Theorem A is such a lemma.
+
 ### 2.2 How novelty was checked
 
 * EHR65: read §5 (Lemmas 5A–5F), §13 (13.1–13.14), Theorems 10–14 on the page images.
 * ErHa71: Problems 1–3 (p. 20) on the page image.
 * EHMR84: the full scan from the MTA library (REAL-EOD 15973, 350 pages).
-  - Read on the page images: pp. 110, 132, 138–145, 245, 246, 251.
-  - Read in the OCR text layer: pp. 133–137 (rest of §24, Lemma 24.2) and 247–253 (§40,
-    Lemma 40.5, Problem 40.6).
-  - We searched the whole OCR text layer for relations with superscript 4 and target 5
-    (`(κ,5)^4`, `(κ, r+1)^r`). The only hits are Cor. 25.5 (base `2^{<κ}`), p. 142 (its
-    proof) and §40 (Problem 40.6 and the list after it).
+  - Read on the page images by me: pp. 109 (Corollary 19.8), 110, 115 (Corollaries
+    21.2–21.3), 117 (Corollary 21.5 and Shelah's theorem), 132, 138–145 (§§ 24–25),
+    172 (Theorem 29.6), 245, 246, 249 (Lemma 40.5), 251 (Problem 40.6, Lemma 40.7),
+    253–254 (Theorem 41.1, conditions and Exception 1).
+  - Read on the page images by review 2 (renders kept in `sources/img/review2/`): pp.
+    105–118, 122, 141–142, 158–159, 215–245, among them Definition 38.1 (p. 234), Lemma
+    39.3 (pp. 242–243) and Lemma 40.2 (p. 244).
+  - Read in the OCR text layer: §§ 19–22 (pp. 105–120), pp. 133–137 (rest of §24, Lemma
+    24.2), §§ 38–41 (pp. 233–260).
+  - Read in the OCR text layer: pp. 133–137 (rest of §24, Lemma 24.2), 244–252 (§40),
+    and the parts of Chapter V on ordered sets.
+  - Searches of the whole OCR text layer: relations with superscript 4 and target 5; every
+    occurrence of "ordered set" and "established by" (pp. 105–117 and 175 only; none in
+    §§ 24–25 or Chapter IX).
+* Novelty of Theorem A and Corollary D (2026-12-21):
+  - EHMR84 lists Problems 40.4 and 40.6(ii) as open. Lemma 40.7 solves only a weaker
+    weak-power version. Hajnal–Larson, *Partition relations* (Handbook of Set Theory, 2010)
+    mentions only Problem 25.8 from these pages.
+  - Web searches found no later solution and no stepping-up lemma for ordered sets. Queries
+    included "Problem 40.4", "Problem 40.6", negative stepping-up for singular cardinals,
+    Sierpiński partition stepping up, and Komjáth's list.
+  - Closest work found: Eisworth, *Getting more colors* (arXiv 0912.5366): square-bracket
+    relations at successors of singular cardinals, a different question. Garti–Hayut–Shelah
+    (arXiv 2502.16625): consistency results for pairs.
+  - No erdosproblems.com entry corresponds to Problems 40.4 or 40.6 (Formal Conjectures
+    files 1128, 1168, 1169, 1171, 1173 checked; #1168 is the `ℵ_{ω+1}` pair problem).
 * Komjáth 2025 is closed access and was not read. Its content on #1167/#1218/#1219 is known
   only through erdosproblems.com.
 * Online: erdosproblems (pages and forum), Formal Conjectures, Palomar, lefttosolve,
@@ -86,60 +127,53 @@ implication holds vacuously, and only `κ_α ≤ λ` matters. Zeraoulia's forum 
 hypothesis "might still hold non-vacuously" is wrong in this setting; Bloom's comment is
 right. This is classical and claimed as nothing new. See proof.md, Prop. 1.
 
-### 3.2 A complete solution contains three problems open since 1984 (no emerald)
+### 3.2 A complete solution contains open problems (no emerald)
 
-proof.md Prop. 16 shows that a positive answer to #1167 implies:
-* (a) EHMR84 Problem 25.8 = erdosproblems #1218 (GCH,
-  `ℵ_{β+1} ↛ (ℵ_β,(4)_{ℵ_0})^3` for `β = ω_{ω+1}`). This link was already known: ErHa71
-  p. 20 and EHMR84 p. 144 ("Lemma 24.1 is not applicable here to deduce (14)").
-* (b) EHMR84 Problem 40.4 (p. 245): `2^{2^{<ℵ_{ω_1}}} ↛ (ℵ_{ω_1},ℵ_{ω_1})^3`. The
-  premise `2^{<ℵ_{ω_1}} ↛ (ℵ_{ω_1},ℵ_{ω_1})^2` holds in ZFC (proof in Prop. 16).
-* (c) EHMR84 Problem 40.6(ii) (p. 251): `2^{2^{<ℵ_{ω_1}}} ↛ (ℵ_{ω_1},5)^4`. EHMR84 itself
-  states the premise `2^{<ℵ_{ω_1}} ↛ (ℵ_{ω_1},4)^3` and says that (17) "remains an open
-  problem despite" it.
+* **Positive direction.** A positive answer to #1167 implies EHMR84 Problem 25.8 =
+  erdosproblems #1218 (GCH, `ℵ_{β+1} ↛ (ℵ_β,(4)_{ℵ_0})^3` for `β = ω_{ω+1}`). This is
+  proof.md Prop. 16. The link was already known: ErHa71 p. 20 and EHMR84 p. 144 ("Lemma 24.1
+  is not applicable here to deduce (14)"). #1218 is listed as open, and another account
+  holds a reservation on it (§1).
+* **`r = 3` with `cf κ = ω`.** Here #1167 is tied to EHMR84 Problem 40.6(i). The book asks
+  whether `2^{<ℵ_ω} → (ℵ_ω,4)^3` or `2^{2^{<ℵ_ω}} → (ℵ_ω,5)^4`. If the first fails and the
+  second holds, #1167 has a negative answer. The first is Hajnal's conjecture (#1219, open).
+* **Negative direction.** A negative answer needs a model of a positive relation of this
+  kind. We know of no method for building such models (§4.4).
+* Problems 40.4 and 40.6(ii), listed here before as further obstacles, are now solved by
+  our Theorem A (proof.md Corollary D).
 
-We found no solution of any of these after 1984. A negative answer would need a model of a
-positive relation of the same kind, e.g. `2^{2^{<κ}} → (κ,5)^4`. We know of no method for
-building such models (§4.4).
-
-Conclusion: a complete solution means settling at least three problems open for 40 years,
-one of them (#1218) going back to 1965. Following the instructions, the routes in §4 were
-tried and documented before moving to partial results.
+Conclusion: a complete solution would settle #1218 (open since EHR65, 1965) and decide the
+`cf κ = ω` case of Problem 40.6. The routes in §4 were tried and documented before moving to
+partial results, as the instructions require.
 
 ### 3.3 Partial results (proved in proof.md)
 
 Novelty labels are as in proof.md: *known*, *easy* (a short combination of known results)
 or *new*.
 
-* **`r = 3`: everything except (★)** (proof.md Theorem 9).
-  - (★): exactly one infinite target `κ`, singular and not a strong limit; finitely many
-    colours; `λ = 2^{<κ} > κ` with `2^{<κ}` not attained.
-  - New ingredient, Theorem 6: in ZFC, `2^κ ↛ (κ,5)^4` for every singular `κ`. This is
-    EHR65 Theorem 13 without GCH. Same colouring; GCH was used only to bound a set of size
-    `a` by `2^{a_ϱ} = a_ϱ^+ < a`, and we replace this by the classical fact that a
-    lexicographically well-ordered subset of `2^D` has size `≤ |D|` (proof.md Lemma 3).
-  - Other ingredients: the Erdős–Rado ramification bound `λ ≤ 2^{<κ}` (Lemma 8); EHR65
-    Theorem 11 + Lemma 5B when `λ ≤ 2^ν` for some `ν < κ`; Lemma 5D + "Hilbert hotel"
-    re-indexing when there are infinitely many finite colours.
-  - Consequence: NSU holds for all `r ≥ 3` whenever every singular `κ` is a strong limit or
-    has `2^{<κ}` attained, e.g. under GCH. (Under GCH everything needed is in EHR65.)
-  - (★) is not vacuous (Prop. 10) and contains EHMR84 Problem 40.6(ii).
-* **`r = 2`, exactly one infinite target, singular** (proof.md Theorem 13). This is
-  ErHa71's "most difficult case".
-  - New: the ramification bound `λ ≤ sup_{ν<κ} ν^μ` (Lemma 11) reduces every `λ` to
-    `λ ≤ 2^μ` (EHMR84 relation (11), p. 142) or `λ = κ` (EHMR84 Cor. 25.7).
-  - Consequences, all in ZFC unless stated:
-    - `κ = ℵ_ω` with countably many finite colours;
-    - every strong limit `κ` with `cf κ ≤ 2^μ`;
-    - under GCH, `cf κ ≤ μ^+` (this also follows from EHR65 Thm 14).
-  - Our block-product proof of `2^κ ↛ (κ,(4)_μ)^3` (Theorem 12) turned out to be EHMR84
-    Cor. 25.7; it is credited as known.
-* **`r = 2`, exactly one infinite target, regular** (Theorem 5). Easy: EHR65 Lemma 5E +
-  Hilbert hotel; with finitely many finite colours the hypothesis fails
-  (Erdős–Dushnik–Miller + Ramsey). It is not among the five listed cases.
-* **`r = 2`, several singular targets** (Prop. 14). Small additions: `λ ≤ 2^ν` with
-  `ν <` the least target, infinitely many finite colours with `λ ≤ 2^{|F|}`, or `λ` equal to
-  one target and `(cf λ)^+ ≤` another.
+* **New: order stepping-up** (proof.md §2).
+  - Theorem A: if a linear order of size `≥ λ` has no well-ordered subset of size `κ_0` and
+    no conversely well-ordered subset of size `κ_1`, then `2^λ ↛ (κ_0,κ_1)^3`. No
+    regularity is needed.
+  - Theorem C: for singular `κ` with `cf κ ↛ (cf κ)^2_2` (e.g. `cf κ = ω_1`) and every
+    `λ ≤ 2^{<κ}`: `2^λ ↛ (κ)^3_2` and `2^λ ↛ (κ,5)^4`.
+  - Corollary D: EHMR84 Problems 40.4 and 40.6(ii), open since 1984, have positive answers
+    in ZFC, without the book's extra hypotheses.
+* **`r = 3`** (Theorem 9). NSU holds except in (★★): exactly one infinite target `κ`,
+  singular with `cf κ = ω` or weakly compact; `γ = 2` with finite target 4; `λ = 2^{<κ} > κ`;
+  `2^{2^ν} < 2^{2^{<κ}}` for every `ν < κ`.
+  - The new step is step 8 (Theorem C). Everything else is known or easy (EHMR84 Lemmas
+    39.3, 40.2, 40.5; Corollary 19.8 + Theorem 25.1).
+  - Before Theorem C the open configuration contained every singular `κ`.
+* **`r = 2`** (Corollary F, Theorem 13, Prop. 14).
+  - New: two targets `≥ κ` with `κ` singular, `cf κ ↛ (cf κ)^2_2` and `λ ≤ 2^{<κ}`. With
+    known results this settles the two-colour case where both targets equal the same singular
+    `κ`, for every `λ`.
+  - Theorem 13 (one singular target): case 6 and (a), (b) are proved here, but their novelty
+    is not confirmed (EHMR84 §§ 17 and 35 not checked). They are not claimed.
+* **Retracted novelty claims** (review 2, §5.3): Theorem 6 (`2^κ ↛ (κ,5)^4` in ZFC) is
+  EHMR84 Cor. 19.8 + Thm 25.1(4). Theorem 9 steps 7, 9–11 are in EHMR84 §40. Theorem 5,
+  step 4 is in Lemma 39.3. Prop. 10 is Cor. 25.4(iii).
 
 ## 4. Routes towards a complete solution and where each stops
 
@@ -190,7 +224,7 @@ on its level.
   at the Erdős–Rado threshold: `λ ≤ 2^{<κ}` (`r = 3`) or `λ ≤ sup_{ν<κ}ν^μ` (`r = 2`).
 * We know of no forcing technique for positive relations of this kind at singular targets.
 
-### 4.5 The (★) gap for `r = 3`
+### 4.5 The (★) gap for `r = 3` (now narrowed: see §4.6)
 
 * Theorem 6's colouring with the coordinates `2^{<κ}` cut into blocks of size `2^{τ_i}`
   fails: tails inside one block are only bounded by `2^{τ_i}`, which can exceed `κ`.
@@ -205,9 +239,27 @@ on its level.
   condition (39.8), so its Lemma 40.1 does not apply.
 * Settling (★) seems to need either Hajnal's conjecture (#1219) or a new construction.
 
-**Decision (2026-12-21).** Routes 4.1–4.5 are stuck. Each one needs either a solution of
-one of the three open problems in §3.2 or a new technique for positive relations. Per the
-instructions, the partial results (rubies) are written up as separate submissions.
+### 4.6 What worked: use the order, not the colouring
+
+* For singular targets the obstacle in §4.1 is that a colouring `f` of pairs can be
+  arbitrary. Then a comb's comparable splitting pairs see only `f`-0-pairs.
+* The relevant pair colourings in EHMR84 Chapter IX (Corollary 21.5 (iii) for
+  `2^{<κ} ↛ (κ,κ)^2`) are Sierpiński partitions of a linear order. The comparison
+  "`ψ(first δ)` versus `ψ(second δ)`" can then be read along the in-order of the splitting
+  tree, and that order is transitive.
+* Combined with the `≺`-pattern (peaks and valleys), every homogeneous set yields a
+  well-ordered or conversely well-ordered subset of the order of its own size (proof.md
+  Theorem A).
+* Where it stops: for `cf κ = ω` or weakly compact there is no such order of size
+  `2^{<κ}`, and Shelah's theorem even gives `2^{<κ} → (κ)^2_2` in the critical case.
+  Problem 25.8 (#1218) asks for target `(4)_{ℵ_0}` instead of `κ` for the second colour,
+  which a single linear order cannot give.
+
+**Decision (2026-12-21, revised).** Routes 4.1–4.5 are stuck, and the full problem contains
+#1218 (§3.2). Route 4.6 produced a genuinely new partial result. The submission is
+therefore "A verified partial result" on #1167, built on Theorem A. Theorem A and its
+consequences for #1167 form one argument, so they go into one submission. The `r = 2`
+results of Theorem 13 are not submitted, because their novelty is not confirmed.
 
 ## 5. Reviews
 
@@ -237,6 +289,29 @@ Findings, and what was done:
 * The premises of Problems 40.4/40.6(ii) and the statement "(★) is not vacuous" are
   essentially in EHMR84 §40. Now credited.
 
+### 5.3 Independent review 2 (subagent; given only the proof text)
+
+Saved verbatim in `notes/review2.md`. Verdict: every [demostrado] result is correct. The
+novelty labels were not: Theorem 6, Theorem 9 steps 7–10, and the claim that (★) was exactly
+what remains (M1–M3). Minor items m1–m6 and nits N1–N6 concerned labels, the p. 246
+polarity and wording.
+
+All items were applied in the rewrite of 2026-12-21 (commit f440d1f), after re-reading the
+cited pages myself:
+* M1, M2: Theorems 6 and 9 are relabelled as known or easy, with citations.
+* M3: (★) is replaced by (★★) (Lemma 40.5 and Theorem 41.1, Exception 2).
+* m1–m3: Theorem 5, Theorem 9 step 6 and Prop. 10 are relabelled as known.
+* m4: p. 246 now says that relation (8) is positive.
+* m5: Theorem 13's novelty is marked as not confirmed.
+* m6: the misleading remark is deleted.
+* N1–N4: fixed. N5: the citation is now Cor. 21.5 (iii) in Corollary F. N6: the live status
+  of #1218 was checked (§1).
+
+### 5.4 Independent review 3 (subagent; given only the proof text)
+
+Launched 2026-12-21 on the new §2 and the rewritten parts (Theorem 9, Corollary F, Lemma
+11A, Prop. 16), with a novelty search. Result: pending.
+
 ## 6. Log (2026-12-21)
 
 * Status checks (table in §1); sources downloaded (EHR65, ErHa71, ErHa74, Erdős–Rado 1956,
@@ -256,3 +331,12 @@ Findings, and what was done:
 * Online novelty checks (Formal Conjectures, Palomar, lefttosolve, arXiv, JSP).
 * proof.md rewritten: review fixes, exact citations with quotes, Prop. 7 (independent proof
   of 24.1(c) for exponent 4), Props. 10, 14, 16, renumbering.
+* Review 2 received (saved in `notes/review2.md`). Re-read EHMR84 Chapter IX on the page
+  images (Definition 38.1, Lemma 39.3, Lemmas 40.2, 40.5, 40.7, Theorem 41.1). Confirmed
+  that the old novelty claims were wrong (§5.3).
+* New idea (§4.6): stepping up Sierpiński partitions through the in-order of the splitting
+  tree. Theorem A proved; finite brute-force checks (`checks/theorem_a_finite.py`) found no
+  failure in 11,600 random and 18,480,192 exhaustive homogeneous sets.
+* Theorem C and Corollary D: EHMR84 Problems 40.4 and 40.6(ii) in ZFC. Literature and
+  online searches found no earlier solution (§2.2).
+* proof.md rewritten with the new §2 and all review-2 fixes; review 3 launched.
