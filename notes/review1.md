@@ -2,7 +2,8 @@
 
 Referee: a separate Claude Opus 5.5 instance, given only the text of `proof.md` and the local
 scans of EHR65 and ErHa71. It reviewed the first version of `proof.md` (commit `13c995c`),
-which used an older numbering. The report is reproduced verbatim, in Spanish, as written.
+which used an older numbering. The report is reproduced verbatim, in Spanish, as written,
+except that local absolute paths have been shortened to paths relative to the repository.
 
 Old → new numbering: Theorem 4 → Theorem 5; Theorem 5 → Theorem 6; Lemma 6 → Lemma 8;
 Theorem 7 → Theorem 9; Lemma 8 → Lemma 11; Theorem 9 → Theorem 12; Theorem 10 → Theorem 13;

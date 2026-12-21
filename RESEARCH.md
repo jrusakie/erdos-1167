@@ -315,7 +315,7 @@ novelty labels were not: Theorem 6, Theorem 9 steps 7–10, and the claim that (
 what remains (M1–M3). Minor items m1–m6 and nits N1–N6 concerned labels, the p. 246
 polarity and wording.
 
-All items were applied in the rewrite of 2026-12-21 (commit f440d1f), after re-reading the
+All items were applied in the rewrite of 2026-12-21 (commit 3c7e82c), after re-reading the
 cited pages myself:
 * M1, M2: Theorems 6 and 9 are relabelled as known or easy, with citations.
 * M3: (★) is replaced by (★★) (Lemma 40.5 and Theorem 41.1, Exception 2).
