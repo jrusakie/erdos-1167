@@ -69,8 +69,9 @@ used as a proof step. Each result also says whether it is **known** (with the so
 * **(C7)** [citado: EHR65, Lemma 5D, p. 126; = clause (3) of EHMR84 Lemma 24.1] Let `s ≥ 4`,
   `a ≥ ℵ_0`, and `c_s = 2^{s−1}+2^{s−2}−4`. If `a ↛ (b_ν)^{s−1}_{ν<m}`, then
   `2^a ↛ ((s+1)_{c_s}, (b_ν+1)_{ν<m})^s`. For `s = 4`, `c_4 = 8`. No condition on the `b_ν`.
-* **(C8)** [citado: EHR65 §13, pp. 118–124]. Setting:
-  - `V = 2^D` with `D` well-ordered, and `≺` a well-ordering of `V`;
+* **(C8)** [citado: EHR65 §13, pp. 118–124; statements 13.6 and 13.7 on p. 120]. Setting:
+  - `V = 2^D` with `D = ω_α` an infinite initial ordinal (EHR65's `V(α)`; we only use
+    `D = κ` and `D = λ`), and `≺` a well-ordering of `V`;
   - for `x ≺ y`, `η(x,y) = 0` if `x <_lex y` and `1` otherwise;
   - for `A = {x_0 ≺ … ≺ x_{s−1}}`, `η(A) = (η(x_0,x_1), …, η(x_{s−2},x_{s−1}))`;
   - `K_{t…t}` is the set of `A` with `η(A)` constant `t`, and `K = K_{0…0} ∪ K_{1…1}`;
