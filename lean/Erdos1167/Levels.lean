@@ -254,4 +254,185 @@ theorem a_val {al ar : ∀ a, PName (S.Q a) (I → Γ)} {f : I → (I → Γ) ×
 
 end Good
 
+/-! ### Lemma 6.1: the two cases -/
+
+/-- No condition below `p₀` forces a 4-element set to be homogeneous in a colour `≠ o`. -/
+def NoFour {K Γ M : Type u} [LinearOrder K] [Preorder M] (c : Finset K → PName M Γ) (p₀ : M) (o : Γ) :
+    Prop :=
+  ∀ p ≤ p₀, ∀ n, ∀ s : Finset K, s.card = 4 → (∀ t ⊆ s, t.card = 3 → (c t).Val p n) → n = o
+
+/-- It suffices to look at the four triples. -/
+theorem NoFour.apply {K Γ M : Type u} [LinearOrder K] [Preorder M] {c : Finset K → PName M Γ}
+    {p₀ : M} {o : Γ} (h : NoFour c p₀ o) {p : M} (hp : p ≤ p₀) {n : Γ} {x₁ x₂ x₃ x₄ : K}
+    (h12 : x₁ ≠ x₂) (h13 : x₁ ≠ x₃) (h14 : x₁ ≠ x₄) (h23 : x₂ ≠ x₃) (h24 : x₂ ≠ x₄) (h34 : x₃ ≠ x₄)
+    (a : (c {x₁, x₂, x₃}).Val p n) (b : (c {x₁, x₂, x₄}).Val p n) (d : (c {x₁, x₃, x₄}).Val p n)
+    (e : (c {x₂, x₃, x₄}).Val p n) : n = o := by
+  have hcard : ({x₁, x₂, x₃, x₄} : Finset K).card = 4 := by
+    rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_pair h34] <;> simp [*]
+  refine h p hp n {x₁, x₂, x₃, x₄} hcard ?_
+  intro t ht ht3
+  have hsd : (({x₁, x₂, x₃, x₄} : Finset K) \ t).card = 1 := by
+    rw [Finset.card_sdiff_of_subset ht, hcard, ht3]
+  obtain ⟨x, hx⟩ := Finset.card_eq_one.1 hsd
+  have hxs : x ∈ ({x₁, x₂, x₃, x₄} : Finset K) \ t := by rw [hx]; simp
+  have ht' : t = ({x₁, x₂, x₃, x₄} : Finset K).erase x := by
+    rw [← Finset.sdiff_singleton_eq_erase, ← hx, Finset.sdiff_sdiff_eq_self ht]
+  have hx4 := (Finset.mem_sdiff.1 hxs).1
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hx4
+  rcases hx4 with rfl | rfl | rfl | rfl
+  · have : t = {x₂, x₃, x₄} := by rw [ht']; ext z; simp; grind
+    rwa [this]
+  · have : t = {x₁, x₃, x₄} := by rw [ht']; ext z; simp; grind
+    rwa [this]
+  · have : t = {x₁, x₂, x₄} := by rw [ht']; ext z; simp; grind
+    rwa [this]
+  · have : t = {x₁, x₂, x₃} := by rw [ht']; ext z; simp; grind
+    rwa [this]
+
+section Cases
+variable {K L I Γ : Type u} [LinearOrder K] [LinearOrder L] [LinearOrder I] {F : Filter L}
+  {S : MagidorSystem L I F} {hs : Sizes L I Γ} {c : Finset K → PName S.M Γ} (D : Data S hs c)
+
+/-- One step of the construction: from a condition with index `< i` we pass to one with index `i`
+and top `a`, choose a point typical for `(k, y, Z, a)`, and make all names built from `V` safe. -/
+theorem step (hF : CardinalInterFilter F #L) {a₀ : L} (q₀ : S.Q a₀) {A₀ : Set L} (hA₀ : A₀ ∈ F)
+    {i : I} (hi : S.idx a₀ q₀ < i) :
+    ∃ a, ∃ q : S.Q a, S.idx a q = i ∧ ∀ V : Set K, #V < #L →
+      A₀ ∩ Bset D V a ∈ F ∧ S.cond a q (A₀ ∩ Bset D V a) ≤ S.cond a₀ q₀ A₀ ∧
+        Good D (S.cond a q (A₀ ∩ Bset D V a)) a i V := by
+  obtain ⟨a, q, hq, hle⟩ := S.exists_ext q₀ hA₀ i hi
+  refine ⟨a, q, hq, fun V hV => ?_⟩
+  have hB := Bset_mem D hF hV a
+  have hAB : A₀ ∩ Bset D V a ∈ F := Filter.inter_mem hA₀ hB
+  exact ⟨hAB, (S.cond_le_cond hA₀ hAB le_rfl (inter_subset_left.trans inter_subset_left)).trans hle,
+    hB, q, hq, S.cond_le_cond hB hAB le_rfl (inter_subset_left.trans inter_subset_right)⟩
+
+theorem small_of_finite (hs : Sizes L I Γ) {V : Set K} (hV : V.Finite) : #V < #L :=
+  (lt_aleph0_iff_set_finite.2 hV).trans_le hs.L0
+
+variable {D}
+
+/-- First case of Lemma 6.1: the colours `a^<`. The homogeneous set is `x₁ < x₂ < x₃ < y`. -/
+theorem case_left (hF : CardinalInterFilter F #L) {p₀ : S.M} {o : Γ} (h4 : NoFour c p₀ o) {y : K}
+    (hy : y ∈ D.Y 2) {a₀ : L} {q₀ : S.Q a₀} {A₀ : Set L} (hA₀ : A₀ ∈ F)
+    (hle : S.cond a₀ q₀ A₀ ≤ p₀) {f : I → (I → Γ) × (I → Γ)}
+    (hf : (aN S hs (D.al y) (D.ar y)).Val (S.cond a₀ q₀ A₀) f) {b₁ b₂ b₃ : I}
+    (h0 : S.idx a₀ q₀ < b₁) (h12 : b₁ < b₂) (h23 : b₂ < b₃) {n : Γ} (e12 : (f b₁).1 b₂ = n)
+    (e13 : (f b₁).1 b₃ = n) (e23 : (f b₂).1 b₃ = n) : n = o := by
+  have hy1 : y ∈ D.Y 1 := D.X2 (D.YX 2 hy)
+  -- first point
+  obtain ⟨a₁, q₁, hq₁, H₁⟩ := step D hF q₀ hA₀ h0
+  obtain ⟨x₁, T₁⟩ := D.typ 1 y hy1 ∅ (empty_subset _) (notMem_empty _)
+    (small_of_finite hs finite_empty) a₁
+  obtain ⟨hA₁, hle₁, G₁⟩ := H₁ {x₁, y} (small_of_finite hs (by simp))
+  set A₁ := A₀ ∩ Bset D {x₁, y} a₁
+  set p₁ := S.cond a₁ q₁ A₁
+  have E1 : (E S hs (D.ε y x₁)).Val p₁ (f b₁).1 :=
+    (G₁.E_ev (by simp) (by simp) (T₁.h3 le_rfl).2.1).val (a_val (hf.mono hle₁) b₁).1
+  -- second point
+  obtain ⟨a₂, q₂, hq₂, H₂⟩ := step D hF q₁ hA₁ (i := b₂) (by rw [hq₁]; exact h12)
+  obtain ⟨x₂, T₂⟩ := D.typ 1 y hy1 {x₁} (by simpa using T₁.mem)
+    (by simpa using T₁.lt.ne') (small_of_finite hs (by simp)) a₂
+  obtain ⟨hA₂, hle₂, G₂⟩ := H₂ {x₁, x₂, y} (small_of_finite hs (by simp))
+  set A₂ := A₁ ∩ Bset D {x₁, x₂, y} a₂
+  set p₂ := S.cond a₂ q₂ A₂
+  have E2 : (E S hs (D.ε y x₂)).Val p₂ (f b₂).1 :=
+    (G₂.E_ev (by simp) (by simp) (T₂.h3 le_rfl).2.1).val (a_val (hf.mono (hle₂.trans hle₁)) b₂).1
+  have C12 : (c {x₁, x₂, y}).Val p₂ n := by
+    have := (G₂.c_ev (t := {x₁, x₂, y}) (by simp) (T₂.h1 x₁ rfl)).val (E_val (E1.mono hle₂) b₂)
+    rwa [e12] at this
+  -- third point
+  obtain ⟨a₃, q₃, hq₃, H₃⟩ := step D hF q₂ hA₂ (i := b₃) (by rw [hq₂]; exact h23)
+  obtain ⟨x₃, T₃⟩ := D.typ 1 y hy1 {x₁, x₂}
+    (by rintro z (rfl | rfl); exacts [T₁.mem, T₂.mem])
+    (by rintro (h | h); exacts [T₁.lt.ne' h, T₂.lt.ne' h]) (small_of_finite hs (by simp)) a₃
+  obtain ⟨hA₃, hle₃, G₃⟩ := H₃ {x₁, x₂, x₃, y} (small_of_finite hs (by simp))
+  set A₃ := A₂ ∩ Bset D {x₁, x₂, x₃, y} a₃
+  set p₃ := S.cond a₃ q₃ A₃
+  have n12 : x₁ ≠ x₂ := fun h => T₂.pos.1 (by simp [h])
+  have n13 : x₁ ≠ x₃ := fun h => T₃.pos.1 (by simp [h])
+  have n23 : x₂ ≠ x₃ := fun h => T₃.pos.1 (by simp [h])
+  have C13 : (c {x₁, x₃, y}).Val p₃ n := by
+    have := (G₃.c_ev (t := {x₁, x₃, y}) (by simp [insert_subset_iff]) (T₃.h1 x₁ (by simp))).val
+      (E_val (E1.mono (hle₃.trans hle₂)) b₃)
+    rwa [e13] at this
+  have C23 : (c {x₂, x₃, y}).Val p₃ n := by
+    have := (G₃.c_ev (t := {x₂, x₃, y}) (by simp [insert_subset_iff]) (T₃.h1 x₂ (by simp))).val
+      (E_val (E2.mono hle₃) b₃)
+    rwa [e23] at this
+  have C123 : (c {x₁, x₂, x₃}).Val p₃ n :=
+    (G₃.c_eqv (t := {x₁, x₂, x₃}) (t' := {x₁, x₂, y}) (by simp [insert_subset_iff])
+      (by simp [insert_subset_iff]) (T₃.h2 x₁ (by simp) x₂ (by simp) n12)).val (C12.mono hle₃)
+  exact h4.apply ((hle₃.trans (hle₂.trans hle₁)).trans hle) n12 n13 T₁.lt.ne n23 T₂.lt.ne T₃.lt.ne
+    C123 (C12.mono hle₃) C13 C23
+
+/-- Second case of Lemma 6.1: the colours `a^>`. The homogeneous set is `y > y₂ > y₁ > y₀`. -/
+theorem case_right (hF : CardinalInterFilter F #L) {p₀ : S.M} {o : Γ} (h4 : NoFour c p₀ o) {y : K}
+    (hy : y ∈ D.Y 2) {a₀ : L} {q₀ : S.Q a₀} {A₀ : Set L} (hA₀ : A₀ ∈ F)
+    (hle : S.cond a₀ q₀ A₀ ≤ p₀) {f : I → (I → Γ) × (I → Γ)}
+    (hf : (aN S hs (D.al y) (D.ar y)).Val (S.cond a₀ q₀ A₀) f) {b₁ b₂ b₃ : I}
+    (h0 : S.idx a₀ q₀ < b₁) (h12 : b₁ < b₂) (h23 : b₂ < b₃) {n : Γ} (e12 : (f b₁).2 b₂ = n)
+    (e13 : (f b₁).2 b₃ = n) (e23 : (f b₂).2 b₃ = n) : n = o := by
+  have hyX2 : y ∈ D.X 2 := D.YX 2 hy
+  have hyX1 : y ∈ D.X 1 := D.YX 1 (D.X2 hyX2)
+  have hyX0 : y ∈ D.X 0 := D.YX 0 (D.X1 hyX1)
+  -- first point
+  obtain ⟨a₁, q₁, hq₁, H₁⟩ := step D hF q₀ hA₀ h0
+  obtain ⟨y₂, T₂⟩ := D.typ 2 y hy ∅ (empty_subset _) (notMem_empty _)
+    (small_of_finite hs finite_empty) a₁
+  have hy₂1 : y₂ ∈ D.Y 1 := D.X2 T₂.mem
+  have hy₂X0 : y₂ ∈ D.X 0 := D.YX 0 (D.X1 (D.YX 1 hy₂1))
+  obtain ⟨hA₁, hle₁, G₁⟩ := H₁ {y₂, y} (small_of_finite hs (by simp))
+  set A₁ := A₀ ∩ Bset D {y₂, y} a₁
+  set p₁ := S.cond a₁ q₁ A₁
+  have E1 : (E S hs (D.ε y₂ y)).Val p₁ (f b₁).2 :=
+    (G₁.E_ev (by simp) (by simp) (T₂.h3 (by decide)).2.2.1).val (a_val (hf.mono hle₁) b₁).2
+  have F1 : (aN S hs (D.al y₂) (D.ar y₂)).Val p₁ f :=
+    (G₁.a_eqv (by simp) (by simp) (T₂.h4 rfl)).val (hf.mono hle₁)
+  -- second point
+  obtain ⟨a₂, q₂, hq₂, H₂⟩ := step D hF q₁ hA₁ (i := b₂) (by rw [hq₁]; exact h12)
+  obtain ⟨y₁, T₁⟩ := D.typ 1 y₂ hy₂1 {y} (by simpa using hyX1)
+    (by simpa using T₂.lt.ne) (small_of_finite hs (by simp)) a₂
+  have hy₁0 : y₁ ∈ D.Y 0 := D.X1 T₁.mem
+  obtain ⟨hA₂, hle₂, G₂⟩ := H₂ {y, y₁, y₂} (small_of_finite hs (by simp))
+  set A₂ := A₁ ∩ Bset D {y, y₁, y₂} a₂
+  set p₂ := S.cond a₂ q₂ A₂
+  have E2 : (E S hs (D.ε y₁ y₂)).Val p₂ (f b₂).2 :=
+    (G₂.E_ev (by simp) (by simp) (T₁.h3 le_rfl).2.2.1).val (a_val (F1.mono hle₂) b₂).2
+  have E1' : (E S hs (D.ε y₁ y)).Val p₂ (f b₁).2 :=
+    (G₂.E_eqv (by simp) (by simp) (by simp) (by simp) ((T₁.h3 le_rfl).1 y rfl).2).val
+      (E1.mono hle₂)
+  have C12 : (c {y, y₁, y₂}).Val p₂ n := by
+    have := (G₂.c_ev (t := {y, y₁, y₂}) (by simp) (T₁.h1 y rfl)).val (E_val (E1.mono hle₂) b₂)
+    rwa [e12] at this
+  -- third point
+  obtain ⟨a₃, q₃, hq₃, H₃⟩ := step D hF q₂ hA₂ (i := b₃) (by rw [hq₂]; exact h23)
+  have hyy₁ : y₁ < y := T₁.lt.trans T₂.lt
+  obtain ⟨y₀, T₀⟩ := D.typ 0 y₁ hy₁0 {y, y₂}
+    (by rintro z (rfl | rfl); exacts [hyX0, hy₂X0])
+    (by rintro (h | h); exacts [hyy₁.ne h, T₁.lt.ne h]) (small_of_finite hs (by simp)) a₃
+  obtain ⟨hA₃, hle₃, G₃⟩ := H₃ {y, y₂, y₁, y₀} (small_of_finite hs (by simp))
+  set A₃ := A₂ ∩ Bset D {y, y₂, y₁, y₀} a₃
+  set p₃ := S.cond a₃ q₃ A₃
+  have C13 : (c {y, y₀, y₁}).Val p₃ n := by
+    have := (G₃.c_ev (t := {y, y₀, y₁}) (by simp [insert_subset_iff]) (T₀.h1 y (by simp))).val
+      (E_val (E1'.mono hle₃) b₃)
+    rwa [e13] at this
+  have C23 : (c {y₂, y₀, y₁}).Val p₃ n := by
+    have := (G₃.c_ev (t := {y₂, y₀, y₁}) (by simp [insert_subset_iff]) (T₀.h1 y₂ (by simp))).val
+      (E_val (E2.mono hle₃) b₃)
+    rwa [e23] at this
+  have r1 : ({y, y₂, y₁} : Finset K) = {y, y₁, y₂} := by ext z; simp; tauto
+  have r2 : ({y, y₁, y₀} : Finset K) = {y, y₀, y₁} := by ext z; simp; tauto
+  have r3 : ({y₂, y₁, y₀} : Finset K) = {y₂, y₀, y₁} := by ext z; simp; tauto
+  have C120 : (c {y, y₂, y₀}).Val p₃ n :=
+    (G₃.c_eqv (t := {y, y₂, y₀}) (t' := {y, y₂, y₁}) (by simp [insert_subset_iff])
+      (by simp [insert_subset_iff]) (T₀.h2 y (by simp) y₂ (by simp) T₂.lt.ne')).val
+      (by rw [r1]; exact C12.mono hle₃)
+  exact h4.apply ((hle₃.trans (hle₂.trans hle₁)).trans hle) T₂.lt.ne' hyy₁.ne'
+    (T₀.lt.trans hyy₁).ne' T₁.lt.ne' (T₀.lt.trans T₁.lt).ne' T₀.lt.ne'
+    (by rw [r1]; exact C12.mono hle₃) C120 (by rw [r2]; exact C13) (by rw [r3]; exact C23)
+
+end Cases
+
 end Erdos1167
