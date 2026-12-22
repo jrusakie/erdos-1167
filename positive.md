@@ -27,10 +27,11 @@ Corollary 2, ZFC does not prove it. ∎
 
 > (H)  `κ^+ ↛ (κ, (4)_{cf τ})³` for all singular cardinals `κ`, `τ` with `cf κ = τ^+`.
 
-[remark] `κ = ℵ_{ω_{ω+1}}`, `τ = ℵ_ω` in (H) is EHMR84 Problem 25.8, which is Erdős problem #1218. So under GCH problem #1167 is the same as #1218 for all such `κ` together.
+[remark] (H) is a conjecture of Erdős, Hajnal and Rado from 1965 (EHR65, p. 131, stated there under GCH: *"We conjecture that (5) is false when (6) holds"*). The first instance, `κ = ℵ_{ω_{ω+1}}`, `τ = ℵ_ω`, is their Problem 2, EHMR84 Problem 25.8 and Erdős problem #1218.
+So under GCH problem #1167 is equivalent to that conjecture.
 
 **What is known and what is new.** Almost everything here is known. Under GCH, EHMR84 Theorem 36.2 and Theorem 42.1 (both from Erdős–Hajnal–Rado 1965) decide all relations `κ → (λ_ξ)^r`
-except "Exception 3" (p. 260), and the authors say on p. 233 that *"the only problem remaining open with GCH is of the type given in Problem 25.8"*. That case is (H).
+except "Exception 3" (p. 260), and the authors say on p. 233 that *"the only problem remaining open with GCH is of the type given in Problem 25.8"*. That case is (H). So Proposition 5 is implicit in these sources; we have not seen it stated.
 It was proved from GCH and `□` by DotCSV on 20 December 2026 [D]; the proof in §3 is their proof, shortened for the full square principle.
 The case analysis in §2 is given in full, so that Theorem 3 can be checked without going through Chapters VIII and IX of EHMR84.
 

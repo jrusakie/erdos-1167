@@ -26,7 +26,11 @@ in which `λ` is a strong limit singular cardinal of uncountable cofinality and
 every `κ_α > r`, so no degenerate parameters are involved.
 Hence, if "ZFC + there is a supercompact cardinal" is consistent, then ZFC does not prove (NSU), not even for `r = 2`.
 
-**What the theorem does not say.** It is a consistency result, relative to a large cardinal. It does not refute (NSU) in ZFC.
+**A question in EHMR84.** Corollary 25.7 of [EHMR84] says that `2^κ ↛ (κ,(4)_ρ)³` if `2^ρ ≥ cf κ`. After it the authors write (p. 144): *"We do not know whether the condition 2^ρ ≥ cf(κ), which is
+equivalent to cf(κ) ↛ (3)²_ρ […], can be replaced by the weaker condition cf(κ) ↛ (cf(κ),(3)_ρ)² if κ is singular."* In `W` this is not the case for `κ = λ` and `ρ = ω`, by Theorem 1(b) and (2.1) below. So ZFC does not prove
+that the condition can be replaced.
+
+**What the theorem does not say.** It is a consistency result, relative to a large cardinal. It does not refute (NSU) in ZFC; in fact (NSU) holds for all parameters if `V = L` (`positive.md`).
 In `W` the cardinal `2^λ` is much larger than `λ^+`, so GCH fails in `W`, and problem #1218, the instance of the same question
 under GCH, is not touched.
 
@@ -48,6 +52,9 @@ which first splits into `χ` branches at one level and then puts one cluster of 
 * **(F5) Erdős–Hajnal–Rado** (EHMR84, Theorem 20.2, p. 110). If `μ` is singular and `2^μ = μ^+`, then `μ^+ ↛ (μ^+, (3)_{cf μ})²`.
 * **(F6) Mitchell, Solovay, Magidor.** If `λ` is supercompact and `χ < λ` is regular and uncountable, there is a coherent sequence
   `U = ⟨U(α,i) : α ≤ λ, i < o(α)⟩` of normal ultrafilters (`U(α,i)` on `α`) with `o(λ) = χ` and `o(α) = 0` for all `α ≤ 2^χ`.
+  [remark] It is obtained as follows. Since `λ` is supercompact, there are normal ultrafilters `U_i` on `λ`, `i < χ`, with `U_i ∈ Ult(V,U_j)` for `i < j`. Let `f^j_i` represent `U_i` in `Ult(V,U_j)`, and let `A_j ∈ U_j` be pairwise disjoint sets of ordinals `> 2^χ`.
+  By recursion on `j` one can shrink `A_j` so that for all `α ∈ A_j` and `i' < i < j`: `f^j_i(α)` is a normal ultrafilter on `α` which contains `A_i ∩ α`, and the function `β ↦ f^i_{i'}(β)` represents `f^j_{i'}(α)` in `Ult(V,f^j_i(α))`. Put `U(λ,i) = U_i`; `o(α) = j` and
+  `U(α,i) = f^j_i(α)` for `α ∈ A_j`; and `o(α) = 0` for all other `α < λ`.
 * **(F7) Magidor's forcing** `𝕄 = 𝕄[U]`, in the presentation of Benhamou–Gitik (arXiv 2009.12774, §1; also Magidor, *Fund. Math.* 99 (1978),
   and Gitik's chapter in the *Handbook of Set Theory*, §5). Put `𝓕_α = ⋂_{i<o(α)} U(α,i)` if `o(α) > 0`, and `𝓕 = 𝓕_λ`.
   A condition is a finite sequence `p = ⟨t_1,…,t_n,⟨λ,A⟩⟩`, where `t_k` is an ordinal `κ(t_k)` with `o(κ(t_k)) = 0`, or a pair
