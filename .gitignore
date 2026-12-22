@@ -4,3 +4,6 @@ sources/
 .backup/
 .DS_Store
 submission/
+
+# Lean build products
+lean/.lake/
