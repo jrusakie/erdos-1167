@@ -568,7 +568,7 @@ again: same result.
   images (Definition 38.1, Lemma 39.3, Lemmas 40.2, 40.5, 40.7, Theorem 41.1). Confirmed
   that the old novelty claims were wrong (§5.3).
 * New idea (§4.6): stepping up Sierpiński partitions through the in-order of the splitting
-  tree. Theorem A proved; finite brute-force checks (`checks/theorem_a_finite.py`) found no
+  tree. Theorem A proved; finite brute-force checks (`checks/zfc_results_theorem_a.py`) found no
   failure in 11,600 random and 18,480,192 exhaustive homogeneous sets.
 * Theorem C and Corollary D: EHMR84 Problems 40.4 and 40.6(ii) in ZFC. Literature and
   online searches found no earlier solution (§2.2).
@@ -605,19 +605,33 @@ again: same result.
 * After publication: Shelah–Stanley 1993 read in full, more papers of Shelah's archive searched, and a
   bibliographic search in OpenAlex (§2.3). Nothing new; the text of the submission does not change.
 
-## Veredicto de erdosproblemaday (22-dic-2026, leído a las 14:15): UNVERIFIED
+## 7. The first verdict, and the Lean project (22 December 2026)
 
-Página: https://erdosproblemaday.com/submission/ce3qa3 (copia en submission/veredicto/). Revisor: una sola instancia de Claude Opus 5.5.
-- Correcto según ellos: el enunciado frente a Formal Conjectures; A(a) línea a línea; el conteo (7)-(8) de B2; no hay precedentes.
-- SIN comprobar («the whole of A(b)»): Lema 1 (marcos), genericidad y Transfer, decisión pura (M3), Lema 3 y los racimos de A5.
-- SIN comprobar: el análisis de casos de EHMR84 en B1.
-- Pega concreta: checks/theorem_a_finite.py prueba un archivo antiguo (zfc-results.md), no el Teorema A actual.
-Plan: simplificar A(b), partirla en lemas independientes, y verificar en Lean el núcleo combinatorio.
+**The verdict.** [erdosproblemaday.com/submission/ce3qa3](https://erdosproblemaday.com/submission/ce3qa3), read at 14:15: UNVERIFIED (one Claude Opus 5.5 referee).
 
-### Plan tras el veredicto (22-Dec 14:34)
-1. No hay contraejemplo barato sin forcing: bajo HCG con supercompactos la configuración «chi ramas en un nivel» choca con una
-   coloración normal d : [lambda^+]^2 -> cf(lambda); con lambda no límite fuerte la relación positiva falla o se reduce a HCG.
-2. Precedente útil: en #1218 (wzv9xk) la web recompiló el Lean y dio por comprobado todo lo que cubría.
-3. Dividir A(b) en teoremas de ZFC, cada uno aplicado en su modelo:
-   T1 (en V0): Lema de marcos. T2 (en V): puntos típicos, límites y Transfer. T3 (en W): niveles, Lema 3 y racimos de A5.
-   A mano quedarían solo los hechos estándar de forcing (Laver, Magidor, verdad y definibilidad).
+* Found correct: the statement against Formal Conjectures; the negative relation; the counting (7)–(8) of B2; no earlier result was found.
+* Not checked: the whole positive relation A(b), that is, the frames (Lemma 1), genericity and Transfer, pure decision for Magidor's forcing (M3), Lemma 3 and the
+  clusters of A5; and the case analysis of EHMR84 in B1.
+* One concrete remark: `checks/theorem_a_finite.py` tests `zfc-results.md`, not the main theorem. It is now called `checks/zfc_results_theorem_a.py`.
+
+**The plan.** For problem #1218 the same site recompiled a Lean project and accepted what it covered. So we formalized everything that had not been checked:
+the proof was cut into theorems of ZFC, each of which is applied in one model.
+
+**What was tried and dropped.** A counterexample without forcing: under GCH and supercompact cardinals, the configuration "`χ` clusters at one level" is
+incompatible with a normal colouring `[λ⁺]² → cf λ`; and if `λ` is not a strong limit, the positive relation fails or the question reduces to the case of GCH.
+
+**What was done** (all in `lean/`, about 12,000 lines; no `sorry`, only the three standard axioms):
+
+* the statement of Formal Conjectures, copied; the Erdős–Rado theorem for all finite exponents; the negative relation;
+* the Cohen part (frames, genericity, capturing of names), Transfer, typical points;
+* Magidor's forcing for a coherent sequence of ultrafilters: pure decision for names of elements of small sets, no new functions on `χ`, `λ` remains a limit cardinal, the generic club;
+* coherent sequences from a supercompact cardinal; Solovay's theorem, and with it `μ < λ` with `cf μ = ω` and `2^μ = μ⁺`;
+* the levels and clusters, and the positive relation; the conclusion `¬ Statement`;
+* Theorem B completely: all cases of EHMR84 that are used, and the walks on a `□_κ`-sequence.
+
+**A simplification found on the way.** In the last model only `|K| ≤ 2^λ` is needed, because the positive relation is monotone in its source. So no chain condition,
+no nice names and no computation of `2^λ` are needed.
+
+**What the formalization found in the texts.** No false step in `counterexample.md` or `positive.md`. In `positive.md` 2.1 two hypotheses were not checked explicitly (now they are).
+
+**What is not in Lean.** The two passages from a model to a generic extension; they are written out in `proof.md`, sections 4 and 5.

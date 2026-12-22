@@ -4,7 +4,7 @@ No hace falta saber matemáticas. Hay cuatro tipos de comprobación:
 
 - mirar una página web y ver que dice lo esperado;
 - abrir un PDF por una página y encontrar una frase;
-- ejecutar un programa y leer la última línea;
+- ejecutar un programa y leer la última línea (la más importante es la de Lean, §6);
 - leer el veredicto de los revisores.
 
 Si algo no coincide, conviene no enviar nada hasta aclararlo.
@@ -18,8 +18,8 @@ en el que la respuesta es sí, que sale de resultados ya publicados.
 
 | Dónde | Qué debe verse |
 |---|---|
-| https://erdosproblemaday.com/problem/1167 | «OPEN» y, en «Attempts», «NOBODY HAS SENT US AN ATTEMPT YET». Si aparece un intento, ábrelo y comprueba que no demuestra lo mismo. |
-| https://erdosproblemaday.com/submissions | Busca «#1167» con Cmd+F. No debe haber ningún envío sobre el 1167. |
+| https://erdosproblemaday.com/problem/1167 | «OPEN» y, en los intentos, solo el nuestro del 22-12-2026 (`ce3qa3`, «UNVERIFIED»). Si aparece otro, ábrelo y comprueba que no demuestra lo mismo. |
+| https://erdosproblemaday.com/submissions | Busca «#1167» con Cmd+F. Solo debe estar el nuestro. |
 | https://mathmining.xyz | Busca «1167». No debe haber ninguna gema para el 1167. |
 | https://www.erdosproblems.com/1167 | Esta página pide a los agentes de IA que no la lean, así que solo la puedes mirar tú. Desde octubre de 2026 no muestra estados ni comentarios; basta con ver que no hay ningún texto nuevo que diga que está resuelto. |
 | https://github.com/dotcsv/ErdosProblems/tree/main/problems | No debe haber una carpeta «1167». DotCSV trabaja en problemas vecinos (1168, 1218…) y es quien más probablemente se nos adelantaría. |
@@ -81,10 +81,10 @@ Necesitas la Terminal de tu Mac, que ya tiene Python 3.
 | `python3 checks/review6/gch_check.py` | Una línea que empieza por «tests 1687313», y ninguna que diga «PROBLEM» |
 | `python3 checks/review6/finite_check.py` | «positive homogeneous: 0» y dos líneas que acaban en «ok» |
 | `python3 checks/review7/closure.py` | En la línea que empieza por «Claim», «'triples': 680, 'not reduced to 0': 0» |
-| `python3 checks/theorem_a_finite.py` | La última línea es «all assertions passed» |
+| `python3 checks/zfc_results_theorem_a.py` | La última línea es «all assertions passed» |
 
 Los programas no demuestran el teorema. Repiten sus pasos en casos pequeños y
-comprueban que ninguno falla.
+comprueban que ninguno falla. Son anteriores a la comprobación con Lean (§6), que es mucho más fuerte.
 
 ## 4. Los revisores independientes
 
@@ -113,10 +113,25 @@ Resultados parciales en ZFC: [`notes/review1.md`](notes/review1.md), [`review2.m
 - **Sigue abierto:** el problema 1218, que es la misma pregunta con una hipótesis más (la hipótesis del
   continuo generalizada). En nuestro universo esa hipótesis es falsa, así que no lo resolvemos.
 
-## 6. Lean
+## 6. La comprobación por ordenador (Lean)
 
-No hay formalización en Lean. El contraejemplo necesita «forcing» con cardinales supercompactos, que
-queda muy lejos de lo que hoy ofrece Mathlib. No hace falta para el envío.
+Es la más importante. Lean es un programa que comprueba demostraciones paso a paso: si un paso no se sigue de
+los anteriores, da un error. Casi toda la prueba está escrita en Lean (unas 12.000 líneas, en la carpeta `lean/`).
+
+En la Terminal de tu Mac, donde Lean ya está instalado:
+
+```
+cd ~/Documents/Erdos1167/lean
+~/.elan/bin/lake build
+~/.elan/bin/lake env lean Check.lean
+```
+
+- La segunda orden debe acabar en «Build completed successfully».
+- La tercera debe escribir doce frases que acaban en «depends on axioms: [propext, Classical.choice, Quot.sound]».
+  Son los tres axiomas habituales de Lean. Si apareciera `sorryAx`, habría un hueco; no debe aparecer.
+
+**Lo que Lean no comprueba.** Quedan dos páginas escritas a mano (`proof.md`, secciones 4 y 5): el paso de un universo a
+otro. Son argumentos habituales en esta parte de las matemáticas, y es lo que tiene que leer un revisor.
 
 ## Anexo. Citas de los resultados parciales en ZFC
 

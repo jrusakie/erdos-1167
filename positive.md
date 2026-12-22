@@ -3,6 +3,10 @@
 **Erdős problem #1167, the other side.** `counterexample.md` shows that the implication of #1167 can fail. This file shows that it can also hold
 for all parameters. Together: #1167 is independent of ZFC (if supercompact cardinals are consistent).
 
+**The result is formally verified.** Theorem 3 is the Lean theorem `statement_of_gch_of_square`
+([`lean/Erdos1167/MainB.lean`](lean/Erdos1167/MainB.lean)): GCH and `□_κ` for all singular `κ` imply the statement of Formal Conjectures. The Lean proof follows
+this file, and it proves everything that is cited here except the theorems of Gödel and Jensen. So this file is an explanation; it is not needed to check the result.
+
 Labels: **[proved]** means proved here in full; **[cited]** means quoted from the literature, with the source; **[remark]** marks comments on which nothing depends.
 
 ## 0. Statement
@@ -136,7 +140,7 @@ because `σ` is one-to-one and does not decrease the targets. By (K2) `2^λ ↛ 
 * If `κ ≤ μ^+`, then (K4), `(2^μ)^+ → (μ^+)²_μ`, contradicts `λ ↛ (κ_α)²`. So `κ > μ^+`.
 * If `λ > κ`, then 1.1 with `τ := κ`, `ν := μ`, `J := {α_1}` gives a homogeneous set of size `κ` in the colour `α_1` or an infinite one in another colour: a contradiction. So `λ = κ`.
 * If `cf κ ≤ μ^+ = 2^μ`, then `2^κ ↛ (κ,(4)_μ)³` by (K3), and this is enough.
-* Let `χ = cf κ > μ^+`. Under GCH `κ` is a strong limit. By 1.3(b) `χ ↛ (χ,(κ_α)_{α∈F})²`. So by 1.2 there is `ν < χ` with `ν^μ ≥ χ`. As `ν^μ ≤ max(ν,μ)^+` under GCH and `μ^+ < χ`, it follows that `χ = ν^+` and `ν^μ > ν > μ`. Under GCH this means `cf ν ≤ μ`. So `τ = ν` is singular and we are in case (E).
+* Let `χ = cf κ > μ^+`. Under GCH `κ` is a strong limit. By 1.3(b) (note `|γ| = μ < κ`, and the other targets are `< ω`) `χ ↛ (χ,(κ_α)_{α∈F})²`. So by 1.2 there is `ν < χ` with `ν^μ ≥ χ`. As `ν^μ ≤ max(ν,μ)^+` under GCH and `μ^+ < χ`, it follows that `χ = ν^+` and `ν^μ > ν > μ`. Under GCH this means `cf ν ≤ μ`. So `τ = ν` is singular and we are in case (E).
 
 **At least two infinite targets.** If one of them is regular, use (K1). So let all `κ_α`, `α ∈ I`, be singular; in particular `λ > ω`. We shall show that
 
@@ -150,7 +154,7 @@ Let `ρ = |γ|`. If `ρ` is infinite and `λ ≤ 2^ρ`, colour the pairs of `λ`
 
 In particular `ρ < λ`. We consider three cases.
 
-*Case 1: `λ = τ^+`.* Then `ρ < τ`, and `κ_α ≤ τ` for `α ∈ I`. Suppose first that there is an infinite `ν` with `ρ ≤ ν < τ` such that `J = {α : κ_α > ν}` has size `< cf τ`. Then 1.1 gives a homogeneous set of size `τ ≥ κ_α` in a colour `α ∈ J`, or of size `ν^+ > κ_α` in a colour `α ∉ J`: a contradiction. So for every `ν < τ` there are at least `cf τ` many `α ∈ I` with `κ_α > ν`.
+*Case 1: `λ = τ^+`.* Then `ρ < τ`, and `κ_α ≤ τ` for `α ∈ I`. Suppose first that there is an infinite `ν` with `ρ ≤ ν < τ` such that `J = {α : κ_α > ν}` has size `< cf τ`. Then 1.1 gives a homogeneous set of size `τ ≥ κ_α` in a colour `α ∈ J`, or of size `ν^+ > κ_α` in a colour `α ∉ J`: a contradiction. So for every `ν < τ` there are at least `cf τ` many `α ∈ I` with `κ_α > ν` (apply this to `max(ν,ρ,ω) < τ`).
 It follows that `cf τ ≤ ρ < τ`; so `τ` is singular. Let `⟨τ_j : j < θ⟩` be as in 1.4. Choose by recursion different `α_j ∈ I`, `j < θ`, with `κ_{α_j} > τ_j^+`. Use 1.4(b) with the colour names `α_j`, and let `κ'_{α_j} = τ_j^+`. This gives (2).
 
 *Case 2: `λ` is regular and not a successor cardinal.* Then `κ_α < λ` for `α ∈ I`, and `ρ < λ`; so there is an infinite `ν < λ` with `ν ≥ ρ` and `ν ≥ κ_α` for all `α`. As `(2^ν)^+ < λ`, (K4) gives a homogeneous set of size `ν^+`: a contradiction. So this case does not occur.
@@ -160,7 +164,7 @@ It follows that `cf τ ≤ ρ < τ`; so `τ` is singular. Let `⟨τ_j : j < θ�
 * *3a. `sup_{α∈I} κ_α < λ`.* This is impossible, as in Case 2.
 * *3b. All `κ_α < λ`, but `sup_{α∈I} κ_α = λ`.* Let `λ` be the disjoint union of sets `B_i`, `i < χ`, with `χ ≤ |B_i| < λ`. We can choose different `α* , α_i ∈ I` (`i < χ`) with `κ_{α*} > χ^+` and `κ_{α_i} > |B_i|^+`, because the `κ_α` are unbounded in `λ`, and any set of fewer than `χ` of them is bounded. Colour the pairs inside `B_i` with `α_i` and all other pairs with `α*`. This gives (2) with `κ'_{α_i} = |B_i|^+` and `κ'_{α*} = χ^+`.
 * *3c. `κ_{α_1} = λ` for some `α_1`, and `κ_{α_0} > χ` for some `α_0 ∈ I∖{α_1}`.* Colour the pairs inside `B_i` (as in 3b) with `α_1` and all other pairs with `α_0`. This gives (2) with `κ'_{α_1} = λ` and `κ'_{α_0} = χ^+ ≤ κ_{α_0}`.
-* *3d. `κ_{α_1} = λ`, and `κ_α ≤ χ` for all `α ∈ I∖{α_1}`.* As these `κ_α` are singular, `κ_α < χ`; and there is at least one such `α`, so `χ > ω`. By 1.3(b) `χ ↛ (χ,(κ_α)_{α≠α_1})²` (the target `χ` belongs to the colour `α_1`). By 1.3(a) it is enough to show
+* *3d. `κ_{α_1} = λ`, and `κ_α ≤ χ` for all `α ∈ I∖{α_1}`.* As these `κ_α` are singular, `κ_α < χ`; and there is at least one such `α`, so `χ > ω`. By 1.3(b) (note `ρ < λ`, and the other targets are `≤ χ < λ`) `χ ↛ (χ,(κ_α)_{α≠α_1})²` (the target `χ` belongs to the colour `α_1`). By 1.3(a) it is enough to show
 
   > (4)  `χ ↛ (χ,(κ'_α)_{α≠α_1})²` for some `κ'_α ≤ κ_α`, where all `κ'_α`, `α ∈ I∖{α_1}`, are infinite and at least one of them is regular.
 

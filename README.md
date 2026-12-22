@@ -1,6 +1,6 @@
 # Erdős Problem #1167 is independent of ZFC (if supercompact cardinals are consistent)
 
-Problem #1167 (Erdős–Hajnal–Rado) asks the following. Let `2 ≤ r < ω`, let `λ` be an infinite
+Problem #1167 (Erdős, Hajnal and Rado) asks the following. Let `2 ≤ r < ω`, let `λ` be an infinite
 cardinal, `γ ≥ 2`, and let `κ_α > r` (`α < γ`) be cardinals. Does
 
 > `2^λ → (κ_α+1)^{r+1}_{α<γ}` imply `λ → (κ_α)^r_{α<γ}`?
@@ -11,74 +11,70 @@ and [erdosproblems.com/1167](https://www.erdosproblems.com/1167).
 
 ## The answer
 
-* **The implication can fail.** If `λ` is a supercompact cardinal, there is a forcing extension in
-  which `λ` is a singular strong limit cardinal with `λ ↛ (λ,(3)_ω)²` and `2^λ → (λ+1,(4)_ω)³`. So the
+* **The implication can fail (Theorem A).** If `λ` is a supercompact cardinal, there is a forcing extension in
+  which `λ` is a singular limit cardinal with `λ ↛ (λ,(3)_ω)²` and `2^λ → (λ,(4)_ω)³`. So the
   implication fails there for `r = 2`, with one target `λ` and `ω` targets equal to 3.
-  Proof: [`counterexample.md`](counterexample.md).
-* **The implication can hold.** Under GCH and a square principle, in particular if `V = L`, it holds
-  for all parameters. Proof: [`positive.md`](positive.md).
+* **The implication can hold (Theorem B).** Under GCH and Jensen's square principle at singular cardinals, in particular if `V = L`,
+  it holds for all parameters.
 
 So ZFC does not refute the statement; and if "ZFC + there is a supercompact cardinal" is consistent,
-ZFC does not prove it.
+ZFC does not prove it. (The exact hypothesis is discussed in section 3 of [`proof.md`](proof.md).)
 
-The first part is new, as far as we know. It also gives a (consistent) negative answer to a question
-of Erdős, Hajnal, Máté and Rado (1984, p. 144). In the second part only the bookkeeping is ours: it
+## How it is proved, and how to check it
+
+**Start with [`proof.md`](proof.md).** It is short, because most of the proof is machine-checked:
+
+* **Theorem B is one Lean theorem**, `statement_of_gch_of_square` (about 5,000 lines). Only the theorems of Gödel and Jensen about `L` are quoted.
+* **Theorem A is a chain of Lean theorems**, about 7,000 lines: the Cohen part, Magidor's forcing with its pure decision property, the
+  facts about supercompact cardinals, the positive relation, the negative relation, and the conclusion `¬ Statement`.
+* What is not in Lean are the two passages from a model of set theory to a generic extension. They are written out in
+  sections 4 and 5 of `proof.md` (about two pages). They are of the kind "a generic filter meets every dense set of the ground model".
+
+The Lean project is in [`lean/`](lean/) (Lean 4.34.1, Mathlib v4.34.1, no `sorry`, only the standard axioms
+`propext`, `Classical.choice`, `Quot.sound`):
+
+```
+cd lean
+lake exe cache get           # downloads the compiled Mathlib
+lake build                   # a few minutes
+lake env lean Check.lean     # restates the main theorems and prints their axioms
+```
+
+[`lean/README.md`](lean/README.md) lists the definitions that a referee has to read.
+
+## Other files
+
+* [`counterexample.md`](counterexample.md), [`positive.md`](positive.md): the same two proofs in the usual mathematical style.
+  They were written first. They explain the ideas and are not needed to check the result.
+* [`zfc-results.md`](zfc-results.md): what can be proved about #1167 in ZFC alone, with positive answers to Problems 40.4 and
+  40.6(ii) of the 1984 book. Not used by the main result, and not formalized.
+* [`notes/`](notes/): the reports of the independent AI referees, verbatim.
+* [`checks/`](checks/): small programs that test finite versions of combinatorial steps of the two `.md` proofs. They are
+  superseded by the Lean project; see [`checks/README.md`](checks/README.md).
+* [`RESEARCH.md`](RESEARCH.md): the research log: status checks, novelty search, routes that failed, reviews.
+
+## What is new
+
+Theorem A is new, as far as we know. It also gives a (consistent) negative answer to a question
+of Erdős, Hajnal, Máté and Rado (1984, p. 144). In Theorem B only the bookkeeping and the formal proof are ours: it
 rests on results of Erdős, Hajnal and Rado (1965), on the book of 1984, and on a theorem from DotCSV's
 manuscript about problem #1218 (20 December 2026).
 
 Problem #1218 is a question under GCH. GCH fails in our model, so #1218 is not decided here.
 
-## Files
-
-* [`proof.md`](proof.md): the statement and the list of all steps, each with its status (proved or
-  cited) and the place of the proof. **Start here.**
-* [`counterexample.md`](counterexample.md), [`positive.md`](positive.md): the two proofs, complete.
-* [`zfc-results.md`](zfc-results.md): what can be proved about #1167 in ZFC alone. It contains a new
-  stepping-up lemma for linear orders, and positive answers to Problems 40.4 and 40.6(ii) of the
-  1984 book. The main result does not use it.
-* [`notes/`](notes/): the reports of the independent AI referees, verbatim.
-* [`checks/`](checks/): small programs that test finite versions of the combinatorial steps.
-* [`RESEARCH.md`](RESEARCH.md): the research log: status checks, novelty search, routes that failed,
-  reviews.
-* [`COMPROBACIONES.md`](COMPROBACIONES.md): checks that need no mathematics (in Spanish).
-
-## How to run the checks
-
-Python 3 is enough, except for the two SAT checks, which need `pip install python-sat`.
-
-```
-python3 checks/review4/check_inference.py     # the deductions of counterexample.md, 6.1 and 6.4
-python3 checks/review5/1_sat_lema33.py        # combinatorics of Lemma 3.3 (needs python-sat)
-python3 checks/review5/2_transfer.py          # Transfer, Lemma 4.4(b)
-python3 checks/review5/3_niveles.py           # the levels of section 6
-python3 checks/review5/4_demasiado.py         # does the method prove too much? (it does not)
-python3 checks/review6/gch_check.py           # positive.md, Theorem 2.1, against the 1984 book
-python3 checks/review6/book_nsu.py            # the implication against the 1984 book, r = 2,…,5
-python3 checks/review6/walk_check.py          # positive.md, property (6) of walks
-python3 checks/review6/finite_check.py        # positive.md, 1.1 and 3.3, on finite sets
-python3 checks/review7/closure.py             # counterexample.md, 6.1–6.4, from the clauses of 5.4 only
-python3 checks/review7/lemma1_sat.py 2 3      # Lemma 3.3 again, for arities 2 and 3 (needs python-sat)
-python3 checks/theorem_a_finite.py            # zfc-results.md, Theorem A
-```
-
-These are tests of finite analogues. They do not prove anything about infinite cardinals and do not
-replace reading the proof. There is no Lean formalization: the first part needs forcing with a
-supercompact cardinal, which is far from what Mathlib offers today.
-
 ## How this was made
 
 At the request of Juan Rusakiewicz (@jrusakie), working in Claude Code:
 
-* Claude Opus 5.6 (Anthropic) found the counterexample, put together the positive side and wrote
-  `counterexample.md`, `positive.md` and `proof.md`.
+* Claude Opus 5.6 (Anthropic) found the counterexample, put together the positive side, wrote the texts and the Lean project.
 * Claude Opus 5.5 (Anthropic) found and proved the results of `zfc-results.md` and did the first part
   of the literature search.
 * The key theorem of `positive.md` §3 comes from DotCSV's manuscript, whose mathematics is credited
   there to OpenAI Codex. Our file has a shorter proof under a stronger hypothesis.
-* Other instances of the same Claude models acted as adversarial referees (`notes/`). They found no
-  major gap in the final proofs; every problem they reported was fixed.
+* Other instances of the same Claude models acted as adversarial referees (`notes/`).
 
-No other model family and no human expert has reviewed the work.
+No other model family and no human expert has reviewed the work. That is the reason for the Lean project: its part of the proof does not
+depend on a referee.
 
 ## References
 
@@ -93,5 +89,10 @@ No other model family and no human expert has reviewed the work.
 - [EHMR84] P. Erdős, A. Hajnal, A. Máté, R. Rado, *Combinatorial set theory: partition relations for
   cardinals*, North-Holland / Akadémiai Kiadó, 1984.
   [Scan at the MTA library](https://real-eod.mtak.hu/15973/) (PDF page = book page + 2).
+- [Ma78] M. Magidor, *Changing cofinality of cardinals*, Fund. Math. 99 (1978) 61–71.
+- [La78] R. Laver, *Making the supercompactness of κ indestructible under κ-directed closed forcing*, Israel J. Math. 29 (1978) 385–388.
+- [Je72] R. B. Jensen, *The fine structure of the constructible hierarchy*, Ann. Math. Logic 4 (1972) 229–308.
+- [Ca19] M. Carneiro, *The type theory of Lean*, Master thesis, Carnegie Mellon University, 2019.
+  [Repository](https://github.com/digama0/lean-type-theory).
 - [D] DotCSV, *Walks and a partition problem at singular cardinals*, manuscript, 20 December 2026.
   [Folder on GitHub](https://github.com/dotcsv/ErdosProblems/tree/main/problems/1218).

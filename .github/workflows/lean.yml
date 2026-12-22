@@ -1,0 +1,43 @@
+# Independent check of the Lean project on a GitHub runner:
+# 1. builds everything from the sources in lean/ (only the compiled Mathlib is downloaded);
+# 2. fails if any declaration depends on an axiom other than propext, Classical.choice, Quot.sound;
+# 3. restates the main theorems and prints their axioms;
+# 4. replays all modules of the project through the kernel once more.
+name: Lean
+
+on:
+  push:
+    branches: [main]
+    paths: ["lean/**", ".github/workflows/lean.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build and audit the axioms of all declarations
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          build: "true"
+          axiom-audit: "true"
+          axiom-audit-root: Erdos1167
+
+      - name: The main theorems and their axioms (Check.lean)
+        working-directory: lean
+        run: |
+          set -o pipefail
+          lake env lean Check.lean | tee "$RUNNER_TEMP/check.txt"
+          ! grep -q sorryAx "$RUNNER_TEMP/check.txt"
+
+      - name: Replay all modules through the kernel (leanchecker)
+        working-directory: lean
+        env:
+          LEAN_NUM_THREADS: "1"   # each check loads Mathlib; more threads need more memory
+        run: lake env leanchecker Erdos1167

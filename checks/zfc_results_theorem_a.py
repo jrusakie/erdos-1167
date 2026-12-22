@@ -13,8 +13,8 @@ For many chi-homogeneous sets H it checks:
   (6) Psi o phi^{-1} is monotone in the well-ordering: increasing if i = 0, decreasing if
       i = 1. In the infinite case this is what makes Psi[T] well-ordered (i = 0) or
       conversely well-ordered (i = 1).
-Run: python3 checks/theorem_a_finite.py                 (random cases, about 1 second)
-     python3 checks/theorem_a_finite.py --exhaustive    (adds all cases for n = 3, about 5 minutes)
+Run: python3 checks/zfc_results_theorem_a.py                 (random cases, about 1 second)
+     python3 checks/zfc_results_theorem_a.py --exhaustive    (adds all cases for n = 3, about 5 minutes)
 Standard library only.
 """
 import itertools

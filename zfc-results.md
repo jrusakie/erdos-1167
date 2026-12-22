@@ -370,7 +370,7 @@ subset of size `κ_0` and no conversely well-ordered subset of size `κ_1`. Then
    - `|Ψ[T]| = |T| ≥ κ_i`. So `L` has a well-ordered subset of size `κ_0` (if `i = 0`) or a
      conversely well-ordered subset of size `κ_1` (if `i = 1`), a contradiction. ∎
 
-*Computer check* (a sanity check, not part of the proof). `checks/theorem_a_finite.py`
+*Computer check* (a sanity check, not part of the proof). `checks/zfc_results_theorem_a.py`
 replays steps 2–6 on finite analogues: strings of length `n ≤ 7`, a random ordering in place
 of `≺`, and a random `ψ`.
 * For each `χ`-homogeneous set it checks:
