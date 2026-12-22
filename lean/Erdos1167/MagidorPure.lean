@@ -316,5 +316,161 @@ theorem dcd_of_pext {α : WithTop L} {ξ : I} (hξ : (ξ : WithTop I) < C.O α) 
     obtain ⟨h3, h4⟩ := hup δ (hv'.2 hδ) (hcγ.trans hγδ)
     exact ⟨h3.1, h4⟩
 
+/-- **Pure decision.** One measure one set `B` decides `τ` together with densely many stems. -/
+theorem exists_pure [WellFoundedLT L] {α : WithTop L} (hm : ∃ i : I, (i : WithTop I) < C.O α)
+    (hS : #S < cardBelow α) (τ : PName (C.Cnd α) S) :
+    ∃ (B : Set L) (hB : C.Big α B), ∀ (a : L) (ha : (a : WithTop L) < α) (r : C.Cnd (a : WithTop L)),
+      ∃ r' ≤ r, ∃ s, τ.Val (stem ha r' hB) s := by
+  classical
+  obtain ⟨A₀, hA₀, hu⟩ := exists_uniform hm τ
+  refine ⟨A₀, hA₀, fun a ha r => ?_⟩
+  by_contra hcon
+  have hr : ∀ r' ≤ r, ∀ s, ¬ Dcd τ a r' s := fun r' hr' s hs => hcon ⟨r', hr', s, hu a ha r' s hs⟩
+  -- a stem that decides nothing has almost no pure extension that decides something
+  let N : L → Set L := fun c => ⋂ w : C.Cnd (c : WithTop L), {γ | (∀ s, ¬ Dcd τ c w s) → ¬ ∃ s, PExt τ c w γ s}
+  have hN : ∀ c : L, (c : WithTop L) < α → C.Big α (N c) := by
+    intro c hc
+    refine big_iInter (fun _ => mk_cnd_lt hm hc) fun w ξ hξ => ?_
+    by_cases hw : ∀ s, ¬ Dcd τ c w s
+    · have h1 : {γ | ∃ s, PExt τ c w γ s} ∉ C.U α ξ := fun h => by
+        obtain ⟨s, hs⟩ := dcd_of_pext hξ hS τ hc w h
+        exact hw s hs
+      filter_upwards [Ultrafilter.eventually_not.2 (show ¬ ∀ᶠ γ in (C.U α ξ : Filter L), ∃ s, PExt τ c w γ s from h1)] with γ hγ
+      exact fun _ => hγ
+    · exact Filter.univ_mem' fun γ h => absurd h hw
+  obtain ⟨v, hv, s, hs⟩ := τ.exists_val (stem ha r (big_diag hN))
+  obtain ⟨⟨hav, hlow⟩, hup⟩ := le_stem_iff.1 hv
+  have key : ∀ t : L, a ≤ t → ∀ ht : t ∈ v.s, ∀ s, ¬ Dcd τ t (v.low t ht) s := by
+    intro t
+    induction t using WellFoundedLT.induction with
+    | ind t IH =>
+      intro hat ht s hD
+      rcases hat.eq_or_lt with rfl | hat
+      · exact hr _ hlow s hD
+      let T := v.s.filter (· < t)
+      have hT : T.Nonempty := ⟨a, Finset.mem_filter.2 ⟨hav, hat⟩⟩
+      obtain ⟨hcs, hct⟩ := Finset.mem_filter.1 (T.max'_mem hT)
+      have hac : a ≤ T.max' hT := T.le_max' a (Finset.mem_filter.2 ⟨hav, hat⟩)
+      have h1 := (hup t (v.adm.sub ht) hat).1 _ hct
+      refine mem_iInter.1 h1 (v.low _ hcs) (IH _ hct hac hcs) ⟨s, WithTop.coe_lt_coe.2 hct, v.A, v.adm.big' t ht, hD.mono ⟨?_, ?_⟩⟩
+      · intro b hb
+        rcases (T.le_max' b hb).eq_or_lt with h2 | h2
+        · rw [h2]; exact mem_stem
+        · exact Finset.mem_insert_of_mem (Finset.mem_union_left _ (Finset.mem_filter.2 ⟨(Finset.mem_filter.1 hb).1, h2⟩))
+      · rintro γ (rfl | hγ | hγ)
+        · exact ⟨v.adm.sub hcs, hct⟩
+        · exact ⟨hγ.1, hγ.2.trans hct⟩
+        · exact ⟨hγ.1, WithTop.coe_lt_coe.1 hγ.2.2.1⟩
+  have hvn : v.s.Nonempty := ⟨a, hav⟩
+  exact key (v.s.max' hvn) (v.s.le_max' a hav) (v.s.max'_mem hvn) s
+    ⟨_, v.A, v.adm.big, hs.mono (stem_low_le (v.s.max'_mem hvn) fun b hb => v.s.le_max' b hb)⟩
+
+/-- `join (low) (up)` gives back the condition. -/
+theorem join_low_up_le {α : WithTop L} (p : C.Cnd α) {a : L} (ha : a ∈ p.s) {q : C.Cnd (a : WithTop L)}
+    (hq : q ≤ p.low a ha) {u : C.Cnd α} {hu : ∀ γ ∈ u.A, a < γ} (h : u ≤ p.up a (Cnd.lt_of_mem ha)) :
+    join (Cnd.lt_of_mem ha) q u hu ≤ p := by
+  refine ⟨?_, ?_⟩
+  · intro b hb
+    rcases lt_trichotomy b a with hlt | rfl | hlt
+    · exact Finset.mem_insert_of_mem (Finset.mem_union_left _ (hq.1 (Finset.mem_filter.2 ⟨hb, hlt⟩)))
+    · exact mem_join
+    · exact Finset.mem_insert_of_mem (Finset.mem_union_right _ (h.1 (Finset.mem_filter.2 ⟨hb, hlt⟩)))
+  · rintro γ (rfl | hγ | hγ)
+    · exact p.adm.sub ha
+    · exact (hq.2 hγ).1
+    · exact (h.2 hγ).1
+
+/-- Names that are decided by lower parts together with a fixed upper part `u` are names for the forcing below `a`. -/
+theorem decide_low {J : Type u} {α : WithTop L} {a : L} {ha : (a : WithTop L) < α} {u : C.Cnd α}
+    {hu : ∀ γ ∈ u.A, a < γ} (τ : J → PName (C.Cnd α) S)
+    (hd : ∀ i q, ∃ q' ≤ q, ∃ s, (τ i).Val (join ha q' u hu) s)
+    (IH : ∀ (T : J → PName (C.Cnd (a : WithTop L)) S) q, ∃ q' ≤ q, ∀ i, ∃ s, (T i).Val q' s)
+    (q : C.Cnd (a : WithTop L)) : ∃ q' ≤ q, ∀ i, ∃ s, (τ i).Val (join ha q' u hu) s := by
+  let T : J → PName (C.Cnd (a : WithTop L)) S := fun i =>
+    { forces := fun q s => (τ i).Val (join ha q u hu) s
+      mono := fun h hs => hs.mono (join_mono h le_rfl)
+      func := fun h h' => h.unique h'
+      dense := hd i }
+  obtain ⟨q', hq', h⟩ := IH T q
+  refine ⟨q', hq', fun i => ?_⟩
+  obtain ⟨s, hs⟩ := h i
+  refine ⟨s, val_of_dense_val fun v hv => ?_⟩
+  obtain ⟨hav, h1, h2⟩ := le_join_iff.1 hv
+  obtain ⟨q'', hq'', s', hs'⟩ := hd i (v.low a hav)
+  have hss : s' = s := hs q'' (hq''.trans h1) s' hs'
+  refine ⟨join ha q'' (v.up a ha) up_gt, join_low_up_le v hav hq'' le_rfl, ?_⟩
+  rw [← hss]
+  exact hs'.mono (join_mono le_rfl h2)
+
+/-- **No new sequences.** For at most `#I` many names of elements of a set of size `≤ 2 ^ #I` there are densely many conditions
+that decide all of them. -/
+theorem dense_decide [WellFoundedLT L] {S : Type u} (hS : #S ≤ 2 ^ #I) (α : WithTop L) :
+    ∀ (τ : I → PName (C.Cnd α) S) (p : C.Cnd α), ∃ p' ≤ p, ∀ i, ∃ s, (τ i).Val p' s := by
+  classical
+  induction α using WellFoundedLT.induction with
+  | ind α IH =>
+    intro τ p
+    by_cases hm : ∃ i : I, (i : WithTop I) < C.O α
+    · obtain ⟨j, hj⟩ := id hm
+      have hIα : #I < cardBelow α := (cantor _).trans (C.large hj)
+      -- we may assume that `p` has a point
+      obtain ⟨p₁, hp₁, a, ha, hmax⟩ : ∃ p₁ ≤ p, ∃ a ∈ p₁.s, ∀ b ∈ p₁.s, b ≤ a := by
+        by_cases hs : p.s.Nonempty
+        · exact ⟨p, le_rfl, _, p.s.max'_mem hs, fun b hb => p.s.le_max' b hb⟩
+        · obtain ⟨γ, hγ, -, -, hγb⟩ := p.adm.big.exists_point' hj
+          refine ⟨p.add γ hγ hγb, Cnd.add_le, γ, Cnd.mem_add, fun b hb => ?_⟩
+          change b ∈ insert γ p.s at hb
+          rw [Finset.not_nonempty_iff_eq_empty.1 hs] at hb
+          exact (Finset.mem_singleton.1 (by simpa using hb)).le
+      have hlt := Cnd.lt_of_mem ha
+      choose B hB hBd using fun i => exists_pure hm (hS.trans_lt (C.large hj)) (τ i)
+      have hB' : C.Big α ((⋂ i, B i) ∩ p₁.A) := (big_iInter (fun _ => hIα) hB).inter p₁.adm.big
+      obtain ⟨q', hq', h⟩ := decide_low (ha := hlt) (u := C.top a hlt _ hB') (hu := top_gt) τ
+        (fun i q => by
+          obtain ⟨q', hq', s, hs⟩ := hBd i a hlt q
+          exact ⟨q', hq', s, hs.mono (stem_mono le_rfl fun γ hγ _ => mem_iInter.1 hγ.1 i)⟩)
+        (IH a hlt) (p₁.low a ha)
+      refine ⟨_, (join_low_up_le p₁ ha hq' ?_).trans hp₁, h⟩
+      refine ⟨?_, fun γ hγ => ⟨hγ.1.2, hγ.2.1⟩⟩
+      intro b hb
+      obtain ⟨h1, h2⟩ := Finset.mem_filter.1 hb
+      exact absurd h2 (not_lt.2 (hmax b h1))
+    · -- `α` carries no measure: there are no points above the points of `p`
+      have hno : ∀ r : C.Cnd α, ∀ γ ∈ r.A, ∃ b ∈ r.s, γ ≤ b := by
+        intro r γ hγ
+        by_contra hcon
+        push Not at hcon
+        exact hm ⟨_, r.adm.o_lt hγ hcon⟩
+      by_cases hs : p.s.Nonempty
+      · have ha := p.s.max'_mem hs
+        have hmax : ∀ b ∈ p.s, b ≤ p.s.max' hs := fun b hb => p.s.le_max' b hb
+        have hlt := Cnd.lt_of_mem ha
+        have hempty : ∀ γ ∈ (p.up _ hlt).A, False := fun γ hγ => by
+          obtain ⟨b, hb, hle⟩ := hno p γ hγ.1
+          exact absurd hγ.2 (not_lt.2 (hle.trans (hmax b hb)))
+        obtain ⟨q', hq', h⟩ := decide_low (ha := hlt) (u := p.up _ hlt) (hu := up_gt) τ
+          (fun i q => by
+            obtain ⟨r, hr, s, hs'⟩ := (τ i).exists_val (join hlt q (p.up _ hlt) up_gt)
+            obtain ⟨har, h1, h2⟩ := le_join_iff.1 hr
+            refine ⟨r.low _ har, h1, s, hs'.mono (join_low_up_le r har le_rfl ⟨fun b hb => ?_, fun γ hγ => ?_⟩)⟩
+            · exact (hempty b (h2.2 ((r.up _ hlt).adm.sub hb))).elim
+            · exact (hempty γ hγ).elim)
+          (IH _ hlt) (p.low _ ha)
+        exact ⟨_, join_low_up_le p ha hq' le_rfl, h⟩
+      · refine ⟨p, le_rfl, fun i => ?_⟩
+        obtain ⟨q, hq, s, hs'⟩ := (τ i).exists_val p
+        have hpA : p.A = ∅ := by
+          rw [eq_empty_iff_forall_notMem]
+          intro γ hγ
+          obtain ⟨b, hb, -⟩ := hno p γ hγ
+          exact hs ⟨b, hb⟩
+        have hpq : p ≤ q := by
+          have hqA : ∀ γ ∈ q.A, False := fun γ hγ => by
+            have := hq.2 hγ
+            rw [hpA] at this
+            exact this
+          exact ⟨fun b hb => (hqA b (q.adm.sub hb)).elim, fun γ hγ => by rw [hpA] at hγ; exact hγ.elim⟩
+        exact ⟨s, hs'.mono hpq⟩
+
 end CoherentSeq
 end Erdos1167
