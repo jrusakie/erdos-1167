@@ -1,4 +1,5 @@
 import Erdos1167.Names
+import Erdos1167.ErdosRado
 
 /-!
 # T3: levels, branches and clusters
@@ -307,6 +308,7 @@ theorem step (hF : CardinalInterFilter F #L) {a₀ : L} (q₀ : S.Q a₀) {A₀ 
   exact ⟨hAB, (S.cond_le_cond hA₀ hAB le_rfl (inter_subset_left.trans inter_subset_left)).trans hle,
     hB, q, hq, S.cond_le_cond hB hAB le_rfl (inter_subset_left.trans inter_subset_right)⟩
 
+omit [LinearOrder K] in
 theorem small_of_finite (hs : Sizes L I Γ) {V : Set K} (hV : V.Finite) : #V < #L :=
   (lt_aleph0_iff_set_finite.2 hV).trans_le hs.L0
 
@@ -432,6 +434,73 @@ theorem case_right (hF : CardinalInterFilter F #L) {p₀ : S.M} {o : Γ} (h4 : N
   exact h4.apply ((hle₃.trans (hle₂.trans hle₁)).trans hle) T₂.lt.ne' hyy₁.ne'
     (T₀.lt.trans hyy₁).ne' T₁.lt.ne' (T₀.lt.trans T₁.lt).ne' T₀.lt.ne'
     (by rw [r1]; exact C12.mono hle₃) C120 (by rw [r2]; exact C13) (by rw [r3]; exact C23)
+
+/-- **Lemma 6.1.** For some level `b` above the index of the given condition the set
+`T_b = {v | a^<_b(v) = a^>_b(v) = o}` is unbounded in `chi`. -/
+theorem exists_level_unbounded [WellFoundedLT I] (hF : CardinalInterFilter F #L) {p₀ : S.M} {o : Γ}
+    (h4 : NoFour c p₀ o) {y : K} (hy : y ∈ D.Y 2) {a₀ : L} {q₀ : S.Q a₀} {A₀ : Set L} (hA₀ : A₀ ∈ F)
+    (hle : S.cond a₀ q₀ A₀ ≤ p₀) {f : I → (I → Γ) × (I → Γ)}
+    (hf : (aN S hs (D.al y) (D.ar y)).Val (S.cond a₀ q₀ A₀) f) :
+    ∃ b, S.idx a₀ q₀ < b ∧ ∀ i, ∃ v, i < v ∧ (f b).1 v = o ∧ (f b).2 v = o := by
+  by_contra hcon
+  push Not at hcon
+  choose! g hg using hcon
+  have : Nonempty I := ⟨S.idx a₀ q₀⟩
+  -- a sequence that grows faster than `g`
+  have hstep : ∀ ξ : I, ∀ φ : Iio ξ → I, ∃ d, S.idx a₀ q₀ < d ∧ ∀ η, φ η < d ∧ g (φ η) < d := by
+    intro ξ φ
+    have hs1 : #(insert (S.idx a₀ q₀) (range φ ∪ range fun η => g (φ η)) : Set I) < #I := by
+      refine mk_insert_le.trans_lt (add_lt_of_lt hs.I0 ((mk_union_le _ _).trans_lt
+        (add_lt_of_lt hs.I0 (mk_range_le.trans_lt (hs.hIi ξ)) (mk_range_le.trans_lt (hs.hIi ξ))))
+        (one_lt_aleph0.trans_le hs.I0))
+    obtain ⟨d, hd⟩ := exists_gt_of_small hs.hI hs.hIi _ hs1
+    exact ⟨d, hd _ (mem_insert _ _), fun η => ⟨hd _ (mem_insert_of_mem _ (Or.inl ⟨η, rfl⟩)),
+      hd _ (mem_insert_of_mem _ (Or.inr ⟨η, rfl⟩))⟩⟩
+  choose G hG0 hG using hstep
+  obtain ⟨b, hb⟩ := exists_fix G
+  have hb0 : ∀ ξ, S.idx a₀ q₀ < b ξ := fun ξ => by rw [hb]; exact hG0 _ _
+  have hbl : ∀ {η ξ}, η < ξ → b η < b ξ ∧ g (b η) < b ξ := fun {η ξ} h => by
+    rw [hb ξ]; exact hG ξ (fun i => b i.1) ⟨η, h⟩
+  -- the Erdős–Rado theorem for pairs
+  let col : Finset I → Γ × Γ := fun t =>
+    if h : t.Nonempty then ((f (b (t.min' h))).1 (b (t.max' h)), (f (b (t.min' h))).2 (b (t.max' h)))
+    else (o, o)
+  have hcol : ∀ {η ξ : I}, η < ξ → col {η, ξ} = ((f (b η)).1 (b ξ), (f (b η)).2 (b ξ)) := by
+    intro η ξ h
+    have hne : ({η, ξ} : Finset I).Nonempty := ⟨η, by simp⟩
+    have h1 : ({η, ξ} : Finset I).min' hne = η := by
+      refine le_antisymm (Finset.min'_le _ _ (by simp)) (Finset.le_min' _ _ _ ?_)
+      intro z hz; simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rcases hz with rfl | rfl; exacts [le_rfl, h.le]
+    have h2 : ({η, ξ} : Finset I).max' hne = ξ := by
+      refine le_antisymm (Finset.max'_le _ _ _ ?_) (Finset.le_max' _ _ (by simp))
+      intro z hz; simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rcases hz with rfl | rfl; exacts [h.le, le_rfl]
+    simp only [col, dite_eq_left hne, h1, h2]
+  obtain ⟨H, hH, n, hn⟩ := erdos_rado 1 hs.hΓ0 (W := I) (C := Γ × Γ)
+    (Order.succ_le_of_lt (by simpa [expn] using hs.hΓ))
+    (by rw [← mul_def, mul_eq_self hs.hΓ0]) col
+  have hHinf : H.Infinite := by
+    rw [← Set.infinite_coe_iff, infinite_iff, hH]
+    exact hs.hΓ0.trans (Order.le_succ _)
+  obtain ⟨t, htH, ht3⟩ := hHinf.exists_subset_card_eq 3
+  let x := t.orderEmbOfFin ht3
+  have hx : ∀ j, x j ∈ H := fun j => htH (t.orderEmbOfFin_mem ht3 j)
+  have hlt : ∀ {i j : Fin 3}, i < j → x i < x j := fun h => x.strictMono h
+  have key : ∀ {i j : Fin 3}, i < j →
+      (f (b (x i))).1 (b (x j)) = n.1 ∧ (f (b (x i))).2 (b (x j)) = n.2 := by
+    intro i j h
+    have := hn {x i, x j} (by simp [insert_subset_iff, hx]) (Finset.card_pair (hlt h).ne)
+    rw [hcol (hlt h)] at this
+    exact ⟨congrArg Prod.fst this, congrArg Prod.snd this⟩
+  have k01 := key (i := 0) (j := 1) (by decide)
+  have k02 := key (i := 0) (j := 2) (by decide)
+  have k12 := key (i := 1) (j := 2) (by decide)
+  have l01 := hbl (hlt (i := 0) (j := 1) (by decide))
+  have l12 := hbl (hlt (i := 1) (j := 2) (by decide))
+  have e1 : n.1 = o := case_left hF h4 hy hA₀ hle hf (hb0 _) l01.1 l12.1 k01.1 k02.1 k12.1
+  have e2 : n.2 = o := case_right hF h4 hy hA₀ hle hf (hb0 _) l01.1 l12.1 k01.2 k02.2 k12.2
+  exact hg (b (x 0)) (hb0 _) _ l01.2 (k01.1.trans e1) (k01.2.trans e2)
 
 end Cases
 
