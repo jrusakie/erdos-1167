@@ -116,7 +116,7 @@ Resultados parciales en ZFC: [`notes/review1.md`](notes/review1.md), [`review2.m
 ## 6. La comprobación por ordenador (Lean)
 
 Es la más importante. Lean es un programa que comprueba demostraciones paso a paso: si un paso no se sigue de
-los anteriores, da un error. Casi toda la prueba está escrita en Lean (unas 12.000 líneas, en la carpeta `lean/`).
+los anteriores, da un error. Casi toda la prueba está escrita en Lean (unas 12.500 líneas, en la carpeta `lean/`).
 
 En la Terminal de tu Mac, donde Lean ya está instalado:
 
@@ -127,11 +127,12 @@ cd ~/Documents/Erdos1167/lean
 ```
 
 - La segunda orden debe acabar en «Build completed successfully».
-- La tercera debe escribir doce frases que acaban en «depends on axioms: [propext, Classical.choice, Quot.sound]».
+- La tercera debe escribir trece frases que acaban en «depends on axioms: [propext, Classical.choice, Quot.sound]».
   Son los tres axiomas habituales de Lean. Si apareciera `sorryAx`, habría un hueco; no debe aparecer.
 
-**Lo que Lean no comprueba.** Quedan dos páginas escritas a mano (`proof.md`, secciones 4 y 5): el paso de un universo a
-otro. Son argumentos habituales en esta parte de las matemáticas, y es lo que tiene que leer un revisor.
+**Lo que Lean no comprueba.** Quedan unas tres páginas escritas a mano (`proof.md`, secciones 3, 4 y 5): cómo se elige el primer universo y
+el paso de un universo a otro. Son argumentos habituales en esta parte de las matemáticas, y es lo que tiene que leer un revisor. Se apoyan en
+teoremas conocidos de Laver, Gödel y Jensen.
 
 ## Anexo. Citas de los resultados parciales en ZFC
 

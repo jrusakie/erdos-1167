@@ -4,24 +4,26 @@ import Erdos1167.Coherent
 /-!
 # Supercompact cardinals
 
-A supercompact cardinal `#L` is strongly compact, and it carries coherent sequences of normal ultrafilters of every
-length `I` with `2 ^ #I < #L`.
+If `lam = #L` is supercompact up to `2 ^ #K`, then every `lam`-complete filter on `K` extends to a `lam`-complete ultrafilter. If `lam` is
+supercompact up to `2 ^ lam`, then it carries coherent sequences of normal ultrafilters of every length `I` with `2 ^ #I < lam`.
 -/
 
 open Cardinal Set Filter
 universe u
 namespace Erdos1167
 
-/-- `#L` is supercompact: for every `X` there is a normal fine measure on `P_lam(X)` (Solovay–Reinhardt's characterization). -/
-def Supercompact (L : Type u) : Prop :=
-  ∀ X : Type u, ∃ D : Ultrafilter (Set X), CardinalInterFilter (D : Filter (Set X)) #L ∧
+/-- `lam = #L` is `ρ`-supercompact: for every `X` of size at most `ρ` there is a normal fine measure on `P_lam(X)`, the set of the subsets of `X` of
+size `< lam` (Solovay–Reinhardt's characterization). `lam` is supercompact if this holds for all `ρ`. -/
+def SupercompactUpTo (ρ : Cardinal.{u}) (L : Type u) : Prop :=
+  ∀ X : Type u, #X ≤ ρ → ∃ D : Ultrafilter (Set X), CardinalInterFilter (D : Filter (Set X)) #L ∧
     (∀ᶠ x : Set X in (D : Filter (Set X)), #x < #L) ∧ (∀ a : X, ∀ᶠ x in (D : Filter (Set X)), a ∈ x) ∧
     ∀ B : X → Set (Set X), (∀ a, B a ∈ D) → ∀ᶠ x in (D : Filter (Set X)), ∀ a ∈ x, x ∈ B a
 
-/-- A supercompact cardinal is strongly compact. -/
-theorem Supercompact.stronglyCompact {L : Type u} (h : Supercompact L) : StronglyCompact L := by
-  intro α G hG hGc
-  obtain ⟨D, hDc, hDs, hDf, -⟩ := h {s : Set α // s ∈ G}
+/-- Supercompact cardinals are strongly compact, for filters on `α`. -/
+theorem SupercompactUpTo.stronglyCompactOn {ρ : Cardinal.{u}} {L α : Type u} (h : SupercompactUpTo ρ L) (hα : 2 ^ #α ≤ ρ) :
+    StronglyCompactOn α L := by
+  intro G hG hGc
+  obtain ⟨D, hDc, hDs, hDf, -⟩ := h {s : Set α // s ∈ G} ((mk_subtype_le _).trans (mk_set.trans_le hα))
   -- a point in the intersection of all the sets in `x`
   have hp : ∀ x : Set {s : Set α // s ∈ G}, ∃ a : α, #x < #L → ∀ s ∈ x, a ∈ s.1 := by
     intro x
@@ -282,9 +284,11 @@ structure MSys (L : Type u) [LinearOrder L] where
     ∀ᶠ x in (D : Filter S), ∀ Y ∈ E x, P Y x
 
 /-- **Step 2.** -/
-theorem exists_mSys {L : Type u} [LinearOrder L] [WellFoundedLT L] (hsc : Supercompact L)
-    (hLi : ∀ a : L, #(Iio a) < #L) : Nonempty (MSys L) := by
-  obtain ⟨D, hC, hs, hF, hN⟩ := hsc (L ⊕ Set L)
+theorem exists_mSys {ρ : Cardinal.{u}} {L : Type u} [LinearOrder L] [WellFoundedLT L] (hsc : SupercompactUpTo ρ L) (hρ : 2 ^ #L ≤ ρ)
+    (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L) : Nonempty (MSys L) := by
+  obtain ⟨D, hC, hs, hF, hN⟩ := hsc (L ⊕ Set L) (by
+    rw [mk_sum, lift_id, lift_id, mk_set]
+    exact (add_le_of_le (hω.le.trans (cantor _).le) (cantor _).le le_rfl).trans hρ)
   -- `x ∩ lam` is a proper initial segment
   have hk : ∀ᶠ x : Set (L ⊕ Set L) in (D : Filter _), ∃ k : L, ∀ b, b < k ↔ Sum.inl b ∈ x := by
     have h1 : ∀ a : L, ∀ᶠ x : Set (L ⊕ Set L) in (D : Filter _), ∀ b : Iio a, Sum.inl b.1 ∈ x := fun a =>
@@ -533,12 +537,12 @@ end SCAux
 
 set_option linter.unusedVariables false in
 open SCAux in
-/-- A supercompact cardinal `lam = #L` carries a coherent sequence of normal ultrafilters of length `I`,
-if `2 ^ #I < lam`. The hypotheses `hL` and `hω` are not used in the proof. -/
-theorem Supercompact.exists_coherentSeq {L I : Type u} [LinearOrder L] [WellFoundedLT L] [LinearOrder I] [WellFoundedLT I] [Nonempty I]
-    (hsc : Supercompact L) (hL : (#L).IsRegular) (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L) (hLs : ∀ c < #L, 2 ^ c < #L)
+/-- If `lam = #L` is supercompact up to `2 ^ lam`, then it carries a coherent sequence of normal ultrafilters of length `I`,
+if `2 ^ #I < lam`. The hypothesis `hL` is not used in the proof. -/
+theorem SupercompactUpTo.exists_coherentSeq {ρ : Cardinal.{u}} {L I : Type u} [LinearOrder L] [WellFoundedLT L] [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+    (hsc : SupercompactUpTo ρ L) (hρ : 2 ^ #L ≤ ρ) (hL : (#L).IsRegular) (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L) (hLs : ∀ c < #L, 2 ^ c < #L)
     (hI : 2 ^ #I < #L) : Nonempty (CoherentSeq L I) := by
-  obtain ⟨M⟩ := exists_mSys hsc hLi
+  obtain ⟨M⟩ := exists_mSys hsc hρ hω hLi
   obtain ⟨o, U, hoU⟩ := exists_levels (L := L) (I := I)
   rcases M.D.em (fun x => ∃ i V, MaxGood o U (M.k x) i V) with hA | hB
   · -- Case A: the projection of `D` reflects to a measure that contradicts maximality

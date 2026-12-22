@@ -2,8 +2,8 @@
 
 **Erdős problem #1167, the case r = 2.** This file contains one theorem and its proof.
 
-**The main steps are formally verified.** [`proof.md`](proof.md) gives the version of this proof in which every step, except the two passages from a model to
-a generic extension, is a theorem of the Lean project [`lean/`](lean/). The present file is the same proof in the usual style (with slightly
+**The main steps are formally verified.** [`proof.md`](proof.md) gives the version of this proof in which every step, except the choice of the first model and the two passages
+from a model to a generic extension, is a theorem of the Lean project [`lean/`](lean/). The present file is the same proof in the usual style (with slightly
 different parameters, and with the order type `λ+1` in place of the cardinal `λ`). It is an explanation, and it is not needed to check the result.
 
 Labels: **[proved]** means proved here in full; **[cited]** means quoted from the literature, with the source;

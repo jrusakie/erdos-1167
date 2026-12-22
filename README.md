@@ -11,14 +11,14 @@ and [erdosproblems.com/1167](https://www.erdosproblems.com/1167).
 
 ## The answer
 
-* **The implication can fail (Theorem A).** If `λ` is a supercompact cardinal, there is a forcing extension in
-  which `λ` is a singular limit cardinal with `λ ↛ (λ,(3)_ω)²` and `2^λ → (λ,(4)_ω)³`. So the
+* **The implication can fail (Theorem A).** From a supercompact cardinal one gets a model of ZFC in
+  which some `λ` is a singular limit cardinal with `λ ↛ (λ,(3)_ω)²` and `2^λ → (λ,(4)_ω)³`. So the
   implication fails there for `r = 2`, with one target `λ` and `ω` targets equal to 3.
 * **The implication can hold (Theorem B).** Under GCH and Jensen's square principle at singular cardinals, in particular if `V = L`,
   it holds for all parameters.
 
 So ZFC does not refute the statement; and if "ZFC + there is a supercompact cardinal" is consistent,
-ZFC does not prove it. (The exact hypothesis is discussed in section 3 of [`proof.md`](proof.md).)
+ZFC does not prove it.
 
 ## How it is proved, and how to check it
 
@@ -27,8 +27,9 @@ ZFC does not prove it. (The exact hypothesis is discussed in section 3 of [`proo
 * **Theorem B is one Lean theorem**, `statement_of_gch_of_square` (about 5,000 lines). Only the theorems of Gödel and Jensen about `L` are quoted.
 * **Theorem A is a chain of Lean theorems**, about 7,000 lines: the Cohen part, Magidor's forcing with its pure decision property, the
   facts about supercompact cardinals, the positive relation, the negative relation, and the conclusion `¬ Statement`.
-* What is not in Lean are the two passages from a model of set theory to a generic extension. They are written out in
-  sections 4 and 5 of `proof.md` (about two pages). They are of the kind "a generic filter meets every dense set of the ground model".
+* **Not in Lean** are the choice of the first model (Laver's theorem and a reflection argument), the two passages from a model of set theory to a generic extension,
+  the theorems of Gödel and Jensen, and the interpretation of Lean in ZFC. They are in sections 3, 4 and 5 of `proof.md` (about three pages). The passages are of the kind
+  "a generic filter meets every dense set of the ground model"; their logic is checked in Lean too, in an abstract form (`Passages.lean`).
 
 The Lean project is in [`lean/`](lean/) (Lean 4.34.1, Mathlib v4.34.1, no `sorry`, only the standard axioms
 `propext`, `Classical.choice`, `Quot.sound`):
@@ -40,15 +41,15 @@ lake build                   # a few minutes
 lake env lean Check.lean     # restates the main theorems and prints their axioms
 ```
 
-[`lean/README.md`](lean/README.md) lists the definitions that a referee has to read.
+[`lean/README.md`](lean/README.md) lists what a referee has to read.
 
 ## Other files
 
 * [`counterexample.md`](counterexample.md), [`positive.md`](positive.md): the same two proofs in the usual mathematical style.
-  They were written first. They explain the ideas and are not needed to check the result.
+  They were written first. They explain the ideas and do not use Lean. They are not needed to check the result.
 * [`zfc-results.md`](zfc-results.md): what can be proved about #1167 in ZFC alone, with positive answers to Problems 40.4 and
   40.6(ii) of the 1984 book. Not used by the main result, and not formalized.
-* [`notes/`](notes/): the reports of the independent AI referees, verbatim.
+* [`notes/`](notes/): the reports of the independent AI referees, verbatim. Reviews 8–11 are about `proof.md` and the Lean project; [`response8-11.md`](notes/response8-11.md) says what was changed after them.
 * [`checks/`](checks/): small programs that test finite versions of combinatorial steps of the two `.md` proofs. They are
   superseded by the Lean project; see [`checks/README.md`](checks/README.md).
 * [`RESEARCH.md`](RESEARCH.md): the research log: status checks, novelty search, routes that failed, reviews.
@@ -73,8 +74,8 @@ At the request of Juan Rusakiewicz (@jrusakie), working in Claude Code:
   there to OpenAI Codex. Our file has a shorter proof under a stronger hypothesis.
 * Other instances of the same Claude models acted as adversarial referees (`notes/`).
 
-No other model family and no human expert has reviewed the work. That is the reason for the Lean project: its part of the proof does not
-depend on a referee.
+No other model family and no human expert has reviewed the work. That is the reason for the Lean project: the proofs of its theorems do not
+depend on a referee. Their statements have to be read.
 
 ## References
 

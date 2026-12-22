@@ -7,7 +7,7 @@ import Erdos1167.Frames
 They are applied in `V`. Each of them says that certain conditions are dense in `P`; by genericity there are such conditions in `G`.
 
 * `exists_club`: the points of the conditions in `G` form an unbounded subset of `lam` of order type `chi`.
-* `limit_cardinal`: for every `b < lam` there is `d < lam` such that `W` has no function from `b` onto `d`. Hence `lam` is a limit cardinal in `W`.
+* `limit_cardinal`: for every `b < lam` there is `d < lam` with `|b| < |d|` such that `W` has no function from `b` onto `d`. Hence `lam` is a limit cardinal in `W`.
 * `dense_decide` (in `MagidorPure.lean`): every function in `W` from `chi` to a set of size at most `2 ^ chi` belongs to `V`. Hence `mu`, `chi = mu⁺ = 2 ^ mu`
   and the cofinality of `mu` are the same in `V` and in `W`.
 -/
@@ -143,9 +143,10 @@ theorem exists_Iio_eq [WellFoundedLT L] {c : Cardinal.{u}} (hc : c < #L) : ∃ d
   rwa [Ordinal.card_typein, card_ord] at h2
 
 /-- **`lam` is a limit cardinal in the extension.** For every `b < lam` there are densely many conditions `p'` with some `d < lam`
-such that `p'` forces: there is no function from `b` onto `d`. -/
+such that `|b| < |d|` and `p'` forces: there is no function from `b` onto `d`. (The clause `|b| < |d|` is needed: without it `d = 0` would do.) -/
 theorem limit_cardinal [WellFoundedLT L] [Nonempty I] (hω : ℵ₀ < #L) (b : L) (p : C.Cnd ⊤) :
-    ∃ p' ≤ p, ∃ d : L, ∀ τ : Iio b → PName (C.Cnd ⊤) (Iio d), ∀ q ≤ p', ∃ r ≤ q, ∃ s : Iio d, ∀ j, ∀ r' ≤ r, ¬ (τ j).forces r' s := by
+    ∃ p' ≤ p, ∃ d : L, #(Iio b) < #(Iio d) ∧
+      ∀ τ : Iio b → PName (C.Cnd ⊤) (Iio d), ∀ q ≤ p', ∃ r ≤ q, ∃ s : Iio d, ∀ j, ∀ r' ≤ r, ¬ (τ j).forces r' s := by
   obtain ⟨b', hb'⟩ := exists_Iio_ge hω
   obtain ⟨p', hp', a, ha, hba⟩ := unbounded p (max b b')
   have hcω : ℵ₀ ≤ #(Iio a) := hb'.trans (mk_le_mk_of_subset (Iio_subset_Iio ((le_max_right _ _).trans hba.le)))
@@ -161,7 +162,7 @@ theorem limit_cardinal [WellFoundedLT L] [Nonempty I] (hω : ℵ₀ < #L) (b : L
   have htop : cardBelow (⊤ : WithTop L) = #L := mk_congr (Equiv.subtypeUnivEquiv fun γ => WithTop.coe_lt_top γ)
   obtain ⟨d, hd⟩ : ∃ d : L, #(Iio d) = Order.succ (2 ^ #(Iio a)) :=
     exists_Iio_eq (htop ▸ (hlarge ⊤ (WithTop.coe_lt_top a) ⟨Classical.arbitrary I, WithTop.coe_lt_top _⟩).2)
-  refine ⟨p', hp', d, fun τ q hq => ?_⟩
+  refine ⟨p', hp', d, by rw [hd, Order.lt_succ_iff]; exact hJc.trans (cantor _).le, fun τ q hq => ?_⟩
   refine no_surjection a (fun β hβ hm => hJc.trans_lt (hlarge β hβ hm).1) (fun β hβ hm => ?_) ?_ q (hq.1 ha) τ
   · rw [hd]; exact (hlarge β hβ hm).2
   · rw [hd, Order.lt_succ_iff]

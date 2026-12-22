@@ -246,18 +246,24 @@ theorem exists_mu_of_trace {x : Set X} {S : ℕ → Set X} (hx : #x < lam)
 
 end Solovay
 
+/-- `ℶ_ω(c)`, the supremum of `c, 2 ^ c, 2 ^ 2 ^ c, …`. -/
+noncomputable def bethOmega (c : Cardinal.{u}) : Cardinal.{u} := ⨆ n : ℕ, (fun c => 2 ^ c)^[n] c
+
+theorem iterate_le_bethOmega (c : Cardinal.{u}) (n : ℕ) : (fun c : Cardinal.{u} => 2 ^ c)^[n] c ≤ bethOmega c :=
+  le_ciSup (f := fun n : ℕ => (fun c : Cardinal.{u} => 2 ^ c)^[n] c) (bddAbove_of_small) n
+
 set_option linter.unusedVariables false in
 open Solovay in
-/-- Below a supercompact cardinal there is a cardinal `μ` of cofinality `ω` with `2 ^ μ = μ⁺` (Solovay's theorem on the singular cardinals
-hypothesis above a supercompact cardinal, and reflection). The hypotheses `hL` and `hLi` are not used in the proof. -/
-theorem Supercompact.exists_mu {L : Type u} [LinearOrder L] [WellFoundedLT L] (hsc : Supercompact L) (hL : (#L).IsRegular)
+/-- If `lam = #L` is supercompact up to `ℶ_ω(lam)⁺`, then there is a cardinal `μ < lam` of cofinality `ω` with `2 ^ μ = μ⁺` (Solovay's theorem on the
+singular cardinals hypothesis above a supercompact cardinal, and reflection). The hypotheses `hL` and `hLi` are not used in the proof. -/
+theorem SupercompactUpTo.exists_mu {L : Type u} [LinearOrder L] [WellFoundedLT L] (hsc : SupercompactUpTo (Order.succ (bethOmega #L)) L) (hL : (#L).IsRegular)
     (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L) (hLs : ∀ c < #L, 2 ^ c < #L) :
     ∃ μ : Cardinal.{u}, 2 ^ (ℵ₀ : Cardinal.{u}) < μ ∧ μ < #L ∧ μ.ord.cof = ℵ₀ ∧ 2 ^ μ = Order.succ μ := by
   -- the strong limit cardinal `θ ≥ lam` of cofinality `ω`
   let t : ℕ → Cardinal.{u} := fun n => (fun c => 2 ^ c)^[n] #L
   have ht : ∀ n, 2 ^ t n = t (n + 1) := fun n => (Function.iterate_succ_apply' (fun c => 2 ^ c) n #L).symm
-  let θ : Cardinal.{u} := ⨆ n, t n
-  have htθ : ∀ n, t n ≤ θ := fun n => le_ciSup (f := t) (bddAbove_of_small) n
+  let θ : Cardinal.{u} := bethOmega #L
+  have htθ : ∀ n, t n ≤ θ := iterate_le_bethOmega _
   have hθω : ℵ₀ ≤ θ := hω.le.trans (htθ 0)
   -- the well-order `X` of type `θ⁺`
   let X : Type u := (Order.succ θ).ord.ToType
@@ -266,7 +272,7 @@ theorem Supercompact.exists_mu {L : Type u} [LinearOrder L] [WellFoundedLT L] (h
   have hcof : Order.cof X = #X := by
     rw [hX, Ordinal.cof_toType, (isRegular_succ hθω).cof_ord]
   have hI : ∀ a : X, #(Iio a) < #X := fun a => mk_Iio_lt a (by simp [X])
-  obtain ⟨D, hC, hs, hF, hN⟩ := hsc X
+  obtain ⟨D, hC, hs, hF, hN⟩ := hsc X hX.le
   have h : NFM #L D := ⟨hC, hs, hF, hN⟩
   -- Solovay's theorem: `2 ^ θ ≤ θ⁺`
   have h2θ : 2 ^ θ ≤ #X := by

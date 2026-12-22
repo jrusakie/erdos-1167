@@ -188,10 +188,10 @@ def expn (ν : Cardinal.{u}) : ℕ → Cardinal.{u}
   | 0 => ν
   | n + 1 => 2 ^ expn ν n
 
-/-- `lam` is strongly compact: every `lam`-complete proper filter extends to a `lam`-complete
-ultrafilter. -/
-def StronglyCompact (L : Type u) : Prop :=
-  ∀ (α : Type u) (G : Filter α), G.NeBot → CardinalInterFilter G #L →
-    ∃ U : Ultrafilter α, (U : Filter α) ≤ G ∧ CardinalInterFilter (U : Filter α) #L
+/-- Every `lam`-complete proper filter on `K` extends to a `lam`-complete ultrafilter. (If this holds for all `K`, then `lam` is
+strongly compact.) -/
+def StronglyCompactOn (K L : Type u) : Prop :=
+  ∀ G : Filter K, G.NeBot → CardinalInterFilter G #L →
+    ∃ U : Ultrafilter K, (U : Filter K) ≤ G ∧ CardinalInterFilter (U : Filter K) #L
 
 end Erdos1167

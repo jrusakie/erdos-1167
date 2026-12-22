@@ -380,7 +380,7 @@ noncomputable def targets (a b : Cardinal.{u}) : (ω : Ordinal.{u}).ToType → C
   fun i => if Ordinal.typein (α := (ω : Ordinal.{u}).ToType) (· < ·) i = 0 then a else b
 
 /-- The colours `ω` and `Option ℕ`; the first colour is `none`. -/
-private theorem exists_colour_equiv : ∃ E : (ω : Ordinal.{u}).ToType ≃ Option (ULift.{u} ℕ),
+theorem exists_colour_equiv : ∃ E : (ω : Ordinal.{u}).ToType ≃ Option (ULift.{u} ℕ),
     ∀ a b i, (E i).elim a (fun _ => b) = targets a b i := by
   classical
   obtain ⟨o, ho⟩ := typein_surj (α := (ω : Ordinal.{u}).ToType) (· < ·) (o := 0) (by simp [omega0_pos])

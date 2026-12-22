@@ -103,7 +103,7 @@ theorem exists_lim {U : Ultrafilter K} {c : Cardinal.{u}} (hU : CardinalInterFil
 
 /-- A family of nonempty sets `S Z d`, decreasing in `Z` and `d`, lies in a complete ultrafilter. -/
 theorem exists_ultrafilter (hL : (#L).IsRegular) (hLi : ∀ a : L, #(Iio a) < #L)
-    (hsc : StronglyCompact L) (X : Set K) (y : K) (S : Set K → L → Set K)
+    (hsc : StronglyCompactOn K L) (X : Set K) (y : K) (S : Set K → L → Set K)
     (hmono : ∀ Z Z' d d', Z ⊆ Z' → d ≤ d' → S Z' d' ⊆ S Z d)
     (hne : ∀ Z ⊆ X, y ∉ Z → #Z < #L → ∀ d, (S Z d).Nonempty) :
     ∃ U : Ultrafilter K, CardinalInterFilter (U : Filter K) #L ∧
@@ -128,7 +128,7 @@ theorem exists_ultrafilter (hL : (#L).IsRegular) (hLi : ∀ a : L, #(Iio a) < #L
     obtain ⟨Z, hZX, hyZ, hZ, d, hd⟩ := h1
     obtain ⟨w, hw⟩ := hne Z hZX hyZ hZ d
     exact hd hw
-  obtain ⟨U, hUF, hU⟩ := hsc K F hF (cardinalInter_ofCardinalInter l hc hl _)
+  obtain ⟨U, hUF, hU⟩ := hsc F hF (cardinalInter_ofCardinalInter l hc hl _)
   exact ⟨U, hU, fun Z hZX hyZ hZ d => hUF ⟨Z, hZX, hyZ, hZ, d, Subset.rfl⟩⟩
 
 variable [LinearOrder K]
@@ -156,7 +156,7 @@ structure Conv (X : Set K) (G : Finset K → L → Prop) (y : K) (U : Ultrafilte
   mem : ∀ Z ⊆ X, y ∉ Z → #Z < #L → ∀ d, Near X G y Z d ∈ U
 
 theorem exists_conv (hL : (#L).IsRegular) (hLi : ∀ a : L, #(Iio a) < #L)
-    (hsc : StronglyCompact L) {X : Set K} {G : Finset K → L → Prop} (hG : IsGen X G) {y : K}
+    (hsc : StronglyCompactOn K L) {X : Set K} {G : Finset K → L → Prop} (hG : IsGen X G) {y : K}
     (hy : y ∈ limPts #L X) : ∃ U, Conv X G y U := by
   obtain ⟨U, hU, h⟩ := exists_ultrafilter hL hLi hsc X y (Near X G y)
     (fun _ _ _ _ => near_mono) (fun Z hZX hyZ hZ d => by
@@ -316,7 +316,7 @@ theorem transfer_key (hL : (#L).IsRegular) (hω : ℵ₀ < #L) (hLi : ∀ a : L,
 /-- **Transfer.** An ultrafilter that converges to `y` in the sense of `(X, G)` can be replaced by
 one that converges to `y` in the sense of `(X', G')`, with the same limits of the function `F`. -/
 theorem transfer (hL : (#L).IsRegular) (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L)
-    (hsc : StronglyCompact L) {X X' : Set K} {G G' : Finset K → L → Prop} {A : L → Type u}
+    (hsc : StronglyCompactOn K L) {X X' : Set K} {G G' : Finset K → L → Prop} {A : L → Type u}
     (hA : ∀ a, #(A a) < #L) {F : Finset K → ∀ a, A a} (hG' : IsGen X' G') (hX : X' ⊆ X)
     (hE : Extends X' G' G) (hF : Captures X G F) {y : K} (hy : y ∈ limPts #L X')
     {U : Ultrafilter K} (hU : Conv X G y U) :
@@ -440,7 +440,7 @@ open Typical in
 /-- T2. In `V`: generic systems and strong compactness give typical points. -/
 theorem typicalPoints_of_cohenClass {K L : Type u} [LinearOrder K] [WellFoundedLT K]
     [LinearOrder L] [WellFoundedLT L]
-    (hL : (#L).IsRegular) (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L) (hsc : StronglyCompact L)
+    (hL : (#L).IsRegular) (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L) (hsc : StronglyCompactOn K L)
     (C : CohenClass K L) : TypicalPoints K L := by
   intro A A' A'' hA hA' hA'' h Φ Ψ
   -- first layer

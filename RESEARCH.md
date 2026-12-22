@@ -634,4 +634,12 @@ no nice names and no computation of `2^λ` are needed.
 
 **What the formalization found in the texts.** No false step in `counterexample.md` or `positive.md`. In `positive.md` 2.1 two hypotheses were not checked explicitly (now they are).
 
-**What is not in Lean.** The two passages from a model to a generic extension; they are written out in `proof.md`, sections 4 and 5.
+**What is not in Lean.** The choice of the first model, the two passages from a model to a generic extension, the theorems of Laver, Gödel and Jensen, and the interpretation of Lean in ZFC; see `proof.md`, sections 3, 4 and 5.
+
+**Reviews 8–11** (four referees for the new `proof.md` and the Lean project, each followed by a second referee who tried to refute the findings). One serious finding: the theorem `limit_cardinal` was stated in a way that made it trivial. Repaired in one line,
+since its proof was right. Two improvements came out of it: the hypothesis is now exactly "a supercompact cardinal is consistent" (only `ℶ_ω(λ)⁺`-supercompactness is used in Lean, and such a `λ` is found by reflection), and the logic of the two passages is checked
+in Lean in an abstract form (`Passages.lean`). See `notes/response8-11.md`.
+
+**One more antecedent** (found by review 11, slide checked): D. de Graaf, *Negative step-up results for partition relations*, [slides](https://mathematics.hamburg/spag/ml/MLSeminar/Slides/20210527_deGraaf.pdf), 27 May 2021, slide 19: the converse of the positive
+stepping-up lemma, `κ ↛ (λ)^r_k ⟹ (2^{<κ})⁺ ↛ (λ+1)^{r+1}_k`, is not provable: if `2^{ℵ_0} = ℵ_2` and `2^{ℵ_1} = 2^{ℵ_2} = ℵ_3`, then `ℵ_2 ↛ (ℵ_1)²_2` and `ℵ_4 → (ℵ_1+1)³_2`. There the second cardinal is `(2^{<κ})⁺`, not `2^κ`, and the targets are
+regular; for such targets the implication of #1167 is a theorem. So this is a different statement.

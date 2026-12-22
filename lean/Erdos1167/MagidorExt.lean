@@ -142,25 +142,41 @@ theorem arrow_mono_left {μ μ' : Cardinal.{u}} (h : μ ≤ μ') {r : ℕ} {ν :
   obtain ⟨z, hz, hzx⟩ := hsH (Finset.mem_subtype.1 (Finset.mem_coe.1 hx))
   rwa [← Subtype.ext hzx]
 
-/-- **Theorem A**, evaluated in `W`: the statement of problem 1167 fails. The hypotheses are about cardinals that `W` does not change:
-`mu` has cofinality `ω`, `chi = mu⁺ = 2 ^ mu`, and there are at least `|K|` subsets of `lam`. -/
+/-- In `W` the cofinality of `lam` is `chi = mu⁺`. -/
+theorem cof_eq_succ [WellFoundedLT L] [WellFoundedLT I] {μ : Cardinal.{u}} (hμ : ℵ₀ < μ) (hI : #I = Order.succ μ) (hIi : ∀ i : I, #(Iio i) < #I) :
+    (#L).ord.cof = Order.succ μ := by
+  have hreg : (#I).IsRegular := hI ▸ isRegular_succ hμ.le
+  rw [E.cof_eq, ← hI, ← hreg.cof_ord, ← Ordinal.cof_type]
+  congr 1
+  refine le_antisymm (not_lt.1 fun h => ?_) (ord_le_type _)
+  obtain ⟨b, hb⟩ := Ordinal.typein_surj (α := I) (· < ·) h
+  have h2 := congrArg Ordinal.card hb
+  rw [Ordinal.card_typein, card_ord] at h2
+  exact (hIi b).ne h2
+
+/-- **Theorem A**, evaluated in `W`: `lam` is a singular limit cardinal, `lam ↛ (lam, (3)_ω)²`, and `2 ^ lam → (lam, (4)_ω)³`.
+The hypotheses are about cardinals that `W` does not change: `mu` has cofinality `ω`, `chi = mu⁺ = 2 ^ mu`, and there are at least `|K|` subsets of `lam`. -/
+theorem relations (e : Γ ≃ Option (ULift.{u} ℕ)) [WellFoundedLT L] [WellFoundedLT I] (hK : #K ≤ 2 ^ #L)
+    {μ : Cardinal.{u}} (hμ : ℵ₀ < μ) (hcof : μ.ord.cof = ℵ₀) (h2 : 2 ^ μ = Order.succ μ) (hI : #I = Order.succ μ) (hIi : ∀ i : I, #(Iio i) < #I) :
+    ℵ₀ < #L ∧ (#L).ord.cof < #L ∧ (∀ c < #L, Order.succ c < #L) ∧
+      ¬ Combinatorics.cardinalPartitionRel #L 2 Ordinal.omega0 (targets #L 3) ∧
+      Combinatorics.cardinalPartitionRel (2 ^ #L) 3 Ordinal.omega0 (targets #L 4) := by
+  have hcl := E.cof_eq_succ hμ hI hIi
+  have h1 : Order.succ μ ≤ #L := hcl ▸ Ordinal.cof_ord_le #L
+  have hL : ℵ₀ < #L := hμ.trans ((Order.lt_succ μ).trans_le h1)
+  refine ⟨hL, hcl ▸ E.succ_lt ((Order.lt_succ μ).trans_le h1), fun c hc => E.succ_lt hc, not_pairs hμ hcof h2 hL.le hcl, ?_⟩
+  obtain ⟨E', hE⟩ := exists_colour_equiv.{u}
+  have : Nonempty (Ordinal.omega0 : Ordinal.{u}).ToType := ⟨E'.symm none⟩
+  refine cardinalPartitionRel_iff.2 ((arrow_mono_left hK (E.arrow e)).congr E'.symm fun i => ?_)
+  have h := hE #L 4 (E'.symm i)
+  rw [Equiv.apply_symm_apply] at h
+  exact h.symm
+
+/-- Hence the statement of problem 1167 fails in `W`. -/
 theorem not_statement (e : Γ ≃ Option (ULift.{u} ℕ)) [WellFoundedLT L] [WellFoundedLT I] (hK : #K ≤ 2 ^ #L)
     {μ : Cardinal.{u}} (hμ : ℵ₀ < μ) (hcof : μ.ord.cof = ℵ₀) (h2 : 2 ^ μ = Order.succ μ) (hI : #I = Order.succ μ) (hIi : ∀ i : I, #(Iio i) < #I) :
-    ¬ Statement.{u} := by
-  have hreg : (#I).IsRegular := hI ▸ isRegular_succ hμ.le
-  have hcl : (#L).ord.cof = Order.succ μ := by
-    rw [E.cof_eq, ← hI, ← hreg.cof_ord, ← Ordinal.cof_type]
-    congr 1
-    refine le_antisymm (not_lt.1 fun h => ?_) (ord_le_type _)
-    obtain ⟨b, hb⟩ := Ordinal.typein_surj (α := I) (· < ·) h
-    have h2 := congrArg Ordinal.card hb
-    rw [Ordinal.card_typein, card_ord] at h2
-    exact (hIi b).ne h2
-  have hL : ℵ₀ ≤ #L := by
-    have h1 := Ordinal.cof_ord_le #L
-    rw [hcl] at h1
-    exact hμ.le.trans ((Order.le_succ μ).trans h1)
-  exact Erdos1167.not_statement hμ hcof h2 hL hcl (arrow_mono_left hK (E.arrow e))
+    ¬ Statement.{u} :=
+  Erdos1167.not_statement hμ hcof h2 (E.relations e hK hμ hcof h2 hI hIi).1.le (E.cof_eq_succ hμ hI hIi) (arrow_mono_left hK (E.arrow e))
 
 end MagidorExtension
 end Erdos1167

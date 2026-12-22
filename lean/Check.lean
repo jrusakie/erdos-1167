@@ -77,7 +77,7 @@ example (hL : (#L).IsRegular) (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #
 
 /-! ### Theorem A, applied in `V` -/
 
-example (E : CohenExtension K L B) (hsc : Supercompact L) (hL : (#L).IsRegular) (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L)
+example (E : CohenExtension K L B) (hsc : SupercompactUpTo (Order.succ (bethOmega #L)) L) (hL : (#L).IsRegular) (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L)
     (hLs : ∀ c < #L, 2 ^ c < #L) :
     #K ≤ 2 ^ #L ∧ ∃ μ : Cardinal.{u}, ℵ₀ < μ ∧ μ < #L ∧ μ.ord.cof = ℵ₀ ∧ 2 ^ μ = Order.succ μ ∧
       ∃ C : CoherentSeq L (Order.succ μ).ord.ToType,
@@ -86,13 +86,13 @@ example (E : CohenExtension K L B) (hsc : Supercompact L) (hL : (#L).IsRegular) 
 
 variable {I : Type u} [LinearOrder I] [WellFoundedLT I]
 
-/-- no new functions on `chi` -/
+/-- no new functions from `chi` to sets of size at most `2 ^ chi` -/
 example (C : CoherentSeq L I) {S : Type u} (hS : #S ≤ 2 ^ #I) (τ : I → PName (C.Cnd ⊤) S) (p : C.Cnd ⊤) :
     ∃ p' ≤ p, ∀ i, ∃ s, (τ i).Val p' s := CoherentSeq.dense_decide hS ⊤ τ p
 
 /-- `lam` remains a limit cardinal -/
 example (C : CoherentSeq L I) [Nonempty I] (hω : ℵ₀ < #L) (b : L) (p : C.Cnd ⊤) :
-    ∃ p' ≤ p, ∃ d : L, ∀ τ : Iio b → PName (C.Cnd ⊤) (Iio d), ∀ q ≤ p', ∃ r ≤ q, ∃ s : Iio d, ∀ j, ∀ r' ≤ r, ¬ (τ j).forces r' s :=
+    ∃ p' ≤ p, ∃ d : L, #(Iio b) < #(Iio d) ∧ ∀ τ : Iio b → PName (C.Cnd ⊤) (Iio d), ∀ q ≤ p', ∃ r ≤ q, ∃ s : Iio d, ∀ j, ∀ r' ≤ r, ¬ (τ j).forces r' s :=
   CoherentSeq.limit_cardinal hω b p
 
 /-- the generic club -/
@@ -112,6 +112,15 @@ example {Γ P : Type u} [Preorder P] (E : MagidorExtension K L I Γ P) (e : Γ �
     {μ : Cardinal.{u}} (hμ : ℵ₀ < μ) (hcof : μ.ord.cof = ℵ₀) (h2 : 2 ^ μ = Order.succ μ) (hI : #I = Order.succ μ)
     (hIi : ∀ i : I, #(Iio i) < #I) : ¬ Statement.{u} := E.not_statement e hK hμ hcof h2 hI hIi
 
+/-- the two relations; `targets a b` is `(a, b, b, b, …)`, indexed by `ω` -/
+example {Γ P : Type u} [Preorder P] (E : MagidorExtension K L I Γ P) (e : Γ ≃ Option (ULift.{u} ℕ)) (hK : #K ≤ 2 ^ #L)
+    {μ : Cardinal.{u}} (hμ : ℵ₀ < μ) (hcof : μ.ord.cof = ℵ₀) (h2 : 2 ^ μ = Order.succ μ) (hI : #I = Order.succ μ)
+    (hIi : ∀ i : I, #(Iio i) < #I) :
+    ℵ₀ < #L ∧ (#L).ord.cof < #L ∧ (∀ c < #L, Order.succ c < #L) ∧
+      ¬ cardinalPartitionRel #L 2 Ordinal.omega0 (targets #L 3) ∧ cardinalPartitionRel (2 ^ #L) 3 Ordinal.omega0 (targets #L 4) :=
+  E.relations e hK hμ hcof h2 hI hIi
+
+#print axioms MagidorExtension.relations
 #print axioms MagidorExtension.not_statement
 
 end Erdos1167

@@ -42,14 +42,14 @@ theorem positive_relation_magidor {K L I Γ : Type u} [LinearOrder K] [WellFound
 /-- **The theorem about `V`.** -/
 theorem main_V {K L I Γ : Type u} [LinearOrder K] [WellFoundedLT K]
     [LinearOrder L] [WellFoundedLT L] [LinearOrder I] [WellFoundedLT I]
-    (hsc : Supercompact L) (hL : (#L).IsRegular) (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L) (hLs : ∀ c < #L, 2 ^ c < #L)
+    {ρ : Cardinal.{u}} (hsc : SupercompactUpTo ρ L) (hρ : 2 ^ (2 : Cardinal.{u}) ^ #L ≤ ρ) (hL : (#L).IsRegular) (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L) (hLs : ∀ c < #L, 2 ^ c < #L)
     (hI : (#I).IsRegular) (hIi : ∀ i : I, #(Iio i) < #I) (hIL : #I < #L)
-    (hΓ : 2 ^ #Γ < #I) (hΓ0 : ℵ₀ ≤ #Γ) (hK : CohenClass K L) :
+    (hΓ : 2 ^ #Γ < #I) (hΓ0 : ℵ₀ ≤ #Γ) (hKL : #K ≤ 2 ^ #L) (hK : CohenClass K L) :
     ∃ C : CoherentSeq L I, ∀ (o : Γ) (c : Finset K → PName (C.Cnd ⊤) Γ) (p₀ : C.Cnd ⊤),
       ∃ p ≤ p₀, Forces (L := L) c o p := by
   have : Nonempty I := mk_ne_zero_iff.1 (aleph0_pos.trans_le hI.aleph0_le).ne'
-  obtain ⟨C⟩ := hsc.exists_coherentSeq hL hω hLi hLs (hLs _ hIL) (I := I)
+  obtain ⟨C⟩ := hsc.exists_coherentSeq ((cantor _).le.trans hρ) hL hω hLi hLs (hLs _ hIL) (I := I)
   exact ⟨C, positive_relation_magidor hL hLi hLs hI hIi hIL hΓ hΓ0 C
-    (typicalPoints_of_cohenClass hL hω hLi hsc.stronglyCompact hK)⟩
+    (typicalPoints_of_cohenClass hL hω hLi (hsc.stronglyCompactOn ((power_le_power_left two_ne_zero hKL).trans hρ)) hK)⟩
 
 end Erdos1167
