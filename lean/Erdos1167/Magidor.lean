@@ -256,5 +256,147 @@ theorem le_join_iff {α : WithTop L} {a : L} {ha : (a : WithTop L) < α} {q : C.
       · exact Or.inl rfl
       · exact Or.inr (Or.inr (h4 ⟨hγ, hlt⟩))
 
+theorem low_join {α : WithTop L} {a : L} {ha : (a : WithTop L) < α} {q : C.Cnd (a : WithTop L)}
+    {u : C.Cnd α} {hu : ∀ γ ∈ u.A, a < γ} (h : a ∈ (join ha q u hu).s) : (join ha q u hu).low a h ≤ q :=
+  (le_join_iff.1 le_rfl).choose_spec.1
+
+theorem mem_join {α : WithTop L} {a : L} {ha : (a : WithTop L) < α} {q : C.Cnd (a : WithTop L)}
+    {u : C.Cnd α} {hu : ∀ γ ∈ u.A, a < γ} : a ∈ (join ha q u hu).s := Finset.mem_insert_self _ _
+
+theorem Cnd.lt_of_mem {α : WithTop L} {p : C.Cnd α} {a : L} (ha : a ∈ p.s) : (a : WithTop L) < α :=
+  p.adm.lt a (p.adm.sub ha)
+
+theorem le_join_self {α : WithTop L} (p : C.Cnd α) {a : L} (ha : a ∈ p.s) :
+    p ≤ join (Cnd.lt_of_mem ha) (p.low a ha) (p.up a (Cnd.lt_of_mem ha)) up_gt :=
+  le_join_iff.2 ⟨ha, le_rfl, le_rfl⟩
+
+theorem low_mono {α : WithTop L} {p q : C.Cnd α} (h : p ≤ q) {a : L} (ha : a ∈ q.s) :
+    p.low a (h.1 ha) ≤ q.low a ha :=
+  ⟨Finset.filter_subset_filter _ h.1, fun _ hγ => ⟨h.2 hγ.1, hγ.2⟩⟩
+
+theorem up_mono {α : WithTop L} {p q : C.Cnd α} (h : p ≤ q) {a : L} (ha : (a : WithTop L) < α) :
+    p.up a ha ≤ q.up a ha :=
+  ⟨Finset.filter_subset_filter _ h.1, fun _ hγ => ⟨h.2 hγ.1, hγ.2⟩⟩
+
+theorem join_mono {α : WithTop L} {a : L} {ha : (a : WithTop L) < α} {q q' : C.Cnd (a : WithTop L)}
+    {u u' : C.Cnd α} {hu : ∀ γ ∈ u.A, a < γ} {hu' : ∀ γ ∈ u'.A, a < γ} (h : q' ≤ q) (h' : u' ≤ u) :
+    join ha q' u' hu' ≤ join ha q u hu :=
+  ⟨Finset.insert_subset_insert _ (Finset.union_subset_union h.1 h'.1),
+    insert_subset_insert (union_subset_union h.2 h'.2)⟩
+
+theorem le_top_iff {α : WithTop L} {a : L} {ha : (a : WithTop L) < α} {X : Set L} {hX : C.Big α X}
+    {p : C.Cnd α} : p ≤ C.top a ha X hX ↔ ∀ γ ∈ p.A, γ ∈ X ∧ a < γ ∧ (C.o γ : WithTop I) < C.O α :=
+  ⟨fun h γ hγ => ⟨(h.2 hγ).1, (h.2 hγ).2.1, (h.2 hγ).2.2.2⟩, fun h =>
+    ⟨Finset.empty_subset _, fun γ hγ => ⟨(h γ hγ).1, (h γ hγ).2.1, p.adm.lt γ hγ, (h γ hγ).2.2⟩⟩⟩
+
+/-- A point of `A ∖ s` above all points of `s` has order less than `o(α)`. -/
+theorem Adm.o_lt {α : WithTop L} {s : Finset L} {A : Set L} (h : C.Adm α s A) {γ : L} (hγ : γ ∈ A)
+    (hs : ∀ b ∈ s, b < γ) : (C.o γ : WithTop I) < C.O α := by
+  obtain ⟨β, ⟨h1, h2, h3⟩, h4⟩ := h.ord γ hγ fun h' => lt_irrefl _ (hs γ h')
+  rcases h1 with rfl | ⟨b, hb, rfl⟩
+  · exact h4
+  · exact absurd (hs b hb) (WithTop.coe_lt_coe.1 h2).asymm
+
+/-- A point of `A ∖ s` below a point `t` of `s`, with no other point of `s` in between, has smaller order. -/
+theorem Adm.o_lt' {α : WithTop L} {s : Finset L} {A : Set L} (h : C.Adm α s A) {γ t : L} (hγ : γ ∈ A)
+    (hγs : γ ∉ s) (ht : t ∈ s) (hγt : γ < t) (hs : ∀ b ∈ s, γ < b → t ≤ b) : C.o γ < C.o t := by
+  obtain ⟨β, ⟨h1, h2, h3⟩, h4⟩ := h.ord γ hγ hγs
+  have h5 : β = (t : WithTop L) := by
+    refine le_antisymm (h3 t ht hγt) ?_
+    rcases h1 with rfl | ⟨b, hb, rfl⟩
+    · exact (h.lt t (h.sub ht)).le
+    · exact WithTop.coe_le_coe.2 (hs b hb (WithTop.coe_lt_coe.1 h2))
+  rw [h5] at h4
+  simpa [CoherentSeq.O] using h4
+
+/-! ### Adding a point -/
+
+/-- Add the point `γ ∈ A` to the condition `p`. -/
+def Cnd.add {α : WithTop L} (p : C.Cnd α) (γ : L) (hγ : γ ∈ p.A) (hb : C.Big (γ : WithTop L) p.A) : C.Cnd α where
+  s := insert γ p.s
+  A := {δ ∈ p.A | δ < γ → δ ∉ p.s → (∀ b ∈ p.s, δ < b → γ ≤ b) → C.o δ < C.o γ}
+  adm := by
+    refine ⟨?_, fun δ hδ => p.adm.lt δ hδ.1, ?_, ?_, ?_⟩
+    · intro δ hδ
+      rw [Finset.coe_insert] at hδ
+      rcases hδ with rfl | hδ
+      · exact ⟨hγ, fun h => absurd h (lt_irrefl _)⟩
+      · exact ⟨p.adm.sub hδ, fun _ h => absurd hδ h⟩
+    · exact (p.adm.big.inter (big_tail (p.adm.lt γ hγ))).mono fun δ hδ =>
+        ⟨hδ.1, fun h => absurd h (lt_asymm hδ.2)⟩
+    · intro b hbs
+      rw [Finset.mem_insert] at hbs
+      rcases hbs with rfl | hbs
+      · refine (hb.inter (big_order _)).mono fun δ hδ => ⟨hδ.1, fun _ _ _ => ?_⟩
+        have := hδ.2
+        change (C.o δ : WithTop I) < ((C.o b : I) : WithTop I) at this
+        exact WithTop.coe_lt_coe.1 this
+      · rcases lt_or_ge b γ with hlt | hle
+        · refine ((p.adm.big' b hbs).inter (big_below _)).mono fun δ hδ => ⟨hδ.1, fun _ _ h => ?_⟩
+          exact absurd hlt (not_lt.2 (h b hbs (WithTop.coe_lt_coe.1 hδ.2)))
+        · rcases hle.eq_or_lt with rfl | hlt
+          · refine (hb.inter (big_order _)).mono fun δ hδ => ⟨hδ.1, fun _ _ _ => ?_⟩
+            have := hδ.2
+            change (C.o δ : WithTop I) < ((C.o γ : I) : WithTop I) at this
+            exact WithTop.coe_lt_coe.1 this
+          · exact ((p.adm.big' b hbs).inter (big_tail (WithTop.coe_lt_coe.2 hlt))).mono fun δ hδ =>
+              ⟨hδ.1, fun h => absurd h (lt_asymm hδ.2)⟩
+    · rintro δ ⟨hδ, hδ'⟩ hδs
+      rw [Finset.mem_insert, not_or] at hδs
+      obtain ⟨β, ⟨h1, h2, h3⟩, h4⟩ := p.adm.ord δ hδ hδs.2
+      by_cases hc : δ < γ ∧ ∀ b ∈ p.s, δ < b → γ ≤ b
+      · refine ⟨γ, ⟨Or.inr ⟨γ, by simp, rfl⟩, WithTop.coe_lt_coe.2 hc.1, ?_⟩, ?_⟩
+        · intro b hb hδb
+          rw [Finset.mem_insert] at hb
+          rcases hb with rfl | hb
+          · exact le_rfl
+          · exact WithTop.coe_le_coe.2 (hc.2 b hb hδb)
+        · exact WithTop.coe_lt_coe.2 (hδ' hc.1 hδs.2 hc.2)
+      · refine ⟨β, ⟨?_, h2, ?_⟩, h4⟩
+        · rcases h1 with rfl | ⟨b, hb, rfl⟩
+          · exact Or.inl rfl
+          · exact Or.inr ⟨b, by simp [hb], rfl⟩
+        · intro b hb hδb
+          rw [Finset.mem_insert] at hb
+          rcases hb with rfl | hb
+          · push Not at hc
+            obtain ⟨b', hb', h5, h6⟩ := hc hδb
+            exact (h3 b' hb' h5).trans (WithTop.coe_le_coe.2 h6.le)
+          · exact h3 b hb hδb
+
+theorem Cnd.add_le {α : WithTop L} {p : C.Cnd α} {γ : L} {hγ : γ ∈ p.A} {hb : C.Big (γ : WithTop L) p.A} :
+    p.add γ hγ hb ≤ p := ⟨Finset.subset_insert _ _, fun _ h => h.1⟩
+
+theorem Cnd.mem_add {α : WithTop L} {p : C.Cnd α} {γ : L} {hγ : γ ∈ p.A} {hb : C.Big (γ : WithTop L) p.A} :
+    γ ∈ (p.add γ hγ hb).s := Finset.mem_insert_self _ _
+
+/-- `p` has measure one at each of its points and at `α`. -/
+theorem Adm.big'' {α : WithTop L} {s : Finset L} {A : Set L} (h : C.Adm α s A) {t : WithTop L}
+    (ht : t = α ∨ ∃ b ∈ s, t = (b : WithTop L)) : C.Big t A := by
+  rcases ht with rfl | ⟨b, hb, rfl⟩
+  · exact h.big
+  · exact h.big' b hb
+
+/-- In a measure one set there are points of every order `ξ < o(t)`, in every end segment of `t`, at which the set reflects. -/
+theorem Big.exists_point {t : WithTop L} {A : Set L} (h : C.Big t A) {ξ : I} (hξ : (ξ : WithTop I) < C.O t)
+    {c : L} (hc : (c : WithTop L) < t) :
+    ∃ γ ∈ A, c < γ ∧ (γ : WithTop L) < t ∧ C.o γ = ξ ∧ C.Big (γ : WithTop L) A := by
+  have h1 : ∀ᶠ γ : L in (C.U t ξ : Filter L), γ ∈ A ∧ c < γ ∧ (γ : WithTop L) < t ∧ C.o γ = ξ ∧
+      C.Big (γ : WithTop L) A := by
+    filter_upwards [h ξ hξ, C.tail hξ c hc, C.below hξ, C.order hξ, h.reflect ξ hξ] with γ h1 h2 h3 h4 h5
+    exact ⟨h1, h2, h3, h4, h5⟩
+  obtain ⟨γ, h2⟩ := h1.exists
+  exact ⟨γ, h2⟩
+
+/-- The same without a lower bound. -/
+theorem Big.exists_point' {t : WithTop L} {A : Set L} (h : C.Big t A) {ξ : I} (hξ : (ξ : WithTop I) < C.O t) :
+    ∃ γ ∈ A, (γ : WithTop L) < t ∧ C.o γ = ξ ∧ C.Big (γ : WithTop L) A := by
+  have h1 : ∀ᶠ γ : L in (C.U t ξ : Filter L), γ ∈ A ∧ (γ : WithTop L) < t ∧ C.o γ = ξ ∧
+      C.Big (γ : WithTop L) A := by
+    filter_upwards [h ξ hξ, C.below hξ, C.order hξ, h.reflect ξ hξ] with γ h1 h3 h4 h5
+    exact ⟨h1, h3, h4, h5⟩
+  obtain ⟨γ, h2⟩ := h1.exists
+  exact ⟨γ, h2⟩
+
 end CoherentSeq
 end Erdos1167
