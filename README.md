@@ -65,7 +65,7 @@ Problem #1218 is a question under GCH. GCH fails in our model, so #1218 is not d
 
 ## How this was made
 
-At the request of Juan Rusakiewicz (@jrusakie), working in Claude Code:
+At the request of Juan Rusakiewicz Serna (@jrusakie), working in Claude Code:
 
 * Claude Opus 5.6 (Anthropic) found the counterexample, put together the positive side, wrote the texts and the Lean project.
 * Claude Opus 5.5 (Anthropic) found and proved the results of `zfc-results.md` and did the first part
@@ -79,7 +79,7 @@ depend on a referee. Their statements have to be read.
 
 ## Licence and citation
 
-[Apache License 2.0](LICENSE). Copyright 2026 Juan Rusakiewicz. The definition of the partition relation and the statement of the problem in
+[Apache License 2.0](LICENSE). Copyright 2026 Juan Rusakiewicz Serna. The definition of the partition relation and the statement of the problem in
 [`Partition.lean`](lean/Erdos1167/Partition.lean) are copied from Formal Conjectures, copyright 2026 The Formal Conjectures Authors, under the same
 licence. Quotations belong to the authors of the works cited. To cite this repository, see [`CITATION.cff`](CITATION.cff).
 

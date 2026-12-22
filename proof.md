@@ -216,7 +216,7 @@ lake env lean Check.lean     # checks the restated main theorems and prints thei
 
 ## 9. Who checked what
 
-The proofs, the Lean files and these texts were written by AI (Claude Opus 5.6, in Claude Code), and submitted by Juan Rusakiewicz. The Lean theorems are checked by the kernel of Lean 4. The steps marked [text] were read by independent AI referees:
+The proofs, the Lean files and these texts were written by AI (Claude Opus 5.6, in Claude Code), and submitted by Juan Rusakiewicz Serna. The Lean theorems are checked by the kernel of Lean 4. The steps marked [text] were read by independent AI referees:
 [review 8](notes/review8.md) (section 4), [review 9](notes/review9.md) (section 5), [review 10](notes/review10.md) (the Lean definitions) and [review 11](notes/review11.md) (hypotheses, citations, claims). They refer to commit `32dc538`. They found one real gap: the theorem `limit_cardinal`
 said less than the text used. It is repaired, and so are their smaller points. Two new referees then read the repaired version (commit `640fde2`): [review 12](notes/review12.md) (section 3, the choice of `λ`, the models in which Lean is applied) and [review 13](notes/review13.md) (each statement of Lean against the text).
 They found no false step; their points of wording are corrected. Another referee read the passages that were changed after that, and found only points of wording. [`notes/response8-13.md`](notes/response8-13.md) lists what was changed. Reviews 1–7 are about the older proofs in `counterexample.md` and `positive.md`. No human expert has reviewed the work.
