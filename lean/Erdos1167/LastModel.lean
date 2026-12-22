@@ -19,6 +19,21 @@ open PName
 namespace CoherentSeq
 variable {L I : Type u} [LinearOrder L] [LinearOrder I] {C : CoherentSeq L I}
 
+/-- Magidor's forcing is not empty: `(∅, lam)` is a condition. -/
+theorem nonempty_cnd (C : CoherentSeq L I) : Nonempty (C.Cnd ⊤) :=
+  ⟨⟨∅, univ, ⟨by simp, fun γ _ => WithTop.coe_lt_top γ, fun _ _ => Filter.univ_mem, by simp,
+    fun γ _ _ => ⟨⊤, ⟨Or.inl rfl, WithTop.coe_lt_top γ, by simp⟩, WithTop.coe_lt_top _⟩⟩⟩⟩
+
+/-- Magidor's forcing has at most `2 ^ lam` conditions. -/
+theorem mk_cnd_top_le (C : CoherentSeq L I) (h : ℵ₀ ≤ #L) : #(C.Cnd ⊤) ≤ 2 ^ #L := by
+  have hinj : Function.Injective fun p : C.Cnd ⊤ => ((p.s : Set L), p.A) := by
+    rintro ⟨s, A, h⟩ ⟨s', A', h'⟩ e
+    simp only [Prod.mk.injEq, Finset.coe_inj] at e
+    obtain ⟨rfl, rfl⟩ := e
+    rfl
+  calc _ ≤ #(Set L × Set L) := mk_le_of_injective hinj
+    _ = _ := by simp [mk_prod, mk_set, ← power_add, add_eq_self h]
+
 /-- The points of the conditions in a generic filter are unbounded in `lam`. -/
 theorem unbounded [Nonempty I] (p : C.Cnd ⊤) (b : L) : ∃ q ≤ p, ∃ x ∈ q.s, b < x := by
   obtain ⟨γ, hγ, hbγ, -, -, hb⟩ := p.adm.big.exists_point (ξ := Classical.arbitrary I) (WithTop.coe_lt_top _) (c := b) (WithTop.coe_lt_top _)

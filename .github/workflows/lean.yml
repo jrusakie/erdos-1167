@@ -35,6 +35,7 @@ jobs:
           set -o pipefail
           lake env lean Check.lean | tee "$RUNNER_TEMP/check.txt"
           ! grep -q sorryAx "$RUNNER_TEMP/check.txt"
+          lake env lean Dependencies.lean
 
       - name: Replay all modules through the kernel (leanchecker)
         working-directory: lean

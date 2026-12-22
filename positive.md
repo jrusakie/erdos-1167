@@ -5,7 +5,7 @@ for all parameters. Together: #1167 is independent of ZFC (if supercompact cardi
 
 **The result is formally verified.** Theorem 3 is the Lean theorem `statement_of_gch_of_square`
 ([`lean/Erdos1167/MainB.lean`](lean/Erdos1167/MainB.lean)): GCH and `□_κ` for all singular `κ` imply the statement of Formal Conjectures. The Lean proof follows
-this file, and it proves everything that is cited here except the theorems of Gödel and Jensen. So this file is an explanation; it is not needed to check the result.
+this file, and it proves everything that is cited here except the theorems of Gödel and Jensen. So this file is an explanation; it is not needed to check that #1167 is independent. (The Lean theorem is applied below an inaccessible cardinal, see `proof.md`, section 3. The proof in this file needs only ZFC.)
 
 Labels: **[proved]** means proved here in full; **[cited]** means quoted from the literature, with the source; **[remark]** marks comments on which nothing depends.
 

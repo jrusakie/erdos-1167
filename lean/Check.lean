@@ -95,6 +95,9 @@ example (C : CoherentSeq L I) [Nonempty I] (hω : ℵ₀ < #L) (b : L) (p : C.Cn
     ∃ p' ≤ p, ∃ d : L, #(Iio b) < #(Iio d) ∧ ∀ τ : Iio b → PName (C.Cnd ⊤) (Iio d), ∀ q ≤ p', ∃ r ≤ q, ∃ s : Iio d, ∀ j, ∀ r' ≤ r, ¬ (τ j).forces r' s :=
   CoherentSeq.limit_cardinal hω b p
 
+/-- Magidor's forcing is not empty, and has at most `2 ^ lam` conditions -/
+example (C : CoherentSeq L I) (hL : ℵ₀ ≤ #L) : Nonempty (C.Cnd ⊤) ∧ #(C.Cnd ⊤) ≤ 2 ^ #L := ⟨C.nonempty_cnd, C.mk_cnd_top_le hL⟩
+
 /-- the generic club -/
 example (C : CoherentSeq L I) [Nonempty I] (hI : ℵ₀ < #I) (hIi : ∀ i : I, #(Iio i) < #I) :
     ∃ pt : C.Cnd ⊤ → L → I → Prop, (∀ p p' a i, p' ≤ p → pt p a i → pt p' a i) ∧
@@ -105,6 +108,8 @@ example (C : CoherentSeq L I) [Nonempty I] (hI : ℵ₀ < #I) (hIi : ∀ i : I, 
 #print axioms CoherentSeq.dense_decide
 #print axioms CoherentSeq.limit_cardinal
 #print axioms CoherentSeq.exists_club
+#print axioms CoherentSeq.nonempty_cnd
+#print axioms CoherentSeq.mk_cnd_top_le
 
 /-! ### Theorem A, applied in `W` -/
 
@@ -122,5 +127,10 @@ example {Γ P : Type u} [Preorder P] (E : MagidorExtension K L I Γ P) (e : Γ �
 
 #print axioms MagidorExtension.relations
 #print axioms MagidorExtension.not_statement
+
+/-! ### The control of the two passages (sections 4.4 and 5.3 of `proof.md`); the statements are in `Passages.lean` -/
+
+#print axioms Passages.exists_cohenExtension
+#print axioms Passages.exists_magidorExtension
 
 end Erdos1167

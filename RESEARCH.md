@@ -638,7 +638,10 @@ no nice names and no computation of `2^λ` are needed.
 
 **Reviews 8–11** (four referees for the new `proof.md` and the Lean project, each followed by a second referee who tried to refute the findings). One serious finding: the theorem `limit_cardinal` was stated in a way that made it trivial. Repaired in one line,
 since its proof was right. Two improvements came out of it: the hypothesis is now exactly "a supercompact cardinal is consistent" (only `ℶ_ω(λ)⁺`-supercompactness is used in Lean, and such a `λ` is found by reflection), and the logic of the two passages is checked
-in Lean in an abstract form (`Passages.lean`). See `notes/response8-11.md`.
+in Lean in an abstract form (`Passages.lean`).
+
+**Reviews 12 and 13** (two new referees for the repaired version). No false, circular or vacuous step. One minor point: the text stated Theorem B for ZFC alone, but the Lean theorem is applied below an inaccessible cardinal; now both are said separately.
+Two facts that were only in the text are now in Lean: Magidor's forcing is not empty, and it has at most `2^λ` conditions. See `notes/response8-13.md`.
 
 **One more antecedent** (found by review 11, slide checked): D. de Graaf, *Negative step-up results for partition relations*, [slides](https://mathematics.hamburg/spag/ml/MLSeminar/Slides/20210527_deGraaf.pdf), 27 May 2021, slide 19: the converse of the positive
 stepping-up lemma, `κ ↛ (λ)^r_k ⟹ (2^{<κ})⁺ ↛ (λ+1)^{r+1}_k`, is not provable: if `2^{ℵ_0} = ℵ_2` and `2^{ℵ_1} = 2^{ℵ_2} = ℵ_3`, then `ℵ_2 ↛ (ℵ_1)²_2` and `ℵ_4 → (ℵ_1+1)³_2`. There the second cardinal is `(2^{<κ})⁺`, not `2^κ`, and the targets are

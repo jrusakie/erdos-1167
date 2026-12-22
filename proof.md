@@ -7,10 +7,10 @@ This file is the proof. It has two kinds of steps:
   about Magidor's forcing, is of this kind.
 * **[text]** a step from one model of set theory to the next. These steps are written out in full in sections 4 and 5
   (about three pages). They use only: the forcing theorem; a generic filter meets the dense sets of the ground model; a closed forcing adds no
-  small sets; a small forcing preserves inaccessible cardinals; and four quoted theorems (Laver, Gödel, Jensen, and the interpretation of Lean in ZFC with inaccessible cardinals).
+  small sets; a small forcing preserves inaccessible cardinals, and it does not change larger strong limit cardinals and their successors; a consistent theory has a countable model; and these quoted theorems: Laver, Gödel, Jensen, the equivalence of the two usual definitions of supercompactness (normal ultrafilters; elementary embeddings), and the interpretation of Lean in ZFC with inaccessible cardinals.
 
 [`counterexample.md`](counterexample.md) and [`positive.md`](positive.md) explain the same two proofs in the usual
-mathematical style. They are not needed to check the result.
+mathematical style. They are not needed to check that #1167 is independent.
 
 ## 1. The question
 
@@ -29,6 +29,9 @@ with a copy of its definition `cardinalPartitionRel`.
 **Theorem B.** GCH and Jensen's principle `□_κ` for all singular cardinals `κ` imply `Statement`. In particular, `Statement`
 holds if `V = L`. So ZFC does not refute it.
 
+(What Lean gives literally, by the rule in section 3: in a model with infinitely many inaccessible cardinals, of which `θ₀` is the least that we use, if GCH and the squares hold below `θ₀`, then `Statement` holds for the sets of rank `< θ₀`. So, under the hypothesis of Theorem A, it holds in a model `L_{θ₀}` of ZFC + `V = L`. This is all that the independence needs.
+The proof of Theorem B in ZFC alone, without inaccessible cardinals, is the ordinary proof in [`positive.md`](positive.md); it quotes some facts from EHMR84 and from Erdős–Hajnal–Rado 1965, which are theorems of ZFC.)
+
 **Theorem A.** If the theory "ZFC + there is a supercompact cardinal" is consistent, then `Statement` can fail, already for `r = 2`: there is a model `W` of ZFC
 with a singular limit cardinal `λ` such that
 
@@ -46,7 +49,7 @@ theorem statement_of_gch_of_square (hG : GCH.{u}) (hsq : ∀ κ : Cardinal.{u}, 
 
 ([`MainB.lean`](lean/Erdos1167/MainB.lean); the definitions `GCH`, `Singular`, `Square` are in [`Stepping.lean`](lean/Erdos1167/Stepping.lean).)
 All facts from the book of Erdős, Hajnal, Máté and Rado (EHMR84) that are used, including the cases of their Lemma 24.1, are proved in Lean.
-By theorems of Gödel and Jensen, the constructible universe `L` satisfies GCH and `□_κ` for all infinite cardinals `κ`. So `Statement` holds in `L`.
+By theorems of Gödel and Jensen, the constructible universe `L` satisfies GCH and `□_κ` for all infinite cardinals `κ`. The Lean theorem is applied in the constructible universe of a model with inaccessible cardinals, to the sets of rank `< θ₀`; so it speaks about `L_{θ₀}`. See the end of this section.
 
 ### Theorem A is a chain of Lean theorems, each applied in its own model
 
@@ -61,36 +64,38 @@ By theorems of Gödel and Jensen, the constructible universe `L` satisfies GCH a
 
 The two passages `V₀ → V` and `V → W` are stated as two Lean structures, `CohenExtension` and `MagidorExtension`. They are
 lists of simple properties of a generic filter. Sections 4 and 5 check that they exist, field by field. As a control, [`Passages.lean`](lean/Erdos1167/Passages.lean) derives all fields in Lean from an explicit list of facts,
-in which "belongs to the smaller model" is an abstract predicate: the facts (1), (2), (3) below, the theorems in the table, and "sets that are defined in the smaller model belong to it".
+in which "belongs to the smaller model" is an abstract predicate: the facts (1), (2), (3) below, the theorems in the table, "sets that are defined in the smaller model belong to it", and "the smaller model is contained in the larger one".
 
 ### How a theorem of Lean is applied to a model
 
 Let `θ₀ < θ₁ < …` be inaccessible cardinals. If `Type n` is interpreted as `V_{θ_n}`, then all theorems of Lean that use only the three standard axioms are true. (This is proved
 in Carneiro, *The type theory of Lean*, 2019, for Lean 3. Lean 4 has two more rules, η for structures and nested inductive types. They hold in the same interpretation, but that proof does not treat them;
-see the introduction of Carneiro, *Lean4Lean*, arXiv 2403.14064.) So a theorem about `Type 0` is true for all sets of rank `< θ₀`.
+see the introduction of Carneiro, *Lean4Lean*, arXiv 2403.14064. The only nested inductive type on which our theorems depend is `Lean.Syntax`, a type of finite trees; see [`Dependencies.lean`](lean/Dependencies.lean).) So a theorem about `Type 0` is true for all sets of rank `< θ₀`.
 
 In a model `M` with such cardinals we apply the theorems of Lean to the sets of rank `< θ₀`, and we do not mention this again. In particular a "function" or "set" of Lean is a function or a set *of the model `M`*.
 The three models `V₀`, `V`, `W` have such cardinals, see 4.1; the only hypothesis is
 
 > **(SC)** "ZFC + there is a supercompact cardinal" is consistent.
 
-For Theorem B take a model `M` of ZFC with infinitely many inaccessible cardinals `θ_n`. They are inaccessible in `L^M`, so `Statement` is true for the sets of rank `< θ₀` of `L^M`. That is, `Statement` holds in the model `L_{θ₀}` of ZFC + `V = L`.
+For Theorem B, (SC) gives a model `M` of ZFC with infinitely many inaccessible cardinals `θ_n` (a supercompact cardinal is a limit of inaccessible cardinals). They are inaccessible in `L^M`, so `Statement` is true for the sets of rank `< θ₀` of `L^M`. That is, `Statement` holds in the model `L_{θ₀}` of ZFC + `V = L`.
 
 (The inaccessible cardinals are needed only for this literal use of Lean. The proofs in [`counterexample.md`](counterexample.md) and [`positive.md`](positive.md) are ordinary proofs in ZFC.)
 
 ## 4. From `V₀` to `V` [text]
 
-**4.1. The model `V₀` and the cardinal `λ`.** By Laver (Israel J. Math. 29, 1978) and (SC) there is a model `V₀` with a cardinal `Ω` that is supercompact, and that remains supercompact after every
-`Ω`-directed closed forcing. We work in `V₀`. For a cardinal `λ` let `ν₀ = 2^{2^λ}`, let `ν_{n+1}` be the five times iterated exponential of `ν_n`, and let `W_n` be the ordinal `(ν_n)⁺` (`n < ω`). Let `K = B = W_3`, and `P_λ = Cond B λ` (see 4.2).
+**4.1. The model `V₀` and the cardinal `λ`.** By Laver (Israel J. Math. 29, 1978) and (SC) there is a countable model `V₀` of ZFC with a cardinal `Ω` that is supercompact, and that remains supercompact after every
+`Ω`-directed closed forcing. (`V₀` need not be well-founded. All arguments take place inside `V₀`, `V` and `W`; countability is used only for the existence of generic filters.) We work in `V₀`. For a cardinal `λ` let `ν₀ = 2^{2^λ}`, let `ν_{n+1}` be the five times iterated exponential of `ν_n`, and let `W_n` be the ordinal `(ν_n)⁺` (`n < ω`). Let `K = B = W_3`, and `P_λ = Cond B λ` (see 4.2).
 Let `φ(λ)` say: `λ` is regular, uncountable and a strong limit, and `P_λ` forces that `λ` is `ℶ_ω(λ)⁺`-supercompact. (That is: for every `X` of size at most `ℶ_ω(λ)⁺` there is a normal, fine, `λ`-complete ultrafilter on the set of the subsets of `X` of size `< λ`.)
 
 > (0) There is `λ < Ω` with `φ(λ)`.
 
-*Proof.* `φ(Ω)` is true, since `P_Ω` is `Ω`-directed closed (`directed_closed`). All quantifiers in `φ(λ)` can be restricted to `V_η`, where `η = ℶ_{ω+ω}(λ)`. So `φ(Ω)` is also true in every transitive model of ZFC that contains `V_η` for `η = ℶ_{ω+ω}(Ω)`.
+*Proof.* `φ(Ω)` is true, since `P_Ω` is `Ω`-directed closed: the union of a directed set of fewer than `Ω` conditions is a function, and its domain has size `< Ω`, because `Ω` is regular.
+All quantifiers in `φ(λ)` can be restricted to `V_η`, where `η = ℶ_{ω+ω}(λ)`. Indeed, `|P_λ| < ℶ_ω(λ)`, so `ℶ_ω(λ)` and its successor are the same in the extension by `P_λ`. It is enough to consider `X = ℶ_ω(λ)⁺`, and nice names for the ultrafilters on the set of the subsets of `X` of size `< λ`. The ordinals `W_n`, `P_λ` and these names are in `V_η`,
+and the forcing relation for the statement about them is definable in `V_η`. So `φ(Ω)` is also true in every transitive model of ZFC that contains `V_η` for `η = ℶ_{ω+ω}(Ω)`.
 Since `Ω` is supercompact, there is an elementary embedding `j : V₀ → M` with critical point `Ω`, `j(Ω) > Ω` and `V_η ⊆ M`. In `M` there is a cardinal `λ < j(Ω)` with `φ(λ)`, namely `Ω`. So there is one below `Ω` in `V₀`. ∎
 
 We fix such a `λ`, and `L = λ`. Let `row : K × L → B` be injective. `Ω` is a limit of inaccessible cardinals. Let `θ₀ < θ₁ < …` be inaccessible cardinals between `|P_λ|` and `Ω`. A forcing notion of size `< θ₀` does not destroy them. So they are inaccessible in `V₀`, in `V`, and in `W`
-(in `V`, Magidor's forcing for `λ` has size at most `2^λ < θ₀`).
+(in `V`, Magidor's forcing for `λ` has size at most `2^λ < θ₀`; Lean: `mk_cnd_top_le` in [`LastModel.lean`](lean/Erdos1167/LastModel.lean)).
 
 **4.2. The forcing.** `Cond B λ` is the set of all partial functions from `B` to `{0,1}` with a domain of size `< λ`, ordered by extension. It is `λ`-directed closed (`directed_closed`). Let `g ⊆ Cond B λ` be generic over
 `V₀`, and `V = V₀[g]`. Since the forcing is `< λ`-closed:
@@ -125,10 +130,10 @@ that is, the set `frames K L B (W n)` *of the model `V₀`*. Let `G = g`. The fi
 * `gen`: let `(f, pt)`, `y`, `Z`, `d`, `r` be as in this field. Then `Z ∈ V₀`, and the restriction of `r` to the pairs `(v, x)` with `v ⊆ Z ∪ {y}`, `|v| ≤ 2`, `x < d` belongs to `V₀`,
   because there are fewer than `λ` such pairs. Only these values of `r` matter. By `forces_isGen`, applied in `V₀`, the conditions `q` as in this field are dense.
 * `step`: let `s ∈ Fr (n+1)`, and let `F` in `V` be a function from the finite subsets of `K` to the functions `L → L`. By (2) there is `c ∈ V₀` such that `c t a` is a name of `F t a`. Apply `ground_step` in `V₀` to `s` and `c`.
-  It gives `s' ∈ Fr n`, `i`, and the clauses of the field up to `ForcesCaptures`. Let `Fd t a = c (f'[t]) a`, where `s' = (f', pt')`; this is a name of `F (f'[t]) a`. Finally let `y, t, a` be given. `ForcesCaptures` says: the conditions `q`
+  It gives `s' ∈ Fr n`, `i`, and the clauses of the field up to `ForcesCaptures`. Let `Fd t a = c (f'[t]) a`, where `s' = (f', pt')`; this is a name of `F (f'[t]) a`. Finally let `y`, `a` and `t` be given, with `y ∉ t` and `|t| ≤ 2`; "in the same position as `y`" and "bits" refer to `Z = t`. `ForcesCaptures` says: the conditions `q`
   for which there is `d` with
 
-  > (4) for all `w` in the same position as `y` and all `q' ≤ q` that decide the bits below `d` of `w` and of `y` in the same way, there are `q'' ≤ q'` and `b` such that `q''` forces the value `b` for both names
+  > (4) for all `w` in the same position as `y` and all `q' ≤ q` that decide the bits below `d` of `w` and of `y` in the same way, there are `q'' ≤ q'` and `b` such that `q''` forces the value `b` for both names `Fd (t ∪ {w}) a` and `Fd (t ∪ {y}) a`
 
   are dense. So there is such a `q ∈ g`, with some `d`. Now let `w` be in the same position as `y`, and let `q' ∈ g`, `q' ≤ q`, decide the bits in the same way. Every `q₁ ≤ q'` does the same. So by (4) the set of the conditions `q''` that force one value `b` for both names is dense below `q'`,
   and `g` contains one. This is what the field says.
@@ -148,7 +153,7 @@ The hypothesis `hsc` says that `λ` is `ℶ_ω(λ)⁺`-supercompact, as in `φ(�
 
 ## 5. From `V` to `W` [text]
 
-**5.1. The model `W`.** In `V` take `μ`, `χ = μ⁺ = 2^μ` and `C` from 4.5. Let `P = C.Cnd ⊤`, let `G ⊆ P` be generic over `V`, and `W = V[G]`. Let `I = χ`.
+**5.1. The model `W`.** In `V` take `μ`, `χ = μ⁺ = 2^μ` and `C` from 4.5. Let `P = C.Cnd ⊤`. It is not empty, since `(∅, λ)` is a condition (`nonempty_cnd`). Let `G ⊆ P` be generic over `V`, and `W = V[G]`. Let `I = χ`.
 
 **5.2. Cardinals that do not change.** Let `S ∈ V` have size at most `2^χ` in `V`, and let `f : χ → S` be in `W`. Then `f ∈ V`: let `c ∈ V` be as in (2). By `dense_decide` some `p ∈ G` satisfies: for every `i < χ` there is `s_i ∈ S` such that the conditions that force `s_i`
 for `c i` are dense below `p`. By (3), `f(i) = s_i`; so `f` can be defined in `V` from `c` and `p`. Consequently, in `W` as in `V`: `ω < μ`, the cofinality of `μ` is `ω`, and `2^μ = μ⁺ = χ` (a surjection from a smaller cardinal, or a new subset of `μ`, would be a new function on a subset of `χ`). Also
@@ -164,7 +169,7 @@ for `c i` are dense below `p`. By (3), `f(i) = s_i`; so `f` can be defined in `V
 * `eval`: let `F` in `W` colour the finite subsets of `K`, and let `o` be a colour. Let `c ∈ V` be as in (2). By `theorem_V` the conditions `p` with `Forces c o p` are dense, so there is one in `G`. `Forces c o p` says that one of the following holds.
   * There are a colour `n ≠ o` and a set of four elements of `K` such that for each of its triples `t` the conditions that force `n` for `c t` are dense below `p`. By (3) one of them is in `G`.
   * There are `y ∈ K` and a function `H ∈ V` from `P` to the subsets of `K` such that: `H q ⊆ H r` for `r ≤ q`; all elements of `H q` are below `y`; for `q ≤ p` and every triple `t ⊆ H q ∪ {y}` the conditions that force `o` for `c t` are dense below `q`; and for every `b ∈ L`
-    the conditions `r` with `|b| ≤ |H r|` (in `V`) are dense below `p`. By (3), if `q ∈ G` there is one of the former in `G`, and there is one of the latter in `G`; then `|b| ≤ |H r|` also in `W`.
+    the conditions `r` with `|b| ≤ |H r|` (in `V`) are dense below `p`. By (3), if `q ∈ G` and `q ≤ p` there is one of the former in `G`, and there is one of the latter in `G`; then `|b| ≤ |H r|` also in `W`.
 
   This is what the field says.
 
@@ -198,7 +203,7 @@ See [`lean/README.md`](lean/README.md) for the commands, the list of files, and 
 cd lean
 lake exe cache get
 lake build
-lake env lean Check.lean     # prints the statements and the axioms of the main theorems
+lake env lean Check.lean     # checks the restated main theorems and prints their axioms
 ```
 
 ## 8. What is new, and what is not
@@ -213,4 +218,5 @@ lake env lean Check.lean     # prints the statements and the axioms of the main 
 
 The proofs, the Lean files and these texts were written by AI (Claude Opus 5.6, in Claude Code), and submitted by Juan Rusakiewicz. The Lean theorems are checked by the kernel of Lean 4. The steps marked [text] were read by independent AI referees:
 [review 8](notes/review8.md) (section 4), [review 9](notes/review9.md) (section 5), [review 10](notes/review10.md) (the Lean definitions) and [review 11](notes/review11.md) (hypotheses, citations, claims). They refer to commit `32dc538`. They found one real gap: the theorem `limit_cardinal`
-said less than the text used. It is repaired, and so are their smaller points; [`notes/response8-11.md`](notes/response8-11.md) lists what was changed. Reviews 1–7 are about the older proofs in `counterexample.md` and `positive.md`. No human expert has reviewed the work.
+said less than the text used. It is repaired, and so are their smaller points. Two new referees then read the repaired version (commit `640fde2`): [review 12](notes/review12.md) (section 3, the choice of `λ`, the models in which Lean is applied) and [review 13](notes/review13.md) (each statement of Lean against the text).
+They found no false step; their points of wording are corrected. Another referee read the passages that were changed after that, and found only points of wording. [`notes/response8-13.md`](notes/response8-13.md) lists what was changed. Reviews 1–7 are about the older proofs in `counterexample.md` and `positive.md`. No human expert has reviewed the work.

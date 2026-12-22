@@ -128,7 +128,8 @@ theorem exists_cohenExtension (hω : ℵ₀ ≤ #L) (W : ℕ → Type u) [∀ n,
     (InN : (Finset K → L → PName P₀ L) → Prop) (h2 : ∀ F : Finset K → L → L, ∃ c, InN c ∧ ∀ t a, ∃ q ∈ G, (c t a).forces q (F t a))
     -- small sets belong to `V₀`: consequence of (1)
     (d1 : ∀ S : Set B, #S < #L → InD {q | S ⊆ q.1.dom})
-    -- `ground_rows`, `frames_nonempty`, `exists_highCof_gt`, `forces_isGen`, `ground_step`, applied in `V₀`
+    -- `ground_rows`, `frames_nonempty`, `exists_highCof_gt`, `forces_isGen`, `ground_step`, applied in `V₀`, together with (1):
+    -- `HighCof` is the same in `V₀` and `V`; and in `hgen`, `Z` and the values of `r` that matter belong to `V₀`
     (row : K → L → B)
     (hrow : ∀ y y', y ≠ y' → InD {q | ∃ (x : L) (r : Prop), q.1.Dec (row y x) r ∧ q.1.Dec (row y' x) (¬ r)} ∧
       ∀ p : P₀, ∃ q ≤ p, ∃ (x : L) (r : Prop), q.1.Dec (row y x) r ∧ q.1.Dec (row y' x) (¬ r))

@@ -127,7 +127,7 @@ cd ~/Documents/Erdos1167/lean
 ```
 
 - La segunda orden debe acabar en «Build completed successfully».
-- La tercera debe escribir trece frases que acaban en «depends on axioms: [propext, Classical.choice, Quot.sound]».
+- La tercera debe escribir diecisiete frases que acaban en «depends on axioms: [propext, Classical.choice, Quot.sound]».
   Son los tres axiomas habituales de Lean. Si apareciera `sorryAx`, habría un hueco; no debe aparecer.
 
 **Lo que Lean no comprueba.** Quedan unas tres páginas escritas a mano (`proof.md`, secciones 3, 4 y 5): cómo se elige el primer universo y

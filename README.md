@@ -17,8 +17,8 @@ and [erdosproblems.com/1167](https://www.erdosproblems.com/1167).
 * **The implication can hold (Theorem B).** Under GCH and Jensen's square principle at singular cardinals, in particular if `V = L`,
   it holds for all parameters.
 
-So ZFC does not refute the statement; and if "ZFC + there is a supercompact cardinal" is consistent,
-ZFC does not prove it.
+So, if "ZFC + there is a supercompact cardinal" is consistent, ZFC neither proves nor refutes the statement.
+(For "does not refute" the consistency of ZFC is enough; for this, use the ordinary proof in [`positive.md`](positive.md) instead of the Lean theorem, see `proof.md`, section 2.)
 
 ## How it is proved, and how to check it
 
@@ -46,10 +46,10 @@ lake env lean Check.lean     # restates the main theorems and prints their axiom
 ## Other files
 
 * [`counterexample.md`](counterexample.md), [`positive.md`](positive.md): the same two proofs in the usual mathematical style.
-  They were written first. They explain the ideas and do not use Lean. They are not needed to check the result.
+  They were written first. They explain the ideas and do not use Lean. They are not needed to check that #1167 is independent.
 * [`zfc-results.md`](zfc-results.md): what can be proved about #1167 in ZFC alone, with positive answers to Problems 40.4 and
   40.6(ii) of the 1984 book. Not used by the main result, and not formalized.
-* [`notes/`](notes/): the reports of the independent AI referees, verbatim. Reviews 8–11 are about `proof.md` and the Lean project; [`response8-11.md`](notes/response8-11.md) says what was changed after them.
+* [`notes/`](notes/): the reports of the independent AI referees, verbatim. Reviews 8–13 are about `proof.md` and the Lean project; [`response8-13.md`](notes/response8-13.md) says what was changed after them.
 * [`checks/`](checks/): small programs that test finite versions of combinatorial steps of the two `.md` proofs. They are
   superseded by the Lean project; see [`checks/README.md`](checks/README.md).
 * [`RESEARCH.md`](RESEARCH.md): the research log: status checks, novelty search, routes that failed, reviews.
