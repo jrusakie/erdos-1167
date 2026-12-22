@@ -95,5 +95,166 @@ instance (α : WithTop L) : Preorder (C.Cnd α) where
   le_refl p := ⟨Finset.Subset.refl _, Subset.rfl⟩
   le_trans p q r h h' := ⟨h'.1.trans h.1, h.2.trans h'.2⟩
 
+variable {C}
+
+theorem Cnd.le_def {α : WithTop L} {p q : C.Cnd α} : p ≤ q ↔ q.s ⊆ p.s ∧ p.A ⊆ q.A := Iff.rfl
+
+/-! ### Cutting a condition at one of its points, and gluing -/
+
+/-- The part of `p` below its point `a`. -/
+def Cnd.low {α : WithTop L} (p : C.Cnd α) (a : L) (ha : a ∈ p.s) : C.Cnd (a : WithTop L) where
+  s := p.s.filter (· < a)
+  A := {γ ∈ p.A | γ < a}
+  adm := by
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩
+    · intro γ hγ
+      rw [Finset.coe_filter] at hγ
+      exact ⟨p.adm.sub hγ.1, hγ.2⟩
+    · exact fun γ hγ => WithTop.coe_lt_coe.2 hγ.2
+    · exact ((p.adm.big' a ha).inter (big_below _)).mono fun γ hγ => ⟨hγ.1, WithTop.coe_lt_coe.1 hγ.2⟩
+    · intro b hb
+      rw [Finset.mem_filter] at hb
+      exact ((p.adm.big' b hb.1).inter (big_below _)).mono fun γ hγ =>
+        ⟨hγ.1, (WithTop.coe_lt_coe.1 hγ.2).trans hb.2⟩
+    · rintro γ ⟨hγ, hγa⟩ hγs
+      have hγs' : γ ∉ p.s := fun h => hγs (Finset.mem_filter.2 ⟨h, hγa⟩)
+      obtain ⟨β, ⟨h1, h2, h3⟩, h4⟩ := p.adm.ord γ hγ hγs'
+      have hβ : β ≤ (a : WithTop L) := h3 a ha hγa
+      refine ⟨β, ⟨?_, h2, fun b hb hγb => h3 b (Finset.mem_filter.1 hb).1 hγb⟩, h4⟩
+      rcases h1 with rfl | ⟨b, hb, rfl⟩
+      · exact absurd (p.adm.lt a (p.adm.sub ha)) (not_lt.2 hβ)
+      · rcases (WithTop.coe_le_coe.1 hβ).eq_or_lt with rfl | hlt
+        · exact Or.inl rfl
+        · exact Or.inr ⟨b, Finset.mem_filter.2 ⟨hb, hlt⟩, rfl⟩
+
+/-- The part of `p` above `a`. -/
+def Cnd.up {α : WithTop L} (p : C.Cnd α) (a : L) (ha : (a : WithTop L) < α) : C.Cnd α where
+  s := p.s.filter (a < ·)
+  A := {γ ∈ p.A | a < γ}
+  adm := by
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩
+    · intro γ hγ
+      rw [Finset.coe_filter] at hγ
+      exact ⟨p.adm.sub hγ.1, hγ.2⟩
+    · exact fun γ hγ => p.adm.lt γ hγ.1
+    · exact (p.adm.big.inter (big_tail ha)).mono fun γ hγ => hγ
+    · intro b hb
+      rw [Finset.mem_filter] at hb
+      exact ((p.adm.big' b hb.1).inter (big_tail (WithTop.coe_lt_coe.2 hb.2))).mono fun γ hγ => hγ
+    · rintro γ ⟨hγ, hγa⟩ hγs
+      have hγs' : γ ∉ p.s := fun h => hγs (Finset.mem_filter.2 ⟨h, hγa⟩)
+      obtain ⟨β, ⟨h1, h2, h3⟩, h4⟩ := p.adm.ord γ hγ hγs'
+      refine ⟨β, ⟨?_, h2, fun b hb hγb => h3 b (Finset.mem_filter.1 hb).1 hγb⟩, h4⟩
+      rcases h1 with rfl | ⟨b, hb, rfl⟩
+      · exact Or.inl rfl
+      · exact Or.inr ⟨b, Finset.mem_filter.2 ⟨hb, hγa.trans (WithTop.coe_lt_coe.1 h2)⟩, rfl⟩
+
+variable (C) in
+/-- The condition with no points and with the measure one set `X`, above `a`. -/
+def top {α : WithTop L} (a : L) (ha : (a : WithTop L) < α) (X : Set L) (hX : C.Big α X) : C.Cnd α where
+  s := ∅
+  A := {γ ∈ X | a < γ ∧ (γ : WithTop L) < α ∧ (C.o γ : WithTop I) < C.O α}
+  adm := by
+    refine ⟨by simp, fun γ hγ => hγ.2.2.1, ?_, by simp, ?_⟩
+    · exact (hX.inter ((big_tail ha).inter ((big_below α).inter (big_order α)))).mono fun γ hγ => hγ
+    · exact fun γ hγ _ => ⟨α, ⟨Or.inl rfl, hγ.2.2.1, by simp⟩, hγ.2.2.2⟩
+
+/-- `q` below `a`, then `a`, then `u` above `a`. -/
+def join {α : WithTop L} {a : L} (ha : (a : WithTop L) < α) (q : C.Cnd (a : WithTop L)) (u : C.Cnd α)
+    (hu : ∀ γ ∈ u.A, a < γ) : C.Cnd α where
+  s := insert a (q.s ∪ u.s)
+  A := insert a (q.A ∪ u.A)
+  adm := by
+    have hq : ∀ γ ∈ q.A, γ < a := fun γ hγ => WithTop.coe_lt_coe.1 (q.adm.lt γ hγ)
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩
+    · rw [Finset.coe_insert, Finset.coe_union]
+      exact insert_subset_insert (union_subset_union q.adm.sub u.adm.sub)
+    · rintro γ (rfl | hγ | hγ)
+      · exact ha
+      · exact (q.adm.lt γ hγ).trans ha
+      · exact u.adm.lt γ hγ
+    · exact u.adm.big.mono fun γ hγ => Or.inr (Or.inr hγ)
+    · intro b hb
+      rw [Finset.mem_insert, Finset.mem_union] at hb
+      rcases hb with rfl | hb | hb
+      · exact q.adm.big.mono fun γ hγ => Or.inr (Or.inl hγ)
+      · exact (q.adm.big' b hb).mono fun γ hγ => Or.inr (Or.inl hγ)
+      · exact (u.adm.big' b hb).mono fun γ hγ => Or.inr (Or.inr hγ)
+    · intro γ hγ hγs
+      rw [Finset.mem_insert, Finset.mem_union, not_or, not_or] at hγs
+      rcases hγ with rfl | hγ | hγ
+      · exact absurd rfl hγs.1
+      · obtain ⟨β, ⟨h1, h2, h3⟩, h4⟩ := q.adm.ord γ hγ hγs.2.1
+        have hβ : β ≤ (a : WithTop L) := by
+          rcases h1 with rfl | ⟨b, hb, rfl⟩
+          · exact le_rfl
+          · exact (q.adm.lt b (q.adm.sub hb)).le
+        refine ⟨β, ⟨?_, h2, ?_⟩, h4⟩
+        · rcases h1 with rfl | ⟨b, hb, rfl⟩
+          · exact Or.inr ⟨a, by simp, rfl⟩
+          · exact Or.inr ⟨b, by simp [hb], rfl⟩
+        · intro b hb hγb
+          rw [Finset.mem_insert, Finset.mem_union] at hb
+          rcases hb with rfl | hb | hb
+          · exact hβ
+          · exact h3 b hb hγb
+          · exact hβ.trans (WithTop.coe_le_coe.2 (hu b (u.adm.sub hb)).le)
+      · obtain ⟨β, ⟨h1, h2, h3⟩, h4⟩ := u.adm.ord γ hγ hγs.2.2
+        refine ⟨β, ⟨?_, h2, ?_⟩, h4⟩
+        · rcases h1 with rfl | ⟨b, hb, rfl⟩
+          · exact Or.inl rfl
+          · exact Or.inr ⟨b, by simp [hb], rfl⟩
+        · intro b hb hγb
+          rw [Finset.mem_insert, Finset.mem_union] at hb
+          rcases hb with rfl | hb | hb
+          · exact absurd hγb (hu γ hγ).asymm
+          · exact absurd (hγb.trans (hq b (q.adm.sub hb))) (hu γ hγ).asymm
+          · exact h3 b hb hγb
+
+theorem top_gt {α : WithTop L} {a : L} {ha : (a : WithTop L) < α} {X : Set L} {hX : C.Big α X} :
+    ∀ γ ∈ (C.top a ha X hX).A, a < γ := fun _ hγ => hγ.2.1
+
+theorem up_gt {α : WithTop L} {p : C.Cnd α} {a : L} {ha : (a : WithTop L) < α} :
+    ∀ γ ∈ (p.up a ha).A, a < γ := fun _ hγ => hγ.2
+
+/-- The conditions with the point `a` form a product. -/
+theorem le_join_iff {α : WithTop L} {a : L} {ha : (a : WithTop L) < α} {q : C.Cnd (a : WithTop L)}
+    {u : C.Cnd α} {hu : ∀ γ ∈ u.A, a < γ} {p : C.Cnd α} :
+    p ≤ join ha q u hu ↔ ∃ h : a ∈ p.s, p.low a h ≤ q ∧ p.up a ha ≤ u := by
+  have hq : ∀ γ ∈ q.A, γ < a := fun γ hγ => WithTop.coe_lt_coe.1 (q.adm.lt γ hγ)
+  constructor
+  · rintro ⟨h1, h2⟩
+    have h1' : insert a (q.s ∪ u.s) ⊆ p.s := h1
+    have h2' : p.A ⊆ insert a (q.A ∪ u.A) := h2
+    refine ⟨h1' (Finset.mem_insert_self _ _), ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+    · intro b hb
+      exact Finset.mem_filter.2 ⟨h1' (by simp [hb]), hq b (q.adm.sub hb)⟩
+    · rintro γ ⟨hγ, hγa⟩
+      rcases h2' hγ with rfl | h | h
+      · exact absurd hγa (lt_irrefl _)
+      · exact h
+      · exact absurd hγa (hu γ h).asymm
+    · intro b hb
+      exact Finset.mem_filter.2 ⟨h1' (by simp [hb]), hu b (u.adm.sub hb)⟩
+    · rintro γ ⟨hγ, hγa⟩
+      rcases h2' hγ with rfl | h | h
+      · exact absurd hγa (lt_irrefl _)
+      · exact absurd hγa (hq γ h).asymm
+      · exact h
+  · rintro ⟨h, ⟨h1, h2⟩, h3, h4⟩
+    refine ⟨?_, ?_⟩
+    · intro b hb
+      change b ∈ insert a (q.s ∪ u.s) at hb
+      rw [Finset.mem_insert, Finset.mem_union] at hb
+      rcases hb with rfl | hb | hb
+      · exact h
+      · exact (Finset.mem_filter.1 (h1 hb)).1
+      · exact (Finset.mem_filter.1 (h3 hb)).1
+    · intro γ hγ
+      rcases lt_trichotomy γ a with hlt | rfl | hlt
+      · exact Or.inr (Or.inl (h2 ⟨hγ, hlt⟩))
+      · exact Or.inl rfl
+      · exact Or.inr (Or.inr (h4 ⟨hγ, hlt⟩))
+
 end CoherentSeq
 end Erdos1167
