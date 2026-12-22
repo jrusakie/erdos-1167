@@ -48,7 +48,7 @@ the book knows, with two exceptional configurations that lead to its Problems 40
 | 2026-12-21 (evening) | erdosproblems.com `robots.txt` | It disallows AI agents, `Claude-User` included, and erdosproblemaday says the site asked AI agents not to read it on 2026-11-19. From this check on we no longer fetch erdosproblems.com. The final look at /1167 is left to Juan (COMPROBACIONES.md §1). The earlier rows of this table were read before we noticed this. |
 | 2026-12-21 (evening) | erdosproblemaday.com/problem/1167 | "OPEN", database updated 2026-01-23; "Nobody has sent us an attempt yet". |
 | 2026-12-21 (evening) | erdosproblemaday.com/submissions | 779 received, 200 published, none for #1167. DotCSV (OpenAI Codex) has published partial submissions on #1218 (`wzv9xk`: #1218 under GCH plus a square principle; verdict PARTIAL) and #1168 (`6dts3p`, PARTIAL). |
-| 2026-12-21 (evening) | GitHub `dotcsv/ErdosProblems` | Folders 1094, 1168, 1170, 1175, 1192, 1210, 1218 and others; no 1167. Last push 2026-12-21 17:34 UTC. This is the most likely competitor on #1167. |
+| 2026-12-21 (evening) | GitHub `dotcsv/ErdosProblems` | Folders 1094, 1168, 1170, 1175, 1192, 1210, 1218 and others; no 1167. Last push 2026-12-21 17:34 UTC. DotCSV works on neighbouring problems, so this folder is worth checking again. |
 | 2026-12-21 (evening) | `teorth/erdosproblems` (`data/problems.yaml`) | #1167: open, last update 2026-01-23. #1218: open. #1219: "proved (Lean)", via Shelah's 1975 theorem; its question is the pair relation `2^{<ℵ_ω} → (ℵ_ω)^2`, not Hajnal's conjecture. |
 | 2026-12-21 (evening) | mathmining.xyz (page code) | `gemOf`: a submission with verdict VERIFIED or PARTIAL is a ruby unless it settles the problem (emerald) or is an exposition. Rubies of one miner on one problem are worth 2, 1, 1, then 0.5 and 0.3; UNVERIFIED and REFUTED give nothing. |
 | 2026-12-21 (evening) | arXiv API (math.LO: "stepping up", "negative partition", "partition relation" + singular, "ordered set" + "partition relation") | New since the morning: Todorcevic–Zhang, *Stepping up to higher dimensions*, arXiv 2611.35292 (2026-11-25): strong colourings `[ω_3]^4 → ω` via walks. Different setting (strong colourings at `ω_3`, no singular cardinals, no ordered sets); no overlap. |
@@ -571,7 +571,7 @@ again: same result.
   b)(ii) (p. 222), so Theorem 13 is an easy combination of known results; no third
   submission.
 * Review 3 received (`notes/review3.md`): no errors; M1–M3 and N1–N6 applied (§5.4).
-  Issues #1146 and #1153 of the competitor's repository read (§1): released, unresolved,
+  Issues #1146 and #1153 of `1337isnot1337/solved-conjectures` read (§1): released, unresolved,
   no overlap.
 
 ### 2026-12-22
@@ -587,4 +587,5 @@ again: same result.
   reviewed separately (§5.7).
 * Third novelty search: Zenodo, the author's copy of Komjáth 2025, the 1974 paper of Erdős and Hajnal
   (§1, §2.3). Nothing about #1167 itself that goes beyond EHMR84.
-* Last status check before publishing (§1): nobody has sent or published a solution. Repository published.
+* Last status check before publishing (§1): nobody has sent or published a solution. The proof in the submission text was
+  re-derived once more, line by line, and holds. Repository published.
