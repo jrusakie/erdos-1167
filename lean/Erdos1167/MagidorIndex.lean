@@ -35,7 +35,7 @@ theorem sub_log_lt {δ : Ordinal.{u}} (h : δ ≠ 0) : δ - ω ^ Ordinal.log ω 
   have h1 : ω ^ Ordinal.log ω δ ≤ δ := Ordinal.opow_log_le_self ω h
   have h2 := Ordinal.add_sub_cancel_of_le h1
   refine lt_of_le_of_ne (Ordinal.sub_le_self _ _) fun heq => ?_
-  rw [heq, Ordinal.add_eq_right_iff_mul_omega0_le, ← Ordinal.opow_succ] at h2
+  rw [heq, Ordinal.add_eq_right_iff_mul_omega0_le, ← Ordinal.opow_add_one] at h2
   exact absurd (Ordinal.lt_opow_succ_log_self one_lt_omega0 δ) (not_lt.2 h2)
 
 namespace CoherentSeq
@@ -129,6 +129,142 @@ theorem ix_eq_of_le (a : L) : ∀ {q q' : C.Cnd (a : WithTop L)}, q' ≤ q → C
       exact ix_le_sup (hqq.1 h3) h4
     · refine (Finset.sup_lt_iff ((Ordinal.opow_pos _ omega0_pos).trans_le le_add_self)).2 fun b hb => ?_
       exact h2 b (Finset.mem_filter.1 hb).1
+
+/-! ### Bounds -/
+
+omit [WellFoundedLT L] in
+theorem type_eq_ord (hIi : ∀ i : I, #(Iio i) < #I) : Ordinal.type (α := I) (· < ·) = (#I).ord := by
+  refine le_antisymm ?_ (Cardinal.ord_le_type _)
+  refine le_of_forall_lt fun o ho => ?_
+  obtain ⟨i, rfl⟩ := typein_surj (α := I) (· < ·) ho
+  rw [Cardinal.lt_ord, Ordinal.card_typein]
+  exact hIi i
+
+theorem ix_lt_type (hI : ℵ₀ < #I) (hIi : ∀ i : I, #(Iio i) < #I) (s : Finset L) (t : L) :
+    C.ix s t < Ordinal.type (α := I) (· < ·) := by
+  have h0 : (0 : Ordinal.{u}) < (#I).ord := by
+    rw [Cardinal.lt_ord, Ordinal.card_zero]; exact aleph0_pos.trans hI
+  rw [type_eq_ord hIi]
+  induction t using WellFoundedLT.induction with
+  | ind t IH =>
+    rw [ix_eq]
+    refine isPrincipal_add_ord hI.le ((Finset.sup_lt_iff h0).2 fun b hb => IH b (Finset.mem_filter.1 hb).2) ?_
+    rw [Cardinal.lt_ord]
+    refine (Ordinal.card_opow_le _ _).trans_lt (max_lt hI (max_lt ?_ ?_))
+    · rw [Ordinal.card_omega0]; exact hI
+    · rw [Ordinal.card_typein]; exact hIi _
+
+/-! ### Every index is reached -/
+
+omit [WellFoundedLT L] [WellFoundedLT I] in
+/-- There is a point of order `ξ` in `A`, below `t` and above all points of `p` below `t`, at which `A` reflects. -/
+theorem exists_between {α : WithTop L} (p : C.Cnd α) {t : WithTop L} (ht : t = α ∨ ∃ b ∈ p.s, t = (b : WithTop L))
+    {ξ : I} (hξ : (ξ : WithTop I) < C.O t) :
+    ∃ γ ∈ p.A, (∀ b ∈ p.s, (b : WithTop L) < t → b < γ) ∧ (γ : WithTop L) < t ∧ C.o γ = ξ ∧
+      C.Big (γ : WithTop L) p.A := by
+  have hA := p.adm.big'' ht
+  have h1 : ∀ᶠ γ : L in (C.U t ξ : Filter L), ∀ b ∈ p.s, (b : WithTop L) < t → b < γ := by
+    rw [Filter.eventually_all_finset]
+    intro b _
+    by_cases hb : (b : WithTop L) < t
+    · filter_upwards [C.tail hξ b hb] with γ hγ _ using hγ
+    · exact Filter.Eventually.of_forall fun γ h => absurd h hb
+  have h2 : ∀ᶠ γ : L in (C.U t ξ : Filter L), γ ∈ p.A ∧ (∀ b ∈ p.s, (b : WithTop L) < t → b < γ) ∧
+      (γ : WithTop L) < t ∧ C.o γ = ξ ∧ C.Big (γ : WithTop L) p.A := by
+    filter_upwards [hA ξ hξ, h1, C.below hξ, C.order hξ, hA.reflect ξ hξ] with γ h1 h2 h3 h4 h5
+    exact ⟨h1, h2, h3, h4, h5⟩
+  obtain ⟨γ, h3⟩ := h2.exists
+  exact ⟨γ, h3⟩
+
+theorem reach {α : WithTop L} (f : Ordinal.{u}) : ∀ (δ : Ordinal.{u}) (p : C.Cnd α) (t : WithTop L),
+    (t = α ∨ ∃ b ∈ p.s, t = (b : WithTop L)) →
+    (p.s.filter (fun b : L => (b : WithTop L) < t)).sup (C.ix p.s) + δ = f → δ ≠ 0 →
+    (∀ ξ : Ordinal.{u}, ω ^ ξ ≤ δ → ∃ i : I, typein (α := I) (· < ·) i = ξ ∧ (i : WithTop I) < C.O t) →
+    ∃ p' ≤ p, ∃ a ∈ p'.s, C.ix p'.s a = f := by
+  intro δ
+  induction δ using WellFoundedLT.induction with
+  | ind δ IH =>
+    intro p t ht hf hδ hξ
+    have h1 : ω ^ Ordinal.log ω δ ≤ δ := Ordinal.opow_log_le_self ω hδ
+    obtain ⟨i, hi, hit⟩ := hξ _ h1
+    obtain ⟨γ, hγA, hγs, hγt, hγo, hγb⟩ := exists_between p ht hit
+    have hfil : (insert γ p.s).filter (· < γ) = p.s.filter (fun b : L => (b : WithTop L) < t) := by
+      ext b
+      simp only [Finset.mem_filter, Finset.mem_insert]
+      constructor
+      · rintro ⟨rfl | h, h'⟩
+        · exact absurd h' (lt_irrefl _)
+        · exact ⟨h, (WithTop.coe_lt_coe.2 h').trans hγt⟩
+      · exact fun h => ⟨Or.inr h.1, hγs b h.1 h.2⟩
+    have hix : ∀ b ∈ p.s.filter (fun b : L => (b : WithTop L) < t), C.ix (insert γ p.s) b = C.ix p.s b := by
+      intro b hb
+      obtain ⟨h2, h3⟩ := Finset.mem_filter.1 hb
+      refine ix_congr b fun b' hb' => ?_
+      rw [Finset.mem_insert]
+      exact ⟨fun h => h.resolve_left fun h => lt_asymm (hγs b h2 h3) (h ▸ hb'), Or.inr⟩
+    have hγix : C.ix (insert γ p.s) γ =
+        (p.s.filter (fun b : L => (b : WithTop L) < t)).sup (C.ix p.s) + ω ^ Ordinal.log ω δ := by
+      rw [ix_eq, hfil, Finset.sup_congr rfl hix, hγo, hi]
+    have h2 := Ordinal.add_sub_cancel_of_le h1
+    by_cases h0 : δ - ω ^ Ordinal.log ω δ = 0
+    · refine ⟨p.add γ hγA hγb, Cnd.add_le, γ, Cnd.mem_add, ?_⟩
+      rw [h0, add_zero] at h2
+      change C.ix (insert γ p.s) γ = f
+      rw [hγix, h2, hf]
+    · have hbase : ((insert γ p.s).filter (fun b : L => (b : WithTop L) < t)).sup (C.ix (insert γ p.s)) =
+          C.ix (insert γ p.s) γ := by
+        refine le_antisymm (Finset.sup_le fun b hb => ?_) ?_
+        · obtain ⟨h3, h4⟩ := Finset.mem_filter.1 hb
+          rcases Finset.mem_insert.1 h3 with rfl | h3
+          · exact le_rfl
+          · exact (ix_lt (Finset.mem_insert_of_mem h3) (hγs b h3 h4)).le
+        · exact Finset.le_sup (f := C.ix (insert γ p.s)) (Finset.mem_filter.2 ⟨Finset.mem_insert_self _ _, hγt⟩)
+      obtain ⟨p', hp', a, ha, h3⟩ := IH _ (sub_log_lt hδ) (p.add γ hγA hγb) t
+        (ht.imp id fun ⟨b, hb, h⟩ => ⟨b, Finset.mem_insert_of_mem hb, h⟩)
+        (by
+          change ((insert γ p.s).filter (fun b : L => (b : WithTop L) < t)).sup (C.ix (insert γ p.s)) + _ = f
+          rw [hbase, hγix, add_assoc, h2, hf])
+        h0 (fun ξ h => hξ ξ (h.trans (Ordinal.sub_le_self _ _)))
+      exact ⟨p', hp'.trans Cnd.add_le, a, ha, h3⟩
+
+/-- Every condition can be extended to one with a point of a given index. -/
+theorem exists_index (p : C.Cnd ⊤) {f : Ordinal.{u}} (h0 : 0 < f) (hf : f < Ordinal.type (α := I) (· < ·)) :
+    ∃ p' ≤ p, ∃ a ∈ p'.s, C.ix p'.s a = f := by
+  by_cases h : ∃ b ∈ p.s, f ≤ C.ix p.s b
+  · let T := p.s.filter fun b => f ≤ C.ix p.s b
+    have hT : T.Nonempty := by
+      obtain ⟨b, hb, h⟩ := h
+      exact ⟨b, Finset.mem_filter.2 ⟨hb, h⟩⟩
+    obtain ⟨hbs, hbf⟩ := Finset.mem_filter.1 (T.min'_mem hT)
+    rcases hbf.eq_or_lt with h1 | h1
+    · exact ⟨p, le_rfl, _, hbs, h1.symm⟩
+    have h2 : (p.s.filter (fun b : L => (b : WithTop L) < ((T.min' hT : L) : WithTop L))).sup (C.ix p.s) < f := by
+      refine (Finset.sup_lt_iff h0).2 fun b hb => ?_
+      obtain ⟨h3, h4⟩ := Finset.mem_filter.1 hb
+      by_contra hcon
+      exact absurd (T.min'_le b (Finset.mem_filter.2 ⟨h3, not_lt.1 hcon⟩)) (not_le.2 (WithTop.coe_lt_coe.1 h4))
+    have h3 := Ordinal.add_sub_cancel_of_le h2.le
+    refine reach f _ p _ (Or.inr ⟨_, hbs, rfl⟩) h3 (fun h => ?_) fun ξ hξ => ?_
+    · rw [h, add_zero] at h3; exact absurd h3 h2.ne
+    · have h4 : C.ix p.s (T.min' hT) =
+          (p.s.filter (fun b : L => (b : WithTop L) < ((T.min' hT : L) : WithTop L))).sup (C.ix p.s) +
+            ω ^ typein (α := I) (· < ·) (C.o (T.min' hT)) := by
+        rw [ix_eq]; simp only [WithTop.coe_lt_coe]
+      rw [h4, ← h3, add_lt_add_iff_left] at h1
+      have h5 : ξ < typein (α := I) (· < ·) (C.o (T.min' hT)) :=
+        (Ordinal.opow_lt_opow_iff_right one_lt_omega0).1 (hξ.trans_lt h1)
+      obtain ⟨i, rfl⟩ := typein_surj (α := I) (· < ·) (h5.trans (typein_lt_type _ _))
+      exact ⟨i, rfl, WithTop.coe_lt_coe.2 ((typein_lt_typein _).1 h5)⟩
+  · push Not at h
+    have h2 : (p.s.filter (fun b : L => (b : WithTop L) < ⊤)).sup (C.ix p.s) < f :=
+      (Finset.sup_lt_iff h0).2 fun b hb => h b (Finset.mem_filter.1 hb).1
+    have h3 := Ordinal.add_sub_cancel_of_le h2.le
+    refine reach f _ p _ (Or.inl rfl) h3 (fun h => ?_) fun ξ hξ => ?_
+    · rw [h, add_zero] at h3; exact absurd h3 h2.ne
+    · have h4 : ξ < Ordinal.type (α := I) (· < ·) :=
+        ((Ordinal.right_le_opow ξ one_lt_omega0).trans (hξ.trans (Ordinal.sub_le_self _ _))).trans_lt hf
+      obtain ⟨i, rfl⟩ := typein_surj (α := I) (· < ·) h4
+      exact ⟨i, rfl, WithTop.coe_lt_top i⟩
 
 end CoherentSeq
 end Erdos1167

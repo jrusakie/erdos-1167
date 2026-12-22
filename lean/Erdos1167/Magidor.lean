@@ -92,7 +92,7 @@ structure Adm (α : WithTop L) (s : Finset L) (A : Set L) : Prop where
 
 instance (α : WithTop L) : Preorder (C.Cnd α) where
   le p q := q.s ⊆ p.s ∧ p.A ⊆ q.A
-  le_refl p := ⟨Finset.Subset.refl _, Subset.rfl⟩
+  le_refl _ := ⟨Finset.Subset.refl _, Subset.rfl⟩
   le_trans p q r h h' := ⟨h'.1.trans h.1, h.2.trans h'.2⟩
 
 variable {C}
