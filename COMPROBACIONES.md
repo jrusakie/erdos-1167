@@ -45,13 +45,16 @@ descarga; ocupa 128 MB). **La página del PDF es la página del libro más 2.**
 | 260 (262) | «If (Exception 3) holds then we do not know whether or not (□) holds even in case r = 3» | Ese caso. |
 | 109 (111) y 138 (140) | «COROLLARY 19.8» y «THEOREM 25.1» | Herramientas del lado positivo. |
 
-**Los artículos de 1965 y 1971:**
+**Los artículos de 1965, 1971 y 1974, y la lista de 2025:**
 
 | Dónde | Frase que debe aparecer | Para qué la usamos |
 |---|---|---|
 | https://users.renyi.hu/~p_erdos/1965-14.pdf, página 26 del PDF (118 de la revista) | «However, we can prove this only under some restrictions» | Es el propio problema 1167. |
 | El mismo, página 39 del PDF (131 de la revista) | «We conjecture that (5) is false when (6) holds» | La conjetura de 1965 a la que equivale el 1167 cuando se supone la hipótesis del continuo generalizada. |
 | https://users.renyi.hu/~p_erdos/1971-28.pdf, página 4 del PDF (20 de la revista) | «The most difficult case is when r = 2, one b_ν is singular and the others are finite.» | El caso más difícil según Erdős y Hajnal. Nuestro contraejemplo es de ese tipo. |
+| https://users.renyi.hu/~p_erdos/1974-36.pdf, página 6 del PDF (274 de la revista) | «Problem 17. A positive answer cannot be proved» | Ya sabían que una pregunta hermana (otra relación) no se puede demostrar. Lo decimos en el envío. |
+| El mismo, página 1 del PDF (269 de la revista) | «The status of Problems 1–5 concerning the ordinary partition symbol for cardinals did not change.» | El 1167 es el Problema 2, así que esa nota no lo resolvía. |
+| https://kope.web.elte.hu/html/p78.pdf, página 2 | «Problem 2. (Erdős, Hajnal, Rado)» y «reports on the following special cases already proved» | La lista actualizada de Komjáth (2025) solo recoge los casos conocidos del 1167. |
 
 **Las páginas web:**
 
@@ -77,6 +80,7 @@ Necesitas la Terminal de tu Mac, que ya tiene Python 3.
 | `python3 checks/review5/3_niveles.py` | En la primera línea, «nonzero 0» antes de la barra; la última acaba en «failures 0» |
 | `python3 checks/review6/gch_check.py` | Una línea que empieza por «tests 1687313», y ninguna que diga «PROBLEM» |
 | `python3 checks/review6/finite_check.py` | «positive homogeneous: 0» y dos líneas que acaban en «ok» |
+| `python3 checks/review7/closure.py` | En la línea que empieza por «Claim», «'triples': 680, 'not reduced to 0': 0» |
 | `python3 checks/theorem_a_finite.py` | La última línea es «all assertions passed» |
 
 Los programas no demuestran el teorema. Repiten sus pasos en casos pequeños y
@@ -94,7 +98,8 @@ Resultado principal:
   mismo.
 - [`notes/review6.md`](notes/review6.md): el lado positivo. Dice «CORRECT AFTER SMALL FIXES. No FATAL and
   no MAJOR finding». Los arreglos están hechos.
-- [`notes/review7.md`](notes/review7.md): el texto del envío, juzgado como lo haría la web.
+- [`notes/review7.md`](notes/review7.md): el texto del envío, juzgado como lo haría la web. Su veredicto es
+  «VERIFIED», sin fallos graves. Pidió cinco mejoras menores y nueve detalles; están hechos.
 
 Resultados parciales en ZFC: [`notes/review1.md`](notes/review1.md), [`review2.md`](notes/review2.md) y
 [`review3.md`](notes/review3.md). El detalle de lo que se corrigió está en el §5 de `RESEARCH.md`.

@@ -40,6 +40,11 @@ and the Cohen subsets make the points of `κ` so interchangeable that every type
 limit point. A "level" calculus on `χ` then shows that, if no nonzero colour has a homogeneous 4-set, one can build a 0-homogeneous set
 which first splits into `χ` branches at one level and then puts one cluster of points on each branch.
 
+**The same question for square brackets [remark].** Problem 17 of the Erdős–Hajnal list (1971, p. 25) asks the question of #1167 for the relation `λ ↛ [κ_α]^r`. In 1974 Erdős and Hajnal
+(*Unsolved and solved problems in set theory*, p. 274) wrote that *"A positive answer cannot be proved since e.g. assuming G.C.H. this would imply"* `ℵ_2 ↛ [ℵ_1]^3_{ℵ_1}` and hence a relation *"which is independent"*, and that
+*"It seems likely that a very general form of the stepping up lemma is true in L"*. So the independence of the sister question was known. Their remark does not apply to the ordinary relation of #1167: for Problems 1–5, which are about it, they say on p. 269 that
+the status *"did not change"*. Komjáth's survey of the list (*The Erdős–Hajnal problem list*, Bull. Symb. Logic 31 (2025), Problem 2) records for #1167 only the cases of EHMR84, Lemma 24.1.
+
 **Antecedents of the method [remark].** Dobrinen and Shelah (*The Halpern–Läuchli theorem at singular cardinals and failures of weak versions*,
 arXiv 2209.11226) add Cohen subsets and then a Prikry sequence to get the Halpern–Läuchli theorem for finitely many trees whose height is a singular
 cardinal of countable cofinality. They build on earlier work of Shelah at a measurable cardinal. Their paper contains no partition relation for triples.
@@ -335,7 +340,8 @@ For `y ∈ X_2'` let `𝓤^2_y` be an ultrafilter that converges to `y` in `𝔛
 
 We have `X_2' ⊆ X_2 ⊆ X_1' ⊆ X_1 ⊆ X_0' ⊆ X_0`, and `X_2' ≠ ∅`.
 
-**5.4. Lemma [proved].** Let `k ∈ {0,1,2}`, `y ∈ X_k'`, `Z ⊆ X_k∖{y}`, `|Z| < λ`, and `α ∈ Ω`. For `𝓤^k_y`-almost all `w` the following hold for all different `z,z' ∈ Z`:
+**5.4. Lemma [proved].** Let `k ∈ {0,1,2}`, `y ∈ X_k'`, `Z ⊆ X_k∖{y}`, `|Z| < λ`, and `α ∈ Ω`. For `𝓤^k_y`-almost all `w` all the following statements hold.
+Each of them is required for all choices of the points `z,z'` that occur in it, where `z,z' ∈ Z` and `z ≠ z'`; the statements in which no such point occurs (the last two equations of (iii), and (iv)) are required in any case, also if `Z = ∅`.
 
 * (i) `w < y`, `w ∉ Z`, and `z < w` iff `z < y`;
 * (ii) `h_α(z,w,y) = ε^α_y(z)` and `h_α(z,z',w) = h_α(z,z',y)`;

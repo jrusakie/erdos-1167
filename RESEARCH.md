@@ -24,7 +24,7 @@ Contrapositive form, used throughout:
 > **NSU(λ, r, κ̄):** if `λ ↛ (κ_α)^r_{α<γ}`, then `2^λ ↛ (κ_α+1)^{r+1}_{α<γ}`.
 
 Sources: erdosproblems.com/1167; [ErHa71, p. 20, Problem 2]; [EHMR84]; [EHR65, §§ 5, 13];
-Komjáth, *The Erdős–Hajnal problem list*, BSL 2025 (paywalled, not read).
+Komjáth, *The Erdős–Hajnal problem list*, BSL 2025, Problem 2 (read in the author's copy).
 
 In EHMR84 (Definition 38.1 a), p. 234) "NSU for every `λ`" is the property `ns(r+1, κ̄+1)`.
 Chapter IX (§§ 38–41) studies it systematically. Theorem 41.1 (pp. 253–256) summarises what
@@ -56,8 +56,10 @@ the book knows, with two exceptional configurations that lead to its Problems 40
 | 2026-12-22 | erdosproblemaday.com/submissions | Same page as the evening before; none for #1167. |
 | 2026-12-22 | Zenodo (search "Erdős 1167") | Three preprints by Yi Yu, all of 2026-12-01 and all with positive cases in ZFC: records [24715695](https://zenodo.org/records/24715695), [24731188](https://zenodo.org/records/24731188) and [24731328](https://zenodo.org/records/24731328). Read in full; each says that the full problem remains open. They do not touch the parameters of the counterexample, and all their cases with infinite `λ` are in EHMR84 (§2.3). |
 | 2026-12-22 | hexagonmath.org, 2612.00709v1 (C. Xiang, 2026-12-07) | Independence results formalised in Lean for #1127, #623 and #474. Not #1167. |
+| 2026-12-22 | GitHub `lean4human/L4H-20261217-003548-C547-CardinalPartitionNegativeSteppingUp` (2026-12-17) | Named by review 7. It only contains the statement of #1167 and an empty proof template. No proof or disproof. |
 | 2026-12-22 | GitHub (repositories, issues, pull requests, code, commits) | Nothing new about #1167. Issue #1091 of `1337isnot1337/solved-conjectures` is unchanged since 2026-11-27. |
 | 2026-12-21 | Komjáth 2025 (Cambridge page) | Only the abstract and reference list are open; the reference list cites EHMR84. The list covers the Erdős–Hajnal problem lists, not the problems of the EHMR84 book. |
+| 2026-12-22 | Komjáth 2025 ([author's copy](https://kope.web.elte.hu/html/p78.pdf), dated 2024-09-18, linked from his list of papers) | Read: Problems 1–5 and 14–19. #1167 is Problem 2. The survey lists the five known cases of EHMR84, Lemma 24.1, and nothing else; no consistency result is mentioned. |
 
 ## 2. Landscape and novelty checks
 
@@ -154,8 +156,8 @@ five listed cases:
     (arXiv 2502.16625): consistency results for pairs.
   - No erdosproblems.com entry corresponds to Problems 40.4 or 40.6 (Formal Conjectures
     files 1128, 1168, 1169, 1171, 1173 checked; #1168 is the `ℵ_{ω+1}` pair problem).
-* Komjáth 2025 is closed access and was not read. Its content on #1167/#1218/#1219 is known
-  only through erdosproblems.com.
+* Komjáth 2025 is closed access at the publisher. On 2026-12-22 we found the author's copy and read the
+  relevant parts (§2.3).
 * Online: erdosproblems (pages and forum), Formal Conjectures, Palomar, lefttosolve,
   GitHub, arXiv (table in §1).
 
@@ -192,8 +194,21 @@ triples at a singular cardinal, and for any claim about #1167.
   - 24715695 treats `r ≥ 3` with `γ` infinite, or with an infinite target `χ → (χ,5)^4`
     (EHMR84 Lemmas 24.1 and 39.3).
   - None of them contains Theorem A or C of `zfc-results.md`, and none speaks about consistency.
-* **Not read:** the body of Komjáth, *The Erdős–Hajnal problem list* (2025, closed access), which the
-  site cites for #1167, and the full text of Shelah–Stanley 1993.
+* Komjáth, *The Erdős–Hajnal problem list* (Bull. Symb. Logic 31 (2025) 418–461), author's copy. Problem 2 is
+  #1167. Of it the survey says only that EHMR84 "reports on the following special cases already proved" and
+  gives the five cases of Lemma 24.1. Under Problem 4 it describes the results of Shelah and Stanley (1987
+  and 1993): both are about the pair relation `ℵ_{c^+} → (ℵ_{c^+},ℵ_1)²`.
+* **The sister question for square brackets** (found by review 7). Problem 17 of the 1971 list (p. 25) asks
+  the question of #1167 for `λ ↛ [κ_α]^r`. Erdős and Hajnal, *Unsolved and solved problems in set theory*
+  (1974; [scan](https://users.renyi.hu/~p_erdos/1974-36.pdf)), p. 274: *"A positive answer cannot be proved
+  since e.g. assuming G.C.H. this would imply"* a relation *"which is independent"*; and *"It seems likely
+  that a very general form of the stepping up lemma is true in L but we do not know if anyone has worked out
+  the details yet."* So independence was known for the sister question, and something like our positive side
+  was expected. It does not touch #1167: on p. 269 they say that the status of Problems 1–5, on the
+  ordinary relation, *"did not change"*. Komjáth reports (Problem 17) that Todorcevic, *Aronszajn trees and
+  partitions* (Israel J. Math. 52 (1985) 53–58), has a stepping-up lemma for square brackets under `□_λ`.
+* Garti, *Quadruples and cubes* (arXiv 2609.11239): abstract read; polarized relations, a different subject.
+* **Not read:** the full texts of Shelah–Stanley 1993 and of Todorcevic 1985.
 
 ## 3. Findings
 
@@ -499,6 +514,21 @@ small fixes. Findings, all fixed:
 It also compared Theorem 2.1 with the theorems of the book on a symbolic chain of cardinals
 (`checks/review6/gch_check.py`): no conflict.
 
+### 5.7 Independent review 7 of the submission text (2026-12-22)
+
+One instance of Claude Opus 5.6 judged the condensed text for the form as the site would, together with
+`counterexample.md` and `positive.md`. Report: `notes/review7.md`. Verdict: "VERIFIED", no fatal and no major
+finding. Five minor findings and nine small ones, all applied:
+* the definition of "typical" (5.4 of `counterexample.md`), read literally, required nothing when `|Z| ≤ 1`;
+  now it says which statements are required in that case;
+* the history: the sister question for square brackets (§2.3);
+* in the submission text: where the measure sequence comes from, in which model the order types are
+  computed, a link to the full proofs, and wording.
+
+Its two programs are in `checks/review7/`: a deduction check of 6.1–6.4 that uses only the clauses of 5.4,
+with a control for each clause, and a SAT check of Lemma 3.3 for all pairs of arities up to 3. We ran them
+again: same result.
+
 ## 6. Log
 
 ### 2026-12-21
@@ -554,3 +584,5 @@ It also compared Theorem 2.1 with the theorems of the book on a symbolic chain o
 * `proof.md` is now the entry to the main result; the old file is `zfc-results.md`.
 * Condensed version of the whole proof written for the submission form (at most 20,000 characters),
   reviewed separately (§5.7).
+* Third novelty search: Zenodo, the author's copy of Komjáth 2025, the 1974 paper of Erdős and Hajnal
+  (§1, §2.3). Nothing about #1167 itself that goes beyond EHMR84.

@@ -38,6 +38,8 @@ except "Exception 3" (p. 260), and the authors say on p. 233 that *"the only pro
 (H) was proved from GCH and square principles in the manuscript [D] (DotCSV, 20 December 2026); the proof in §3 is that proof, shortened for the full `□_κ`.
 The case analysis in §2 is given in full, so that Theorem 3 can be checked without going through Chapters VIII and IX of EHMR84.
 In this file only the bookkeeping is ours.
+Erdős and Hajnal expected in 1974 (*Unsolved and solved problems in set theory*, p. 274) that *"a very general form of the stepping up lemma is true in L"*; this was said about the relation with square brackets.
+For that relation Todorcevic (*Aronszajn trees and partitions*, Israel J. Math. 52 (1985) 53–58) proved from `□_λ` that `λ ↛ [κ_α]^r` implies `λ^+ ↛ [1+κ_α]^{r+1}` if the `κ_α`, `α > 0`, are infinite and regular (as reported by Komjáth, Bull. Symb. Logic 31 (2025), Problem 17; we have not read the original).
 
 **Facts used [cited].**
 

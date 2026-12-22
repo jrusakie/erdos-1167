@@ -96,8 +96,12 @@ fails in the model of Theorem A. Also which cases of (NSU) are theorems of ZFC;
 
 ## 5. What is new
 
-* **New:** Theorem A, its proof, and hence the independence. We found no earlier result of this kind;
-  the search is described in [`RESEARCH.md`](RESEARCH.md) §2.
+* **New:** Theorem A, its proof, and hence the independence. We found no earlier result of this kind
+  for the relation of #1167; the search is described in [`RESEARCH.md`](RESEARCH.md) §2. Komjáth's survey
+  of the Erdős–Hajnal list (2025) records only the cases of EHMR84, Lemma 24.1.
+* **Known for a sister question.** For the relation with square brackets (Problem 17 of the 1971 list),
+  Erdős and Hajnal noted in 1974 that a positive answer cannot be proved, even with GCH, and expected a
+  general stepping-up lemma in `L` (*Unsolved and solved problems in set theory*, p. 274).
 * **The method has antecedents.** Dobrinen and Shelah (arXiv 2209.11226) add Cohen subsets and then a
   Prikry sequence to get the Halpern–Läuchli theorem for trees whose height is a singular cardinal of
   countable cofinality; they build on earlier work of Shelah at a measurable cardinal. That paper has
@@ -110,4 +114,4 @@ fails in the model of Theorem A. Also which cases of (NSU) are theorems of ZFC;
 
 Independent AI referees read both files and tried to break them; their reports are in
 [`notes/`](notes/). Some programs in [`checks/`](checks/) test finite versions of the combinatorial
-steps. They do not replace reading the proof. No human expert has reviewed the work.
+steps. They do not replace reading the proof. No human expert and no other model family has reviewed the work.

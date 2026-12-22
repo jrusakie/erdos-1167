@@ -44,7 +44,7 @@ Problem #1218 is a question under GCH. GCH fails in our model, so #1218 is not d
 
 ## How to run the checks
 
-Python 3 is enough, except for the SAT check, which needs `pip install python-sat`.
+Python 3 is enough, except for the two SAT checks, which need `pip install python-sat`.
 
 ```
 python3 checks/review4/check_inference.py     # the deductions of counterexample.md, 6.1 and 6.4
@@ -56,6 +56,8 @@ python3 checks/review6/gch_check.py           # positive.md, Theorem 2.1, agains
 python3 checks/review6/book_nsu.py            # the implication against the 1984 book, r = 2,…,5
 python3 checks/review6/walk_check.py          # positive.md, property (6) of walks
 python3 checks/review6/finite_check.py        # positive.md, 1.1 and 3.3, on finite sets
+python3 checks/review7/closure.py             # counterexample.md, 6.1–6.4, from the clauses of 5.4 only
+python3 checks/review7/lemma1_sat.py 2 3      # Lemma 3.3 again, for arities 2 and 3 (needs python-sat)
 python3 checks/theorem_a_finite.py            # zfc-results.md, Theorem A
 ```
 
@@ -84,6 +86,10 @@ No other model family and no human expert has reviewed the work.
   Sci. Hungar. 16 (1965) 93–196. [Scan](https://users.renyi.hu/~p_erdos/1965-14.pdf).
 - [ErHa71] P. Erdős, A. Hajnal, *Unsolved problems in set theory*, Proc. Sympos. Pure Math. XIII
   Part I (1971) 17–48. [Scan](https://users.renyi.hu/~p_erdos/1971-28.pdf).
+- [ErHa74] P. Erdős, A. Hajnal, *Unsolved and solved problems in set theory*, Proc. Sympos. Pure
+  Math. XXV (1974) 269–287. [Scan](https://users.renyi.hu/~p_erdos/1974-36.pdf).
+- [Ko25] P. Komjáth, *The Erdős–Hajnal problem list*, Bull. Symb. Logic 31 (2025) 418–461.
+  [Author's copy](https://kope.web.elte.hu/html/p78.pdf). #1167 is Problem 2.
 - [EHMR84] P. Erdős, A. Hajnal, A. Máté, R. Rado, *Combinatorial set theory: partition relations for
   cardinals*, North-Holland / Akadémiai Kiadó, 1984.
   [Scan at the MTA library](https://real-eod.mtak.hu/15973/) (PDF page = book page + 2).
