@@ -1,6 +1,7 @@
 import Erdos1167.Ground
 import Erdos1167.MainV
 import Erdos1167.MagidorExt
+import Erdos1167.Solovay
 
 /-!
 # Theorem A: the three applications
@@ -29,11 +30,21 @@ theorem theorem_V_of_mu {K L B : Type u} [LinearOrder K] [WellFoundedLT K] [Line
   refine main_V hsc hL hω hLi hLs ?_ (fun i => ?_) ?_ ?_ mk_colour.ge hK
   · rw [hI]
     exact isRegular_succ hμ.le
-  · rw [hI]
-    exact mk_Iio_toType_ord_lt i
+  · exact mk_Iio_lt i (by rw [hI, Ordinal.type_toType])
   · rw [hI]
     exact (Order.succ_le_of_lt (cantor μ)).trans_lt (hLs μ h2)
   · rw [hI, mk_colour]
     exact h1.trans (Order.lt_succ _)
+
+/-- **Applied in `V`.** Let `lam = #L` be supercompact (hence regular, uncountable and a strong limit), and let `V` contain a `CohenExtension K L B`.
+Then there are at least `|K|` subsets of `lam`, and there are a cardinal `mu < lam` of cofinality `ω` with `2 ^ mu = mu⁺` and a coherent sequence `C` of length
+`chi = mu⁺`, such that for every name `c` of a colouring of the triples of `K` and every colour `o` the conditions `p` of Magidor's forcing with `Forces c o p` are dense. -/
+theorem theorem_V {K L B : Type u} [LinearOrder K] [WellFoundedLT K] [LinearOrder L] [WellFoundedLT L] (E : CohenExtension K L B)
+    (hsc : Supercompact L) (hL : (#L).IsRegular) (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L) (hLs : ∀ c < #L, 2 ^ c < #L) :
+    #K ≤ 2 ^ #L ∧ ∃ μ : Cardinal.{u}, ℵ₀ < μ ∧ μ < #L ∧ μ.ord.cof = ℵ₀ ∧ 2 ^ μ = Order.succ μ ∧
+      ∃ C : CoherentSeq L (Order.succ μ).ord.ToType,
+        ∀ (o : Colour.{u}) (c : Finset K → PName (C.Cnd ⊤) Colour.{u}) (p₀ : C.Cnd ⊤), ∃ p ≤ p₀, Forces (L := L) c o p := by
+  obtain ⟨μ, h1, h2, h3, h4⟩ := hsc.exists_mu hL hω hLi hLs
+  exact ⟨E.mk_le, μ, (cantor _).trans h1, h2, h3, h4, theorem_V_of_mu E hsc hL hω hLi hLs h1 h2⟩
 
 end Erdos1167
