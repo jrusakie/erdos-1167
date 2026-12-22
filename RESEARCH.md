@@ -173,8 +173,18 @@ triples at a singular cardinal, and for any claim about #1167.
   reports that Shelah and Stanley proved that `λ → (λ,ω_1)²` can be true and can be false for singular
   `λ` that are not strong limits; these results are about pairs.
 * Shelah–Stanley, *A theorem and some consistency results in partition calculus* (1987): introduction
-  read; Theorems 1–6 are about pairs. Shelah–Stanley, *More consistency results in partition calculus*
-  (1993): only the abstract and the review fragments were available to us; they are about pairs.
+  read; Theorems 1–6 are about pairs.
+* Shelah–Stanley, *More consistency results in partition calculus* (Israel J. Math. 81 (1993) 97–110): read in
+  full after the reviews, in the published version kept in Shelah's archive
+  ([Sh:293](https://shelah.logic.at/papers/293/)). It proves Theorem 6 of the 1987 paper
+  (`ℵ_{c^+} → (ℵ_{c^+},ℵ_1)²` with `ℵ_{c^+}` not a strong limit) through a canonization property, and an
+  ordinal relation in §3. All its relations are about pairs. It says nothing about triples, about `2^λ` or
+  about the stepping-up lemma.
+* Other papers in the same archive, searched for singular cardinals and exponent 3:
+  [Sh:419](https://shelah.logic.at/papers/419/) (Cohen sets and `λ → (λ,ω+1)²`),
+  [Sh:761](https://shelah.logic.at/papers/761/) and [Sh:881](https://shelah.logic.at/papers/881/) are about pairs.
+  [Sh:288](https://shelah.logic.at/papers/288/) and [Sh:289](https://shelah.logic.at/papers/289/) treat
+  `n`-tuples, but not at singular cardinals. No overlap with Theorem A.
 * arXiv: Garti–Hayut–Shelah 2502.16625 (pairs), Shelah 2601.02923 (pairs), Todorcevic–Zhang 2611.35292
   (strong colourings at `ω_3`). Web searches for "negative stepping up" with "consistent",
   "supercompact", "Magidor forcing", "Prikry" found nothing else.
@@ -209,7 +219,10 @@ triples at a singular cardinal, and for any claim about #1167.
   ordinary relation, *"did not change"*. Komjáth reports (Problem 17) that Todorcevic, *Aronszajn trees and
   partitions* (Israel J. Math. 52 (1985) 53–58), has a stepping-up lemma for square brackets under `□_λ`.
 * Garti, *Quadruples and cubes* (arXiv 2609.11239): abstract read; polarized relations, a different subject.
-* **Not read:** the full texts of Shelah–Stanley 1993 and of Todorcevic 1985.
+* **Not read:** the full text of Todorcevic 1985 (we found no open copy). Its abstract says that a kind of
+  `κ^+`-Aronszajn tree *"is used to construct some strong negative partition relations on"* `κ^+`. Theorem A
+  needs a positive relation at `2^λ`, so it cannot be there. By title, none of the eight papers that OpenAlex
+  lists as citing it is about a failure of the stepping-up lemma.
 
 ## 3. Findings
 
@@ -589,3 +602,5 @@ again: same result.
   (§1, §2.3). Nothing about #1167 itself that goes beyond EHMR84.
 * Last status check before publishing (§1): nobody has sent or published a solution. The proof in the submission text was
   re-derived once more, line by line, and holds. Repository published.
+* After publication: Shelah–Stanley 1993 read in full, more papers of Shelah's archive searched, and a
+  bibliographic search in OpenAlex (§2.3). Nothing new; the text of the submission does not change.
