@@ -58,6 +58,7 @@ the book knows, with two exceptional configurations that lead to its Problems 40
 | 2026-12-22 | hexagonmath.org, 2612.00709v1 (C. Xiang, 2026-12-07) | Independence results formalised in Lean for #1127, #623 and #474. Not #1167. |
 | 2026-12-22 | GitHub `lean4human/L4H-20261217-003548-C547-CardinalPartitionNegativeSteppingUp` (2026-12-17) | Named by review 7. It only contains the statement of #1167 and an empty proof template. No proof or disproof. |
 | 2026-12-22 | GitHub (repositories, issues, pull requests, code, commits) | Nothing new about #1167. Issue #1091 of `1337isnot1337/solved-conjectures` is unchanged since 2026-11-27. |
+| 2026-12-22 (last look before publishing) | erdosproblemaday.com (`/problem/1167`, `/submissions`, `/report/1167`), mathmining.xyz, `dotcsv/ErdosProblems`, Formal Conjectures, `teorth/erdosproblems`, Palomar (`recent.json`, 200 entries up to 2026-12-21), lefttosolve.com, GitHub code search | 838 received, 200 published, none for #1167; "Nobody has sent us an attempt yet". No folder, entry, pull request or claim that settles #1167. The plasma-ai wiki has a rejected claim (R. Zeraoulia, 2026-01-31): the one-colour counterexample to the literal wording, which §3 already covers. `grandchallenge/MATH-PROGRAMME`, `Aperturesurvivor/SolveEveryProblem` and `proofbee` only list the problem as open. The erdosproblems.com page is left to Juan (COMPROBACIONES.md §1). |
 | 2026-12-21 | Komjáth 2025 (Cambridge page) | Only the abstract and reference list are open; the reference list cites EHMR84. The list covers the Erdős–Hajnal problem lists, not the problems of the EHMR84 book. |
 | 2026-12-22 | Komjáth 2025 ([author's copy](https://kope.web.elte.hu/html/p78.pdf), dated 2024-09-18, linked from his list of papers) | Read: Problems 1–5 and 14–19. #1167 is Problem 2. The survey lists the five known cases of EHMR84, Lemma 24.1, and nothing else; no consistency result is mentioned. |
 
@@ -586,3 +587,4 @@ again: same result.
   reviewed separately (§5.7).
 * Third novelty search: Zenodo, the author's copy of Komjáth 2025, the 1974 paper of Erdős and Hajnal
   (§1, §2.3). Nothing about #1167 itself that goes beyond EHMR84.
+* Last status check before publishing (§1): nobody has sent or published a solution. Repository published.
