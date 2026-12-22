@@ -9,6 +9,11 @@ No hace falta saber matemáticas. Hay cuatro tipos de comprobación:
 
 Si algo no coincide, conviene no enviar nada hasta aclararlo.
 
+**Qué afirmamos, en dos frases.** La pregunta del problema 1167 no se puede responder ni que sí ni que
+no con los axiomas habituales de las matemáticas (ZFC). Hay un «universo» en el que la respuesta es no,
+que construimos nosotros a partir de un tipo de infinito muy grande (un cardinal supercompacto), y otro
+en el que la respuesta es sí, que sale de resultados ya publicados.
+
 ## 1. Nadie se nos ha adelantado (10 minutos, justo antes de enviar)
 
 | Dónde | Qué debe verse |
@@ -21,13 +26,97 @@ Si algo no coincide, conviene no enviar nada hasta aclararlo.
 | https://github.com/1337isnot1337/solved-conjectures/issues/1091 | Es una reserva del 1167 hecha por otra persona el 27-11-2026. Debe seguir sin una solución publicada. |
 | https://github.com/search?q=erdos+1167&type=repositories | Solo plantillas o fichas vacías, ninguna solución. |
 
-## 2. Cada cita dice lo que afirmamos
+## 2. Cada cita del resultado principal dice lo que afirmamos
 
 Basta con abrir el PDF por la página indicada y encontrar la frase. Las fórmulas del PDF
-están en tipografía matemática. Las de esta lista son una transcripción aproximada, así que
+están en tipografía matemática. Las de estas listas son una transcripción aproximada, así que
 compara la forma y no cada símbolo.
 
-### El libro de 1984 (Erdős, Hajnal, Máté y Rado, «EHMR84»)
+**El libro de 1984** (Erdős, Hajnal, Máté y Rado, «EHMR84»): https://real-eod.mtak.hu/15973/ (botón de
+descarga; ocupa 128 MB). **La página del PDF es la página del libro más 2.**
+
+| Página del libro (del PDF) | Frase que debe aparecer | Para qué la usamos |
+|---|---|---|
+| 144 (146) | «We do not know whether the condition» y, poco después, «can be replaced by the weaker condition» | La pregunta que los autores dejaron abierta. Nuestro contraejemplo la responde. |
+| 110 (112) | «THEOREM 20.2. (ERDŐS–HAJNAL–RADO [1965])» | Herramienta del contraejemplo. |
+| 132 (134) | «LEMMA 24.1 (Negative Stepping-up Lemma)» y, justo antes, «Note that + always means cardinal addition» | Los casos del 1167 que ya se conocían. |
+| 233 (235) | «the only problem remaining open with GCH is of the type given in Problem 25.8» | Por qué, en el lado positivo, solo faltaba un caso. |
+| 260 (262) | «If (Exception 3) holds then we do not know whether or not (□) holds even in case r = 3» | Ese caso. |
+| 109 (111) y 138 (140) | «COROLLARY 19.8» y «THEOREM 25.1» | Herramientas del lado positivo. |
+
+**Los artículos de 1965 y 1971:**
+
+| Dónde | Frase que debe aparecer | Para qué la usamos |
+|---|---|---|
+| https://users.renyi.hu/~p_erdos/1965-14.pdf, página 26 del PDF (118 de la revista) | «However, we can prove this only under some restrictions» | Es el propio problema 1167. |
+| El mismo, página 39 del PDF (131 de la revista) | «We conjecture that (5) is false when (6) holds» | La conjetura de 1965 a la que equivale el 1167 cuando se supone la hipótesis del continuo generalizada. |
+| https://users.renyi.hu/~p_erdos/1971-28.pdf, página 4 del PDF (20 de la revista) | «The most difficult case is when r = 2, one b_ν is singular and the others are finite.» | El caso más difícil según Erdős y Hajnal. Nuestro contraejemplo es de ese tipo. |
+
+**Las páginas web:**
+
+| Dónde | Qué debe verse |
+|---|---|
+| https://erdosproblemaday.com/submission/wzv9xk | El envío de DotCSV sobre el 1218, con el veredicto «PARTIAL». El lado positivo usa su teorema, y lo decimos. |
+| https://arxiv.org/abs/2009.12774 | El artículo de Benhamou y Gitik que describe la herramienta de «forcing» que usamos. |
+| https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1167.lean | El enunciado formal que usamos: `theorem erdos_1167`, con `2 ≤ r`, `2 ≤ γ` y `(r : Cardinal.{u}) < κ α`. |
+
+## 3. Los programas de comprobación
+
+Necesitas la Terminal de tu Mac, que ya tiene Python 3.
+
+1. Descarga el repositorio: botón verde «Code» → «Download ZIP» en GitHub, y descomprímelo.
+2. Abre la Terminal y escribe `cd ` (con un espacio). Arrastra la carpeta descomprimida
+   a la ventana y pulsa Intro.
+3. Copia y pega estas órdenes, una a una. Cada una tarda menos de un minuto.
+
+| Orden | Qué debe verse |
+|---|---|
+| `python3 checks/review4/check_inference.py` | Cuatro líneas que acaban en «OK» |
+| `python3 checks/review5/2_transfer.py` | La primera línea acaba en «failures 0» |
+| `python3 checks/review5/3_niveles.py` | En la primera línea, «nonzero 0» antes de la barra; la última acaba en «failures 0» |
+| `python3 checks/review6/gch_check.py` | Una línea que empieza por «tests 1687313», y ninguna que diga «PROBLEM» |
+| `python3 checks/review6/finite_check.py` | «positive homogeneous: 0» y dos líneas que acaban en «ok» |
+| `python3 checks/theorem_a_finite.py` | La última línea es «all assertions passed» |
+
+Los programas no demuestran el teorema. Repiten sus pasos en casos pequeños y
+comprueban que ninguno falla.
+
+## 4. Los revisores independientes
+
+Cada prueba la revisó una instancia distinta de Claude, con el encargo de intentar romperla. Ninguna
+era de otra empresa, y no la ha revisado ninguna persona experta. Eso está dicho en el envío.
+
+Resultado principal:
+- [`notes/review4.md`](notes/review4.md): el contraejemplo, sobre todo la parte de «forcing». En
+  «Veredicto» dice «La prueba es correcta».
+- [`notes/review5.md`](notes/review5.md): el contraejemplo, sobre todo la parte combinatoria. Dice lo
+  mismo.
+- [`notes/review6.md`](notes/review6.md): el lado positivo. Dice «CORRECT AFTER SMALL FIXES. No FATAL and
+  no MAJOR finding». Los arreglos están hechos.
+- [`notes/review7.md`](notes/review7.md): el texto del envío, juzgado como lo haría la web.
+
+Resultados parciales en ZFC: [`notes/review1.md`](notes/review1.md), [`review2.md`](notes/review2.md) y
+[`review3.md`](notes/review3.md). El detalle de lo que se corrigió está en el §5 de `RESEARCH.md`.
+
+## 5. Qué es nuestro y qué no
+
+- **Nuestro:** el contraejemplo (`counterexample.md`), y con él la respuesta de que el problema 1167 no
+  se puede decidir. También los resultados parciales de `zfc-results.md` marcados como nuevos.
+- **No es nuestro:** en el lado positivo (`positive.md`), los resultados de 1965 y de 1984 y el teorema
+  de DotCSV. Nuestro es solo el trabajo de juntarlos y escribir la prueba completa.
+- **Sigue abierto:** el problema 1218, que es la misma pregunta con una hipótesis más (la hipótesis del
+  continuo generalizada). En nuestro universo esa hipótesis es falsa, así que no lo resolvemos.
+
+## 6. Lean
+
+No hay formalización en Lean. El contraejemplo necesita «forcing» con cardinales supercompactos, que
+queda muy lejos de lo que hoy ofrece Mathlib. No hace falta para el envío.
+
+## Anexo. Citas de los resultados parciales en ZFC
+
+Solo hacen falta si más adelante envías los resultados parciales de `zfc-results.md`.
+
+#### El libro de 1984 (Erdős, Hajnal, Máté y Rado, «EHMR84»)
 
 PDF: https://real-eod.mtak.hu/15973/ (botón de descarga; ocupa 128 MB). **La página del
 PDF es la página del libro más 2.**
@@ -52,14 +141,14 @@ PDF es la página del libro más 2.**
 | 98 (100) | «COROLLARY 17.6» | Un lema que usamos (el 11A) ya estaba aquí. Lo citamos como conocido. |
 | 222 (224) | «(14) is sufficient for (15) to hold provided» | Contiene otro lema nuestro (el 11). Por eso el Teorema 13 no se presenta como nuevo. |
 
-### Los artículos de 1965 y 1971
+#### Los artículos de 1965 y 1971
 
 | Dónde | Frase que debe aparecer | Para qué la usamos |
 |---|---|---|
 | https://users.renyi.hu/~p_erdos/1965-14.pdf, página 26 del PDF (118 de la revista) | «to show that for r ≥ 2 and a ≥ ℵ₀ the relation a ↛ (b_ν)^r implies 2^a ↛ (b_ν+1)^{r+1}. However, we can prove this only under some restrictions» | Es el propio problema 1167. |
 | https://users.renyi.hu/~p_erdos/1971-28.pdf, página 4 del PDF (20 de la revista) | «The most difficult case is when r = 2, one b_ν is singular and the others are finite.» | El caso de r = 2 que sigue abierto, que contiene el problema 1218. |
 
-### Las páginas web
+#### Las páginas web
 
 | Dónde | Qué debe verse |
 |---|---|
@@ -67,55 +156,3 @@ PDF es la página del libro más 2.**
 | https://erdosproblemaday.com/problem/1219 | «PROVED» y «LEAN». Su pregunta es otra relación, que demostró Shelah en 1975. |
 | https://www.erdosproblems.com/1219 (solo tú) | La nota «Komjáth [Ko25b] notes that Hajnal conjectured … which remains open.» Es la conjetura de Hajnal, que citamos como abierta. |
 | https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1167.lean | El enunciado formal que usamos: `theorem erdos_1167`, con `2 ≤ r`, `2 ≤ γ` y `(r : Cardinal.{u}) < κ α`. |
-
-## 3. El programa de comprobación
-
-Necesitas un Mac con la Terminal. Python 3 ya viene instalado.
-
-1. Descarga el repositorio: botón verde «Code» → «Download ZIP» en GitHub, y descomprímelo.
-2. Abre la Terminal y escribe `cd ` (con un espacio). Arrastra la carpeta descomprimida
-   a la ventana y pulsa Intro.
-3. Escribe `python3 checks/theorem_a_finite.py` y pulsa Intro.
-4. Tarda alrededor de un segundo. La última línea debe ser `all assertions passed`.
-5. Opcional: `python3 checks/theorem_a_finite.py --exhaustive` tarda unos 5 minutos y
-   debe acabar igual.
-
-El programa no demuestra el teorema. Repite sus pasos en millones de casos pequeños y
-comprueba que ninguno falla.
-
-## 4. Los revisores independientes
-
-Cada versión de `proof.md` la revisó una instancia distinta de Claude. Solo recibió el
-texto de la prueba y los PDF, con el encargo de intentar romperla.
-
-- [`notes/review1.md`](notes/review1.md): primera versión. Señaló un problema serio de
-  cita y varios menores. Todos se corrigieron; el detalle está en el §5.1 de `RESEARCH.md`.
-- [`notes/review2.md`](notes/review2.md): segunda versión. Su veredicto, al final, dice que
-  todos los resultados marcados como demostrados son correctos, pero que varias etiquetas
-  de «nuevo» no lo eran. Se corrigieron, y entonces apareció el resultado nuevo de verdad
-  (el Teorema A).
-- [`notes/review3.md`](notes/review3.md): revisión del Teorema A y de sus consecuencias.
-  No encontró ningún error matemático. Pidió precisar qué parte exacta es nueva, citar un
-  resultado parecido del libro (p. 145) y dar la fuente de un lema conocido. Todo se hizo;
-  el detalle está en el §5.4 de `RESEARCH.md`.
-
-## 5. Qué es nuestro y qué no
-
-- **Nuestro:**
-  - el Teorema A, una herramienta nueva que convierte un tipo de ordenación en un
-    resultado sobre tríos;
-  - sus consecuencias, que resuelven dos problemas que el libro de 1984 dejó abiertos
-    (40.4 y 40.6(ii));
-  - con ello, dos avances en el 1167. En r = 3 cierra el caso que el libro de 1984 dejaba
-    abierto para todos los cardinales singulares salvo dos familias (los de cofinalidad ω,
-    como ℵ_ω, y los de cofinalidad débilmente compacta). En r = 2 añade un caso nuevo. El
-    resto de lo que se demuestra en `proof.md` ya se conocía, y allí está marcado así.
-- **No es nuestro:** los casos que ya resolvió el libro de 1984, las herramientas citadas y
-  el resultado de DotCSV sobre el 1218.
-- **Sigue abierto:** el problema completo. En r = 3 queda un caso concreto. En r = 2 queda
-  el caso que contiene el problema 1218, abierto desde 1965.
-
-## 6. Lean
-
-No hay formalización en Lean. El Teorema A podría formalizarse, pero sería un trabajo de
-días y no hace falta para el envío.

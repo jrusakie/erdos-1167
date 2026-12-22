@@ -1,5 +1,7 @@
 # Review 3 (independent, hostile referee) — verbatim
 
+(`proof.md` here is the file that has been called `zfc-results.md` since 2026-12-22.)
+
 Delegated review (Claude Opus 5.5, maximum effort), 2026-12-21. The reviewer received only
 `proof.md` and the sources folder, read-only, and wrote only in `sources/review3/` (not in the
 repository). The report is reproduced below verbatim, in Spanish, as written, except that

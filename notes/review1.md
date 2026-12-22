@@ -1,5 +1,7 @@
 # Independent review 1 (verbatim)
 
+(`proof.md` here is the file that has been called `zfc-results.md` since 2026-12-22.)
+
 Referee: a separate Claude Opus 5.5 instance, given only the text of `proof.md` and the local
 scans of EHR65 and ErHa71. It reviewed the first version of `proof.md` (commit `13c995c`),
 which used an older numbering. The report is reproduced verbatim, in Spanish, as written,

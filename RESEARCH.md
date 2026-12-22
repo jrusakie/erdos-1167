@@ -1,8 +1,16 @@
 # Erdős Problem #1167 (negative stepping-up lemma): research log
 
-Rigorous statements and proofs are in [`proof.md`](proof.md). This file is the log:
-status checks, sources, the landscape, the routes tried and why each one stops, and the
-reviews.
+This file is the log: status checks, sources, the landscape, the routes tried and why each one
+stops, and the reviews. The statements and proofs are in these files:
+* [`proof.md`](proof.md): the main result (#1167 cannot be decided in ZFC, if supercompact
+  cardinals are consistent) and the list of all steps;
+* [`counterexample.md`](counterexample.md) and [`positive.md`](positive.md): its two halves;
+* [`zfc-results.md`](zfc-results.md): what we can prove in ZFC. Until 2026-12-22 this file was
+  called `proof.md`, and the reviews 1–3 use the old name.
+
+The order of events: on 2026-12-21 (Claude Opus 5.5) we found the partial results in ZFC and did
+not see a way to the full problem. In the night to 2026-12-22 (Claude Opus 5.6) we found the
+counterexample (§4.7) and the positive side (§4.8).
 
 ## 0. Problem
 
@@ -45,13 +53,14 @@ the book knows, with two exceptional configurations that lead to its Problems 40
 | 2026-12-21 (evening) | mathmining.xyz (page code) | `gemOf`: a submission with verdict VERIFIED or PARTIAL is a ruby unless it settles the problem (emerald) or is an exposition. Rubies of one miner on one problem are worth 2, 1, 1, then 0.5 and 0.3; UNVERIFIED and REFUTED give nothing. |
 | 2026-12-21 (evening) | arXiv API (math.LO: "stepping up", "negative partition", "partition relation" + singular, "ordered set" + "partition relation") | New since the morning: Todorcevic–Zhang, *Stepping up to higher dimensions*, arXiv 2611.35292 (2026-11-25): strong colourings `[ω_3]^4 → ω` via walks. Different setting (strong colourings at `ω_3`, no singular cardinals, no ordered sets); no overlap. |
 | 2026-12-21 (night) | GitHub `1337isnot1337/solved-conjectures` issues #1146 (#1168) and #1153 (#1218) | Read after review 3 cited them. Both reservations were released on 2026-12-14 with the problems unresolved. #1153 studies tree colourings for #1218 and reduces it to an open condition (Z) on a pair colouring. Neither issue is about #1167 itself, ordered sets or Problems 40.4/40.6. |
+| 2026-12-22 | erdosproblemaday.com/submissions | Same page as the evening before; none for #1167. |
 | 2026-12-21 | Komjáth 2025 (Cambridge page) | Only the abstract and reference list are open; the reference list cites EHMR84. The list covers the Erdős–Hajnal problem lists, not the problems of the EHMR84 book. |
 
 ## 2. Landscape and novelty checks
 
 ### 2.1 What was known
 
-[EHMR84, Lemma 24.1, p. 132] (quoted in proof.md (C4)) proves NSU when, in our notation:
+[EHMR84, Lemma 24.1, p. 132] (quoted in zfc-results.md (C4)) proves NSU when, in our notation:
 * (a) two targets are infinite and one of them is regular;
 * (b) `r ≥ 3` and some infinite target is regular;
 * (c) `r ≥ 3` and two targets are infinite;
@@ -74,9 +83,9 @@ Further relevant known results (all checked on the page images of the scans):
   extra colours of target 4. Just below, the book notes that Lemma 24.1 *"is not applicable
   here"* for `ℵ_{ω_1}` (found by review 3, M2).
 * EHMR84 Corollary 17.6 (p. 98), relation (24): `(λ^{<ρ})^+ → (λ^{<ρ},(ρ)_{τ_1},(σ)_{τ_2})^2`.
-  It contains proof.md Lemma 11A, as does Hajnal–Larson 2010, Theorem 2.9 (review 3, M3).
+  It contains zfc-results.md Lemma 11A, as does Hajnal–Larson 2010, Theorem 2.9 (review 3, M3).
 * EHMR84 Theorem 35.4 b)(ii) (p. 222): the book's sufficient condition for positive `r = 2`
-  relations whose largest target is below the base. It contains proof.md Lemma 11 (checked
+  relations whose largest target is below the base. It contains zfc-results.md Lemma 11 (checked
   on 2026-12-21, night), so Theorem 13 is an easy combination of known results.
 * EHMR84 §37 (pp. 229–232, *Sierpiński partitions*): the relation `κ →^S (ρ,σ)^2`
   (Definition 37.2) is the negation of the hypothesis of Theorem A. The section treats
@@ -86,7 +95,7 @@ Further relevant known results (all checked on the page images of the scans):
 all others finite: "we cannot prove the statement even assuming G.C.H. (see Problem 1)".
 Problem 1 there is erdosproblems #1218.
 
-EHMR84 Chapter IX (read after review 2; quotes in proof.md §0) goes much further than the
+EHMR84 Chapter IX (read after review 2; quotes in zfc-results.md §0) goes much further than the
 five listed cases:
 * Lemma 39.3 (pp. 242–243): NSU holds for `r = 3` except when there is exactly one infinite
   target, which is singular, and finitely many colours (its exception (8)). For `r = 2` it
@@ -95,7 +104,7 @@ five listed cases:
   `λ`.
 * Theorem 41.1 (pp. 253–256): "(Exception 1)" leads to Problem 40.4 and "(Exception 2)" to
   Problem 40.6.
-* For `r = 3` (our numbering), what the book leaves open is (★★) of proof.md Theorem 9
+* For `r = 3` (our numbering), what the book leaves open is (★★) of zfc-results.md Theorem 9
   without the condition on `cf κ`. Review 2 pointed this out (§5.3).
 * Relations "established by an ordered set" (Definition 19.5, p. 107; Sierpiński
   partitions) and their ordered sums (Theorem 21.1, pp. 114–115) are standard tools in the
@@ -147,6 +156,27 @@ five listed cases:
 * Online: erdosproblems (pages and forum), Formal Conjectures, Palomar, lefttosolve,
   GitHub, arXiv (table in §1).
 
+### 2.3 Novelty of the independence result (2026-12-21 and 22)
+
+We looked for a consistent failure of the negative stepping-up lemma, for a consistency result about
+triples at a singular cardinal, and for any claim about #1167.
+* EHMR84, p. 144: the authors do not know whether the condition in Corollary 25.7 can be weakened. Our
+  model answers this (consistently, in the negative).
+* Hajnal–Larson, *Partition relations* (Handbook of Set Theory, 2010), §2.3: states the Negative
+  Stepping-up Lemma with the known restrictions (Theorem 2.11) and quotes Problem 25.8 as open. It
+  reports that Shelah and Stanley proved that `λ → (λ,ω_1)²` can be true and can be false for singular
+  `λ` that are not strong limits; these results are about pairs.
+* Shelah–Stanley, *A theorem and some consistency results in partition calculus* (1987): introduction
+  read; Theorems 1–6 are about pairs. Shelah–Stanley, *More consistency results in partition calculus*
+  (1993): only the abstract and the review fragments were available to us; they are about pairs.
+* arXiv: Garti–Hayut–Shelah 2502.16625 (pairs), Shelah 2601.02923 (pairs), Todorcevic–Zhang 2611.35292
+  (strong colourings at `ω_3`). Web searches for "negative stepping up" with "consistent",
+  "supercompact", "Magidor forcing", "Prikry" found nothing else.
+* GitHub, Formal Conjectures (issue #6591 and PR #7216 on #1167), Palomar, lefttosolve, the plasma-ai
+  wiki: no claim about #1167.
+* **Not read:** the body of Komjáth, *The Erdős–Hajnal problem list* (2025, closed access), which the
+  site cites for #1167, and the full text of Shelah–Stanley 1993.
+
 ## 3. Findings
 
 ### 3.1 Literal reading (size obstruction): settled, classical
@@ -155,13 +185,18 @@ With `γ ≥ 2` and all `κ_α > r`, if some `κ_α > λ` then the hypothesis
 `2^λ → (κ_α+1)^{r+1}` is false, by EHR65 Thm 11: `2^λ ↛ (λ^+, r+2)^{r+1}`. So the
 implication holds vacuously, and only `κ_α ≤ λ` matters. Zeraoulia's forum remark that the
 hypothesis "might still hold non-vacuously" is wrong in this setting; Bloom's comment is
-right. This is classical and claimed as nothing new. See proof.md, Prop. 1.
+right. This is classical and claimed as nothing new. See zfc-results.md, Prop. 1.
 
-### 3.2 A complete solution contains open problems (no emerald)
+### 3.2 Why a complete solution looked out of reach on 2026-12-21
+
+This section is the state of 2026-12-21. Two of its points still stand: a proof in ZFC would have
+settled #1218, and a counterexample needs a model of a positive relation. The third one, that no
+method for such models is known, was wrong: see §4.7.
+
 
 * **Positive direction.** A positive answer to #1167 implies EHMR84 Problem 25.8 =
   erdosproblems #1218 (GCH, `ℵ_{β+1} ↛ (ℵ_β,(4)_{ℵ_0})^3` for `β = ω_{ω+1}`). This is
-  proof.md Prop. 16. The link was already known: ErHa71 p. 20 and EHMR84 p. 144 ("Lemma 24.1
+  zfc-results.md Prop. 16. The link was already known: ErHa71 p. 20 and EHMR84 p. 144 ("Lemma 24.1
   is not applicable here to deduce (14)"). #1218 is listed as open, and another account
   holds a reservation on it (§1).
 * **`r = 3` with `cf κ = ω`.** Here #1167 is tied to EHMR84 Problem 40.6(i). The book asks
@@ -170,20 +205,20 @@ right. This is classical and claimed as nothing new. See proof.md, Prop. 1.
   recorded in a remark on the page of #1219, whose own question (the pair relation) Shelah
   proved.
 * **Negative direction.** A negative answer needs a model of a positive relation of this
-  kind. We know of no method for building such models (§4.4).
+  kind. On 2026-12-21 we knew of no method for building such models (§4.4); §4.7 has one.
 * Problems 40.4 and 40.6(ii), listed here before as further obstacles, are now solved by
-  our Theorem A (proof.md Corollary D).
+  our Theorem A (zfc-results.md Corollary D).
 
 Conclusion: a complete solution would settle #1218 (open since EHR65, 1965) and decide the
 `cf κ = ω` case of Problem 40.6. The routes in §4 were tried and documented before moving to
 partial results, as the instructions require.
 
-### 3.3 Partial results (proved in proof.md)
+### 3.3 Partial results (proved in zfc-results.md)
 
-Novelty labels are as in proof.md: *known*, *easy* (a short combination of known results)
+Novelty labels are as in zfc-results.md: *known*, *easy* (a short combination of known results)
 or *new*.
 
-* **New: order stepping-up** (proof.md §2).
+* **New: order stepping-up** (zfc-results.md §2).
   - Theorem A: if a linear order of size `≥ λ` has no well-ordered subset of size `κ_0` and
     no conversely well-ordered subset of size `κ_1`, then `2^λ ↛ (κ_0,κ_1)^3`. No
     regularity is needed.
@@ -225,12 +260,12 @@ the η-pattern.
 * For singular `κ`, "comb" sets defeat the obvious colourings. A comb is a spine of length
   `cf κ` with subtrees of sizes cofinal in `κ` hanging off it. Its comparable splitting pairs
   see only a union of small `f`-0-homogeneous sets.
-* proof.md Prop. 15 gives an explicit `f` witnessing `κ ↛ (κ,(3)_{cf κ})^2`, together with a
+* zfc-results.md Prop. 15 gives an explicit `f` witnessing `κ ↛ (κ,(3)_{cf κ})^2`, together with a
   0-homogeneous comb of size `κ` for the natural stepped-up colouring.
 * With more structure (η-patterns, a well-order `≺`) the adversary still controls the
   `≺`-order and the free coordinates. This is heuristic and noted only as an obstruction.
 
-### 4.2 Block products (proof.md Theorem 12 = EHMR84 Cor. 25.7)
+### 4.2 Block products (zfc-results.md Theorem 12 = EHMR84 Cor. 25.7)
 
 * What works: split coordinates into `cf κ` blocks of size `< κ` and colour inside blocks
   with Thm 11 colourings. Cross-block triples need a triangle-free colouring of `[cf κ]^2`
@@ -259,9 +294,11 @@ on its level.
 * Under GCH, EHR's Theorem I decides `λ → (b)^r` outside condition (6), so a GCH
   counterexample must be a (6)-case. That would refute the EHR conjecture, i.e. give a
   positive answer to the #1218-type relation `ℵ_{β+1} → (ℵ_β,(4)_{ℵ_0})^3`.
-* Without GCH, the ramification bounds (proof.md Lemmas 8, 11) force a counterexample right
+* Without GCH, the ramification bounds (zfc-results.md Lemmas 8, 11) force a counterexample right
   at the Erdős–Rado threshold: `λ ≤ 2^{<κ}` (`r = 3`) or `λ ≤ sup_{ν<κ}ν^μ` (`r = 2`).
-* We know of no forcing technique for positive relations of this kind at singular targets.
+* On 2026-12-21 we knew of no forcing technique for positive relations of this kind at singular
+  targets. The first point above explains where to look: the counterexample must live in a model
+  without GCH, or refute the conjecture of EHR65. §4.7 does the former.
 
 ### 4.5 The (★) gap for `r = 3` (now narrowed: see §4.6)
 
@@ -287,12 +324,44 @@ on its level.
   "`ψ(first δ)` versus `ψ(second δ)`" can then be read along the in-order of the splitting
   tree, and that order is transitive.
 * Combined with the `≺`-pattern (peaks and valleys), every homogeneous set yields a
-  well-ordered or conversely well-ordered subset of the order of its own size (proof.md
+  well-ordered or conversely well-ordered subset of the order of its own size (zfc-results.md
   Theorem A).
 * Where it stops: for `cf κ = ω` or weakly compact there is no such order of size
   `2^{<κ}`, and Shelah's theorem even gives `2^{<κ} → (κ)^2_2` in the critical case.
   Problem 25.8 (#1218) asks for target `(4)_{ℵ_0}` instead of `κ` for the second colour,
   which a single linear order cannot give.
+
+### 4.7 What worked for the full problem: a model without GCH
+
+* *First attempt.* Take for `λ` a singular limit of supercompact cardinals; then `2^λ = λ^+`. Try to
+  prove `λ^+ → (λ,(4)_ω)³` by reflection. This would refute the conjecture of EHR65, and by DotCSV's
+  theorem it must use the failure of square principles. We did not finish it.
+* *Second attempt.* Give up `2^λ = λ^+`. If `2^λ` is large because Cohen subsets of `λ` were added
+  before `λ` was made singular, the points of `2^λ` are indiscernible to a high degree. Then
+  approximations of a point `y` below `y` can be found by genericity instead of reflection.
+* The colour of a triple in the extension by Magidor's forcing is decided by a pure condition up to
+  a name in `V_λ`. This turns a colouring in the extension into `λ` many colourings in the ground
+  model, one for each level of the generic club.
+* The first versions used a measurable cardinal above `λ` and long sequences of approximations. Both
+  turned out to be unnecessary: the Erdős–Rado theorem for 6-tuples gives enough homogeneity, and
+  one ultrafilter for each limit point is enough.
+* The difficulty was a circular definition. The ultrafilters are needed to define the functions
+  `E(z;y)`, and the points must then be made homogeneous for these functions, which changes the
+  ultrafilters. The Transfer lemma (`counterexample.md`, 4.4(b)) solves this: on the smaller set there
+  are ultrafilters with the same limits.
+* The same argument must not prove too much. If `cf λ ≤ 2^ω`, then `2^λ ↛ (λ,(4)_ω)³` by EHMR84
+  Corollary 25.7; the proof does not apply, because 6.1 uses `(2^ω)^+ < cf λ`. If `2^λ = λ^+`, square
+  principles refute the relation; the proof does not start, because it needs `2^λ ≥ ℶ_{16}(λ)^+`.
+  Review 5 looked at this question with a program (`checks/review5/4_demasiado.py`).
+
+### 4.8 The positive side
+
+* Under GCH, all of EHR65 and EHMR84 leaves one type of relation open (Exception 3). We checked that
+  #1167 under GCH is equivalent to the conjecture of EHR65 about this type (`positive.md`,
+  Proposition 5), and gave a direct proof that does not need the long theorems of the book.
+* DotCSV's manuscript on #1218 proves that conjecture from square principles, for all parameters. We
+  read the proof, and wrote a shorter one for the full `□_κ`. So `V = L` implies the statement of
+  #1167.
 
 **Decision (2026-12-21, revised).** Routes 4.1–4.5 are stuck, and the full problem contains
 #1218 (§3.2). Route 4.6 produced a genuinely new partial result. The submission is
@@ -310,6 +379,9 @@ They share Theorem A. Each submission states this, repeats the lemma so that it 
 read alone, and points to the other. The book notes on p. 251 that (7) implies (17); the
 `r = 3` submission says so too.
 
+**Decision (2026-12-22).** The main submission is the independence result ("I think this settles the
+problem as stated"). The two submissions about ZFC results are kept as an option for later.
+
 ## 5. Reviews
 
 ### 5.1 Independent review 1 (subagent; given only the proof text)
@@ -320,7 +392,7 @@ against the EHR65 scan (pp. 118–127), including that 13.7 holds for singular `
 Findings, and what was done:
 * **Major.** The case "≥ 2 infinite targets, all singular, `r = 3`" relied on EHMR84 24.1(c),
   then cited only through the erdosproblems summary. *Fixed:* Lemma 24.1 is now quoted from
-  the scan (p. 132). We also give an independent proof (proof.md Prop. 7).
+  the scan (p. 132). We also give an independent proof (zfc-results.md Prop. 7).
 * **Minor.**
   - Missing cases (`λ = κ`; `κ ≤ μ^+`; `r = 2` with no infinite target) and an overstated
     table. *Fixed:* Theorem 13 cases 4–5, new table.
@@ -370,7 +442,7 @@ checking each source on the page images myself:
   `ν < κ` ("not attained" alone is not enough: by Easton's theorem `2^{2^{<κ}}` can equal
   some `2^{2^ν}`). Fixed in the statuses of Theorem C, Theorem 9 (step 8) and Corollary F,
   and in the table.
-* M2: EHMR84 Corollary 25.9 (p. 145) is now cited as the closest antecedent (proof.md
+* M2: EHMR84 Corollary 25.9 (p. 145) is now cited as the closest antecedent (zfc-results.md
   Theorem A and Theorem C statuses; §2.1 here).
 * M3: Lemma 11A is now marked known (EHMR84 Corollary 17.6, p. 98; Hajnal–Larson 2010,
   Theorem 2.9). Corollary 3A now cites (19.14), p. 108.
@@ -382,7 +454,36 @@ checking each source on the page images myself:
   the note on #1219 (checked by us in the `teorth/erdosproblems` database, §1) and the
   README's statement about DotCSV (checked on erdosproblemaday.com and GitHub, §1).
 
-## 6. Log (2026-12-21)
+### 5.5 Independent reviews 4 and 5 of `counterexample.md` (2026-12-22)
+
+Two instances of Claude Opus 5.6, working separately and without contact, read commit `859626a`. The
+first one had the sources and looked mainly at the forcing part; the second one had only the text and
+looked mainly at the combinatorics. Reports: `notes/review4.md`, `notes/review5.md`. Both say that the
+proof is correct. Findings, all fixed:
+* (F7.2) was stated too generally and was false as stated. The proof only used a correct special case.
+  It is now split in (a) and (b), and (b) is proved.
+* `μ` must be uncountable in 2.2 (for `μ = ω` one would get `χ = ω_1 = 2^ω`, and the Erdős–Rado step in
+  6.1 fails).
+* Wording: the consistency assumption was missing in two sentences; an unused hypothesis in 4.4(b); the
+  range of an index in (F6); a convention about domains in 3.2.
+
+Their programs are in `checks/review4/` and `checks/review5/`. We ran them again: no failure.
+
+### 5.6 Independent review 6 of `positive.md` (2026-12-22)
+
+One instance of Claude Opus 5.6, with the sources. Report: `notes/review6.md`. Verdict: correct after
+small fixes. Findings, all fixed:
+* a false parenthesis about EHMR84 Theorem 42.1 (it had already been removed);
+* Proposition 5 needs the cardinal reading of `κ_α+1`; now stated;
+* the description of [D] did not say that its mathematics is the work of OpenAI Codex; now it does;
+* exact references for four known lemmas, one step in 1.4(c), notation.
+
+It also compared Theorem 2.1 with the theorems of the book on a symbolic chain of cardinals
+(`checks/review6/gch_check.py`): no conflict.
+
+## 6. Log
+
+### 2026-12-21
 
 * Status checks (table in §1); sources downloaded (EHR65, ErHa71, ErHa74, Erdős–Rado 1956,
   de Graaf thesis). Komjáth 2025 is paywalled.
@@ -399,7 +500,7 @@ checking each source on the page images myself:
   read on the page images. Block product identified as Cor. 25.7. Problems 40.4 and
   40.6(ii) identified as instances of #1167.
 * Online novelty checks (Formal Conjectures, Palomar, lefttosolve, arXiv, JSP).
-* proof.md rewritten: review fixes, exact citations with quotes, Prop. 7 (independent proof
+* zfc-results.md rewritten: review fixes, exact citations with quotes, Prop. 7 (independent proof
   of 24.1(c) for exponent 4), Props. 10, 14, 16, renumbering.
 * Review 2 received (saved in `notes/review2.md`). Re-read EHMR84 Chapter IX on the page
   images (Definition 38.1, Lemma 39.3, Lemmas 40.2, 40.5, 40.7, Theorem 41.1). Confirmed
@@ -409,10 +510,10 @@ checking each source on the page images myself:
   failure in 11,600 random and 18,480,192 exhaustive homogeneous sets.
 * Theorem C and Corollary D: EHMR84 Problems 40.4 and 40.6(ii) in ZFC. Literature and
   online searches found no earlier solution (§2.2).
-* proof.md rewritten with the new §2 and all review-2 fixes; review 3 launched.
+* zfc-results.md rewritten with the new §2 and all review-2 fixes; review 3 launched.
 * Evening re-check (§1): erdosproblems.com excludes AI agents (no longer read);
   DotCSV's #1218 and #1168 submissions; no attempt on #1167 anywhere we can see; #1219 is
-  Shelah's theorem (wording fixed in proof.md, README, RESEARCH).
+  Shelah's theorem (wording fixed in zfc-results.md, README, RESEARCH).
 * Submission texts drafted (local, `submission/`, not in the repository). Inline formulas
   are Unicode, because the site's KaTeX does not render `$…$`. They were rendered with
   CommonMark (markdown-it): no stray HTML or emphasis.
@@ -423,3 +524,15 @@ checking each source on the page images myself:
 * Review 3 received (`notes/review3.md`): no errors; M1–M3 and N1–N6 applied (§5.4).
   Issues #1146 and #1153 of the competitor's repository read (§1): released, unresolved,
   no overlap.
+
+### 2026-12-22
+
+* Route of §4.7: first draft of the counterexample, then `counterexample.md` (commit `859626a`), checked
+  twice line by line before the independent reviews.
+* `positive.md` (commit `dd94606`), after reading DotCSV's manuscript; Proposition 2.2 added so that it
+  does not depend on `zfc-results.md`.
+* Reviews 4, 5 and 6 received and applied (§5.5, §5.6).
+* Second novelty search, now for consistency results (§2.3).
+* `proof.md` is now the entry to the main result; the old file is `zfc-results.md`.
+* Condensed version of the whole proof written for the submission form (at most 20,000 characters),
+  reviewed separately (§5.7).

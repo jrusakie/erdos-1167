@@ -1,117 +1,91 @@
-# Erdős Problem #1167: a stepping-up lemma for ordered sets, and what it settles
+# Erdős Problem #1167 cannot be decided in ZFC (if supercompact cardinals are consistent)
 
-Problem #1167 (Erdős–Hajnal–Rado) asks the following. Let `2 ≤ r < ω`, let `λ` be an
-infinite cardinal, `γ ≥ 2`, and let `κ_α > r` (`α < γ`) be cardinals. Does
-`2^λ → (κ_α+1)^{r+1}_{α<γ}` imply `λ → (κ_α)^r_{α<γ}`? (Cardinal addition, so `κ+1 = κ`
-for infinite `κ`.)
+Problem #1167 (Erdős–Hajnal–Rado) asks the following. Let `2 ≤ r < ω`, let `λ` be an infinite
+cardinal, `γ ≥ 2`, and let `κ_α > r` (`α < γ`) be cardinals. Does
 
-Sources: [erdosproblems.com/1167](https://www.erdosproblems.com/1167); `erdos_1167` in
-[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures); EHR65 §13;
-ErHa71 Problem 2; EHMR84 Ch. IX.
+> `2^λ → (κ_α+1)^{r+1}_{α<γ}` imply `λ → (κ_α)^r_{α<γ}`?
 
-The question is open. This repository contains a new lemma, the partial results that follow
-from it, and full proofs. We work with the Formal Conjectures statement (`γ ≥ 2`, every
-`κ_α > r`). Everything is in ZFC.
+(Cardinal addition, so `κ+1 = κ` for infinite `κ`.) This is `erdos_1167` in
+[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1167.lean)
+and [erdosproblems.com/1167](https://www.erdosproblems.com/1167).
 
-## What is new
+## The answer
 
-1. **Theorem A (order stepping-up).** Let `λ, κ_0, κ_1` be infinite. Suppose a linear
-   order of size `≥ λ` has no well-ordered subset of size `κ_0` and no conversely
-   well-ordered subset of size `κ_1`. Then `2^λ ↛ (κ_0, κ_1)^3`.
-   - No regularity is needed.
-   - The Negative Stepping-up Lemma of EHMR84 (Lemma 24.1 a)) needs a regular infinite
-     target.
-2. **Theorem C.** Let `κ` be singular with `cf κ ↛ (cf κ)^2_2`, that is, `cf κ` is neither
-   `ω` nor weakly compact. Then for every `λ ≤ 2^{<κ}`:
-   - `2^λ ↛ (κ)^3_2`;
-   - `2^λ ↛ (κ, 5)^4`.
+* **The implication can fail.** If `λ` is a supercompact cardinal, there is a forcing extension in
+  which `λ` is a singular strong limit cardinal with `λ ↛ (λ,(3)_ω)²` and `2^λ → (λ+1,(4)_ω)³`. So the
+  implication fails there for `r = 2`, with one target `λ` and `ω` targets equal to 3.
+  Proof: [`counterexample.md`](counterexample.md).
+* **The implication can hold.** Under GCH and a square principle, in particular if `V = L`, it holds
+  for all parameters. Proof: [`positive.md`](positive.md).
 
-   This is new for `λ = 2^{<κ} > κ` with `2^{2^ν} < 2^{2^{<κ}}` for every `ν < κ`; for the
-   other `λ` both relations were known. The closest known result, EHMR84 Corollary 25.9
-   (p. 145), gives `2^{2^{<κ}} ↛ (κ, κ, (4)_ρ)^3`, with `ρ` extra colours.
-3. **Corollary D.** In ZFC:
-   - `2^{2^{<ℵ_{ω_1}}} ↛ (ℵ_{ω_1}, ℵ_{ω_1})^3`;
-   - `2^{2^{<ℵ_{ω_1}}} ↛ (ℵ_{ω_1}, 5)^4`.
+So ZFC does not refute the statement; and if "ZFC + there is a supercompact cardinal" is consistent,
+ZFC does not prove it.
 
-   These are EHMR84 Problems 40.4 and 40.6(ii). The book (1984) lists them as open, under
-   extra assumptions that Corollary D does not need.
+The first part is new, as far as we know. It also gives a (consistent) negative answer to a question
+of Erdős, Hajnal, Máté and Rado (1984, p. 144). In the second part only the bookkeeping is ours: it
+rests on results of Erdős, Hajnal and Rado (1965), on the book of 1984, and on a theorem from DotCSV's
+manuscript about problem #1218 (20 December 2026).
 
-## What it settles in #1167
-
-* **`r = 3` (Theorem 9).** The implication holds, except possibly in one configuration
-  (★★):
-  - the only infinite target `κ` is singular with `cf κ = ω` or `cf κ` weakly compact;
-  - `γ = 2` and the other target is 4;
-  - `λ = 2^{<κ} > κ`, and `2^{2^ν} < 2^{2^{<κ}}` for every `ν < κ`.
-
-  Before Theorem C, this configuration allowed every singular `κ` (EHMR84 Theorem 41.1,
-  "Exception 2"). What is new here is exactly that configuration with
-  `cf κ ↛ (cf κ)^2_2`; the rest of `r = 3` was known.
-* **`r = 2` (Corollary F).**
-  - If two targets are `≥ κ`, with `κ` singular and `cf κ ↛ (cf κ)^2_2`, the implication
-    holds for every `λ ≤ 2^{<κ}`. This is new for `λ = 2^{<κ}` in the region of Theorem C;
-    smaller `λ` were known.
-  - The two-colour case `(κ, κ)` holds for every singular `κ` and every `λ`.
-* **Literal reading (classical, Prop. 1).** If some `κ_α > λ`, the premise fails, so only
-  `κ_α ≤ λ` matters.
-
-Everything else in [`proof.md`](proof.md) is known (with the source) or an easy combination
-of known results, and is labelled so.
-
-## What remains open
-
-* `r = 3`: configuration (★★). For `κ = ℵ_ω` it is the setting of EHMR84 Problem 40.6(i),
-  which is linked to Hajnal's conjecture `2^{<ℵ_ω} → (ℵ_ω, 4)^3`. That conjecture is
-  recorded as open in a remark on the page of #1219; #1219 itself, the pair relation
-  `2^{<ℵ_ω} → (ℵ_ω)^2`, is Shelah's theorem.
-* `r = 2`: one singular target with infinitely many finite colours. This contains EHMR84
-  Problem 25.8 (= #1218), which is open under GCH. DotCSV proved #1218 under GCH plus a
-  square principle (erdosproblemaday.com submission `wzv9xk`).
+Problem #1218 is a question under GCH. GCH fails in our model, so #1218 is not decided here.
 
 ## Files
 
-* [`proof.md`](proof.md): statements and proofs.
-  - Each step is labelled *demostrado* (proved), *citado* (quoted, with page) or
-    *heurístico*.
-  - Each result is labelled *known*, *easy* or *new*.
-* [`checks/theorem_a_finite.py`](checks/theorem_a_finite.py): a finite sanity check of
-  the proof of Theorem A. It needs Python 3 and nothing else.
-* [`RESEARCH.md`](RESEARCH.md): the research log. It covers status checks, the novelty
-  search, the routes that failed and the reviews.
-* [`notes/`](notes/): the reports of the independent referees.
+* [`proof.md`](proof.md): the statement and the list of all steps, each with its status (proved or
+  cited) and the place of the proof. **Start here.**
+* [`counterexample.md`](counterexample.md), [`positive.md`](positive.md): the two proofs, complete.
+* [`zfc-results.md`](zfc-results.md): what can be proved about #1167 in ZFC alone. It contains a new
+  stepping-up lemma for linear orders, and positive answers to Problems 40.4 and 40.6(ii) of the
+  1984 book. The main result does not use it.
+* [`notes/`](notes/): the reports of the independent AI referees, verbatim.
+* [`checks/`](checks/): small programs that test finite versions of the combinatorial steps.
+* [`RESEARCH.md`](RESEARCH.md): the research log: status checks, novelty search, routes that failed,
+  reviews.
 * [`COMPROBACIONES.md`](COMPROBACIONES.md): checks that need no mathematics (in Spanish).
 
-## How to run the check
+## How to run the checks
+
+Python 3 is enough, except for the SAT check, which needs `pip install python-sat`.
 
 ```
-python3 checks/theorem_a_finite.py                # about 1 second
-python3 checks/theorem_a_finite.py --exhaustive   # about 5 minutes
+python3 checks/review4/check_inference.py     # the deductions of counterexample.md, 6.1 and 6.4
+python3 checks/review5/1_sat_lema33.py        # combinatorics of Lemma 3.3 (needs python-sat)
+python3 checks/review5/2_transfer.py          # Transfer, Lemma 4.4(b)
+python3 checks/review5/3_niveles.py           # the levels of section 6
+python3 checks/review5/4_demasiado.py         # does the method prove too much? (it does not)
+python3 checks/review6/gch_check.py           # positive.md, Theorem 2.1, against the 1984 book
+python3 checks/review6/book_nsu.py            # the implication against the 1984 book, r = 2,…,5
+python3 checks/review6/walk_check.py          # positive.md, property (6) of walks
+python3 checks/review6/finite_check.py        # positive.md, 1.1 and 3.3, on finite sets
+python3 checks/theorem_a_finite.py            # zfc-results.md, Theorem A
 ```
 
-Both runs should end with `all assertions passed`.
-- The quick run checks 11,600 random homogeneous sets.
-- The exhaustive run also checks all 18,480,192 homogeneous sets for strings of length 3.
-
-A finite check is not a proof. It tests the steps of the argument on finite analogues.
-
-There is no Lean formalization yet.
+These are tests of finite analogues. They do not prove anything about infinite cardinals and do not
+replace reading the proof. There is no Lean formalization: the first part needs forcing with a
+supercompact cardinal, which is far from what Mathlib offers today.
 
 ## How this was made
 
-Claude Opus 5.5 (Anthropic) did the research, the proofs, the literature search and the
-write-up. It worked in Claude Code at the request of Juan Rusakiewicz (@jrusakie).
+At the request of Juan Rusakiewicz (@jrusakie), working in Claude Code:
 
-Each version of `proof.md` was reviewed by a separate Claude Opus 5.5 instance acting as an
-adversarial referee (`notes/`), and every reported problem was addressed. No other model
-family was available for review. The work has not been reviewed by human experts.
+* Claude Opus 5.6 (Anthropic) found the counterexample, put together the positive side and wrote
+  `counterexample.md`, `positive.md` and `proof.md`.
+* Claude Opus 5.5 (Anthropic) found and proved the results of `zfc-results.md` and did the first part
+  of the literature search.
+* The key theorem of `positive.md` §3 comes from DotCSV's manuscript, whose mathematics is credited
+  there to OpenAI Codex. Our file has a shorter proof under a stronger hypothesis.
+* Other instances of the same Claude models acted as adversarial referees (`notes/`). They found no
+  major gap in the final proofs; every problem they reported was fixed.
+
+No other model family and no human expert has reviewed the work.
 
 ## References
 
-- [EHR65] P. Erdős, A. Hajnal, R. Rado, *Partition relations for cardinal numbers*, Acta
-  Math. Acad. Sci. Hungar. 16 (1965) 93–196.
-  [Scan](https://users.renyi.hu/~p_erdos/1965-14.pdf).
-- [ErHa71] P. Erdős, A. Hajnal, *Unsolved problems in set theory*, Proc. Sympos. Pure Math.
-  XIII Part I (1971) 17–48. [Scan](https://users.renyi.hu/~p_erdos/1971-28.pdf).
-- [EHMR84] P. Erdős, A. Hajnal, A. Máté, R. Rado, *Combinatorial set theory: partition
-  relations for cardinals*, North-Holland / Akadémiai Kiadó, 1984.
+- [EHR65] P. Erdős, A. Hajnal, R. Rado, *Partition relations for cardinal numbers*, Acta Math. Acad.
+  Sci. Hungar. 16 (1965) 93–196. [Scan](https://users.renyi.hu/~p_erdos/1965-14.pdf).
+- [ErHa71] P. Erdős, A. Hajnal, *Unsolved problems in set theory*, Proc. Sympos. Pure Math. XIII
+  Part I (1971) 17–48. [Scan](https://users.renyi.hu/~p_erdos/1971-28.pdf).
+- [EHMR84] P. Erdős, A. Hajnal, A. Máté, R. Rado, *Combinatorial set theory: partition relations for
+  cardinals*, North-Holland / Akadémiai Kiadó, 1984.
   [Scan at the MTA library](https://real-eod.mtak.hu/15973/) (PDF page = book page + 2).
+- [D] DotCSV, *Walks and a partition problem at singular cardinals*, manuscript, 20 December 2026.
+  [Folder on GitHub](https://github.com/dotcsv/ErdosProblems/tree/main/problems/1218).

@@ -1,4 +1,4 @@
-"""Finite sanity check of every step of Theorem A (proof.md, Section 2).
+"""Finite sanity check of every step of Theorem A (zfc-results.md, Section 2).
 
 This is NOT part of the proof. It replays the proof on finite analogues: binary strings of
 length n with the lexicographic order, a random "well-ordering" (any linear order of the
