@@ -359,7 +359,7 @@ theorem case_left (hF : CardinalInterFilter F #L) {p₀ : S.M} {o : Γ} (h4 : No
       (E_val (E1.mono (hle₃.trans hle₂)) b₃)
     rwa [e13] at this
   have C23 : (c {x₂, x₃, y}).Val p₃ n := by
-    have := (G₃.c_ev (t := {x₂, x₃, y}) (by simp [insert_subset_iff]) (T₃.h1 x₂ (by simp))).val
+    have := (G₃.c_ev (t := {x₂, x₃, y}) (by simp) (T₃.h1 x₂ (by simp))).val
       (E_val (E2.mono hle₃) b₃)
     rwa [e23] at this
   have C123 : (c {x₁, x₂, x₃}).Val p₃ n :=
