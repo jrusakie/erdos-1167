@@ -34,6 +34,7 @@ So under GCH problem #1167 is equivalent to that conjecture.
 except "Exception 3" (p. 260), and the authors say on p. 233 that *"the only problem remaining open with GCH is of the type given in Problem 25.8"*. That case is (H). So Proposition 5 is implicit in these sources; we have not seen it stated.
 It was proved from GCH and `□` by DotCSV on 20 December 2026 [D]; the proof in §3 is their proof, shortened for the full square principle.
 The case analysis in §2 is given in full, so that Theorem 3 can be checked without going through Chapters VIII and IX of EHMR84.
+In this file only the bookkeeping is ours.
 
 **Facts used [cited].**
 
@@ -42,10 +43,11 @@ The case analysis in §2 is given in full, so that Theorem 3 can be checked with
 * **(K2)** Erdős–Hajnal–Rado 1965, Lemma 5E (p. 127) = (24.4) in EHMR84: if `λ` is infinite, `λ ↛ (κ_α)²_{α<γ}` and some `κ_α` is infinite and regular, then `2^λ ↛ (4,(κ_α+1)_{α<γ})³`.
 * **(K3)** EHMR84 Corollary 25.7 (p. 144): if `κ` is infinite and `2^ρ ≥ cf κ`, then `2^κ ↛ (κ,(4)_ρ)³`. Relation (11), p. 142: `2^{2^ρ} ↛ (4)³_ρ` for infinite `ρ`.
 * **(K4)** Erdős–Rado: `(2^ν)^+ → (ν^+)²_ν` for infinite `ν`. Erdős–Dushnik–Miller and Ramsey: `λ → (λ,ω)²` for infinite `λ`; `ω → (ω)^r_k` for finite `r,k`.
-* **(K5)** `2^λ ↛ (λ^+, r+2)^{r+1}` for `r ≥ 2` (Erdős–Hajnal–Rado 1965, Theorem 11, p. 124; EHMR84 Lemma 24.1, relation (6), p. 132). So NSU holds if some target is larger than `λ` (`proof.md`, Proposition 1).
-* **(K6)** Under GCH, NSU holds for `r = 3`. This is `proof.md`, Theorem 9: its only exception (★★) needs `2^{<κ} > κ` for a singular `κ`, which contradicts GCH. (It is also contained in EHMR84 Theorem 42.1 for superscript 4.)
+* **(K5)** `2^λ ↛ (λ^+, r+2)^{r+1}` for `r ≥ 2` (Erdős–Hajnal–Rado 1965, Theorem 11, p. 124; EHMR84 Lemma 24.1, relation (6), p. 132). So NSU holds if some target is larger than `λ`: any other target `κ_β` satisfies `κ_β + 1 ≥ r+2`.
+* **(K6)** EHMR84 Lemma 24.1, relation (3), p. 132 (= Erdős–Hajnal–Rado 1965, Lemma 5D): if `λ` is infinite, all `κ_α ≥ 4`, and `λ ↛ (κ_α)³_{α<γ}`, then `2^λ ↛ ((5)_8,(κ_α+1)_{α<γ})⁴`.
+* **(K7)** `2^κ ↛ (κ,5)⁴` for singular `κ`. Indeed `2^κ ↛ (κ)²_{cf κ}` by EHMR84 Corollary 19.8, relation (15), p. 109; and by EHMR84 Theorem 25.1, relation (4), p. 138, `2^κ ↛ (κ)²_θ` with `θ < κ` implies `2^κ ↛ (κ,5)⁴`.
 
-So for Theorem 3 only the case `r = 2` is left.
+By (K1) NSU holds for `r ≥ 4`. So only `r = 2` and `r = 3` are left; they are treated in §2.
 
 ## 1. Tools for pairs
 
@@ -105,7 +107,7 @@ whenever `A_ξ` does not meet the set constructed so far in this round, add to i
 
 *The colouring is as required.* If `α < α' < β` and `e(α,β) = e(α',β) = 1+j`, then `α,α' ∈ F_j(β)`, so `e(α,α') ≠ 1+j`. If `A = A_ξ` and `β > t_A := max(ξ, sup A)`, then `ξ ∈ K_{β,j}` for some `j`, and any `α ∈ A ∩ F_j(β)` satisfies `e(α,β) ≠ 0`. If an unbounded `D ⊆ τ^+` were 0-homogeneous, take `A ⊆ D`, `|A| = τ`, and `β ∈ D`, `β > t_A`: a contradiction to (1). ∎
 
-## 2. Exponent 2 under GCH
+## 2. Exponents 2 and 3 under GCH
 
 **2.1. Theorem [proved from the cited facts].** Assume GCH. Let `λ` be infinite, `γ ≥ 2`, `κ_α ≥ 3` for `α < γ`, and `λ ↛ (κ_α)²_{α<γ}`. Then `2^λ ↛ (κ_α+1)³_{α<γ}`, except possibly in the following case:
 
@@ -165,6 +167,20 @@ It follows that `cf τ ≤ ρ < τ`; so `τ` is singular. Let `⟨τ_j : j < θ�
   Let `θ = cf τ`. If `κ_{α_0} > θ` for some `α_0 ∈ I∖{α_1}`, then 1.4(a), with the names `α_1`, `α_0` for the colours `0`, `1`, gives (4) with `κ'_{α_0} = θ^+`. Otherwise `κ_α < θ` for all `α ∈ I∖{α_1}`, because `θ` is regular; in particular `θ > ω`. If also `ρ' < θ`, then `μ < θ` by the choice of `μ`: this contradicts `cf τ ≤ μ`. So `ρ' ≥ θ`. By 1.4(c) (`2^τ = τ^+`), with `α_1` as the name of the colour `0` and `θ` of the other colours
   as names for the colours `1+j`, we get (4) with `κ'_α = ω` for all `α ∈ I∖{α_1}`. ∎
 
+**2.2. Proposition (exponent 3) [proved from the cited facts].** Assume GCH. Let `λ` be infinite, `γ ≥ 2`, `κ_α ≥ 4` for `α < γ`, and `λ ↛ (κ_α)³_{α<γ}`. Then `2^λ ↛ (κ_α+1)⁴_{α<γ}`.
+
+*Proof.* By (K5) we may assume that all `κ_α ≤ λ`, and by (K1) that exactly one target `κ = κ_{α_1}` is infinite and that `κ` is singular. Let `F = γ∖{α_1}`; so `F ≠ ∅`.
+
+*`F` is infinite.* As in 2.1 we free colours, now eight. There are different `β_0, β_1, β_2, …` in `F` with `κ_{β_0} ≤ κ_{β_1} ≤ …`. Let `σ` map `β_n` to `β_{n+8}` and every other colour to itself. If `f` witnesses `λ ↛ (κ_α)³_{α<γ}`, then `σ∘f` witnesses `λ ↛ (κ_α)³_{α ≠ β_0,…,β_7}`.
+By (K6) `2^λ ↛ ((5)_8,(κ_α+1)_{α ≠ β_0,…,β_7})⁴`. Give the eight new colours the names `β_0,…,β_7`; here `κ_{β_n} + 1 ≥ 5`.
+
+*`F` is finite.* We show first that `λ = κ`. Suppose that `λ > κ`, and let `f : [κ^+]³ → γ` be a restriction of a witness of `λ ↛ (κ_α)³`. For `y < κ^+` let `P(y)` be the set of all `x < y` such that `f(a,b,x) = f(a,b,y)` for all `a < b` in `P(y) ∩ x` (recursion on `x`). Let `⟨p_η : η < ξ⟩` be the increasing enumeration of `P(y)` and
+`c_{ζ,ζ'} = f(p_ζ,p_{ζ'},y)` for `ζ < ζ' < ξ`. As in 1.1, `p_η` is the least `x` which is larger than all `p_ζ`, `ζ < η`, and satisfies `f(p_ζ,p_{ζ'},x) = c_{ζ,ζ'}` for all `ζ < ζ' < η`, and `y` is the least such `x` for `η = ξ`. So `y` is determined by the sequence `⟨c_{ζ,ζ'}⟩`. As `|γ| < ω`, at most `Σ_{ξ<κ} max(2^{|ξ|},ω) ≤ κ` ordinals `y`
+have `|P(y)| < κ`. Take `y < κ^+` with `|P(y)| ≥ κ`, and let `g(a,b) = f(a,b,y)` for `a < b` in `P(y)`. By (K4) there is `B ⊆ P(y)` such that either `|B| = κ` and `g` is constantly `α_1` on `[B]²`, or `B` is infinite and `g` is constant on `[B]²` with a value in `F` (Erdős–Dushnik–Miller, and Ramsey's theorem for the finite set `F`). If `a < b < x` are in `B`, then `f(a,b,x) = f(a,b,y) = g(a,b)`, because `x ∈ P(y)`.
+So `B` is homogeneous for `f`, of size `κ` in the colour `α_1` or infinite in a colour of `F`: a contradiction.
+
+So `λ = κ`. By (K7) `2^κ ↛ (κ,5)⁴`; use `α_1` and one element `β` of `F` as the names of the two colours. Here `κ_β + 1 ≥ 5`. ∎
+
 ## 3. The remaining case
 
 **3.1. Theorem (DotCSV [D]).** Let `κ` and `τ` be singular cardinals, `cf κ = χ = τ^+ = 2^τ`, `θ = cf τ`, and assume `□_κ`. Then `κ^+ ↛ (κ,(4)_θ)³`.
@@ -221,7 +237,7 @@ By (7) the `a_i` are strictly increasing. So `A = {a_i : i_0 ≤ i < τ}` has si
 
 ## 4. Proofs of Theorem 3 and Proposition 5
 
-*Theorem 3.* Let GCH hold. For `r ≥ 4` use (K1), for `r = 3` use (K6). For `r = 2` use Theorem 2.1; in case (E) `κ^+ ↛ (κ,(4)_{cf τ})³` holds by `□_κ` and Theorem 3.1. ∎
+*Theorem 3.* Let GCH hold. For `r ≥ 4` use (K1), for `r = 3` use Proposition 2.2. For `r = 2` use Theorem 2.1; in case (E) `κ^+ ↛ (κ,(4)_{cf τ})³` holds by `□_κ` and Theorem 3.1. ∎
 
 *Proposition 5.* The same proof with (H) in place of Theorem 3.1 shows that (H) implies NSU. Conversely, let NSU hold for all parameters, and let `κ,τ` be singular with `cf κ = τ^+`. By 1.4(c) `τ^+ ↛ (τ^+,(3)_{cf τ})²`, so `κ ↛ (κ,(3)_{cf τ})²` by 1.3(a). By NSU `κ^+ = 2^κ ↛ (κ,(4)_{cf τ})³`. ∎
 

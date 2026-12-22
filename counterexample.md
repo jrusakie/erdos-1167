@@ -24,13 +24,13 @@ in which `λ` is a strong limit singular cardinal of uncountable cofinality and
 **Corollary 2 [proved].** In `W`, (NSU) fails for `r = 2`, `γ = ω`, `κ_0 = λ`, `κ_n = 3` for `1 ≤ n < ω`. It does not matter whether
 `κ_α + 1` is read as a cardinal sum (then `λ+1 = λ` and `3+1 = 4`) or as an ordinal (then `λ+1` is an order type). Here `γ ≥ 2` and
 every `κ_α > r`, so no degenerate parameters are involved.
-Hence, if "ZFC + there is a supercompact cardinal" is consistent, then ZFC does not prove (NSU), not even for `r = 2`.
+Hence, if "ZFC + there is a supercompact cardinal" is consistent, then ZFC does not prove (NSU) for `r = 2`.
 
 **A question in EHMR84.** Corollary 25.7 of [EHMR84] says that `2^κ ↛ (κ,(4)_ρ)³` if `2^ρ ≥ cf κ`. After it the authors write (p. 144): *"We do not know whether the condition 2^ρ ≥ cf(κ), which is
-equivalent to cf(κ) ↛ (3)²_ρ […], can be replaced by the weaker condition cf(κ) ↛ (cf(κ),(3)_ρ)² if κ is singular."* In `W` this is not the case for `κ = λ` and `ρ = ω`, by Theorem 1(b) and (2.1) below. So ZFC does not prove
-that the condition can be replaced.
+equivalent to cf(κ) ↛ (3)²_ρ […], can be replaced by the weaker condition cf(κ) ↛ (cf(κ),(3)_ρ)² if κ is singular."* In `W` this is not the case for `κ = λ` and `ρ = ω`, by Theorem 1(b) and (2.1) below. So, under the same
+consistency assumption, ZFC does not prove that the condition can be replaced.
 
-**What the theorem does not say.** It is a consistency result, relative to a large cardinal. It does not refute (NSU) in ZFC; in fact (NSU) holds for all parameters if `V = L` (`positive.md`).
+**What the theorem does not say.** It is a consistency result, relative to a large cardinal. It does not refute (NSU) in ZFC; in fact, if `V = L`, then (NSU) holds for all parameters with `γ ≥ 2` and all `κ_α > r` (`positive.md`).
 In `W` the cardinal `2^λ` is much larger than `λ^+`, so GCH fails in `W`, and problem #1218, the instance of the same question
 under GCH, is not touched.
 
@@ -52,8 +52,10 @@ which first splits into `χ` branches at one level and then puts one cluster of 
 * **(F5) Erdős–Hajnal–Rado** (EHMR84, Theorem 20.2, p. 110). If `μ` is singular and `2^μ = μ^+`, then `μ^+ ↛ (μ^+, (3)_{cf μ})²`.
 * **(F6) Mitchell, Solovay, Magidor.** If `λ` is supercompact and `χ < λ` is regular and uncountable, there is a coherent sequence
   `U = ⟨U(α,i) : α ≤ λ, i < o(α)⟩` of normal ultrafilters (`U(α,i)` on `α`) with `o(λ) = χ` and `o(α) = 0` for all `α ≤ 2^χ`.
-  [remark] It is obtained as follows. Since `λ` is supercompact, there are normal ultrafilters `U_i` on `λ`, `i < χ`, with `U_i ∈ Ult(V,U_j)` for `i < j`. Let `f^j_i` represent `U_i` in `Ult(V,U_j)`, and let `A_j ∈ U_j` be pairwise disjoint sets of ordinals `> 2^χ`.
-  By recursion on `j` one can shrink `A_j` so that for all `α ∈ A_j` and `i' < i < j`: `f^j_i(α)` is a normal ultrafilter on `α` which contains `A_i ∩ α`, and the function `β ↦ f^i_{i'}(β)` represents `f^j_{i'}(α)` in `Ult(V,f^j_i(α))`. Put `U(λ,i) = U_i`; `o(α) = j` and
+  *Proof, for the convenience of the reader.* (i) Every `𝒳 ⊆ P(λ)` belongs to `Ult(V,D)` for some normal ultrafilter `D` on `λ` (Solovay). Otherwise choose for each `α < λ` a counterexample `h(α) ⊆ P(α)` to the same
+  statement for `α`, if there is one. Let `j : V → N` have critical point `λ` and `N` be closed under `2^λ`-sequences, and let `D = {Y ⊆ λ : λ ∈ j(Y)}`. Then `j(h)(λ)` is a counterexample for `λ` in `N`, hence in `V`; but `j(h)(λ)` is represented by `h` in `Ult(V,D)`, a contradiction.
+  (ii) By (i) and recursion there are normal ultrafilters `U_i` on `λ`, `i < χ`, with `⟨U_i : i < j⟩ ∈ Ult(V,U_j)` for `j < χ`. Let `f^j_i` represent `U_i` in `Ult(V,U_j)`, `i < j`, and let `A_j ∈ U_j` be pairwise disjoint sets of ordinals `> 2^χ`.
+  By recursion on `j` one can shrink `A_j` so that for all `α ∈ A_j` and `i < j`: `f^j_i(α)` is a normal ultrafilter on `α` which contains `A_i ∩ α`, and for all `i' < i` the function `β ↦ f^i_{i'}(β)` represents `f^j_{i'}(α)` in `Ult(V,f^j_i(α))`. Put `U(λ,i) = U_i`; `o(α) = j` and
   `U(α,i) = f^j_i(α)` for `α ∈ A_j`; and `o(α) = 0` for all other `α < λ`.
 * **(F7) Magidor's forcing** `𝕄 = 𝕄[U]`, in the presentation of Benhamou–Gitik (arXiv 2009.12774, §1; also Magidor, *Fund. Math.* 99 (1978),
   and Gitik's chapter in the *Handbook of Set Theory*, §5). Put `𝓕_α = ⋂_{i<o(α)} U(α,i)` if `o(α) > 0`, and `𝓕 = 𝓕_λ`.
@@ -65,7 +67,13 @@ which first splits into `χ` branches at one level and then puts one cluster of 
   We force below `⟨⟨λ, λ∖(2^χ+1)⟩⟩`, so all ordinals that occur are larger than `2^χ`. Let `G` be generic and let `C = C_G` be the set of all ordinals
   `κ(t_k)` of members of `G`. The facts that we use:
   1. *Prikry property*: every sentence of the forcing language is decided by a direct extension of any given condition.
-  2. `G = {p : κ(p) ⊆ C and C∖κ(p) ⊆ B(p)}`, where `κ(p) = {κ(t_1),…,κ(t_n)}` and `B(p)` is the union of the sets in `p`.
+  2. (a) If `p ∈ G`, then `κ(p) ⊆ C` and `C∖κ(p) ⊆ B(p)`, where `κ(p) = {κ(t_1),…,κ(t_n)}` and `B(p)` is the union of the sets in `p`.
+     (b) If `q⌢⟨λ,A⟩ ∈ G`, `α` is the last ordinal of `q`, `B ∈ 𝓕` and `C∖(α+1) ⊆ B`, then `q⌢⟨λ,B∖(α+1)⟩ ∈ G`.
+     *Proof of (b)* [proved]. If `β ∈ C∖(α+1)` and `o(β) > 0`, then `B∩β ∈ 𝓕_β`. Otherwise `β∖B ∈ U(β,i)` for some `i < o(β)`, and by coherence the conditions
+     that contain an ordinal of `β∖B` between `α` and `β` are dense below a condition of `G` that contains `β`; so some element of `C∩(α,β)` is not in `B`, a contradiction. Now let
+     `r ∈ G`; we may assume `r ≤ q⌢⟨λ,A⟩`, so `r = q'⌢⟨s_1,…,s_m⟩⌢⟨λ,A'⟩`, where `q'` is below `q` and has the last ordinal `α`. Intersect the sets of `s_1,…,s_m` and `A'` with `B`. The
+     result is a condition below `r` and below `q⌢⟨λ,B∖(α+1)⟩`, because `κ(s_j) ∈ C∖(α+1) ⊆ B` and `o(κ(s_j)) < o(λ)`. So `q⌢⟨λ,B∖(α+1)⟩` is compatible with every
+     member of `G`, hence it is in `G`.
   3. `C` is a club in `λ` of order type `ω^χ = χ`. We write `C = {c_v : v < χ}`, increasing. If `p = ⟨t_1,…,t_n,⟨λ,A⟩⟩` and `n ≥ 1`, then
      `p` decides the `b < χ` with `κ(t_n) = c_b`.
   4. `𝕄` satisfies the `λ^+`-chain condition (conditions with the same `⟨t_1,…,t_n⟩` are compatible), and adds no new subsets of `2^χ`
@@ -82,7 +90,7 @@ for `p ∈ P`, `p ∈ g` means `p ⊆ g`.
 `P` is `λ`-directed closed and has the `λ^+`-chain condition. So `V` and `V_0` have the same cardinals and cofinalities, the same `V_λ`, and the
 same subsets of size `< λ` of `V_0`. In `V`, `λ` is supercompact and `2^λ = κ`.
 
-**2.2. `μ` and `χ`.** In `V` there is a strong limit cardinal `μ < λ` with `cf μ = ω` and `2^μ = μ^+`. Indeed `ν = ℶ_ω(λ)` has these properties, by (F2).
+**2.2. `μ` and `χ`.** In `V` there is an uncountable strong limit cardinal `μ < λ` with `cf μ = ω` and `2^μ = μ^+`. Indeed `ν = ℶ_ω(λ)` has these properties, by (F2).
 Let `i : V → N` be elementary with critical point `λ`, `i(λ) > ν` and `N` closed under `2^ν`-sequences. In `N` there is a cardinal
 below `i(λ)` with these properties, namely `ν`. By elementarity there is one below `λ` in `V`.
 Fix `μ` and put `χ = μ^+ = 2^μ`. So `(2^ω)^+ < χ`, and by (F5)
@@ -103,7 +111,7 @@ The *top* of `q⌢A` is `α`, and its *index* is the `b` with `q⌢A ⊩ α = c_
 * **(2.2)** If `q⌢A` has index `b` and `b < b' < χ`, some `q'⌢A ≤ q⌢A` has index `b'`.
   *Proof.* Let `G ∋ q⌢A` be generic and `β = c_{b'}`. Some `p ∈ G` below `q⌢A` contains `β` and forces `β = c_{b'}`. Write `p = q'⌢r⌢⟨λ,A'⟩` with
   `q' ∈ 𝕄_β`. Then `p ≤ q'⌢A ≤ q⌢A`. The condition `q'⌢A` decides the index of `β`, and by `p` the value is `b'`. ∎
-* **(2.3)** If `q⌢A ∈ G` and the top of `q` is `α`, then `C∖(α+1) ⊆ A` (F7.2).
+* **(2.3)** If `q⌢A ∈ G` and the top of `q` is `α`, then `C∖(α+1) ⊆ A` (F7.2(a)).
 
 **2.5. Lemma (pure decision) [proved from F7].** Let `S ∈ V`, `|S| < λ`, let `τ` be an `𝕄`-name with `⊩ τ ∈ S`, and let `α ∈ Ω`. There are an `𝕄_α`-name `τ_α` for an
 element of `S`, `τ_α ⊆ S×𝕄_α`, and a set `B_α(τ) ∈ 𝓕` such that
@@ -116,7 +124,7 @@ of `𝕄^{>α}`, applied to conditions of the form `⟨⟨λ,A⟩⟩`, gives one
 decides `σ_{q,s}` positively. For every `q_0 ∈ 𝕄_α` there is `(s,q) ∈ T` with `q ≤ q_0`: in the extension by a generic for `𝕄^{>α}` containing `⟨⟨λ,B∖(α+1)⟩⟩`,
 some `q ≤ q_0` decides `τ`, so some `σ_{q,s}` is true there. Hence `T` is an `𝕄_α`-name for an element of `S` (the `s` with `(s,q) ∈ T` for some `q` in the generic
 filter; two such `s` cannot be different, because then a common extension of the two `q` would force two values), and `q_0⌢B ⊩ τ = T[Ġ_α]` for every `q_0 ∈ 𝕄_α`.
-Put `τ_α = T`, `B_α(τ) = B`. If `α ∈ C` and `C∖(α+1) ⊆ B`, then `q⌢B ∈ G` for every `q ∈ G_α` by (F7.2). ∎
+Put `τ_α = T`, `B_α(τ) = B`. If `α ∈ C` and `C∖(α+1) ⊆ B`, then `q⌢B ∈ G` for every `q ∈ G_α` by (F7.2(b)). ∎
 
 We shall say "*`B` is safe above `α`*" if `α ∈ C` and `C∖(α+1) ⊆ B`.
 
@@ -155,7 +163,9 @@ between subsets of `X*`; here `ê*` is computed in `𝔛*`. The *trivial* frame 
 * (C1) if `p ⊩ Ḟ(t,ξ) = a`, then `p↾S[t] ⊩ Ḟ(t,ξ) = a`;
 * (C2) if `supp p ⊆ S[t]` and `p ⊩ Ḟ(t,ξ) = a`, then `ê(p) ⊩ Ḟ(t',ξ) = a`.
 
-If `𝔛` captures `F` and `𝔛*` extends `𝔛`, then `𝔛*` captures `F↾([X*]^{≤3}×λ)`: (C1) is clear, and for (C2) apply (C1) and (C2) of `𝔛` to `p↾S[t]` and use `ê ⊆ ê*`.
+If `F` is defined on a larger set, "`𝔛` captures `F`" means that `𝔛` captures the restriction `F↾([X]^{≤3}×λ)`.
+
+If `𝔛` captures `F` and `𝔛*` extends `𝔛`, then `𝔛*` captures `F`: (C1) is clear, and for (C2) apply (C1) and (C2) of `𝔛` to `p↾S[t]` and use `ê ⊆ ê*`.
 
 **3.3. Lemma [proved from (F4)].** In `V_0` let `ν ≥ 2^λ` be a cardinal, and let `𝔛` be a frame on a set `X` whose order type is at least `ℶ_5(ν)^+`. Let `F ∈ V`,
 `F : [X]^{≤3}×λ → V_λ`. Then some frame `𝔛*` on a set `X* ⊆ X` of order type `ν^+` extends `𝔛` and captures `F`.
@@ -246,7 +256,7 @@ by (C2) `ê_w(p_{t,ξ})` forces `Ḟ(t∪{w},ξ) = F(t∪{y},ξ)`. ∎
 
 (a) Some `𝓤` converges to `y` in `𝔛`.
 
-(b) (*Transfer.*) Let `𝔛*` on `X*` extend `𝔛`. Suppose that `y` is a limit point of `𝔛*`, that every element of `X*` is a limit point of `𝔛`, that `𝔛` captures the small function `F`, and that `𝓤` converges to `y` in `𝔛`. Then there is an ultrafilter `𝓤*` on `X* ∩ y` which converges to `y` in `𝔛*` and satisfies
+(b) (*Transfer.*) Let `𝔛*` on `X*` extend `𝔛`. Suppose that `y` is also a limit point of `𝔛*`, that `𝔛` captures the small function `F`, and that `𝓤` converges to `y` in `𝔛`. Then there is an ultrafilter `𝓤*` on `X* ∩ y` which converges to `y` in `𝔛*` and satisfies
 
 > (4.1)  `𝓤*-lim_w F(t∪{w,y},ξ) = 𝓤-lim_w F(t∪{w,y},ξ)` for all `ξ < λ` and all `t ⊆ X*∖{y}` with `|t| ≤ 1`.
 
