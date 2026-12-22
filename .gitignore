@@ -7,3 +7,6 @@ submission/
 
 # Lean build products
 lean/.lake/
+
+# Internal work notes
+lean/blueprints/
