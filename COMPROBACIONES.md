@@ -25,6 +25,7 @@ en el que la respuesta es sí, que sale de resultados ya publicados.
 | https://github.com/dotcsv/ErdosProblems/tree/main/problems | No debe haber una carpeta «1167». DotCSV trabaja en problemas vecinos (1168, 1218…) y es quien más probablemente se nos adelantaría. |
 | https://github.com/1337isnot1337/solved-conjectures/issues/1091 | Es una reserva del 1167 hecha por otra persona el 27-11-2026. Debe seguir sin una solución publicada. |
 | https://github.com/search?q=erdos+1167&type=repositories | Solo plantillas o fichas vacías, ninguna solución. |
+| https://zenodo.org/search?q=erdos%201167 | Tres textos de Yi Yu del 1-12-2026 sobre casos parciales. Los tres dicen «The full problem remains open». No debe haber otro más reciente que diga que lo resuelve. |
 
 ## 2. Cada cita del resultado principal dice lo que afirmamos
 
