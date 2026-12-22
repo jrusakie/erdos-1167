@@ -30,6 +30,9 @@ structure CohenExtension (K L B : Type u) [LinearOrder K] [LinearOrder L] where
   dir : ∀ {p q}, p ∈ G → q ∈ G → ∃ r ∈ G, r ≤ p ∧ r ≤ q
   /-- small subsets of `B` are in `V₀`, and the conditions that are defined on such a set are dense -/
   small : ∀ S : Set B, #S < #L → ∃ q ∈ G, S ⊆ q.dom
+  /-- the generic function gives subsets `{x | bit G (row y x)}` of `lam`, `y ∈ K`; from `ground_rows` in `V₀`: they are pairwise different -/
+  row : K → L → B
+  row_ne : ∀ y y', y ≠ y' → ∃ q ∈ G, ∃ (x : L) (r : Prop), q.Dec (row y x) r ∧ q.Dec (row y' x) (¬ r)
   nonempty : (Fr 3).Nonempty
   lim : ∀ n, (Fr n).Nonempty → ∃ y : W n, HighCof L y
   /-- from `forces_isGen` in `V₀`: the conditions `q` as below are dense -/
@@ -67,6 +70,18 @@ theorem val_unique {τ : PName (Cond B #L) L} {p q : Cond B #L} (hp : p ∈ E.G)
     (h : τ.forces p a) (h' : τ.forces q b) : a = b := by
   obtain ⟨r, -, h1, h2⟩ := E.dir hp hq
   exact τ.func (τ.mono h1 h) (τ.mono h2 h')
+
+/-- There are at least `|K|` subsets of `lam`. -/
+theorem mk_le (E : CohenExtension K L B) : #K ≤ 2 ^ #L := by
+  rw [← mk_set]
+  refine mk_le_of_injective (f := fun y => {x | bit E.G (E.row y x)}) fun y y' h => ?_
+  by_contra hne
+  obtain ⟨q, hq, x, r, h1, h2⟩ := E.row_ne y y' hne
+  have h3 : bit E.G (E.row y x) ↔ bit E.G (E.row y' x) := by
+    have := congrArg (x ∈ ·) h
+    simpa using this
+  rw [bit_iff hq h1, bit_iff hq h2] at h3
+  exact iff_not_self h3
 
 /-- The preimage of a finite subset of `K`. -/
 noncomputable def pull {W : Type u} [LinearOrder W] (f : W ↪o K) (v : Finset K) : Finset W := v.preimage f f.injective.injOn

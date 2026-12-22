@@ -6,7 +6,7 @@ import Erdos1167.Frames
 
 `frames K L B W` is the set of all pairs `(f, pt)`, where `f : W ↪o K` and `pt` is a frame on `W`. The theorems of this file are applied in `V₀`
 with orders `W 0, …, W 3` of type `(ν 0)⁺, …, (ν 3)⁺`, where `2 ^ 2 ^ lam ≤ ν 0`, `expn (ν n) 5 ≤ ν (n + 1)` and `(ν 3)⁺ ≤ kappa`.
-They show that the sets `Fr n = frames K L B (W n)` satisfy, in the Cohen extension, the clauses of the structure `CohenExtension`.
+The map `row` is any injection of `K × L` into `B`. They show that the sets `Fr n = frames K L B (W n)` satisfy, in the Cohen extension, the clauses of the structure `CohenExtension`.
 -/
 
 open Cardinal Set
@@ -75,6 +75,35 @@ theorem frames_nonempty [WellFoundedLT K] [WellFoundedLT W] (hW : ℵ₀ ≤ #W)
     obtain ⟨φ, -⟩ := exists_emb (Ω := W) (H := (univ : Set K)) fun a => by rw [mk_univ]; exact (hWi a).trans_le hWK
     exact ⟨φ⟩
   exact ⟨(h2.some, fun v x => j (v, x)), fun v v' x x' _ _ h => by simpa using j.injective h⟩
+
+omit [LinearOrder K] [LinearOrder L] in
+/-- The conditions that decide two rows of the generic function differently are dense. -/
+theorem ground_rows (hL : ℵ₀ ≤ #L) (row : K × L ↪ B) {y y' : K} (hne : y ≠ y') (p : Cond B #L) :
+    ∃ q ≤ p, ∃ (x : L) (r : Prop), q.Dec (row (y, x)) r ∧ q.Dec (row (y', x)) (¬ r) := by
+  classical
+  have hinj : ∀ z : K, Function.Injective fun x => row (z, x) := fun z x x' h => (Prod.mk.inj (row.injective h)).2
+  obtain ⟨x, hx⟩ : ∃ x : L, row (y, x) ∉ p.dom ∧ row (y', x) ∉ p.dom := by
+    by_contra hcon
+    push Not at hcon
+    have h1 : (univ : Set L) ⊆ (fun x => row (y, x)) ⁻¹' p.dom ∪ (fun x => row (y', x)) ⁻¹' p.dom := fun x _ => by
+      by_cases h : row (y, x) ∈ p.dom
+      · exact Or.inl h
+      · exact Or.inr (hcon x h)
+    have h2 : ∀ z : K, #((fun x => row (z, x)) ⁻¹' p.dom) < #L := fun z =>
+      (mk_preimage_of_injective _ _ (hinj z)).trans_lt p.small
+    have h3 := ((mk_le_mk_of_subset h1).trans (mk_union_le _ _)).trans_lt (add_lt_of_lt hL (h2 y) (h2 y'))
+    rw [mk_univ] at h3
+    exact lt_irrefl _ h3
+  have hb : row (y, x) ≠ row (y', x) := fun h => hne (Prod.mk.inj (row.injective h)).1
+  have hfin : #(insert (row (y, x)) {row (y', x)} : Set B) < #L :=
+    (lt_aleph0_of_finite _).trans_le hL
+  refine ⟨⟨p.dom ∪ insert (row (y, x)) {row (y', x)}, (mk_union_le _ _).trans_lt (add_lt_of_lt hL p.small hfin),
+    fun b => if b ∈ p.dom then p.val b else b = row (y, x)⟩, ⟨subset_union_left, fun b hb => ?_⟩, x, True, ⟨?_, ?_⟩, ?_, ?_⟩
+  · simp [hb]
+  · exact Or.inr (mem_insert _ _)
+  · simp [hx.1]
+  · exact Or.inr (mem_insert_of_mem _ rfl)
+  · simp [hx.2, hb.symm]
 
 /-- **The step, in `V₀`.** Let `F` be a name of a function from the finite subsets of `K` to functions `lam → lam`. -/
 theorem ground_step [WellFoundedLT L] [WellFoundedLT W] [WellFoundedLT W']
