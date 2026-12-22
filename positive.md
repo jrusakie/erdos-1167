@@ -1,7 +1,7 @@
 # Under V = L the negative stepping-up lemma holds for all parameters
 
 **Erdős problem #1167, the other side.** `counterexample.md` shows that the implication of #1167 can fail. This file shows that it can also hold
-for all parameters. Together: #1167 cannot be decided in ZFC (if supercompact cardinals are consistent).
+for all parameters. Together: #1167 is independent of ZFC (if supercompact cardinals are consistent).
 
 Labels: **[proved]** means proved here in full; **[cited]** means quoted from the literature, with the source; **[remark]** marks comments on which nothing depends.
 

@@ -1,4 +1,4 @@
-# Erdős Problem #1167 cannot be decided in ZFC (if supercompact cardinals are consistent)
+# Erdős Problem #1167 is independent of ZFC (if supercompact cardinals are consistent)
 
 Problem #1167 (Erdős–Hajnal–Rado) asks the following. Let `2 ≤ r < ω`, let `λ` be an infinite
 cardinal, `γ ≥ 2`, and let `κ_α > r` (`α < γ`) be cardinals. Does

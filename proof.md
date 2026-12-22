@@ -1,4 +1,4 @@
-# Erdős Problem #1167 cannot be decided in ZFC (if supercompact cardinals are consistent)
+# Erdős Problem #1167 is independent of ZFC (if supercompact cardinals are consistent)
 
 This file states the result and lists every step of the proof, with its status and the place where
 it is proved. The proofs are in two files:

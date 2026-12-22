@@ -2,7 +2,7 @@
 
 This file is the log: status checks, sources, the landscape, the routes tried and why each one
 stops, and the reviews. The statements and proofs are in these files:
-* [`proof.md`](proof.md): the main result (#1167 cannot be decided in ZFC, if supercompact
+* [`proof.md`](proof.md): the main result (#1167 is independent of ZFC, if supercompact
   cardinals are consistent) and the list of all steps;
 * [`counterexample.md`](counterexample.md) and [`positive.md`](positive.md): its two halves;
 * [`zfc-results.md`](zfc-results.md): what we can prove in ZFC. Until 2026-12-22 this file was
