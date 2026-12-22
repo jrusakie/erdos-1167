@@ -38,3 +38,5 @@ Two new referees read the repaired version, commit `640fde2`. They found no fals
 
 One more referee read only the passages that were changed because of reviews 12 and 13. No error; four points of wording in sections 1, 2 and 3 of `proof.md`, all corrected (what Theorem B in Lean says literally, the list of the facts that are used, and that `positive.md` quotes facts from the literature).
 The second referee of review 10 computed that the theorems depend on only one nested inductive type, `Lean.Syntax`. We repeated the computation for the present version (`lean/Dependencies.lean`) and use it in section 3.
+
+A last referee read the text of the second submission as a judge would do, against the repository. No false step. Changed in this repository because of it: 3 points in `proof.md` (what `PName.Val` means, in 4.3; a letter with two meanings in 4.4; a reason for "GCH fails in `W`" in section 8), and `Check.lean` now prints the main definitions too.

@@ -108,7 +108,7 @@ So a subset of size `< λ` in `V` of a set in `V₀` belongs to `V₀`. In `V`, 
 condition `p₀ ∈ V₀`, that is, `p ≤ p₀ ≤ p`. We say that `g` contains `p` if it contains `p₀`. A name `τ ∈ V₀` (see 4.3) becomes a name in `V`: let `p ⊩ s` if `p₀ ⊩ s` for some `p₀ ∈ V₀` equivalent to `p`. A statement about conditions in `g` does not change if a condition is replaced by an equivalent one. So we do not distinguish `p` and `p₀`.
 
 **4.3. Names.** For a preorder `P` and a set `S`, a `PName P S` is a relation `p ⊩ s` between elements of `P` and of `S` that is monotone (`q ≤ p ⊩ s` implies `q ⊩ s`), functional (`p ⊩ s` and `p ⊩ s'` imply `s = s'`),
-and dense (every `p` has some `q ≤ p` and `s` with `q ⊩ s`). (`τ.forces p s` in Lean.) We use the following in both extensions. Let `P` be in a model `M`, `G ⊆ P` generic over `M`, `X, S ∈ M` and `f : X → S` in `M[G]`.
+and dense (every `p` has some `q ≤ p` and `s` with `q ⊩ s`). (`τ.forces p s` in Lean. `τ.Val p s` says that no `q ≤ p` forces a value other than `s`. Since names are dense, the conditions that force `s` are then dense below `p`.) We use the following in both extensions. Let `P` be in a model `M`, `G ⊆ P` generic over `M`, `X, S ∈ M` and `f : X → S` in `M[G]`.
 
 > (2) There is a function `c ∈ M` from `X` to `PName P S` such that for every `t ∈ X` some `q ∈ G` satisfies `(c t).forces q (f t)`.
 
@@ -118,8 +118,8 @@ and dense (every `p` has some `q ≤ p` and `s` with `q ⊩ s`). (`τ.forces p s
 
 *Proof.* Let `r ∈ G`, `r ≤ p, p'`. The conditions that are in `D` and below `r`, or incompatible with `r`, are dense. ∎
 
-**4.4. The structure `CohenExtension K L B` exists in `V`.** (Definition: [`CohenExt.lean`](lean/Erdos1167/CohenExt.lean); check in Lean: `Passages.exists_cohenExtension`.) A *frame* on `W` is a function `pt` that assigns an element `pt v x` of `B` to each finite `v ⊆ W` and `x < λ`,
-and that is injective on the pairs `(v, x)` with `|v| ≤ 3`. For `y ∈ W` and `Z ⊆ W ∖ {y}`, `w` is *in the same position* as `y` if `w ∉ Z`, and `z < w` if and only if `z < y`, for all `z ∈ Z`. The *bits below `d`* of `w` are the values of a condition at `pt (v ∪ {w}) x` for `v ⊆ Z`, `x < d`. Let `Fr n` be the set of all pairs `(f, pt) ∈ V₀` such that `f : W_n → K` is strictly increasing and `pt` is a frame on `W_n`,
+**4.4. The structure `CohenExtension K L B` exists in `V`.** (Definition: [`CohenExt.lean`](lean/Erdos1167/CohenExt.lean); check in Lean: `Passages.exists_cohenExtension`.) A *frame* on a linear order `Y` is a function `pt` that assigns an element `pt v x` of `B` to each finite `v ⊆ Y` and `x < λ`,
+and that is injective on the pairs `(v, x)` with `|v| ≤ 3`. For `y ∈ Y` and `Z ⊆ Y ∖ {y}`, `w ∈ Y` is *in the same position* as `y` if `w ∉ Z`, and `z < w` if and only if `z < y`, for all `z ∈ Z`. The *bits below `d`* of `w` are the values of a condition at `pt (v ∪ {w}) x` for `v ⊆ Z`, `x < d`. Let `Fr n` be the set of all pairs `(f, pt) ∈ V₀` such that `f : W_n → K` is strictly increasing and `pt` is a frame on `W_n`,
 that is, the set `frames K L B (W n)` *of the model `V₀`*. Let `G = g`. The fields:
 
 * `dir`: `g` is a filter.
@@ -181,7 +181,7 @@ theorem MagidorExtension.not_statement (E : MagidorExtension K L I Γ P) (e : Γ
     (hI : #I = Order.succ μ) (hIi : ∀ i : I, #(Iio i) < #I) : ¬ Statement.{u}
 ```
 
-So `Statement` fails in `W`. More precisely, it fails for the sets of rank `< θ₀`; since `θ₀` is a strong limit above `2^λ`, the counterexample is the same in `V_{θ₀}` and in `W`. By the theorem `MagidorExtension.relations`, which has the same hypotheses,
+So `Statement` fails in `W`. More precisely, it fails for the sets of rank `< θ₀`; since `θ₀` is a strong limit above `2^λ`, the counterexample is the same there and in `W`. By the theorem `MagidorExtension.relations`, which has the same hypotheses,
 in `W` the cardinal `λ` is a singular limit cardinal, `λ ↛ (λ,(3)_ω)²`, and `2^λ → (λ,(4)_ω)³`. ∎
 
 ## 6. What the Lean proof does (for orientation only)
@@ -212,7 +212,7 @@ lake env lean Check.lean     # checks the restated main theorems and prints thei
 * **Not new:** the ingredients of Theorem B. Under GCH, Erdős, Hajnal and Rado settled in 1965 all relations except one type (EHMR84, p. 233 and Exception 3, p. 260). The remaining type was derived from square principles in DotCSV's manuscript about problem #1218
   (20 December 2026). Only the bookkeeping, and the formal proof here, are ours.
 * **Antecedents of the method.** Dobrinen and Shelah (arXiv 2209.11226) add Cohen subsets and then a Prikry sequence to get the Halpern–Läuchli theorem for trees whose height is a singular cardinal of countable cofinality. That paper has no partition relation for triples.
-* **Open:** whether `Statement` can fail under GCH; #1218 is the first case of this question, and it is not decided here (GCH fails in `W`).
+* **Open:** whether `Statement` can fail under GCH; #1218 is the first case of this question, and it is not decided here. GCH fails in `W`: both forcings have the `λ⁺`-chain condition, so `λ⁺ < |K| ≤ 2^λ` in `W`.
 
 ## 9. Who checked what
 

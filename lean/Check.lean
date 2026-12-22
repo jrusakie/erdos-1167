@@ -2,7 +2,7 @@ import Erdos1167
 
 /-!
 Run `lake env lean Check.lean` after `lake build`. This file restates the main theorems, and it prints the axioms on which they depend.
-The expected answer is `[propext, Classical.choice, Quot.sound]` each time.
+The expected answer is `[propext, Classical.choice, Quot.sound]` each time (17 times). It also prints the main definitions.
 -/
 
 open Cardinal Set Combinatorics
@@ -25,6 +25,21 @@ example (hG : ∀ c : Cardinal.{u}, ℵ₀ ≤ c → 2 ^ c = Order.succ c) (hsq 
   statement_of_gch_of_square hG hsq
 
 #print axioms statement_of_gch_of_square
+
+/-! ### The definitions in the statements below (the full list is in `README.md`) -/
+
+#print PName
+#print PName.Val
+#print Cond
+#print Cond.Dec
+#print IsFrame
+#print SamePos
+#print HighCof
+#print ForcesCaptures
+#print CohenExtension
+#print SupercompactUpTo
+#print Forces
+#print MagidorExtension
 
 /-! ### Theorem A, applied in `V₀` -/
 
