@@ -30,7 +30,7 @@ theorem forces_captures {W W' L B : Type u} [LinearOrder W] [WellFoundedLT W]
     [LinearOrder W'] [WellFoundedLT W'] [LinearOrder L] [WellFoundedLT L]
     (hL : (#L).IsRegular) (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L)
     (hLs : ∀ c < #L, 2 ^ c < #L)
-    {ν : Cardinal.{u}} (hν : 2 ^ (2 ^ #L) ≤ ν) (hW : Order.succ (expn ν 5) ≤ #W)
+    {ν : Cardinal.{u}} (hν : (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ #L) ≤ ν) (hW : Order.succ (expn ν 5) ≤ #W)
     (hW' : #W' = Order.succ ν) (hWi : ∀ a : W', #(Iio a) < #W')
     (pt : Finset W → L → B) (hpt : IsFrame pt) (Fd : Finset W → L → PName (Cond B #L) L) :
     ∃ (g : W' ↪o W) (pt' : Finset W' → L → B) (i : ℕ → L → L),
