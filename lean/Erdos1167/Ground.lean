@@ -16,6 +16,16 @@ open Frames
 
 variable {K L B W W' : Type u} [LinearOrder K] [LinearOrder L] [LinearOrder W] [LinearOrder W']
 
+omit [LinearOrder L] in
+/-- **`Cond B #L` is `lam`-directed closed**: a directed set of fewer than `lam` conditions has a lower bound. -/
+theorem directed_closed (hL : (#L).IsRegular) (D : Set (Cond B #L)) (hD : #D < #L) (hdir : ∀ p ∈ D, ∀ q ∈ D, ∃ r ∈ D, r ≤ p ∧ r ≤ q) :
+    ∃ q : Cond B #L, ∀ p ∈ D, q ≤ p := by
+  refine ⟨⟨⋃ p : D, p.1.dom, (card_iUnion_lt_iff_forall_of_isRegular hL hD).2 fun p => p.1.small, fun b => ∃ p ∈ D, b ∈ p.dom ∧ p.val b⟩, fun p hp => ?_⟩
+  refine ⟨subset_iUnion (fun p : D => p.1.dom) ⟨p, hp⟩, fun b hb => ⟨?_, fun h => ⟨p, hp, hb, h⟩⟩⟩
+  rintro ⟨p', hp', hb', h⟩
+  obtain ⟨r, -, h1, h2⟩ := hdir p hp p' hp'
+  exact (h1.2 b hb).1 ((h2.2 b hb').2 h)
+
 /-- All pairs of an embedding of `W` into `K` and a frame on `W`. -/
 def frames (K L B W : Type u) [LinearOrder K] [LinearOrder W] : Set ((W ↪o K) × (Finset W → L → B)) := {s | IsFrame s.2}
 
