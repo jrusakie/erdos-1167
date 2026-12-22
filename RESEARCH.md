@@ -54,6 +54,9 @@ the book knows, with two exceptional configurations that lead to its Problems 40
 | 2026-12-21 (evening) | arXiv API (math.LO: "stepping up", "negative partition", "partition relation" + singular, "ordered set" + "partition relation") | New since the morning: Todorcevic–Zhang, *Stepping up to higher dimensions*, arXiv 2611.35292 (2026-11-25): strong colourings `[ω_3]^4 → ω` via walks. Different setting (strong colourings at `ω_3`, no singular cardinals, no ordered sets); no overlap. |
 | 2026-12-21 (night) | GitHub `1337isnot1337/solved-conjectures` issues #1146 (#1168) and #1153 (#1218) | Read after review 3 cited them. Both reservations were released on 2026-12-14 with the problems unresolved. #1153 studies tree colourings for #1218 and reduces it to an open condition (Z) on a pair colouring. Neither issue is about #1167 itself, ordered sets or Problems 40.4/40.6. |
 | 2026-12-22 | erdosproblemaday.com/submissions | Same page as the evening before; none for #1167. |
+| 2026-12-22 | Zenodo (search "Erdős 1167") | Three preprints by Yi Yu, all of 2026-12-01 and all with positive cases in ZFC: records [24715695](https://zenodo.org/records/24715695), [24731188](https://zenodo.org/records/24731188) and [24731328](https://zenodo.org/records/24731328). Read in full; each says that the full problem remains open. They do not touch the parameters of the counterexample, and all their cases with infinite `λ` are in EHMR84 (§2.3). |
+| 2026-12-22 | hexagonmath.org, 2612.00709v1 (C. Xiang, 2026-12-07) | Independence results formalised in Lean for #1127, #623 and #474. Not #1167. |
+| 2026-12-22 | GitHub (repositories, issues, pull requests, code, commits) | Nothing new about #1167. Issue #1091 of `1337isnot1337/solved-conjectures` is unchanged since 2026-11-27. |
 | 2026-12-21 | Komjáth 2025 (Cambridge page) | Only the abstract and reference list are open; the reference list cites EHMR84. The list covers the Erdős–Hajnal problem lists, not the problems of the EHMR84 book. |
 
 ## 2. Landscape and novelty checks
@@ -174,6 +177,16 @@ triples at a singular cardinal, and for any claim about #1167.
   "supercompact", "Magidor forcing", "Prikry" found nothing else.
 * GitHub, Formal Conjectures (issue #6591 and PR #7216 on #1167), Palomar, lefttosolve, the plasma-ai
   wiki: no claim about #1167.
+* Yi Yu, three preprints on Zenodo (2026-12-01), produced by AI models. We compared every case with ours:
+  - 24731188 treats `r = 2`, `γ` infinite and a distinguished infinite target `χ`, in three cases: (1) `χ`
+    regular and the other targets finite (EHMR84 Lemma 39.3, Case 2); (2) `λ < χ` (classical);
+    (3) `λ = χ` singular with `cf χ ≤ 2^γ` (EHMR84 Cor. 25.7). The counterexample has `λ = χ` singular,
+    `γ = ω` and `cf λ > 2^ω`. This is exactly the complement of case (3), so there is no conflict.
+  - 24731328 treats `r = 3` with two infinite targets and `r ≥ 4` with one (EHMR84 Lemma 24.1 c), d)), and
+    adds a bound for finite `λ`, which is outside the problem as we state it.
+  - 24715695 treats `r ≥ 3` with `γ` infinite, or with an infinite target `χ → (χ,5)^4`
+    (EHMR84 Lemmas 24.1 and 39.3).
+  - None of them contains Theorem A or C of `zfc-results.md`, and none speaks about consistency.
 * **Not read:** the body of Komjáth, *The Erdős–Hajnal problem list* (2025, closed access), which the
   site cites for #1167, and the full text of Shelah–Stanley 1993.
 
