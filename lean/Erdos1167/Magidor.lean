@@ -40,7 +40,7 @@ theorem big_order (α : WithTop L) : C.Big α {γ : L | (C.o γ : WithTop I) < C
   intro i hi
   filter_upwards [C.order hi] with γ hγ
   change C.o γ = i at hγ
-  rw [mem_ofPred_eq, hγ]; exact hi
+  rw [hγ]; exact hi
 
 theorem big_iInter {α : WithTop L} {ι : Type u} (hι : (∃ i : I, (i : WithTop I) < C.O α) → #ι < cardBelow α)
     {A : ι → Set L} (hA : ∀ j, C.Big α (A j)) : C.Big α (⋂ j, A j) := by
