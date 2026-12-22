@@ -1,6 +1,6 @@
 import Erdos1167.Basic
 import Erdos1167.Pairs
-import Erdos1167.Frames
+import Erdos1167.LastModel
 
 /-!
 # From the theorem `main_V` in `V` to the statement in `W = V[G]`
@@ -12,17 +12,25 @@ of the theorem `main_V` of `V` (see the comments). `MagidorExtension.not_stateme
 open Cardinal Set
 universe u
 namespace Erdos1167
+open CoherentSeq (exists_Iio_ge)
 
-/-- The situation in `W = V[G]`: every colouring of the triples is as in the theorem `main_V` of `V`.
+/-- The situation in `W = V[G]`, where `G` is generic for Magidor's forcing `P` over `V`.
 
-Let `F` be in `W`. There is a function `c` in `V` from the finite subsets of `K` to names, such that `c t` is a name of `F t`. The conditions `p` with `Forces c o p`
-are dense by `main_V`, hence there is one in `G`. Then the clauses below hold, since `G` meets the following sets, which belong to `V` and are dense below conditions of `G`:
-* `{q | (c t).forces q n}` is dense below `p` if `(c t).Val p n`;
-* `{r | #(Iio b) ≤ #(H r)}` is dense below `p` (an injection that shows `#(Iio b) ≤ #(H r)` in `V` belongs to `W`). -/
-structure MagidorExtension (K L Γ P : Type u) [LinearOrder K] [LinearOrder L] [Preorder P] where
+* `club a i` means: `a` is the `i`-th point of the generic club. The three clauses about it are evaluations of the theorem `CoherentSeq.exists_club`.
+* `lim` is the evaluation of the theorem `CoherentSeq.limit_cardinal`.
+* `eval` is the evaluation of the theorem `main_V`. Let `F` be in `W`. There is a function `c` in `V` from the finite subsets of `K` to names, such that `c t` is a name
+  of `F t`. The conditions `p` with `Forces c o p` are dense by `main_V`, hence there is one in `G`. Then the clauses below hold, since `G` meets the following sets,
+  which belong to `V` and are dense below conditions of `G`: the set `{q | (c t).forces q n}`, if `(c t).Val p n`; and the set `{r | #(Iio b) ≤ #(H r)}`
+  (an injection that shows `#(Iio b) ≤ #(H r)` in `V` belongs to `W`). -/
+structure MagidorExtension (K L I Γ P : Type u) [LinearOrder K] [LinearOrder L] [LinearOrder I] [Preorder P] where
   G : Set P
   /-- `G` is a filter -/
   dir : ∀ {p q}, p ∈ G → q ∈ G → ∃ r ∈ G, r ≤ p ∧ r ≤ q
+  club : L → I → Prop
+  club_lt : ∀ {a a' i i'}, club a i → club a' i' → (a < a' ↔ i < i')
+  club_onto : ∀ i, ∃ a, club a i
+  club_unbounded : ∀ b, ∃ a i, club a i ∧ b < a
+  lim : ∀ b : L, ∃ d : L, #(Iio b) < #(Iio d)
   eval : ∀ (F : Finset K → Γ) (o : Γ), ∃ c : Finset K → PName P Γ, (∀ t, ∃ q ∈ G, (c t).forces q (F t)) ∧
     ((∃ n, n ≠ o ∧ ∃ s : Finset K, s.card = 4 ∧ ∀ t ⊆ s, t.card = 3 → ∃ q ∈ G, (c t).forces q n) ∨
      (∃ p ∈ G, ∃ (y : K) (H : P → Set K), (∀ q r, r ≤ q → H q ⊆ H r) ∧ (∀ q, ∀ x ∈ H q, x < y) ∧
@@ -30,7 +38,7 @@ structure MagidorExtension (K L Γ P : Type u) [LinearOrder K] [LinearOrder L] [
         (∀ b : L, ∃ r ∈ G, #(Iio b) ≤ #(H r))))
 
 namespace MagidorExtension
-variable {K L Γ P : Type u} [LinearOrder K] [LinearOrder L] [Preorder P] (E : MagidorExtension K L Γ P)
+variable {K L I Γ P : Type u} [LinearOrder K] [LinearOrder L] [LinearOrder I] [Preorder P] (E : MagidorExtension K L I Γ P)
 include E
 
 /-- The homogeneous sets for a colouring of `W`. -/
@@ -73,17 +81,34 @@ theorem homogeneous (F : Finset K → Γ) (o : Γ) :
       obtain ⟨r, hr, h1⟩ := hlarge b
       exact h1.trans (mk_le_mk_of_subset (subset_iUnion₂ (s := fun q _ => H q) r hr))
 
-omit [LinearOrder K] [Preorder P] E in
-/-- Every cardinal below the size of a well-order is bounded by the size of an initial segment. -/
-theorem exists_Iio_ge [WellFoundedLT L] {c : Cardinal.{u}} (hc : c < #L) : ∃ b : L, c ≤ #(Iio b) := by
-  by_contra hcon
-  push Not at hcon
-  obtain ⟨φ, -⟩ := Frames.exists_emb (Ω := L) (W := c.ord.ToType) (H := univ) fun a => by simpa using hcon a
-  exact absurd (mk_le_of_injective φ.injective) (by simpa using hc)
+/-- All initial segments of `lam` are smaller than `lam`. -/
+theorem mk_Iio_lt (b : L) : #(Iio b) < #L := by
+  obtain ⟨d, hd⟩ := E.lim b
+  exact hd.trans_le (mk_set_le _)
+
+/-- `lam` is a limit cardinal in `W`. -/
+theorem succ_lt [WellFoundedLT L] {c : Cardinal.{u}} (hc : c < #L) : Order.succ c < #L := by
+  obtain ⟨b, hb⟩ := exists_Iio_ge hc
+  obtain ⟨d, hd⟩ := E.lim b
+  exact (Order.succ_le_of_lt (hb.trans_lt hd)).trans_lt (E.mk_Iio_lt d)
+
+/-- The cofinality of `lam` in `W` is the cofinality of `chi`. -/
+theorem cof_eq [WellFoundedLT L] [WellFoundedLT I] : (#L).ord.cof = Order.cof I := by
+  have h1 : Ordinal.type (α := L) (· < ·) = (#L).ord := by
+    refine le_antisymm (not_lt.1 fun h => ?_) (ord_le_type _)
+    obtain ⟨b, hb⟩ := Ordinal.typein_surj (α := L) (· < ·) h
+    have h2 := congrArg Ordinal.card hb
+    rw [Ordinal.card_typein, card_ord] at h2
+    exact (E.mk_Iio_lt b).ne h2
+  rw [← h1, Ordinal.cof_type]
+  choose c hc using E.club_onto
+  refine (Order.cof_congr_of_strictMono (f := c) (fun i j hij => (E.club_lt (hc i) (hc j)).2 hij) fun b => ?_).symm
+  obtain ⟨a, i, ha, hb⟩ := E.club_unbounded b
+  refine ⟨c i, ⟨i, rfl⟩, hb.le.trans (not_lt.1 fun h => ?_)⟩
+  exact lt_irrefl _ ((E.club_lt (hc i) ha).1 h)
 
 /-- The positive relation `|K| → (lam + 1, (4)_J)³`; the first homogeneous set is `H ∪ {y}`, where `y` is above `H`. -/
-theorem arrow {J : Type u} (e : Γ ≃ Option J) [WellFoundedLT L] (hlim : ∀ c < #L, Order.succ c < #L) :
-    Arrow #K 3 (fun i : Option J => i.elim #L fun _ => 4) := by
+theorem arrow {J : Type u} (e : Γ ≃ Option J) [WellFoundedLT L] : Arrow #K 3 (fun i : Option J => i.elim #L fun _ => 4) := by
   refine arrow_of_le rfl fun f => ?_
   rcases E.homogeneous (fun t => e.symm (f t)) (e.symm none) with ⟨n, hn, s, hs, h⟩ | ⟨y, H, -, hhom, hlarge⟩
   · refine ⟨e n, s, ?_, fun t ht hts => ?_⟩
@@ -96,15 +121,46 @@ theorem arrow {J : Type u} (e : Γ ≃ Option J) [WellFoundedLT L] (hlim : ∀ c
     · rw [← h t (by exact_mod_cast hts) ht, Equiv.apply_symm_apply]
   · refine ⟨none, insert y H, ?_, fun t ht hts => ?_⟩
     · refine le_trans (not_lt.1 fun hlt => ?_) (mk_le_mk_of_subset (subset_insert _ _))
-      obtain ⟨b, hb⟩ := exists_Iio_ge (hlim _ hlt)
+      obtain ⟨b, hb⟩ := exists_Iio_ge (E.succ_lt hlt)
       exact absurd (hb.trans (hlarge b)) (not_le.2 (Order.lt_succ _))
     · exact e.symm.injective (hhom t hts ht)
 
-/-- **Theorem A**, evaluated in `W`: the statement of problem 1167 fails. The hypotheses are the facts of cardinal arithmetic that hold in `W`. -/
-theorem not_statement {e : Γ ≃ Option (ULift.{u} ℕ)} [WellFoundedLT L] (hlim : ∀ c < #L, Order.succ c < #L) (hK : #K = 2 ^ #L)
-    {μ : Cardinal.{u}} (hμ : ℵ₀ < μ) (hcof : μ.ord.cof = ℵ₀) (h2 : 2 ^ μ = Order.succ μ) (hL : ℵ₀ ≤ #L)
-    (hcl : (#L).ord.cof = Order.succ μ) : ¬ Statement.{u} :=
-  Erdos1167.not_statement hμ hcof h2 hL hcl (hK ▸ E.arrow e hlim)
+omit [LinearOrder K] [LinearOrder L] [LinearOrder I] [Preorder P] E in
+/-- A positive relation is preserved if the first cardinal increases. -/
+theorem arrow_mono_left {μ μ' : Cardinal.{u}} (h : μ ≤ μ') {r : ℕ} {ν : Γ → Cardinal.{u}} (hA : Arrow μ r ν) : Arrow μ' r ν := by
+  classical
+  intro A hAc f
+  obtain ⟨B, hB⟩ := le_mk_iff_exists_set.1 (h.trans hAc.ge)
+  obtain ⟨i, H, hH, h1⟩ := hA B hB fun s => f (s.map (Function.Embedding.subtype _))
+  refine ⟨i, Subtype.val '' H, by rw [mk_image_eq Subtype.val_injective, hH], fun s hs hsH => ?_⟩
+  have hsB : ∀ x ∈ s, x ∈ B := fun x hx => by
+    obtain ⟨z, -, rfl⟩ := hsH hx
+    exact z.2
+  have h2 : (s.subtype (· ∈ B)).map (Function.Embedding.subtype _) = s := Finset.subtype_map_of_mem hsB
+  rw [← h2]
+  refine h1 _ (by rw [← hs, ← Finset.card_map (Function.Embedding.subtype (· ∈ B)), h2]) fun x hx => ?_
+  obtain ⟨z, hz, hzx⟩ := hsH (Finset.mem_subtype.1 (Finset.mem_coe.1 hx))
+  rwa [← Subtype.ext hzx]
+
+/-- **Theorem A**, evaluated in `W`: the statement of problem 1167 fails. The hypotheses are about cardinals that `W` does not change:
+`mu` has cofinality `ω`, `chi = mu⁺ = 2 ^ mu`, and there are at least `|K|` subsets of `lam`. -/
+theorem not_statement (e : Γ ≃ Option (ULift.{u} ℕ)) [WellFoundedLT L] [WellFoundedLT I] (hK : #K ≤ 2 ^ #L)
+    {μ : Cardinal.{u}} (hμ : ℵ₀ < μ) (hcof : μ.ord.cof = ℵ₀) (h2 : 2 ^ μ = Order.succ μ) (hI : #I = Order.succ μ) (hIi : ∀ i : I, #(Iio i) < #I) :
+    ¬ Statement.{u} := by
+  have hreg : (#I).IsRegular := hI ▸ isRegular_succ hμ.le
+  have hcl : (#L).ord.cof = Order.succ μ := by
+    rw [E.cof_eq, ← hI, ← hreg.cof_ord, ← Ordinal.cof_type]
+    congr 1
+    refine le_antisymm (not_lt.1 fun h => ?_) (ord_le_type _)
+    obtain ⟨b, hb⟩ := Ordinal.typein_surj (α := I) (· < ·) h
+    have h2 := congrArg Ordinal.card hb
+    rw [Ordinal.card_typein, card_ord] at h2
+    exact (hIi b).ne h2
+  have hL : ℵ₀ ≤ #L := by
+    have h1 := Ordinal.cof_ord_le #L
+    rw [hcl] at h1
+    exact hμ.le.trans ((Order.le_succ μ).trans h1)
+  exact Erdos1167.not_statement hμ hcof h2 hL hcl (arrow_mono_left hK (E.arrow e))
 
 end MagidorExtension
 end Erdos1167

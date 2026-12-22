@@ -1,15 +1,15 @@
-import Erdos1167.MagidorPure
-import Erdos1167.MagidorIndex
+import Erdos1167.MagidorInstance
 import Erdos1167.Frames
 
 /-!
 # Theorems about Magidor's forcing `P = C.Cnd ⊤` that give the cardinal arithmetic of `W = V[G]`
 
-* `mk_cnd_top_le`: `P` has size at most `2 ^ lam`.
-* `cc`: every antichain of `P` has size at most `lam`. Hence `P` preserves all cardinals above `lam`.
-* `dense_decide` (in `MagidorPure.lean`): `P` adds no function from `chi` to a set of size at most `2 ^ chi`.
-* `unbounded`, `exists_index`, `ix_lt_iff`, `ix_eq_of_le`: the points of the conditions in `G` form a cofinal subset of `lam` of order type `chi`.
-* `limit_cardinal`: for every `c < lam` there is `d < lam` such that there is no function from `c` onto `d` in `W`. Hence `lam` is a limit cardinal in `W`.
+They are applied in `V`. Each of them says that certain conditions are dense in `P`; by genericity there are such conditions in `G`.
+
+* `exists_club`: the points of the conditions in `G` form an unbounded subset of `lam` of order type `chi`.
+* `limit_cardinal`: for every `b < lam` there is `d < lam` such that `W` has no function from `b` onto `d`. Hence `lam` is a limit cardinal in `W`.
+* `dense_decide` (in `MagidorPure.lean`): every function in `W` from `chi` to a set of size at most `2 ^ chi` belongs to `V`. Hence `mu`, `chi = mu⁺ = 2 ^ mu`
+  and the cofinality of `mu` are the same in `V` and in `W`.
 -/
 
 open Cardinal Set
@@ -18,30 +18,6 @@ namespace Erdos1167
 open PName
 namespace CoherentSeq
 variable {L I : Type u} [LinearOrder L] [LinearOrder I] {C : CoherentSeq L I}
-
-/-- The forcing has size at most `2 ^ lam`. -/
-theorem mk_cnd_top_le (hL : ℵ₀ ≤ #L) : #(C.Cnd ⊤) ≤ 2 ^ #L := by
-  have h1 : #(Set L × Set L) = 2 ^ #L := by
-    simp only [mk_prod, lift_id, mk_set]
-    exact mul_eq_self (hL.trans (cantor _).le)
-  rw [← h1]
-  refine mk_le_of_injective (f := fun p : C.Cnd ⊤ => ((p.s : Set L), p.A)) fun p q h => ?_
-  obtain ⟨h1, h2⟩ := Prod.mk.inj h
-  exact Cnd.ext (Finset.coe_injective h1) h2
-
-/-- Two conditions with the same points are compatible. -/
-theorem compatible {α : WithTop L} (p q : C.Cnd α) (h : p.s = q.s) : ∃ r, r ≤ p ∧ r ≤ q := by
-  refine ⟨⟨p.s, p.A ∩ q.A, ?_⟩, ⟨Finset.Subset.refl _, inter_subset_left⟩, ⟨by rw [h], inter_subset_right⟩⟩
-  exact ⟨subset_inter p.adm.sub (h ▸ q.adm.sub), fun γ hγ => p.adm.lt γ hγ.1, p.adm.big.inter q.adm.big,
-    fun b hb => (p.adm.big' b hb).inter (q.adm.big' b (h ▸ hb)), fun γ hγ hs => p.adm.ord γ hγ.1 hs⟩
-
-/-- Every antichain has size at most `lam`. -/
-theorem cc (hL : ℵ₀ ≤ #L) (S : Set (C.Cnd ⊤)) (hS : ∀ p ∈ S, ∀ q ∈ S, p ≠ q → ¬ ∃ r, r ≤ p ∧ r ≤ q) : #S ≤ #L := by
-  have : Infinite L := infinite_iff.2 hL
-  rw [← mk_finset_of_infinite L]
-  refine mk_le_of_injective (f := fun p : S => p.1.s) fun p q h => ?_
-  by_contra hne
-  exact hS p.1 p.2 q.1 q.2 (fun h' => hne (Subtype.ext h')) (compatible p.1 q.1 h)
 
 /-- The points of the conditions in a generic filter are unbounded in `lam`. -/
 theorem unbounded [Nonempty I] (p : C.Cnd ⊤) (b : L) : ∃ q ≤ p, ∃ x ∈ q.s, b < x := by
@@ -158,15 +134,22 @@ theorem exists_Iio_ge [LinearOrder L] [WellFoundedLT L] {c : Cardinal.{u}} (hc :
   obtain ⟨φ, -⟩ := Frames.exists_emb (Ω := L) (W := c.ord.ToType) (H := univ) fun a => by simpa using hcon a
   exact absurd (mk_le_of_injective φ.injective) (by simpa using hc)
 
-/-- **`lam` is a limit cardinal in the extension.** For every `J` of size `< lam` there are densely many conditions `p'` with a set `S` of size
-`< lam` such that `p'` forces: there is no function from `J` onto `S`. -/
-theorem limit_cardinal [WellFoundedLT L] [Nonempty I] (hω : ℵ₀ < #L) (J : Type u) (hJ : #J < #L) (p : C.Cnd ⊤) :
-    ∃ p' ≤ p, ∃ S : Type u, #S < #L ∧ ∀ τ : J → PName (C.Cnd ⊤) S, ∀ q ≤ p', ∃ r ≤ q, ∃ s : S, ∀ j, ∀ r' ≤ r, ¬ (τ j).forces r' s := by
-  obtain ⟨b, hb⟩ := exists_Iio_ge (max_lt hJ hω)
-  obtain ⟨p', hp', a, ha, hba⟩ := unbounded p b
-  have hc : max #J ℵ₀ ≤ #(Iio a) := hb.trans (mk_le_mk_of_subset (Iio_subset_Iio hba.le))
-  have hcω : ℵ₀ ≤ #(Iio a) := (le_max_right _ _).trans hc
-  have hJc : #J ≤ #(Iio a) := (le_max_left _ _).trans hc
+/-- There is an initial segment of any size below `#L`. -/
+theorem exists_Iio_eq [WellFoundedLT L] {c : Cardinal.{u}} (hc : c < #L) : ∃ d : L, #(Iio d) = c := by
+  have h1 : c.ord < Ordinal.type (α := L) (· < ·) := (ord_lt_ord.2 hc).trans_le (ord_le_type _)
+  obtain ⟨d, hd⟩ := Ordinal.typein_surj (α := L) (· < ·) h1
+  refine ⟨d, ?_⟩
+  have h2 := congrArg Ordinal.card hd
+  rwa [Ordinal.card_typein, card_ord] at h2
+
+/-- **`lam` is a limit cardinal in the extension.** For every `b < lam` there are densely many conditions `p'` with some `d < lam`
+such that `p'` forces: there is no function from `b` onto `d`. -/
+theorem limit_cardinal [WellFoundedLT L] [Nonempty I] (hω : ℵ₀ < #L) (b : L) (p : C.Cnd ⊤) :
+    ∃ p' ≤ p, ∃ d : L, ∀ τ : Iio b → PName (C.Cnd ⊤) (Iio d), ∀ q ≤ p', ∃ r ≤ q, ∃ s : Iio d, ∀ j, ∀ r' ≤ r, ¬ (τ j).forces r' s := by
+  obtain ⟨b', hb'⟩ := exists_Iio_ge hω
+  obtain ⟨p', hp', a, ha, hba⟩ := unbounded p (max b b')
+  have hcω : ℵ₀ ≤ #(Iio a) := hb'.trans (mk_le_mk_of_subset (Iio_subset_Iio ((le_max_right _ _).trans hba.le)))
+  have hJc : #(Iio b) ≤ #(Iio a) := mk_le_mk_of_subset (Iio_subset_Iio ((le_max_left _ _).trans hba.le))
   have hcc : #(Iio a) + #(Iio a) = #(Iio a) := add_eq_self hcω
   have hlarge : ∀ β : WithTop L, (a : WithTop L) < β → (∃ i : I, (i : WithTop I) < C.O β) →
       #(Iio a) < cardBelow β ∧ Order.succ (2 ^ #(Iio a)) < cardBelow β := by
@@ -175,18 +158,30 @@ theorem limit_cardinal [WellFoundedLT L] [Nonempty I] (hω : ℵ₀ < #L) (J : T
     obtain ⟨i, hi⟩ := hm
     have h2 := C.strong hi _ (C.strong hi _ h1)
     exact ⟨h1, (Order.succ_le_of_lt (cantor _)).trans_lt h2⟩
-  have htop : cardBelow (⊤ : WithTop L) = #L := by
-    refine mk_congr (Equiv.subtypeUnivEquiv fun γ => WithTop.coe_lt_top γ)
-  refine ⟨p', hp', (Order.succ ((2 : Cardinal.{u}) ^ #(Iio a))).ord.ToType, ?_, fun τ q hq => ?_⟩
-  · rw [mk_ord_toType, ← htop]
-    exact (hlarge ⊤ (WithTop.coe_lt_top a) ⟨Classical.arbitrary I, WithTop.coe_lt_top _⟩).2
-  · refine no_surjection a (fun β hβ hm => hJc.trans_lt (hlarge β hβ hm).1) (fun β hβ hm => ?_) ?_ q (hq.1 ha) τ
-    · rw [mk_ord_toType]; exact (hlarge β hβ hm).2
-    · rw [mk_ord_toType, Order.lt_succ_iff]
-      have h1 := mk_cnd_le (C := C) a
-      rw [hcc] at h1
-      have h2 : ℵ₀ ≤ (2 : Cardinal.{u}) ^ #(Iio a) := hcω.trans (cantor _).le
-      exact mul_le_of_le h2 (hJc.trans (cantor _).le) h1
+  have htop : cardBelow (⊤ : WithTop L) = #L := mk_congr (Equiv.subtypeUnivEquiv fun γ => WithTop.coe_lt_top γ)
+  obtain ⟨d, hd⟩ : ∃ d : L, #(Iio d) = Order.succ (2 ^ #(Iio a)) :=
+    exists_Iio_eq (htop ▸ (hlarge ⊤ (WithTop.coe_lt_top a) ⟨Classical.arbitrary I, WithTop.coe_lt_top _⟩).2)
+  refine ⟨p', hp', d, fun τ q hq => ?_⟩
+  refine no_surjection a (fun β hβ hm => hJc.trans_lt (hlarge β hβ hm).1) (fun β hβ hm => ?_) ?_ q (hq.1 ha) τ
+  · rw [hd]; exact (hlarge β hβ hm).2
+  · rw [hd, Order.lt_succ_iff]
+    have h1 := mk_cnd_le (C := C) a
+    rw [hcc] at h1
+    have h2 : ℵ₀ ≤ (2 : Cardinal.{u}) ^ #(Iio a) := hcω.trans (cantor _).le
+    exact mul_le_of_le h2 (hJc.trans (cantor _).le) h1
+
+/-- **The generic club.** `pt p a i` means that `p` forces: `a` is the `i`-th point of the generic club. -/
+theorem exists_club [WellFoundedLT L] [WellFoundedLT I] [Nonempty I] (hI : ℵ₀ < #I) (hIi : ∀ i : I, #(Iio i) < #I) :
+    ∃ pt : C.Cnd ⊤ → L → I → Prop, (∀ p p' a i, p' ≤ p → pt p a i → pt p' a i) ∧
+      (∀ p a a' i i', pt p a i → pt p a' i' → (a < a' ↔ i < i')) ∧
+      (∀ p i, ∃ p' ≤ p, ∃ a, pt p' a i) ∧ (∀ p b, ∃ p' ≤ p, ∃ a i, pt p' a i ∧ b < a) := by
+  refine ⟨fun p a i => ∃ ha : a ∈ p.s, C.idx a (p.low a ha) = i, ?_, ?_, fun p i => exists_level_aux hI hIi p i, fun p b => ?_⟩
+  · rintro p p' a i h ⟨ha, rfl⟩
+    exact ⟨h.1 ha, (idx_eq_iff hI hIi).2 (ix_eq_of_le _ (low_mono h ha))⟩
+  · rintro p a a' i i' ⟨ha, rfl⟩ ⟨ha', rfl⟩
+    rw [idx_lt_iff hI hIi, ix_low, ix_low, ix_lt_iff ha ha']
+  · obtain ⟨p', hp', a, ha, hb, -⟩ := exists_top_aux p b
+    exact ⟨p', hp', a, _, ⟨ha, rfl⟩, hb⟩
 
 end CoherentSeq
 end Erdos1167
