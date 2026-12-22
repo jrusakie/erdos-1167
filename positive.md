@@ -14,6 +14,9 @@ As in `counterexample.md`,
 "NSU holds for all parameters" means: for all finite `r ≥ 2`, all infinite cardinals `λ`, all `γ ≥ 2` and all cardinals `κ_α > r` (`α < γ`). This is the
 intended form of #1167 (and the form of `erdos_1167` in Formal Conjectures). Without `γ ≥ 2` and `κ_α > r` there are trivial counterexamples.
 
+`κ_α + 1` is a cardinal sum, as in EHMR84 (p. 132: *"Note that + always means cardinal addition"*) and in Formal Conjectures. Theorem 3 and Corollary 4 also hold if `κ_α + 1` is read as an ordinal, because for infinite `κ_α`
+the negative relation with the target `κ_α` is stronger than the one with the order type `κ_α + 1`. Proposition 5 needs the cardinal reading.
+
 **Theorem 3.** Assume GCH, and assume `□_κ` for every singular cardinal `κ` whose cofinality is the successor of a singular cardinal.
 Then NSU holds for all parameters. In particular, NSU holds for all parameters if `V = L`.
 
@@ -31,8 +34,8 @@ Corollary 2, ZFC does not prove it. ∎
 So under GCH problem #1167 is equivalent to that conjecture.
 
 **What is known and what is new.** Almost everything here is known. Under GCH, EHMR84 Theorem 36.2 and Theorem 42.1 (both from Erdős–Hajnal–Rado 1965) decide all relations `κ → (λ_ξ)^r`
-except "Exception 3" (p. 260), and the authors say on p. 233 that *"the only problem remaining open with GCH is of the type given in Problem 25.8"*. That case is (H). So Proposition 5 is implicit in these sources; we have not seen it stated.
-It was proved from GCH and `□` by DotCSV on 20 December 2026 [D]; the proof in §3 is their proof, shortened for the full square principle.
+except "Exception 3" (p. 260), and the authors say on p. 233 that *"the only problem remaining open with GCH is of the type given in Problem 25.8"*. That case is (H). (Exception 3 is stated for all exponents `≥ 3`, but the larger ones reduce to exponent 3; see 2.2 and (K1).) So Proposition 5 is implicit in these sources; we have not seen it stated.
+(H) was proved from GCH and square principles in the manuscript [D] (DotCSV, 20 December 2026); the proof in §3 is that proof, shortened for the full `□_κ`.
 The case analysis in §2 is given in full, so that Theorem 3 can be checked without going through Chapters VIII and IX of EHMR84.
 In this file only the bookkeeping is ours.
 
@@ -65,7 +68,7 @@ Take `y < τ^+` with `|P(y)| ≥ τ`. For `α ∈ γ` let `P_α = {a ∈ P(y) : 
 homogeneous in the colour `1+α`. Then `|A^α_δ| ≤ μ`, so `⋃_α A^α_δ` is bounded in `δ`. By Fodor's theorem there are `β < χ` and a stationary `S' ⊆ S∖(β+1)` with `⋃_α A^α_δ ⊆ β` for `δ ∈ S'`. As `|β|^μ < χ`, there is a stationary `S'' ⊆ S'` on which the sequence `⟨A^α_δ : α < μ⟩` is constant, say `⟨A^α⟩`.
 If `δ < δ'` are in `S''` and `f(δ,δ') = 1+α`, then `A^α ∪ {δ}` is homogeneous in the colour `1+α` and contained in `{a < δ' : f(a,δ') = 1+α}`; this contradicts the maximality of `A^α_{δ'} = A^α`. So `S''` is 0-homogeneous, and `|S''| = χ`. ∎
 
-**1.3. Lemma (transfer between `κ` and `cf κ`) [proved; standard, cf. EHMR84 §§21, 28 and Theorem 35.4].** Let `κ` be singular, `χ = cf κ`, `α_1 < γ`.
+**1.3. Lemma (transfer between `κ` and `cf κ`) [proved; standard: (a) is EHMR84 Corollary 21.2, p. 115; for (b) cf. EHR65 Lemma 4, pp. 113–114, and EHMR84 §28 and Theorem 35.4].** Let `κ` be singular, `χ = cf κ`, `α_1 < γ`.
 
 (a) If `χ ↛ (κ'_α)²_{α<γ}` with `κ'_{α_1} = χ`, then `κ ↛ (κ''_α)²_{α<γ}`, where `κ''_{α_1} = κ` and `κ''_α = κ'_α` for `α ≠ α_1`. (Here `κ'_α ≥ 2`.)
 
@@ -81,9 +84,9 @@ second case choose one point in each `A*_i`, `i ∈ T`. ∎
 
 **1.4. Lemma (three colourings of the pairs of `τ^+`).** Let `τ` be singular, `θ = cf τ`, and let `⟨τ_j : j < θ⟩` be an increasing sequence of infinite cardinals with supremum `τ`.
 
-(a) [proved; known, EHMR84 §21] `τ^+ ↛ (τ^+, θ^+)²`.
+(a) [proved; known: EHMR84, relation (20.8), p. 113, from Corollary 19.7, p. 108] `τ^+ ↛ (τ^+, θ^+)²`.
 
-(b) [proved; known] There is a colouring `[τ^+]² → θ` such that every homogeneous set in the colour `j` has size `≤ τ_j`.
+(b) [proved; known: EHMR84 Theorem 19.9, p. 110, and König's theorem] There is a colouring `[τ^+]² → θ` such that every homogeneous set in the colour `j` has size `≤ τ_j`.
 
 (c) [proved; Erdős–Hajnal–Rado, cf. EHMR84 Theorem 20.2, p. 110] If `2^τ = τ^+`, there is `e : [τ^+]² → {0} ∪ {1+j : j < θ}` such that no 3-element set is homogeneous in a colour `1+j`, and
 
@@ -103,7 +106,7 @@ agree below `j`; so `h_ξ(j)` is weakly increasing on `X_j` (colour `0`) or weak
 
 *The sets exist.* Let `e` be defined on `[β]²`, and let `j < θ`. For `x < β` let `f(x) = {α < x : e(α,x) = 1+j}`; this is a subset of `F_j(x)`, so `|f(x)| ≤ τ_j`. Call `Y ⊆ β` *free* if no pair from `Y` has the colour `1+j`. We define disjoint free sets `Y_i ⊆ β` with `|Y_i| ≤ τ_j` for `i < τ_j^+`. If `Y_{i'}`, `i' < i`, are given, go through the elements `ξ` of `K_{β,j}` in some well-order, and
 whenever `A_ξ` does not meet the set constructed so far in this round, add to it one element of `A_ξ∖⋃_{i'<i} Y_{i'}` that keeps it free, if there is one. The final set is `Y_i`. We claim that some `Y_i` meets all `A_ξ`, `ξ ∈ K_{β,j}`; it can be taken as `F_j(β)`. Otherwise, as `|K_{β,j}| ≤ τ_j`, there are `ξ ∈ K_{β,j}` and `M ⊆ τ_j^+`, `|M| = τ_j^+`, with `Y_i ∩ A_ξ = ∅` for `i ∈ M`. The set of all elements of
-`Y_i` and of `f(y)`, `y ∈ Y_i`, `i < τ_j^+`, has size `≤ τ_j^+ < τ = |A_ξ|`. Let `x ∈ A_ξ` be outside this set. If `i ∈ M`, then `x` was not added to `Y_i`, so `Y_i ∪ {x}` is not free. As `x ∉ f(y)` for `y ∈ Y_i`, `f(x) ∩ Y_i ≠ ∅`. This holds for `τ_j^+` disjoint sets `Y_i`; so `|f(x)| ≥ τ_j^+`: a contradiction.
+`Y_i` and of `f(y)`, `y ∈ Y_i`, `i < τ_j^+`, has size `≤ τ_j^+ < τ = |A_ξ|`. Let `x ∈ A_ξ` be outside this set. Let `i ∈ M`. When `ξ` was considered in round `i`, the set constructed so far did not meet `A_ξ`, and no element of `A_ξ` was added to it. So no element of `A_ξ∖⋃_{i'<i} Y_{i'}` kept it free; in particular `x` did not. Hence `Y_i ∪ {x}` is not free. As `x ∉ f(y)` for `y ∈ Y_i`, `f(x) ∩ Y_i ≠ ∅`. This holds for `τ_j^+` disjoint sets `Y_i`; so `|f(x)| ≥ τ_j^+`: a contradiction.
 
 *The colouring is as required.* If `α < α' < β` and `e(α,β) = e(α',β) = 1+j`, then `α,α' ∈ F_j(β)`, so `e(α,α') ≠ 1+j`. If `A = A_ξ` and `β > t_A := max(ξ, sup A)`, then `ξ ∈ K_{β,j}` for some `j`, and any `α ∈ A ∩ F_j(β)` satisfies `e(α,β) ≠ 0`. If an unbounded `D ⊆ τ^+` were 0-homogeneous, take `A ⊆ D`, `|A| = τ`, and `β ∈ D`, `β > t_A`: a contradiction to (1). ∎
 
@@ -159,12 +162,12 @@ It follows that `cf τ ≤ ρ < τ`; so `τ` is singular. Let `⟨τ_j : j < θ�
 
   > (4)  `χ ↛ (χ,(κ'_α)_{α≠α_1})²` for some `κ'_α ≤ κ_α`, where all `κ'_α`, `α ∈ I∖{α_1}`, are infinite and at least one of them is regular.
 
-  Let `ρ'` be the number of the colours `α ≠ α_1`. If `ρ'` is infinite and `χ ≤ 2^{ρ'}`, colour the pairs of `χ` with these colours so that no 3-element set is homogeneous, and let `κ'_α = ω` for `α ∈ I∖{α_1}`. So let `ρ'` be finite or `χ > 2^{ρ'}`. Then `ρ' < χ`, and as `χ` is regular, there is an infinite `μ < χ` with `μ ≥ ρ'` and `μ ≥ κ_α` for all `α ≠ α_1`; let `μ` be the least one.
-  If `ν^μ < χ` for all `ν < χ`, then 1.2 contradicts `χ ↛ (χ,(κ_α)_{α≠α_1})²`. So `χ ≤ ν^μ ≤ max(ν,μ)^+` for some `ν < χ` (GCH). Hence `χ = τ^+` for `τ = max(ν,μ)`, and `cf τ ≤ μ ≤ τ`: this is clear if `μ = τ`, and if `μ < τ = ν`, then `τ^μ > τ`, which under GCH means `cf τ ≤ μ`.
+  Let `ρ'` be the number of the colours `α ≠ α_1`. If `ρ'` is infinite and `χ ≤ 2^{ρ'}`, colour the pairs of `χ` with these colours so that no 3-element set is homogeneous, and let `κ'_α = ω` for `α ∈ I∖{α_1}`. So let `ρ'` be finite or `χ > 2^{ρ'}`. Then `ρ' < χ`, and as `χ` is regular, there is an infinite `μ' < χ` with `μ' ≥ ρ'` and `μ' ≥ κ_α` for all `α ≠ α_1`; let `μ'` be the least one.
+  If `ν^{μ'} < χ` for all `ν < χ`, then 1.2 contradicts `χ ↛ (χ,(κ_α)_{α≠α_1})²`. So `χ ≤ ν^{μ'} ≤ max(ν,μ')^+` for some `ν < χ` (GCH). Hence `χ = τ^+` for `τ = max(ν,μ')`, and `cf τ ≤ μ' ≤ τ`: this is clear if `μ' = τ`, and if `μ' < τ = ν`, then `τ^{μ'} > τ`, which under GCH means `cf τ ≤ μ'`.
 
-  *`τ` is singular.* Suppose that `τ` is regular. Then `μ = τ`. We have `τ > ω`, because there is a singular `κ_α ≤ τ`. Also `ρ' < τ`: this is clear if `ρ'` is finite, and otherwise it follows from `τ^+ = χ > 2^{ρ'}`. For `α ≠ α_1` we have `κ_α < τ`, because `κ_α ≤ τ` is finite or singular. As `τ` is regular, the supremum of these fewer than `τ` cardinals is `< τ`. So `μ < τ` by the choice of `μ`: a contradiction.
+  *`τ` is singular.* Suppose that `τ` is regular. Then `μ' = τ`. We have `τ > ω`, because there is a singular `κ_α ≤ τ`. Also `ρ' < τ`: this is clear if `ρ'` is finite, and otherwise it follows from `τ^+ = χ > 2^{ρ'}`. For `α ≠ α_1` we have `κ_α < τ`, because `κ_α ≤ τ` is finite or singular. As `τ` is regular, the supremum of these fewer than `τ` cardinals is `< τ`. So `μ' < τ` by the choice of `μ'`: a contradiction.
 
-  Let `θ = cf τ`. If `κ_{α_0} > θ` for some `α_0 ∈ I∖{α_1}`, then 1.4(a), with the names `α_1`, `α_0` for the colours `0`, `1`, gives (4) with `κ'_{α_0} = θ^+`. Otherwise `κ_α < θ` for all `α ∈ I∖{α_1}`, because `θ` is regular; in particular `θ > ω`. If also `ρ' < θ`, then `μ < θ` by the choice of `μ`: this contradicts `cf τ ≤ μ`. So `ρ' ≥ θ`. By 1.4(c) (`2^τ = τ^+`), with `α_1` as the name of the colour `0` and `θ` of the other colours
+  Let `θ = cf τ`. If `κ_{α_0} > θ` for some `α_0 ∈ I∖{α_1}`, then 1.4(a), with the names `α_1`, `α_0` for the colours `0`, `1`, gives (4) with `κ'_{α_0} = θ^+`. Otherwise `κ_α < θ` for all `α ∈ I∖{α_1}`, because `θ` is regular; in particular `θ > ω`. If also `ρ' < θ`, then `μ' < θ` by the choice of `μ'`: this contradicts `cf τ ≤ μ'`. So `ρ' ≥ θ`. By 1.4(c) (`2^τ = τ^+`), with `α_1` as the name of the colour `0` and `θ` of the other colours
   as names for the colours `1+j`, we get (4) with `κ'_α = ω` for all `α ∈ I∖{α_1}`. ∎
 
 **2.2. Proposition (exponent 3) [proved from the cited facts].** Assume GCH. Let `λ` be infinite, `γ ≥ 2`, `κ_α ≥ 4` for `α < γ`, and `λ ↛ (κ_α)³_{α<γ}`. Then `2^λ ↛ (κ_α+1)⁴_{α<γ}`.
@@ -185,7 +188,8 @@ So `λ = κ`. By (K7) `2^κ ↛ (κ,5)⁴`; use `α_1` and one element `β` of `
 
 **3.1. Theorem (DotCSV [D]).** Let `κ` and `τ` be singular cardinals, `cf κ = χ = τ^+ = 2^τ`, `θ = cf τ`, and assume `□_κ`. Then `κ^+ ↛ (κ,(4)_θ)³`.
 
-[D] is the manuscript *Walks and a partition problem at singular cardinals* of 20 December 2026 (github.com/dotcsv/ErdosProblems, folder `problems/1218`). It proves this from weaker forms of square, and it was written with AI help and has a Lean check of its two conditional implications. The two tests in 3.3 come from notes of Svyable, as [D] says.
+[D] is the manuscript *Walks and a partition problem at singular cardinals* of 20 December 2026 (github.com/dotcsv/ErdosProblems, folder `problems/1218`). It proves this from weaker forms of square. According to the manuscript, its mathematics and its text are the work of OpenAI Codex, and DotCSV initiated the investigation;
+according to its README, the two conditional implications are checked in Lean, and specialist peer review is still missing. The two tests in 3.3 come from notes of Svyable, as [D] says.
 We give a complete proof, so that nothing here depends on that manuscript. It is shorter because we use the full `□_κ`.
 
 *Proof [proved].*
@@ -223,7 +227,7 @@ There are `θ` colours different from `0`. No 4-element set `{x<y<z<w}` is homog
 
 > (7)  `q(x_{i'},z) ≤ r(x_{i'}) < q(x_i,z)` for all `i' < i < χ` and all `z ∈ J` with `z > x_i`.
 
-Let `x_{i'}`, `i' < i`, be given, and `r = sup_{i'<i} r(x_{i'}) < χ`. By (5) `⋃_{z∈J} {x < z : q(x,z) ≤ r}` has size `< κ`: the bound in (5) is `m_r^+`, and `|J| = χ ≤ m_0`. Also every proper initial segment of `H` has size `< κ`. So there is `x_i ∈ H` outside this union, larger than all `x_{i'}`, `i' < i`, and larger than the `i`-th element of `J`.
+Let `x_{i'}`, `i' < i`, be given, and `k = sup_{i'<i} r(x_{i'}) < χ`. By (5) `⋃_{z∈J} {x < z : q(x,z) ≤ k}` has size `< κ`: the bound in (5) is `m_k^+`, and `|J| = χ ≤ m_0`. Also every proper initial segment of `H` has size `< κ`. So there is `x_i ∈ H` outside this union, larger than all `x_{i'}`, `i' < i`, and larger than the `i`-th element of `J`.
 By (7) `r(x_{i'}) < r(x_i)` for `i' < i`.
 
 *(iv)* Let `δ = sup_{i<τ} x_i`. This is a limit ordinal, `δ < ξ`, and `cf δ = cf τ = θ`. Let `z ∈ J`, `z > δ`, and take `η_z`, `s_z` from (6). There is `i < τ` with `x_i > η_z`. Since `|J| = χ > τ` is regular, there are `i_0 < τ` and `J' ⊆ J`, `|J'| = χ`, such that `z > δ` and `x_{i_0} > η_z` for all `z ∈ J'`.
@@ -239,10 +243,10 @@ By (7) the `a_i` are strictly increasing. So `A = {a_i : i_0 ≤ i < τ}` has si
 
 *Theorem 3.* Let GCH hold. For `r ≥ 4` use (K1), for `r = 3` use Proposition 2.2. For `r = 2` use Theorem 2.1; in case (E) `κ^+ ↛ (κ,(4)_{cf τ})³` holds by `□_κ` and Theorem 3.1. ∎
 
-*Proposition 5.* The same proof with (H) in place of Theorem 3.1 shows that (H) implies NSU. Conversely, let NSU hold for all parameters, and let `κ,τ` be singular with `cf κ = τ^+`. By 1.4(c) `τ^+ ↛ (τ^+,(3)_{cf τ})²`, so `κ ↛ (κ,(3)_{cf τ})²` by 1.3(a). By NSU `κ^+ = 2^κ ↛ (κ,(4)_{cf τ})³`. ∎
+*Proposition 5.* The same proof with (H) in place of Theorem 3.1 shows that (H) implies NSU. Conversely, let NSU hold for all parameters, and let `κ,τ` be singular with `cf κ = τ^+`. By 1.4(c) `τ^+ ↛ (τ^+,(3)_{cf τ})²`, so `κ ↛ (κ,(3)_{cf τ})²` by 1.3(a). By NSU `κ^+ = 2^κ ↛ (κ,(4)_{cf τ})³`. (For the first instance this is the discussion in EHMR84, p. 144: relations (14)–(16) there.) ∎
 
 [remark] In the model of `counterexample.md` GCH fails. By Proposition 5, a model in which NSU fails and GCH holds would refute an instance of (H). Whether this is possible is open, as far as we know; it is the question of #1218 for all such `κ`.
-DotCSV points out (Corollary 8 of [D]) that a failure of #1218 under GCH would need large cardinals.
+By Corollary 8 of [D] (an application of a theorem of Sargsyan) a counterexample to (H) under GCH would imply that there is a non-tame mouse; so it would need large cardinals.
 
 ## References
 
