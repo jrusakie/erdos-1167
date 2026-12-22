@@ -613,3 +613,11 @@ Página: https://erdosproblemaday.com/submission/ce3qa3 (copia en submission/ver
 - SIN comprobar: el análisis de casos de EHMR84 en B1.
 - Pega concreta: checks/theorem_a_finite.py prueba un archivo antiguo (zfc-results.md), no el Teorema A actual.
 Plan: simplificar A(b), partirla en lemas independientes, y verificar en Lean el núcleo combinatorio.
+
+### Plan tras el veredicto (22-Dec 14:34)
+1. No hay contraejemplo barato sin forcing: bajo HCG con supercompactos la configuración «chi ramas en un nivel» choca con una
+   coloración normal d : [lambda^+]^2 -> cf(lambda); con lambda no límite fuerte la relación positiva falla o se reduce a HCG.
+2. Precedente útil: en #1218 (wzv9xk) la web recompiló el Lean y dio por comprobado todo lo que cubría.
+3. Dividir A(b) en teoremas de ZFC, cada uno aplicado en su modelo:
+   T1 (en V0): Lema de marcos. T2 (en V): puntos típicos, límites y Transfer. T3 (en W): niveles, Lema 3 y racimos de A5.
+   A mano quedarían solo los hechos estándar de forcing (Laver, Magidor, verdad y definibilidad).
