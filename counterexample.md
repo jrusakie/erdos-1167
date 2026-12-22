@@ -40,6 +40,10 @@ and the Cohen subsets make the points of `κ` so interchangeable that every type
 limit point. A "level" calculus on `χ` then shows that, if no nonzero colour has a homogeneous 4-set, one can build a 0-homogeneous set
 which first splits into `χ` branches at one level and then puts one cluster of points on each branch.
 
+**Antecedents of the method [remark].** Dobrinen and Shelah (*The Halpern–Läuchli theorem at singular cardinals and failures of weak versions*,
+arXiv 2209.11226) add Cohen subsets and then a Prikry sequence to get the Halpern–Läuchli theorem for finitely many trees whose height is a singular
+cardinal of countable cofinality. They build on earlier work of Shelah at a measurable cardinal. Their paper contains no partition relation for triples.
+
 ## 1. Facts used from the literature [cited]
 
 * **(F1) Laver** (*Israel J. Math.* 29 (1978)). If `λ` is supercompact, there is a forcing extension `V_0` in which `λ` is supercompact

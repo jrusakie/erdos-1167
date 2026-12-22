@@ -98,6 +98,10 @@ fails in the model of Theorem A. Also which cases of (NSU) are theorems of ZFC;
 
 * **New:** Theorem A, its proof, and hence the independence. We found no earlier result of this kind;
   the search is described in [`RESEARCH.md`](RESEARCH.md) §2.
+* **The method has antecedents.** Dobrinen and Shelah (arXiv 2209.11226) add Cohen subsets and then a
+  Prikry sequence to get the Halpern–Läuchli theorem for trees whose height is a singular cardinal of
+  countable cofinality; they build on earlier work of Shelah at a measurable cardinal. That paper has
+  no partition relation for triples, and we found no earlier use of the method for them.
 * **Not new:** the ingredients of Theorem B. Under GCH, Erdős, Hajnal and Rado settled in 1965 all
   relations except one type (EHMR84, p. 233 and Exception 3, p. 260). The remaining type was derived
   from square principles in DotCSV's manuscript of 20 December 2026. Only the bookkeeping is ours.

@@ -175,6 +175,11 @@ triples at a singular cardinal, and for any claim about #1167.
 * arXiv: Garti–Hayut–Shelah 2502.16625 (pairs), Shelah 2601.02923 (pairs), Todorcevic–Zhang 2611.35292
   (strong colourings at `ω_3`). Web searches for "negative stepping up" with "consistent",
   "supercompact", "Magidor forcing", "Prikry" found nothing else.
+* Dobrinen–Shelah, *The Halpern–Läuchli theorem at singular cardinals and failures of weak versions*
+  (arXiv 2209.11226; introduction and §4 read, §3 only its statements). It is an antecedent of the
+  method: Cohen subsets, then a Prikry sequence. It is about trees and countable cofinality and has no
+  partition relation for triples. Its Theorem 1.7(3) (a weak form of the theorem fails if `cf κ` is the
+  successor of a regular cardinal) fits our picture: our `cf λ` is the successor of a singular cardinal.
 * GitHub, Formal Conjectures (issue #6591 and PR #7216 on #1167), Palomar, lefttosolve, the plasma-ai
   wiki: no claim about #1167.
 * Yi Yu, three preprints on Zenodo (2026-12-01), produced by AI models. We compared every case with ours:

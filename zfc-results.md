@@ -1,6 +1,6 @@
 # Erdős Problem #1167: what can be proved in ZFC
 
-The main result of this repository is in [`proof.md`](proof.md): #1167 cannot be decided in
+The main result of this repository is in [`proof.md`](proof.md): #1167 is independent of
 ZFC (if supercompact cardinals are consistent). This file does not depend on it, and the main
 result does not depend on this file. Here we collect the cases of #1167 that hold in ZFC
 outright. Some of them are new. The file was written first, when the question was still open
@@ -146,8 +146,8 @@ so that the whole case analysis can be checked in one place.
   cf(L^{r−2})↛(cf(L^{r−2}))^2_2; (v) ϑ≥3."*
 * **(C15)** [citado: EHMR84, Theorem 29.6, p. 172, attributed to Erdős–Tarski 1961,
   Hanf 1964, Hajnal 1964] For `κ` inaccessible or `κ = ω`, the following (among others) are
-  equivalent: *"(iii) There is an ordered set ⟨A, ≺⟩ such that |A| = κ and κ, κ* ≰
-  tp⟨A, ≺⟩"* (no subset of order type `κ` or `κ*`), and *(iv) κ ↛ (κ)^2_2* (the book
+  equivalent: "(iii) There is an ordered set `⟨A, ≺⟩` such that `|A| = κ` and `κ, κ* ≰
+  tp⟨A, ≺⟩`" (no subset of order type `κ` or `κ*`), and *(iv) κ ↛ (κ)^2_2* (the book
   prints this item as "(vi)", a misprint for (iv)). The proof of (ii)⇒(iii), due to Hanf,
   builds the ordered set from a `κ`-Aronszajn tree (pp. 174–175).
 * **(C16)** [citado: EHMR84, Corollary 21.3, p. 115] *"Assume κ≥ω. Then κ↛(κ, cf(κ)^+)^2
