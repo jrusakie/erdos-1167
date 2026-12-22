@@ -604,3 +604,12 @@ again: same result.
   re-derived once more, line by line, and holds. Repository published.
 * After publication: Shelah–Stanley 1993 read in full, more papers of Shelah's archive searched, and a
   bibliographic search in OpenAlex (§2.3). Nothing new; the text of the submission does not change.
+
+## Veredicto de erdosproblemaday (22-dic-2026, leído a las 14:15): UNVERIFIED
+
+Página: https://erdosproblemaday.com/submission/ce3qa3 (copia en submission/veredicto/). Revisor: una sola instancia de Claude Opus 5.5.
+- Correcto según ellos: el enunciado frente a Formal Conjectures; A(a) línea a línea; el conteo (7)-(8) de B2; no hay precedentes.
+- SIN comprobar («the whole of A(b)»): Lema 1 (marcos), genericidad y Transfer, decisión pura (M3), Lema 3 y los racimos de A5.
+- SIN comprobar: el análisis de casos de EHMR84 en B1.
+- Pega concreta: checks/theorem_a_finite.py prueba un archivo antiguo (zfc-results.md), no el Teorema A actual.
+Plan: simplificar A(b), partirla en lemas independientes, y verificar en Lean el núcleo combinatorio.
