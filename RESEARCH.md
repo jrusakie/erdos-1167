@@ -12,6 +12,9 @@ The order of events: on 2026-12-21 (Claude Opus 5.5) we found the partial result
 not see a way to the full problem. In the night to 2026-12-22 (Claude Opus 5.6) we found the
 counterexample (§4.7) and the positive side (§4.8).
 
+Notes about a leaderboard and about how to split and present the submissions were removed from this file later. The unabridged log is in
+[commit `b676966`](https://github.com/jrusakie/erdos-1167/blob/b676966e851bfab9d3b2251912bfce44bcccc0b5/RESEARCH.md).
+
 ## 0. Problem
 
 Let `2 ≤ r < ω`, let `λ` be an infinite cardinal, `γ ≥ 2`, and let `κ_α > r` (`α < γ`)
@@ -36,7 +39,6 @@ the book knows, with two exceptional configurations that lead to its Problems 40
 |---|---|---|
 | 2026-12-21 | erdosproblems.com/1167 | Open. Last edited 2026-09-01. 0 proof claims, 3 archived comments (Zeraoulia ×2, Bloom), comments suspended. No "Recent developments". |
 | 2026-12-21 | erdosproblemaday.com/submissions | 746 received, 200 published, none for #1167. `/report/1167` returns 404. |
-| 2026-12-21 | mathmining.xyz | Leaderboard reads erdosproblemaday verdicts. No entry for #1167 seen (per-problem data is loaded by script). |
 | 2026-12-21 | GitHub | Only stubs/templates. `mathdb-lean/problems` has E1167 challenge stubs, `lean4human` has a template, `rjwalters/lean-genius` has empty notes, the plasma-ai wiki lists it as open. `bjrtx/ordinal-step-up` covers ordinal stepping-up only. `mnn31/erdos-lean` proves only the finite-target variant. |
 | 2026-12-21 | erdosproblems.com/1218, /1219 | #1218 (corrected statement, target `ℵ_{ω_{ω+1}}`) is open. Its one proof claim addressed an earlier mis-transcribed statement (comment by E. Li, 2026-09-03). #1219: Shelah proved the `(ℵ_ω)^2` question; Hajnal's 3-dimensional conjecture `2^{<ℵ_ω} → (ℵ_ω,4)^3` is recorded as open (citing Komjáth 2025). |
 | 2026-12-21 | Formal Conjectures PRs | #1167: PRs 3791 (statement), 4187, 5492, 7216 (`finite_targets` marked solved). Nothing else. #1218: PR 8492 merged; 9792 links Palomar for the `same_first_target` variant; 9592 open. |
@@ -45,12 +47,11 @@ the book knows, with two exceptional configurations that lead to its Problems 40
 | 2026-12-21 | arXiv math.LO ("negative stepping-up", "stepping down", "Erdős 1167") | Only old papers. Related, not overlapping: arXiv 2502.16625 (Garti–Hayut–Shelah 2025, consistency of `λ^+ ↛ (λ^+,(3)_θ)^2` above a strong limit). |
 | 2026-12-21 | JSP catalog | Not identified. Palomar abstracts mention IDs such as "JSP-000842"; no public catalog entry for #1167 found. |
 | 2026-12-21 | GitHub `1337isnot1337/solved-conjectures` issue #1091 | A "working reservation" on #1167, opened 2026-11-27, with no update since. It claims "palette"-type partial results: `r ≥ 3` with infinite palettes, and `r = 2` with infinite upper tails. It says *"The singular one-infinite-target pair case remains open here."* The same account holds #1218 (issue #1153) and #1168 (issue #1146). Nothing about Problems 40.4/40.6 or ordered sets. |
-| 2026-12-21 (evening) | erdosproblems.com `robots.txt` | It disallows AI agents, `Claude-User` included, and erdosproblemaday says the site asked AI agents not to read it on 2026-11-19. From this check on we no longer fetch erdosproblems.com. The final look at /1167 is left to Juan (COMPROBACIONES.md §1). The earlier rows of this table were read before we noticed this. |
+| 2026-12-21 (evening) | erdosproblems.com `robots.txt` | It disallows AI agents, `Claude-User` included, and erdosproblemaday says the site asked AI agents not to read it on 2026-11-19. From this check on we no longer fetch erdosproblems.com. The final look at /1167 is left to Juan Rusakiewicz. The earlier rows of this table were read before we noticed this. |
 | 2026-12-21 (evening) | erdosproblemaday.com/problem/1167 | "OPEN", database updated 2026-01-23; "Nobody has sent us an attempt yet". |
 | 2026-12-21 (evening) | erdosproblemaday.com/submissions | 779 received, 200 published, none for #1167. DotCSV (OpenAI Codex) has published partial submissions on #1218 (`wzv9xk`: #1218 under GCH plus a square principle; verdict PARTIAL) and #1168 (`6dts3p`, PARTIAL). |
-| 2026-12-21 (evening) | GitHub `dotcsv/ErdosProblems` | Folders 1094, 1168, 1170, 1175, 1192, 1210, 1218 and others; no 1167. Last push 2026-12-21 17:34 UTC. DotCSV works on neighbouring problems, so this folder is worth checking again. |
+| 2026-12-21 (evening) | GitHub `dotcsv/ErdosProblems` | Folders 1094, 1168, 1170, 1175, 1192, 1210, 1218 and others; no 1167. Last push 2026-12-21 17:34 UTC. DotCSV works on neighbouring problems. |
 | 2026-12-21 (evening) | `teorth/erdosproblems` (`data/problems.yaml`) | #1167: open, last update 2026-01-23. #1218: open. #1219: "proved (Lean)", via Shelah's 1975 theorem; its question is the pair relation `2^{<ℵ_ω} → (ℵ_ω)^2`, not Hajnal's conjecture. |
-| 2026-12-21 (evening) | mathmining.xyz (page code) | `gemOf`: a submission with verdict VERIFIED or PARTIAL is a ruby unless it settles the problem (emerald) or is an exposition. Rubies of one miner on one problem are worth 2, 1, 1, then 0.5 and 0.3; UNVERIFIED and REFUTED give nothing. |
 | 2026-12-21 (evening) | arXiv API (math.LO: "stepping up", "negative partition", "partition relation" + singular, "ordered set" + "partition relation") | New since the morning: Todorcevic–Zhang, *Stepping up to higher dimensions*, arXiv 2611.35292 (2026-11-25): strong colourings `[ω_3]^4 → ω` via walks. Different setting (strong colourings at `ω_3`, no singular cardinals, no ordered sets); no overlap. |
 | 2026-12-21 (night) | GitHub `1337isnot1337/solved-conjectures` issues #1146 (#1168) and #1153 (#1218) | Read after review 3 cited them. Both reservations were released on 2026-12-14 with the problems unresolved. #1153 studies tree colourings for #1218 and reduces it to an open condition (Z) on a pair colouring. Neither issue is about #1167 itself, ordered sets or Problems 40.4/40.6. |
 | 2026-12-22 | erdosproblemaday.com/submissions | Same page as the evening before; none for #1167. |
@@ -58,7 +59,7 @@ the book knows, with two exceptional configurations that lead to its Problems 40
 | 2026-12-22 | hexagonmath.org, 2612.00709v1 (C. Xiang, 2026-12-07) | Independence results formalised in Lean for #1127, #623 and #474. Not #1167. |
 | 2026-12-22 | GitHub `lean4human/L4H-20261217-003548-C547-CardinalPartitionNegativeSteppingUp` (2026-12-17) | Named by review 7. It only contains the statement of #1167 and an empty proof template. No proof or disproof. |
 | 2026-12-22 | GitHub (repositories, issues, pull requests, code, commits) | Nothing new about #1167. Issue #1091 of `1337isnot1337/solved-conjectures` is unchanged since 2026-11-27. |
-| 2026-12-22 (last look before publishing) | erdosproblemaday.com (`/problem/1167`, `/submissions`, `/report/1167`), mathmining.xyz, `dotcsv/ErdosProblems`, Formal Conjectures, `teorth/erdosproblems`, Palomar (`recent.json`, 200 entries up to 2026-12-21), lefttosolve.com, GitHub code search | 838 received, 200 published, none for #1167; "Nobody has sent us an attempt yet". No folder, entry, pull request or claim that settles #1167. The plasma-ai wiki has a rejected claim (R. Zeraoulia, 2026-01-31): the one-colour counterexample to the literal wording, which §3 already covers. `grandchallenge/MATH-PROGRAMME`, `Aperturesurvivor/SolveEveryProblem` and `proofbee` only list the problem as open. The erdosproblems.com page is left to Juan (COMPROBACIONES.md §1). |
+| 2026-12-22 (last look before publishing) | erdosproblemaday.com (`/problem/1167`, `/submissions`, `/report/1167`), `dotcsv/ErdosProblems`, Formal Conjectures, `teorth/erdosproblems`, Palomar (`recent.json`, 200 entries up to 2026-12-21), lefttosolve.com, GitHub code search | 838 received, 200 published, none for #1167; "Nobody has sent us an attempt yet". No folder, entry, pull request or claim that settles #1167. The plasma-ai wiki has a rejected claim (R. Zeraoulia, 2026-01-31): the one-colour counterexample to the literal wording, which §3 already covers. `grandchallenge/MATH-PROGRAMME`, `Aperturesurvivor/SolveEveryProblem` and `proofbee` only list the problem as open. The erdosproblems.com page is left to Juan Rusakiewicz. |
 | 2026-12-21 | Komjáth 2025 (Cambridge page) | Only the abstract and reference list are open; the reference list cites EHMR84. The list covers the Erdős–Hajnal problem lists, not the problems of the EHMR84 book. |
 | 2026-12-22 | Komjáth 2025 ([author's copy](https://kope.web.elte.hu/html/p78.pdf), dated 2024-09-18, linked from his list of papers) | Read: Problems 1–5 and 14–19. #1167 is Problem 2. The survey lists the five known cases of EHMR84, Lemma 24.1, and nothing else; no consistency result is mentioned. |
 
@@ -258,7 +259,7 @@ method for such models is known, was wrong: see §4.7.
 
 Conclusion: a complete solution would settle #1218 (open since EHR65, 1965) and decide the
 `cf κ = ω` case of Problem 40.6. The routes in §4 were tried and documented before moving to
-partial results, as the instructions require.
+partial results.
 
 ### 3.3 Partial results (proved in zfc-results.md)
 
@@ -291,7 +292,7 @@ or *new*.
   - Theorem 13 (one singular target): an easy combination of known results. Its case 6 and
     (a), (b) rest on Lemma 11, which is a special case of EHMR84 Theorem 35.4 b)(ii)
     (checked on 2026-12-21, night). Not claimed; it is kept because it locates the open
-    part. So there is no third independent partial result for a separate submission.
+    part.
 * **Retracted novelty claims** (review 2, §5.3): Theorem 6 (`2^κ ↛ (κ,5)^4` in ZFC) is
   EHMR84 Cor. 19.8 + Thm 25.1(4). Theorem 9 steps 7, 9–11 are in EHMR84 §40. Theorem 5,
   step 4 is in Lemma 39.3. Prop. 10 is Cor. 25.4(iii).
@@ -409,25 +410,6 @@ on its level.
 * DotCSV's manuscript on #1218 proves that conjecture from square principles, for all parameters. We
   read the proof, and wrote a shorter one for the full `□_κ`. So `V = L` implies the statement of
   #1167.
-
-**Decision (2026-12-21, revised).** Routes 4.1–4.5 are stuck, and the full problem contains
-#1218 (§3.2). Route 4.6 produced a genuinely new partial result. The submission is
-therefore "A verified partial result" on #1167, built on Theorem A. The `r = 2` results of
-Theorem 13 are not submitted, because their novelty is not confirmed.
-
-**Decision (2026-12-21, evening): two submissions.** The brief asks for one submission per
-independent partial result. Theorem A gives two distinct cases of #1167, and each contains
-its own open problem of the book:
-* `r = 3`: Theorem 9 step 8, through Theorem C(ii). Its flagship instance is Problem
-  40.6(ii).
-* `r = 2`: Corollary F, through Theorem C(i). Its flagship instance is Problem 40.4.
-
-They share Theorem A. Each submission states this, repeats the lemma so that it can be
-read alone, and points to the other. The book notes on p. 251 that (7) implies (17); the
-`r = 3` submission says so too.
-
-**Decision (2026-12-22).** The main submission is the independence result ("I think this settles the
-problem as stated"). The two submissions about ZFC results are kept as an option for later.
 
 ## 5. Reviews
 
@@ -576,13 +558,9 @@ again: same result.
 * Evening re-check (§1): erdosproblems.com excludes AI agents (no longer read);
   DotCSV's #1218 and #1168 submissions; no attempt on #1167 anywhere we can see; #1219 is
   Shelah's theorem (wording fixed in zfc-results.md, README, RESEARCH).
-* Submission texts drafted (local, `submission/`, not in the repository). Inline formulas
-  are Unicode, because the site's KaTeX does not render `$…$`. They were rendered with
-  CommonMark (markdown-it): no stray HTML or emphasis.
-* README.md and COMPROBACIONES.md rewritten for the current results.
+* README.md rewritten for the current results.
 * Night: Theorem 13 checked against EHMR84 §35. Lemma 11 is a special case of Theorem 35.4
-  b)(ii) (p. 222), so Theorem 13 is an easy combination of known results; no third
-  submission.
+  b)(ii) (p. 222), so Theorem 13 is an easy combination of known results.
 * Review 3 received (`notes/review3.md`): no errors; M1–M3 and N1–N6 applied (§5.4).
   Issues #1146 and #1153 of `1337isnot1337/solved-conjectures` read (§1): released, unresolved,
   no overlap.

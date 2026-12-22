@@ -49,7 +49,7 @@ lake env lean Check.lean     # restates the main theorems and prints their axiom
   They were written first. They explain the ideas and do not use Lean. They are not needed to check that #1167 is independent.
 * [`zfc-results.md`](zfc-results.md): what can be proved about #1167 in ZFC alone, with positive answers to Problems 40.4 and
   40.6(ii) of the 1984 book. Not used by the main result, and not formalized.
-* [`notes/`](notes/): the reports of the independent AI referees, verbatim. Reviews 8–13 are about `proof.md` and the Lean project; [`response8-13.md`](notes/response8-13.md) says what was changed after them.
+* [`notes/`](notes/): the reports of the independent AI referees, verbatim, with an [index](notes/README.md). Reviews 8–13 are about `proof.md` and the Lean project; [`response8-13.md`](notes/response8-13.md) says what was changed after them.
 * [`checks/`](checks/): small programs that test finite versions of combinatorial steps of the two `.md` proofs. They are
   superseded by the Lean project; see [`checks/README.md`](checks/README.md).
 * [`RESEARCH.md`](RESEARCH.md): the research log: status checks, novelty search, routes that failed, reviews.
@@ -76,6 +76,12 @@ At the request of Juan Rusakiewicz (@jrusakie), working in Claude Code:
 
 No other model family and no human expert has reviewed the work. That is the reason for the Lean project: the proofs of its theorems do not
 depend on a referee. Their statements have to be read.
+
+## Licence and citation
+
+[Apache License 2.0](LICENSE). Copyright 2026 Juan Rusakiewicz. The definition of the partition relation and the statement of the problem in
+[`Partition.lean`](lean/Erdos1167/Partition.lean) are copied from Formal Conjectures, copyright 2026 The Formal Conjectures Authors, under the same
+licence. Quotations belong to the authors of the works cited. To cite this repository, see [`CITATION.cff`](CITATION.cff).
 
 ## References
 
