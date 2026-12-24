@@ -8,7 +8,7 @@ bash bridge/run.sh      # Lean 4.36.0; downloads the compiled Mathlib and compil
 ```
 
 - `make_bridge.py` writes `Bridge.lean` and `Altered.lean` from [`lean/Erdos1167/Partition.lean`](../lean/Erdos1167/Partition.lean). `run.sh` tests that they are up to date.
-- `Altered.lean` differs in one symbol: `<` in the hypothesis on `κ` is `≤`. It must fail, and `run.sh` tests that it fails at the last `rfl`.
+- `Altered.lean` differs in one symbol: `<` in the hypothesis on `κ` is `≤`. It must fail, and `run.sh` tests that it fails at the last `rfl` and nowhere above the last theorem.
 - `run.sh` prints the axioms. The two theorems of the bridge do not depend on `sorryAx`, although the proof of `erdos_1167` in Formal Conjectures is `sorry`: only its type is used.
 
 This folder is a separate project, because Formal Conjectures uses Lean and Mathlib 4.36.0 and the proofs here use 4.34.1. The two definitions are copied as text into `Bridge.lean`, so what is compared is their meaning in 4.36.0.

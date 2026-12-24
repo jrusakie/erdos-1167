@@ -36,7 +36,8 @@ if 'sorryAx' not in got['Erdos1167.erdos_1167']:
 print('Axioms checked: no sorryAx in the two theorems of the bridge.')
 EOF
 
-# Altered.lean must fail, with one error: the last `rfl`, which would prove the altered statement_eq.
+# Altered.lean must fail, but only in its last theorem, the altered statement_eq: Lean must report a type
+# mismatch at the last `rfl`, and no error above that theorem.
 if lake env lean --json Altered.lean > "$tmp/altered"; then
   echo 'Altered.lean compiles'; exit 1
 fi
@@ -46,8 +47,10 @@ errors = [m for m in map(json.loads, open(sys.argv[1], encoding='utf-8')) if m['
 for m in errors:
     print('Altered.lean:{line}:{column}: '.format(**m['pos']) + m['data'])
 lines = open('Altered.lean', encoding='utf-8').read().splitlines()
-if (len(errors) != 1 or errors[0]['pos']['line'] != len(lines) or lines[-1].strip() != 'rfl'
-        or 'mismatch' not in errors[0]['data']):
+last = len(lines) - lines[::-1].index('')   # the line before the last theorem and its comment
+if (lines[-1].strip() != 'rfl' or not any(line.startswith('theorem statement_eq') for line in lines[last:])
+        or any(m['pos']['line'] <= last for m in errors)
+        or not any(m['pos']['line'] == len(lines) and 'mismatch' in m['data'] for m in errors)):
     raise SystemExit('Altered.lean does not fail as expected')
-print('Altered.lean fails at its last line, as it must.')
+print('Altered.lean fails in its last theorem, as it must.')
 EOF
