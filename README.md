@@ -30,7 +30,7 @@ For a quick comparison of the two recorded runs from the repository root, use `p
 
 ### Linux verification
 
-The [V5 workflow](.github/workflows/certificate.yml) checks the released archive against the source tree, compares the upstream statement, and runs `bash verify.sh --accept` on Ubuntu 24.04 with fresh dependencies. It checks all 29 stages, 245 roots and five downstream examples. The Linux reports are available as artifacts of the full runs for 30 days. The source and manifest digests in `acceptance.json` identify the verified inputs.
+The [V5 workflow](.github/workflows/certificate.yml) checks the released archive against the source tree, compares the upstream statement, and runs `bash verify.sh --accept` on Ubuntu 24.04 with fresh dependencies. It runs the same 29 verification stages as the local builds plus a required Mathlib cache download, for 30 stages in total. It checks all 245 roots and five downstream examples. The Linux reports are available as artifacts of the full runs for 30 days. The source and manifest digests in `acceptance.json` identify the verified inputs.
 
 When the very same commit moves from `certificate-v5` to `main`, the workflow validates the successful Linux run’s reports again and links the original run in the job summary. If no matching run is available it rebuilds. **Run workflow** always requests a fresh build. The automated checks do not constitute peer review.
 

@@ -37,7 +37,14 @@ for field, file in [
 ]:
     check(a[field] == digest(file), "Wrong digest for " + file.name)
 records = read("reports.json")
-check(len(records) == 84 and set(records) | {"acceptance.json", "reports.json"} == {
+# The two Mac receipts had preinstalled Mathlib. A fresh hosted runner must
+# fetch the cache and provide both the command record and its log.
+check(a["cache"] == {"lean": "fresh Lake packages", "bridge": "fresh Lake packages"},
+      "Expected fresh Lake dependencies")
+expected_records = set(json.loads((base / "logs/reports.json").read_bytes()))
+expected_records.update({"mathlib-cache.json", "mathlib-cache.log"})
+check(set(records) == expected_records, "Unexpected evidence inventory")
+check(set(records) | {"acceptance.json", "reports.json"} == {
     p.relative_to(logs).as_posix() for p in logs.rglob("*") if p.is_file()
 }, "Unexpected or missing reports")
 for entry, expected in records.items():
@@ -45,7 +52,10 @@ for entry, expected in records.items():
     check(p.resolve().is_relative_to(logs.resolve()) and not p.is_symlink()
           and digest(p) == expected, "Bad report " + entry)
 expected_stages = json.loads((base / "logs/run.json").read_bytes())["stages"]
-check(len(expected_stages) == 29 and run["stages"] == expected_stages, "Wrong stage list")
+expected_stages.insert(expected_stages.index("build"), "mathlib-cache")
+check(len(expected_stages) == 30 and run["stages"] == expected_stages, "Wrong stage list")
+check(read("mathlib-cache.json")["command"] == ["lake", "exe", "cache", "get"],
+      "Unexpected Mathlib download command")
 for stage in expected_stages:
     meta = read(stage + ".json")
     output = logs / (stage + ".log")
