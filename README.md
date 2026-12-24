@@ -19,11 +19,11 @@ The first part is new, as far as we know. The second part is essentially known; 
 
 | Statement | Justification |
 |---|---|
-| The Lean proposition is that of Formal Conjectures | [`bridge/`](bridge/): proof by `rfl`, compiled against Formal Conjectures itself |
+| The Lean proposition is that of Formal Conjectures | [`bridge/`](bridge/): proof by `rfl` for a copy of the two definitions, compiled against Formal Conjectures itself |
 | $S$ is expressed by a sentence $Q$ in the language of $\in$ and $=$ | Lean, `FO.faithful`, no hypothesis |
 | Every condition of a certain Cohen forcing forces a formula $\Phi_V$ | Lean, `forced_PhiV`, for every strongly inaccessible $\lambda$ |
 | If $\Phi_V$ is true for $\lambda$, and $\lambda$ is sufficiently supercompact, then a countable model of ZFC violates $Q$, and ZFC does not derive $Q$ | Lean, `FO.exists_model`, `FO.not_provable` |
-| The hypothesis of the last theorem is true in a generic extension of a model with a supercompact cardinal | Paper, Section 3 (two and a half pages), from the forcing theorem and Laver's theorem |
+| The hypothesis of the last theorem is true in a generic extension of a model with a supercompact cardinal | Paper, Section 3 (about three pages), from the forcing theorem and Laver's theorem |
 | If GCH holds, and $\square_\kappa$ for all singular $\kappa$, then ZFC does not derive the negation of $Q$ | Lean, `Textbook.not_refutable_of_jensen` |
 | GCH and $\square_\kappa$ hold in $L$ | Theorems of Gödel and Jensen |
 | The theorems of Lean above are true in every transitive model of ZFC with inaccessible cardinals $\theta_0\lt\theta_1\lt\cdots$, if `Type n` is read as the set of all sets of rank less than $\theta_n$ | Paper, Appendix A |

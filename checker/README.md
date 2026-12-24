@@ -8,7 +8,7 @@ bash checker/lean4lean.sh WORKDIR [LOGDIR]
 bash checker/nanoda.sh WORKDIR [LOGDIR]        # needs cargo
 ```
 
-`WORKDIR` can be a new folder; the checkers are fetched into it at fixed commits and compiled. Both scripts also run controls, that is, altered inputs that the checker must reject and small conversion tests with a known answer, and fail if a control does not
+`WORKDIR` can be a new folder; the checkers are fetched into it at fixed commits and compiled. Both scripts also run a control, that is, an altered input that the checker must reject; `lean4lean.sh` also runs small conversion tests with a known answer. Each script fails if a control does not
 behave as expected.
 
 | File | Content |

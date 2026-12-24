@@ -86,7 +86,7 @@ The theorems of Lean above are true in every transitive model of \(\ZFC\) with i
 \end{tabularx}
 \end{center}
 
-The supplement~\cite{Suppl} contains a second proof of each half in the usual style of set theory. It does not refer to Lean. It is independent support, and nothing below depends on it.
+The supplement~\cite{Suppl} contains a second proof of each half in the usual style of set theory. Its proofs do not use Lean. It is independent support, and nothing below depends on it.
 
 \section{The theorems of Lean}\label{sec:lean}
 
@@ -222,7 +222,7 @@ Induction on \(\varphi\).
 \item \emph{Quantifiers over elements} range over \(K\), \(L\), \(\{x\in L:x<b\}\) for \(b\in L\), \(D_n\), \(\omega\), \(\{0,1\}\), \(\Fin K\), \(\Fin L\).
 \item \emph{Quantifiers over functions} range over functions between these sets, products of two of them, and \(B\).
 \item \emph{Ground statements}: finite Boolean combinations of \(x<y\), \(x=y\), \(x\in v\), \(v\subseteq t\), \(|v|\le n\) (\(n\le3\)), \(x\in X_\sigma\), \(v\subseteq X_\sigma\), \(\pi_\sigma(v,x)=\pi_{\sigma'}(v,x')\), and ``\(w\) and \(y\) have the same position relative to \(t\)'', for elements \(x,y,w\) and finite sets \(v,t\).
-\item \emph{Arguments of function variables} are elements, pairs of elements, and values \(\pi_\sigma(v\cup\{w\},x)\).
+\item \emph{Arguments of function variables} are elements; pairs whose components are elements, finite sets \(v\) or \(t\cup\{w\}\), or the number \(|v|\), such as \((v,x)\), \((|v|,x)\) and \((t\cup\{w\},a)\) with \(a\in L\); and values \(\pi_\sigma(v\cup\{w\},x)\). These terms have the same values in \(V_0\) and in every generic extension.
 \end{itemize}
 A finite set of elements of \(V_0\) in a generic extension belongs to \(V_0\). So in \(V_0[g]\) the sets over which the quantifiers over elements range are the same as in \(V_0\) (for the old \(K\), \(L\), \(B\), \(D\)), and all ground statements are absolute, since they speak only about the order, about membership in given sets, about the values of given functions, and about finite sets.
 No cardinality of an infinite set, no cofinality, and no power set occurs in them. So \(\PhiV(K,L,B,D)^*\) says precisely that \(\PhiV(K,L,B,D)\) holds in the extension, for the old sets \(K\), \(L\), \(B\), \(D\), and Proposition~\ref{prop:agree} gives:
@@ -261,7 +261,7 @@ Assume \(\ZFC+\SC\).
 \begin{enumerate}[label=\arabic*.,leftmargin=1.9em]
 \item By (T2) there is a generic extension \(V_0\) with a cardinal \(\Omega\) that is supercompact and remains so after every \(\Omega\)-directed closed forcing; \(P_\Omega\) is such a forcing. Work in \(V_0\). By Lemma~\ref{lem:lambda} there are \(\lambda<\Omega\) with \(\Rs(\lambda)\) and inaccessible cardinals \(\theta_0<\theta_1<\cdots<\Omega\) with \(|P_\lambda|<\theta_0\).
 \item Read Theorem~\ref{thm:forced} in \(V_0\), with \(\Type\,n=V_{\theta_n}\). By \(\Rs(\lambda)\) its hypotheses are true. So every \(p\in P_\lambda\) satisfies \(p\Lforces\PhiV(K,L,B,D)\), where \(L=\lambda\) and \(K=B=B_\lambda\).
-\item Let \(g\) be \(P_\lambda\)-generic over \(V_0\), and \(V=V_0[g]\). By Corollary~\ref{cor:holds}, \(\PhiV(K,L,B,D)\) holds in \(V\). By \(\Rs(\lambda)\), \(\code{SupercompactUpTo}\ (\beth_\omega(\lambda)^+)\ L\) holds in \(V\).
+\item Let \(g\) be \(P_\lambda\)-generic over \(V_0\), and \(V=V_0[g]\). By Corollary~\ref{cor:holds}, \(\PhiV(K,L,B,D)\) holds in \(V\). As \(P_\lambda\) is \(\lambda\)-directed closed, \(\lambda\) is still a cardinal in \(V\), and \(|L|=\lambda\) there. So by \(\Rs(\lambda)\), \(\code{SupercompactUpTo}\ (\beth_\omega(\lambda)^+)\ L\) holds in \(V\).
 \item The \(\theta_n\) are inaccessible in \(V\), because \(|P_\lambda|<\theta_0\) (Appendix~\ref{app:lean}, end). Read Theorem~\ref{thm:model} in \(V\), with \(\Type\,n=V_{\theta_n}^V\). By step 3 its hypothesis \(\CS\) is true: the sets \(K,L,B,D\) belong to \(V_{\theta_0}^V\), and \(\CS\) only asks for some such sets. So there is in \(V\) a countable structure that satisfies all axioms of \(\ZFC\) and in which \(Q\) is false.
 \item So \(\Con(\ZFC+\neg Q)\) is true in \(V\). It is a statement of arithmetic, and forcing extensions have the same natural numbers. So it is true in the universe in which we started. \qed
 \end{enumerate}
@@ -321,13 +321,13 @@ For square bracket partition relations a related result, with more restrictive c
 Garti, Hayut and Shelah~\cite{GHS25} treat the relation \(\mu^+\not\to(\mu^+,(3)_{\cf\mu})^2\) without \(\GCH\); this concerns pairs only. Three recent preprints of Yu~\cite{Yu26} prove cases of the implication; their conditions are not satisfied by~\eqref{eq:instance}, the relevant one being \(\cf\lambda\le2^{\gamma}\) for infinite \(\gamma\).
 We searched arXiv, Zenodo, GitHub and the papers that cite \cite{EHMR84} on 23 and 24 December 2026 and found no earlier or simultaneous model of \(\neg\stat\). MathSciNet, zbMATH and the survey of Hajnal and Larson in the \emph{Handbook of Set Theory} were not available to us.
 
-\paragraph{What is not decided.} We do not decide the special cases of the problem that Formal Conjectures lists as variants with two colours, or with only infinite targets; nor the case \(r=3\) with finitely many colours and one infinite target. Problem 1218, which is a question under \(\GCH\), is not affected, since \(\GCH\) fails in \(W\) (item (iii) at the end of Section~\ref{sec:idea}); by Theorem~\ref{thm:pos}, a counterexample is impossible under \(\GCH\) and the square principles.
+\paragraph{What is not decided.} We do not decide the special cases of the problem that Formal Conjectures lists as variants with two colours, or with only infinite targets; nor the case \(r=3\) with finitely many colours and exactly one infinite target, which is singular. Problem 1218, which is a question under \(\GCH\), is not affected, since \(\GCH\) fails in \(W\) (item (iii) at the end of Section~\ref{sec:idea}); by Theorem~\ref{thm:pos}, a counterexample is impossible under \(\GCH\) and the square principles.
 
 \section{Verification and provenance}\label{sec:verif}
 
 \paragraph{What a reader has to compare by hand.} The proofs in Lean need not be read. The following should be read; \code{lean/README.md} gives the exact places.
 \begin{enumerate}[label=\arabic*.,leftmargin=1.9em]
-\item \code{Statement}, against the problem; the folder \code{bridge/} contains a proof by \code{rfl}, compiled against Formal Conjectures itself, that it is the proposition of \code{erdos\_1167}.
+\item \code{Statement}, against the problem; the folder \code{bridge/} contains a proof by \code{rfl}, for a copy of the two definitions compiled against Formal Conjectures itself (which uses Lean~4.36.0), that it is the proposition of \code{erdos\_1167}.
 \item The sentence \(Q\) and the axioms of \(\ZFC\) (or the theorems \code{realize\_Q}, \code{realize\_extensionality}, \dots, \code{realize\_AC}, which say in ordinary notation what they mean in an arbitrary structure); \code{Realize} and \code{Derives} (or the theorem \code{derives\_iff}, which says that the calculus is sound and complete).
 \item \code{PName}, \code{Val}, \code{Fm} and \code{forced}, against Section~\ref{sub:forcing}; \code{Cond}, \code{cohenW}, \code{nu} and \code{expn}, against Section~\ref{sub:cohen}; the atoms and quantifiers in \code{phiV}, against the list in Section~\ref{sub:names}.
 \item \code{CohenSupercompact}, \code{SupercompactUpTo}, \code{bethOmega}; \code{GCH}, \code{Singular}, \code{JensenSquare}; and the statements of Theorems~\ref{thm:Q}--\ref{thm:pos} in \code{Check.lean}.
@@ -347,7 +347,7 @@ No specialist in set theory has checked the work so far.
 \appendix
 \input{appendix-lean.tex}
 
-\begin{thebibliography}{99}\small\raggedright
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{1pt plus 1pt}\setlength{\parsep}{0pt}
 \bibitem{AH02} A.~W. Apter, J.~D. Hamkins, \emph{Indestructibility and the level-by-level agreement between strong compactness and supercompactness}, J. Symbolic Logic 67 (2002), 820--840, arXiv:math/0102086.
 \bibitem{Carneiro19} M. Carneiro, \emph{The type theory of Lean}, master's thesis, Carnegie Mellon University, 2019.
 \bibitem{Carneiro24} M. Carneiro, \emph{Lean4Lean: verifying a typechecker for Lean, in Lean}, arXiv:2403.14064v3.

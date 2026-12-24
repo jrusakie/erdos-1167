@@ -15,7 +15,8 @@ checks/upstream/
 lean/vendor/OAI/, lean/vendor/ForcingToolkit/
   First-order logic, the axioms of ZFC, and names over the universe of sets, from https://github.com/openai/math and
   https://github.com/fireflySentinel-experiments/open-coloring-axiom. Apache License 2.0. The commits and the changes are listed
-  in lean/vendor/NOTICE.
+  in lean/vendor/NOTICE. The files Sentence.lean and Reading.lean in ForcingToolkit/ are from the author's development for
+  Erdős Problem 1176.
 
 Mathematical sources of the formal proofs
 

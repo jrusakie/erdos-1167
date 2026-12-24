@@ -4,7 +4,7 @@ Lean 4.34.1 and Mathlib v4.34.1. No `sorry`; no axioms except `propext`, `Classi
 
 ## What is proved
 
-Theorems 2.1–2.4 of the paper are restated in [`Check.lean`](Check.lean), with all hypotheses, so this file can be read without the rest. The other theorems that the paper names are printed by [`CheckControls.lean`](CheckControls.lean).
+Theorems 2.1–2.4 of the paper are restated in [`Check.lean`](Check.lean), with all hypotheses, so this file can be read without the rest. The other theorems that the paper names are printed by [`CheckControls.lean`](CheckControls.lean), except `holds_of_generic`, which is printed by `Check.lean`.
 
 | Theorem of the paper | Lean | File |
 |---|---|---|
@@ -95,4 +95,4 @@ Run them in this folder after `lake build`, for example `lake env lean Check.lea
 | `Textbook` | Cohen conditions as partial functions; one measure is enough; Jensen's principle with ordinals; theorem 2.4 |
 | `Controls` | `Q`, the axioms and the calculus in plain words |
 
-**`vendor/`** contains first-order logic, the axioms of ZFC, and the theory of names over the universe of sets from two other projects; see [`vendor/NOTICE`](vendor/NOTICE).
+**`vendor/`** contains first-order logic, the axioms of ZFC, and the theory of names over the universe of sets, from two other projects and, for two files, from the author's development for Erdős Problem 1176; see [`vendor/NOTICE`](vendor/NOTICE).

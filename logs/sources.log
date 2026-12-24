@@ -1,0 +1,10 @@
+# 2026-12-24 00:33 UTC  python3 checks/scan_sources.py
+self test: 20 clean texts accepted, 26 texts with a forbidden word and 4 unreadable texts rejected
+exception: lean/AxiomAudit.lean:117: sorryAx
+exception: lean/AxiomAudit.lean:123: unsafe
+exception: lean/Dependencies.lean:199: reduceBool
+exception: lean/Dependencies.lean:199: reduceNat
+exception: lean/Dependencies.lean:203: reduceBool
+exception: lean/Dependencies.lean:203: reduceNat
+exception: lean/Dependencies.lean:241: sorryAx
+72 files, 23710 lines: no forbidden word outside the exceptions above
