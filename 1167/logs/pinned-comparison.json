@@ -1,0 +1,20 @@
+{
+  "command": [
+    "$PYTHON3",
+    "checks/compare.py",
+    "$ROOT/bridge/.lake/packages/formal_conjectures",
+    "--controls"
+  ],
+  "cwd": "$ROOT",
+  "elapsed": 0.027,
+  "end": "2026-12-24T17:38:27+00:00",
+  "exit": 0,
+  "length": 1325,
+  "maxrss_children_so_far": 6225592320,
+  "name": "pinned-comparison",
+  "paths_normalized": false,
+  "raw_sha256": "e9c777011b8947c7e0e08f159ecfdc849e8d31d632ee51dc96fc05eeef631523",
+  "session": "f68bf003b965fa3570dff9e25b719592",
+  "sha256": "e9c777011b8947c7e0e08f159ecfdc849e8d31d632ee51dc96fc05eeef631523",
+  "start": "2026-12-24T17:38:27+00:00"
+}

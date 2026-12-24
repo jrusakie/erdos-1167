@@ -1,0 +1,13 @@
+# 2026-12-24 05:13 UTC  lake env lean Check.lean
+self test: 10 cases passed
+def Erdos1167.FO.CohenSupercompact.{u} : Prop :=
+∃ K L B x x_1 D, (PhiV K L B D).Holds ∧ SupercompactUpTo (Order.succ (bethOmega #L)) L
+'Erdos1167.FO.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1167.forced_PhiV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1167.FO.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1167.FO.not_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1167.FO.consistent_not_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1167.holds_of_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1167.Textbook.statement_of_gch_of_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1167.Textbook.not_refutable_of_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+8 lists of axioms, one for each theorem; no axiom except propext, Classical.choice, Quot.sound

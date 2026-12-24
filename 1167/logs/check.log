@@ -1,0 +1,70 @@
+Certificate.independence_of_zfc : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Certificate.SC}) →
+  ¬OAI.PartitionConsistency.Derives
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC}) FO.Q ∧
+    ¬OAI.PartitionConsistency.Derives
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC})
+        (OAI.PartitionConsistency.Formula.neg FO.Q)
+Certificate.joint_relative_consistency : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Certificate.SC}) →
+  OAI.PartitionConsistency.Consistent
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {FO.Q}) ∧
+    OAI.PartitionConsistency.Consistent
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+        {OAI.PartitionConsistency.Formula.neg FO.Q})
+Certificate.positive_relative_consistency : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC}) →
+  OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {FO.Q})
+Certificate.negative_relative_consistency : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Certificate.SC}) →
+  OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+      {OAI.PartitionConsistency.Formula.neg FO.Q})
+Certificate.positive_nonrefutability : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC}) →
+  ¬OAI.PartitionConsistency.Derives
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC})
+      (OAI.PartitionConsistency.Formula.neg FO.Q)
+'Erdos1167.Certificate.independence_of_zfc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1167.Certificate.joint_relative_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1167.Certificate.positive_relative_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1167.Certificate.negative_relative_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1167.Certificate.positive_nonrefutability' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos1167.FO.CohenSupercompact.{u} : Prop :=
+∃ K L B x x_1 D, (PhiV K L B D).Holds ∧ SupercompactUpTo (Order.succ (bethOmega #L)) L
+'Erdos1167.FO.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1167.forced_PhiV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1167.FO.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1167.FO.not_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1167.FO.consistent_not_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1167.holds_of_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1167.Textbook.statement_of_gch_of_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1167.Textbook.not_refutable_of_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Certificate.Finite.independence : Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Certificate.Finite.Degree 18}) →
+  ¬Derives (SetLanguage.ZF ∪ {SetLanguage.AC}) FO.Q ∧ ¬Derives (SetLanguage.ZF ∪ {SetLanguage.AC}) (neg FO.Q)
+'Erdos1167.Certificate.Finite.independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Certificate.Finite.joint : Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Certificate.Finite.Degree 18}) →
+  Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {FO.Q}) ∧ Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {neg FO.Q})
+'Erdos1167.Certificate.Finite.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Certificate.Finite.negative : Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Certificate.Finite.Degree 18}) →
+  Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {neg FO.Q})
+'Erdos1167.Certificate.Finite.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Certificate.Finite.no_gch : Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Certificate.Finite.Degree 18}) →
+  Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {neg FO.Q} ∪ {neg Puente.Enlace.CHall})
+'Erdos1167.Certificate.Finite.no_gch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Certificate.Finite.retained : Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Certificate.SC}) →
+  Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Certificate.SC} ∪ {neg FO.Q} ∪ {neg Puente.Enlace.CHall})
+'Erdos1167.Certificate.Finite.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Certificate.Finite.not_forced : Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Certificate.SC}) →
+  ¬Derives (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Certificate.SC}) FO.Q
+'Erdos1167.Certificate.Finite.not_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Certificate.Local.negative : Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Certificate.Local.Hyp}) →
+  Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {neg FO.Q})
+'Erdos1167.Certificate.Local.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Certificate.Local.joint : Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Certificate.Local.Hyp}) →
+  Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {FO.Q}) ∧ Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {neg FO.Q})
+'Erdos1167.Certificate.Local.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Certificate.Local.independence : Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Certificate.Local.Hyp}) →
+  ¬Derives (SetLanguage.ZF ∪ {SetLanguage.AC}) FO.Q ∧ ¬Derives (SetLanguage.ZF ∪ {SetLanguage.AC}) (neg FO.Q)
+'Erdos1167.Certificate.Local.independence' depends on axioms: [propext, Classical.choice, Quot.sound]

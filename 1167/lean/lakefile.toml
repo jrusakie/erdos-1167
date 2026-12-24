@@ -1,0 +1,55 @@
+name = "erdos1167"
+version = "0.1.0"
+defaultTargets = ["Erdos1167", "Transfer", "FirstOrder", "Puente", "Certificado", "Enlace", "Fragmento"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.1"
+
+[[require]]
+name = "CheckInternal"
+path = "../external/checkinternal"
+
+[[lean_lib]]
+name = "Erdos1167"
+
+[[lean_lib]]
+name = "Transfer"
+globs = ["Transfer.+"]
+
+[[lean_lib]]
+name = "OAI"
+srcDir = "vendor"
+globs = ["OAI.+"]
+
+[[lean_lib]]
+name = "ForcingToolkit"
+srcDir = "vendor"
+globs = ["ForcingToolkit.+"]
+
+[[lean_lib]]
+name = "FirstOrder"
+globs = ["FirstOrder.+"]
+
+[[lean_lib]]
+name = "Certificado"
+globs = ["Certificado.+"]
+
+[[lean_lib]]
+name = "Puente"
+srcDir = "vendor"
+globs = ["Puente.+"]
+
+
+[[lean_lib]]
+name = "Enlace"
+globs = ["Enlace.+"]
+
+[[lean_lib]]
+name = "Fragmento"
+globs = ["Fragmento.+"]

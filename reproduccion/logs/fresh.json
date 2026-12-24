@@ -1,0 +1,20 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "Fresh.lean"
+  ],
+  "cwd": "$ROOT/lean",
+  "elapsed": 32.322,
+  "end": "2026-12-24T18:57:36+00:00",
+  "exit": 0,
+  "length": 11922,
+  "maxrss_children_so_far": 6197542912,
+  "name": "fresh",
+  "paths_normalized": false,
+  "raw_sha256": "4d81ca4bb698a4be9f09c1de0371111a8721ac698ad64581d69beada49c50a06",
+  "session": "2815238e404469c25c22a71b3929e620",
+  "sha256": "4d81ca4bb698a4be9f09c1de0371111a8721ac698ad64581d69beada49c50a06",
+  "start": "2026-12-24T18:57:03+00:00"
+}

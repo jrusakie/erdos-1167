@@ -1,0 +1,19 @@
+{
+  "command": [
+    "$PYTHON3",
+    "checks/sources.py",
+    "bridge"
+  ],
+  "cwd": "$ROOT",
+  "elapsed": 0.947,
+  "end": "2026-12-24T17:38:27+00:00",
+  "exit": 0,
+  "length": 1598,
+  "maxrss_children_so_far": 6225592320,
+  "name": "bridge-packages",
+  "paths_normalized": false,
+  "raw_sha256": "586ccba7b58ece4c7fc225cc1cfc7bb96e52fc0b740f9c7d0f38738b69f9b0a9",
+  "session": "f68bf003b965fa3570dff9e25b719592",
+  "sha256": "586ccba7b58ece4c7fc225cc1cfc7bb96e52fc0b740f9c7d0f38738b69f9b0a9",
+  "start": "2026-12-24T17:38:26+00:00"
+}

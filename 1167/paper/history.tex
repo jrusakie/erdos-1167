@@ -1,0 +1,92 @@
+\section{Relation to the literature}\label{sec:history}
+
+\paragraph{The relation.}
+The case in \eqref{eq:witness} is an \emph{ordinary}, nonuniform
+partition relation. In the 1971 list \cite[pp.~18--20]{EH71} it is
+symbol I and Problem 2, read in the contrapositive direction.
+The 1974 discussion of a negative answer for Problem 17 uses square
+brackets \cite[pp.~269, 274]{EH74}. Omitting a colour on a large set
+differs from making every edge there a prescribed colour. The
+cardinal convention is explicit in \cite[p.~132]{EHMR}. We take the
+parameter bounds from \cite{FC}. A one-colour objection to a literal
+unrestricted version is discussed in the public forum \cite{Forum}.
+The printed inequality on the number of colours in
+\cite[Problem 2]{Kom} would exclude the present countably infinite
+palette. Our result is about \eqref{eq:Q} with \(\gamma\ge2\).
+
+\paragraph{The boundary for singular cardinals.}
+The sufficient hypotheses in \cite[Lemma 24.1]{EHMR} include two
+infinite targets with one regular, the all-finite case and further
+cases at higher arity. Our lower arity is two, with just one
+infinite target, which is singular. Lemma 5F of
+\cite[pp.~125--128]{EHR} includes a duplication of the target
+family. Merging copies of a colour can create new homogeneous sets.
+It gives no such step with the original palette here.
+
+In fact \cite[Corollary 25.7, p.~144]{EHMR} gives
+\[
+  2^\rho\ge\cf\lambda\quad\Longrightarrow\quad
+      2^\lambda\narrows(\lambda,(4)_\rho)^3
+\]
+for infinite \(\lambda\). This rules out even equality at the
+continuum boundary for \eqref{eq:witness}. Results with base
+\(2^{<\lambda}\) in that chapter have another scope. The classification
+of \cite[Theorem 41.1]{EHMR} has hypotheses on how a pair relation
+is obtained. One cannot insert an arbitrary negative pair colouring
+in its place. The GCH classification in Theorem 42.1, pp.~259--260,
+has an explicit third exception, with the critical multiplicity
+\(\cf\mu\) when the relevant singular has cofinality \(\mu^+\).
+This is the configuration of Lemma~\ref{le:exception}.
+
+\paragraph{The role of \#1218.}
+The first exceptional instance occurs in \cite[p.~131]{EHR} and
+\cite[Problem 25.8]{EHMR}. It asks under GCH for a \emph{negative}
+triple relation on the successor of a particular singular cardinal.
+The walk argument of \cite{Dot} uses a local trace condition
+obtainable from square hypotheses. We use a single coherent club
+per limit in a constructible model, consistent with Jensen's
+classical conclusion \cite[Theorem 5.2]{Jen}. The negative model
+for \#1167 instead has a \emph{positive} triple relation on a much
+larger power set. That relation does not descend by monotonicity
+to the successor. This construction therefore does not decide the
+remaining GCH question. See also the pair results in \cite{GHS}
+and the variants and comments in \cite{Svy}.
+
+\paragraph{Other partial results.}
+The three manuscripts by Yu \cite{Yu} address different ranges.
+The first starts at lower arity three. The second includes a regular
+infinite target with finite remaining targets, a target above the
+base, or a singular target equal to the base with cofinality at most
+the power of the size of the remaining infinite palette. Each
+condition fails in \eqref{eq:witness}. The third includes higher
+arities and a variant with a larger increment. The cases proved
+in \node{Transfer/KnownCases.lean} give additional necessary
+conditions on possible failures. In particular we leave open here
+the two-colour subcases involving two singular infinite targets,
+and the corresponding unsettled families with only infinite targets.
+No conclusion for finite hypergraphs follows by substituting finite
+parameters into the model construction.
+
+\paragraph{Contribution and provenance.}
+The proposed negative model, the combination with the positive
+argument and substantial formal proofs of the combinatorics already
+appear in \cite{Base}. The direct positive combinatorics has classical
+antecedents \cite{EHR,EHMR,Dot}. The new work connects the statements
+of consistency to actual internal model constructions, proves the
+bounded preparation and measure transfer, and gives the finite
+degree, power and separation results above. It does not claim
+priority over all possible sources. The accompanying
+\node{BIBLIOGRAFIA.md} records the scope of the search, versions,
+specific theorem comparisons and inaccessible material.
+
+The original work was requested and directed by Juan Rusakiewicz
+Serna. Its author reports that Claude Opus 5.6 (Anthropic) found
+the model, wrote the proofs and Lean development and drafted the
+paper. He credits uses of GPT-6.3-Astra (OpenAI) and Claude as
+critical readers. The present private revision, additional proofs,
+tests and exposition were carried out by OpenAI Codex (GPT-6) at the
+author's request. The earlier credits, including the sources
+\cite{OAI,OCA,E1176}, are preserved in the distribution.
+The two phases of AI assistance are distinct. These computations
+and readings carry no assertion of human specialist review,
+publication or endorsement.

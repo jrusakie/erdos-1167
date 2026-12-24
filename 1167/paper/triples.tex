@@ -1,0 +1,360 @@
+\section{Every new colouring of triples}\label{sec:triples}
+
+Let \(W\) be the initial ordinal of \(\theta_d(k)\) in \(M_2\).
+Use its checked copies in \(M_3\) and \(M_4\). By \eqref{eq:power}
+the last of them has size \(2^\lambda\). We describe the argument
+with two distinct families of names. The first is for Cohen forcing
+and precedes the choice of a particular triple colouring. The second
+is for the Magidor forcing and represents an arbitrary colouring in
+\(M_4\). Part I of the supplement develops the classical version of
+this argument.
+
+\subsection{Three applications of the six-set theorem}\label{sub:three}
+
+In \(M_3\) consider families
+\[
+        F: W^3\times k\longrightarrow B,\qquad
+        |\{F(t,i):t\in W^3\}|<k\quad (i<k).
+\]
+Here triples are ordered and may have repetitions. Encode the values
+at each index separately by ordinals below \(k\). The checked order
+on \(k\) is isomorphic to the current initial ordinal by the strict
+size comparisons. Hence Lemma~\ref{le:table} gives a table of
+decisions in \(M_2\), even if \(B\) is a new set.
+
+Fix a tuple \(t\). For each \(i<k\) take a maximal antichain of
+decisions for the table at \((t,i)\). The union of the supports for
+all \(i\) has size at most \(k\). Enumerate a covering set of
+coordinates as \(D_t(\xi)\), \(\xi<k\), allowing repetitions.
+Each evaluated entry has a witnessing decision supported there,
+by maximality and genericity.
+
+Record for each tuple the diagram of all \((i,j,b,u)\) such that
+a condition deciding \(j\) at \((t,i)\) has each of its assignments
+described by some \((\xi,\epsilon)\in u\), \(\xi<b\), at
+\(D_t(\xi)\). Here \(b<k\) and the set of marks
+\(u\subseteq k\times 2\) must have bounded first projection.
+There are at most \(k\) possible sets of marks, by inaccessibility.
+This last restriction is what gives
+\[
+                   \#\{\text{diagrams}\}\le 2^k.
+\]
+It loses no decision. For an actual decision in the generic, choose
+one representing index per assigned coordinate, bound all these
+indices in \(k\), and use only true assignments below the bound.
+A tuple with the same diagram and the same generic bits up to this
+bound therefore gives the same answer. Indeed a witnessing condition
+for it agrees with the generic function throughout its domain, and
+so belongs to the generic by the dense set deciding compatibility
+with that condition.
+
+When refining a previous family of coordinate lists, combine the old
+and new lists in length \(k\), preserving both by fixed reindexings.
+For a six-element set of vertices record the diagrams of all triples
+drawn with repetitions from the six positions, and all equalities
+between coordinates on any two such triples, at every pair of indices.
+There are still at most \(2^k\) possible records. For \(v\ge2^k\),
+the six-set partition theorem
+\[
+          \theta_5(v)^+\ \longrightarrow\ (v^+)^6_v
+\]
+gives a set of order type \(v^+\) on which the diagrams depend
+only on the order pattern and the equalities of coordinates
+are invariant under simultaneous order-preserving moves. Two
+triples use at most six vertices. Shorter configurations are
+completed to six before comparison, with room reserved for moves.
+
+Use three successive requirements, each allowed to depend on
+the preceding output. The ground thresholds and sizes are
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Family to be treated & Input size strictly above & Retained size\\
+\midrule
+Triple decisions & \(\theta_{16}(k)\) & \(\theta_{11}(k)^+\)\\
+Triple and pair decisions & \(\theta_{11}(k)\) & \(\theta_6(k)^+\)\\
+The preceding data and single vertices & \(\theta_6(k)\) & \(\theta_1(k)^+\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The count is \(1+3\cdot5=16\). We take \(d\ge17\) to exceed the
+first threshold. This arithmetic explains both the site size and,
+with \S\ref{sec:degree}, the sufficient degree \(18\).
+
+\trace{See \node{Cohen.has_table}, \node{supports}, \node{local_hit},
+\node{marks_size}, \node{diagram_size}, \node{continuous},
+\node{profile_size}, \node{thin}, \node{refine_set} and \node{three}.
+The strict inequality is explicit in \node{TresEtapas.lean}.}
+
+\subsection{What can be copied}
+
+Here are the additional properties of the large sets in
+\S\ref{sub:three}. A stage has a set \(R\) of points and a subset
+\(Y\) of possible centres. For \(y\in Y\) and \(Z\subseteq R\)
+of size \(<k\) omitting \(y\), a replacement \(w\) must lie in \(R\)
+below \(y\) but above every member of \(Z\) below \(y\).
+For \(b<k\) require also that moving \(y\) to \(w\) preserve the
+generic bits in the first \(b\) places of every list on triples
+from \(Z\cup\{y\}\). Call this agreement up to \(b\).
+For any fewer than \(k\) required entries of the captured family
+there is a bound ensuring equality of these entries on replacement,
+by the diagram argument and regularity.
+
+For the first stage, such a replacement exists for every \(b\).
+At a subsequent stage \(R'\subseteq Y\) we also have the following
+transfer property. For a request \(y,Z,b\) at the new stage, choose
+one spare point above \(y\) in the preceding set, and a bound \(c\).
+If \(v\) is an old replacement for \(y\) with the spare point included
+in the parameters, agreeing up to \(c\), then for every further
+bound \(u\) there is a new replacement \(w\) agreeing with \(y\)
+up to \(b\) in the new lists and with \(v\) up to \(u\) in the old
+lists, keeping \(Z\cup\{y\}\) fixed for the latter move.
+
+We indicate why the compatibility of the bit requirements matters.
+Reserve gaps in the homogeneous orders and restrict centres so that
+there are at least \(k\) candidates in every prescribed interval.
+A required position as a function of the candidate is either
+constant or injective, by invariance of the equality patterns.
+For coordinates depending on the candidate, any condition excludes
+fewer than \(k\) candidates altogether. Constant coordinates must
+already have the prescribed bits. Within a single list system this,
+and agreement at repeated coordinates, follow from the same
+invariance. For the two simultaneous moves one must also compare
+the two systems. The old lists are included in the new ones.
+Use the spare point to compare the possible coincidences while
+keeping the other vertices fixed. For each demand of the bounded
+new system, if it coincides with any position of the moving old
+system, one representative old position suffices to determine the
+bit there. Bound the representatives in \(k\) before \(v\) is
+chosen. This is the role of \(c\). Invariance transfers the
+comparison to all candidates and old positions, even at a later
+bound \(u\). The requests can now be imposed by one condition on
+fewer than \(k\) coordinates. Genericity gives the simultaneous copy.
+The short parameter sets and bit strings used in this density
+argument are old by Cohen closure.
+
+\trace{The exact interface is \node{Points.Window} with
+\node{Starts}, \node{Next} and \node{Captures}. See
+\node{Representantes}, \node{Compatibilidad}, \node{DobleCohen},
+\node{TransferirCohen} and \node{Escenas} for the coordinate argument.
+The result for three applications is \node{Points.Three}.}
+
+\subsection{Limits, rows and matrices}
+
+Take an arbitrary internal colouring of the triples of \(W^G\) in
+\(M_4\) by natural numbers, extended symmetrically to ordered triples,
+with a fixed value at repetitions. Write \(C(x,y,z)\) for its value
+on checked vertices. Suppose that there is no nonzero monochromatic
+four-set. In \(M_3\) represent the colouring by one table of Magidor
+names. Using Lemma~\ref{le:pure} choose a large guard for each name.
+For each possible marked point \(a<k\) obtain its lower decision code,
+which records decisions by appending \(a\) to a condition below \(a\)
+with the prescribed tail. Use the regular version of this code.
+Denote the triple codes by \(F_a(x,z,y)\). At fixed \(a\) their
+range has size \(<k\), since the lower order and the range of
+colours are both small and \(k\) is a strong limit.
+
+For each centre \(y\) the first stage gives limit values
+\[
+           L_a(y,z)\quad\text{for}\quad F_a(z,w,y)
+                    \quad\text{as the replacement }w
+                    \text{ is chosen below }y .
+\]
+Here is the meaning and existence of these limits. For each small
+set of requests on vertices and indices, choose a replacement
+simultaneously meeting the old requirements and the indicated
+initial bit agreement. Use the normal fine measure at
+\(W\times k\), available since \(|W|\le 2^k\). For any fixed
+\(y,z,a\), fewer than \(k\) possible values occur, so one is taken
+on a large set of requests. This defines \(L_a(y,z)\). Fineness
+and completeness allow any fewer than \(k\) prescribed equalities
+to those limits at once, together with the original requirements.
+In particular each limit code is an actual lower name.
+At the next stage use the transfer property with the auxiliary
+point, first obtaining these equations at the old replacement
+\(v\). Take the further bound large enough to copy all entries
+mentioned in them. The new \(w\) satisfies the equations as well
+as the new bit request. This proves that the equations are preserved
+between stages.
+
+For each \(y,z\) form a name for a row
+\(E(y,z)\in{}^\chi\omega\). Its entry at \(i\) reads \(L_a(y,z)\)
+at the mark \(a\) of rank \(i\). To do so one uses the lower
+decisions at a stem containing the mark, and the density of such
+stems. The entries form one name for a ground row by simultaneous
+decision on \(\chi\). Write \(K_a(y,z)\) for the lower code of this
+row name. Apply the second stage to the triple codes, both
+orientations of the row codes and the preceding limits. Take
+simultaneous limits of
+\[
+                 \bigl(K_a(y,w),K_a(w,y),L_a(y,w)\bigr).
+\]
+Use the first two components at rank \(i\) to form a matrix name
+\(A_y\), with
+\[
+         A_y(i)=(A_y^+(i),A_y^-(i))\in
+                         {}^\chi\omega\times{}^\chi\omega.
+\]
+There are at most \(2^\chi<k\) rows and matrices. Their lower codes
+again have fewer than \(k\) possibilities at each point. The third
+stage includes the single-vertex codes of the matrices. Each use of
+the copying argument is therefore on an allowed family. From now on
+\(E,A\) denote evaluated rows and matrices.
+
+\trace{See \node{Points.Window.Ready.transport} and
+\node{Ready.extend} in \node{Objetivos} and \node{LimitesTipicos}.
+The applications are \node{Points.start}, \node{advance},
+\node{finish}, \node{Levels.build} and \node{Levels.data_for}.
+For names use \node{SistemasMag}, \node{Componente},
+\node{VectoresMag} and \node{LecturaMag}.}
+
+\subsection{Simultaneous protection of the decisions}
+
+An unrestricted cut of a condition deciding a triple need not decide
+the colour. What suffices at a mark \(a\) is that a member of the
+generic permits only points from the corresponding guard above
+\(a\). Indeed, pass to a common refinement of this member, a condition
+with the mark and one deciding the value. With the tail so restricted,
+the decision and its lower code agree at the cut. Uniqueness of
+lower readings follows by taking a common refinement and cutting
+again.
+
+Fix in \(M_3\) a centre \(y\) of the last stage. At each \(a<k\)
+form a set \(Q_a\) as follows. Start with \(y\) and all preceding
+\(Q_{a'}\), \(a'<a\). For each of these points and each of the
+three stages include the first \(a\) members of a column of
+successive replacements, whenever the point is an eligible centre.
+In a column include all eligible old parameters other than the
+centre, and all earlier members of the column, in the request for
+each new member. Require the copying and limit equations at \(a\).
+The construction uses the lower codes, before the choice of which
+points will be marked. Each \(Q_a\) has size \(<k\) by regularity.
+The column positions increase strictly and approach the centre
+from below relative to the selected parameters.
+
+Intersect the guards of the triple, pair and single-vertex names
+on \(Q_a\), fewer than \(k\) guards for each \(a\). Take the
+\emph{diagonal} intersection of the resulting family over \(a<k\).
+This is large at \(k\). A generic condition restricts its upper
+tail to this set above some point, by cutting at a maximum and
+reappending with the additional restriction. Hence all sufficiently
+late marks protect the required lower readings simultaneously.
+We may also require the marked point to be above \(\chi\).
+
+Here are the equations at such a mark \(a\) of rank \(i\).
+For a replacement \(w\) of \(y\), and eligible parameters \(x,z\)
+of its request, the first stage gives
+\begin{align}
+  C(z,w,y)&=E(y,z)(i),&
+  C(x,z,w)&=C(x,z,y). \label{eq:first}
+\end{align}
+The second stage gives these equations and
+\begin{align}
+  E(z,w)&=E(z,y),& E(w,z)&=E(y,z),\label{eq:second}\\
+  E(y,w)&=A_y^+(i),& E(w,y)&=A_y^-(i).\label{eq:third}
+\end{align}
+The third also gives \(A_w=A_y\). These identities apply with
+other eligible centres in place of \(y\). All parameters actually
+used at a level are in its \(Q_a\). The second component in
+\eqref{eq:third} concerns the reverse order of the pair, even
+though the original colouring is symmetric.
+
+\trace{For the safety condition see \node{Protegido}, \node{Has.low},
+\node{eventual_family}, \node{Names.protect} and
+\node{Levels.eventually_live}. For the sets see \node{ColumnasNivel},
+\node{Regiones}, \node{ColumnasMag} and \node{EventosMag}.
+The evaluated identities are in \node{SeguridadMag} and \node{ColumnasVivas}.}
+
+\subsection{Two orientations of a triangle of ranks}
+
+For \(b<i<\chi\) consider the pair of natural numbers
+\[
+           P(b,i)=(A_y^+(b)(i), A_y^-(b)(i)).
+\]
+Suppose \(b<i<j\) are sufficiently late and all three pairs of
+ranks have the same \(P\)-value \((u,v)\). We claim \(u=v=0\).
+
+For the first coordinate use second-stage replacements \(x_b,x_i,x_j\)
+of the \emph{same} centre \(y\) at the three marks, in increasing
+order. Equations~\eqref{eq:first} and \eqref{eq:third} give
+\[
+       C(x_b,x_i,y)=E(y,x_b)(i)=A_y^+(b)(i)=u
+\]
+and the two other triples containing \(y\) also have value \(u\).
+Replacing \(y\) by \(x_j\) in the displayed triple gives the fourth
+one with this value. Hence \(u=0\).
+
+For the other coordinate use successively a third-stage replacement
+\(x\) of \(y\), a second-stage replacement \(w\) of \(x\), and a
+first-stage replacement \(z\) of \(w\), at the three ranks in order.
+Then \(z<w<x<y\), \(A_x=A_y\) and
+\[
+       E(x,y)=E(w,y)=A_y^-(b),\qquad E(w,x)=A_y^-(i).
+\]
+By symmetry and \eqref{eq:first}, the triples \(wxy,zwy,zwx\)
+have the values \(A_y^-(b)(i), A_y^-(b)(j), A_y^-(i)(j)\),
+respectively. The remaining triple \(zxy\) copies \(wxy\).
+Thus \(v=0\). The passage from \(A_x\) to \(A_y\) explains the
+third use of the six-set theorem.
+
+For some late \(b\), the indices \(i\) with \(P(b,i)=(0,0)\)
+are unbounded in \(\chi\). Otherwise select a bound for each late
+\(b\) and recursively space out a sequence of length \(\chi\)
+past the earlier bounds. The row and matrix values are old, so
+this argument can be made in \(M_3\). On pairs of this sequence
+the colour \(P\) is never \((0,0)\), yet there is a constant
+triangle by Erd\H os--Rado since \(2^{\aleph_0}<\chi\). This
+contradicts the claim. Fix such a \(b\), and choose strictly
+increasing cofinal \(v_j\), \(j<\chi\), above \(b\) with
+\(P(b,v_j)=(0,0)\).
+
+\trace{See \node{Levels.left_zero}, \node{right_zero},
+\node{zeros_frequent}, \node{good_rank}, \node{select_ranks}
+and \node{tree}. They occur in \node{TrianguloIzquierdo},
+\node{TrianguloDerecho}, \node{RangosCero} and \node{RamasMag}.}
+
+\subsection{The union of the groups}
+
+At the mark of rank \(b\) take \(\chi\) successive members \(s_j\)
+of the third-stage column below \(y\). Each is eligible as a centre
+at the second stage. If \(i<j\), then
+\[
+      E(s_j,s_i)=A_y^+(b),\qquad E(s_i,s_j)=A_y^-(b).
+\]
+In particular both rows vanish on every \(v_l\). All triples of
+these centres have the same value \(A_y^+(b)(b)\), hence zero.
+For each \(j\) let \(a_j\) be the mark of rank \(v_j\).
+Use the first \(a_j\) members of the second-stage column with centre
+\(s_j\) at this mark as the group \(H_j\). The points of each
+earlier group and all other centres are available as parameters.
+The order requirement puts each group strictly after its predecessors.
+
+We check the distributions of an increasing triple.
+\begin{itemize}
+\item In a single group, replace the last member by its centre.
+The colour now reads \(E(s_j,x)(v_j)\) for the first member \(x\).
+This value is constant by \eqref{eq:third}, and a four-set forces
+it to be zero.
+\item With one member \(x\) earlier and two in \(H_j\), replace the
+last member by \(s_j\). The result is \(E(s_j,x)(v_j)\).
+Replace \(x\) by its earlier centre using \eqref{eq:second}.
+\item With two members in \(H_i\) and one in \(H_j\), \(i<j\),
+replace the last by \(s_j\), then the second by \(s_i\). The
+result reads \(E(s_i,s_j)(v_i)\). Both mixed distributions therefore
+give zero.
+\item With three distinct groups replace the members by their centres
+from last to first. This gives a triple of centres.
+\end{itemize}
+The union is coded in \(M_4\). To see it has size at least \(\lambda\),
+for each checked ordinal \(x<k\) choose a \(j\) with \(x<a_j\)
+and use position \(x\) of \(H_j\). This is an injection since the
+columns are strict and the groups disjoint. It does not presume
+preservation of the cardinalities of all the \(a_j\). Restricting
+to the image proves the second half of \eqref{eq:witness}.
+Together with the pair colouring and \eqref{eq:power} this proves
+the model assertion of Theorem~\ref{th:quant} for the finite degree.
+
+\trace{See \node{Centros}, \node{Grupos}, \node{Homogeneidad} and
+\node{UnionMag}, in particular \node{Tree.large} and
+\node{Tree.homogeneous_union}. The final applications are
+\node{Levels.triples_magidor} and \node{Bounded.Finite.counter}.}

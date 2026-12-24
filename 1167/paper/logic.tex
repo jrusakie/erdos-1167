@@ -1,0 +1,162 @@
+\section{What the certificate proves about first-order logic}\label{sec:logic}
+
+\subsection{The object language}
+
+We use the classical natural deduction system of
+\cite{OAI}. For a formula with \(m\) available variables a valuation is
+a map from \(\{0,\ldots,m-1\}\) to the domain. A quantifier appends its
+new variable at the end. Terms are variables. Equality is actual
+equality on the domain and membership is a binary relation \(E\).
+In particular, a model is not required to be a transitive set.
+
+If \(U\) is a set of sentences, let \(U[m]\) be its weakening to this
+context. For the inductively defined judgement of derivability put
+\[
+  \Con(U)\quad\Longleftrightarrow\quad
+  \forall m\in\mathbb N\ \neg\operatorname{Derives}(U[m],\bot).
+\]
+We write \(U\vdash\sigma\) for the judgement in context zero and
+\(\neg\sigma\) for \(\sigma\to\bot\) in the object language.
+Renaming preserves the last position under binders. Substitution of
+a variable for that position is validated by extending a valuation.
+The rules include weakening, introduction and elimination, explosion,
+classical contradiction, reflexivity and substitution of equals.
+These are ordinary finite derivations in the metatheory.
+
+\begin{lemma}\label{le:con}
+If \(U\) contains ZF, \(\Con(U)\) is equivalent to \(U\nvdash\bot\).
+For every \(U\), \(\Con(U)\) is equivalent to the existence of an
+inhabited countable model of \(U\).
+\end{lemma}
+
+\begin{proof}
+A contradiction in a nonempty context can be renamed to one in a single
+variable. Weaken the latter to the branch of existential elimination
+for a proved existence. Its conclusion \(\bot\) is closed. The empty
+set axiom supplies the existence, and \(U[0]=U\) gives the other
+direction. Without an existence theorem there is a real distinction.
+The theory \(\{\forall x\,\bot\}\) has no closed contradiction by
+soundness at the empty valuation on the empty domain, yet gives one
+by instantiation in context one.
+
+For the second assertion we use the formal completeness theorem with
+its countable construction. Soundness gives the converse by evaluating
+a putative derivation at a valuation of the relevant length. A single
+element of the domain suffices to make all such valuations.
+\end{proof}
+\trace{\node{Certificado/Logica.lean} proves
+\node{consistent_iff_closed_of_ZF} and \node{zero_variables_insufficient}.
+See \node{Completeness.consistent_iff_has_countable_model} and
+\node{consistent_of_model} in \node{OAI.PartitionConsistency}.}
+
+There are two separate quantifiers over formulas here. Each of the
+ZF schemes ranges over ordinary formulas, with every finite list of
+parameters allowed. A statement \(\sigma\) in \(U\) is also an ordinary
+formula. Neither quantifier is implemented by asking a possibly
+nonstandard model to recognize its own true sentences.
+
+\subsection{Three checks on the translation}
+
+\paragraph{The base theory.}
+We take exactly \(\text{\node{SetLanguage.ZF}}\cup\{\text{\node{SetLanguage.AC}}\}\).
+For an arbitrary relation \(E\), the realization of this set of sentences
+is equivalent to the following assertions about the structure. The
+ordinary axioms are extensionality, existence of the empty set, pairs,
+unions, power sets, an inductive set and foundation. The latter asserts
+that any nonempty set has a member disjoint from it. For each
+\(\varphi(\vec v,x)\), separation forms the subclass of a given set on
+which \(\varphi\) holds. For \(\psi(\vec v,x,y)\) assigning exactly one
+\(y\) to each member \(x\) of a given set, replacement forms exactly the
+range. The parameters stay fixed when \(x\) and then \(y\) are appended.
+Choice requires a functional graph whose domain is the given family
+of nonempty sets and whose value at each set belongs to it. Quantifiers
+over members and graphs are internal. In particular, foundation in this
+list does not give external well-foundedness of \(E\).
+
+\paragraph{The problem.}
+Represent \(\lambda\) by a set \(L\) into which the least inductive set
+\(w\) injects. Represent \(\gamma\) by a colour set \(I\) with at least
+two elements, and the targets by a functional graph \(k\) on \(I\).
+For \(r\in w\) with at least two elements let \(t=r\cup\{r\}\).
+Require an injection \(t\to k(i)\) for every \(i\).
+The upper base is the power set of \(L\) computed with \(E\).
+On \(s\)-element subsets, detected by a bijection with \(s\), a colouring
+graph must give a unique value in \(I\). Entries outside this domain
+are immaterial and can be removed by separation. A successful colour
+\(i\) has a homogeneous \(Y\) with an injection \(k(i)\to Y\). In the
+upper relation the injection must also omit a point of \(Y\).
+
+The injection and the omitted point implement the sum with a singleton.
+Taking the range, together with the point in the upper case, recovers
+exact sizes. Choice allows arbitrary sets of indices and representatives
+of cardinalities to be replaced by well-ordered ones. Conversely, an
+ordinal and its family of cardinals supply such representatives.
+These changes of coordinates are verified in the set universe. In an
+arbitrary structure the theorem used first is the expansion of the
+formula into its semantic clauses. It makes no identification of \(w\)
+with the external natural numbers. The negative construction falsifies
+one instance at the actual numeral two. The positive construction
+justifies the standard finite arities separately.
+
+\paragraph{The large cardinal.}
+A representative \(K\) of the critical cardinal has no injection into
+\(w\). The formula for one measure uses \(P=\Pow(X)\) and an ultrafilter
+\(U\) on \(P\) concentrating on sets \(a\) admitting no injection
+\(K\to a\). Its clauses ask for a proper ultrafilter, a common
+refinement in \(U\) for each subfamily of \(U\) smaller than \(K\),
+concentration, fineness, and a member of \(U\) contained in the diagonal
+intersection for every graph \(X\to U\). Passing to the trace on
+\(\support{|K|}{X}\), or pushing forward by the inclusion, preserves
+each clause. For example the inverse image of the diagonal intersection
+is the diagonal intersection of the inverse images. Completeness for
+a small indexed family follows by taking its image, and the family
+itself can be the index set in the other direction.
+
+Given an injection \(e:Y\to X\), the image of the measure under
+\(a\mapsto e^{-1}[a]\) works for \(Y\). To check normality pull each
+member of a \(Y\)-indexed family back along this map, assign it to
+\(e(y)\) and use the whole domain away from \(e[Y]\). Fineness and
+completeness pass to the image directly. Thus a single support of size
+\(\theta_n(\kappa)\) suffices for every support of at most that size.
+The ambient equivalence uses precisely the small-subset and ultrafilter
+definitions from the indicated version of \cite{FP}. For arbitrary
+models we instead use the internal quantifiers, including all their
+coded subsets, maps and small families.
+
+\trace{See \node{Internal.zfc_iff}, \node{Internal.q_iff},
+\node{Internal.sc_iff}, \node{Measure.supercompact_iff},
+\node{Measure.local_iff}, \node{Finite.read} and \node{Finite.faithful}
+in \node{Erdos1167.Certificate}. The consumers
+\node{Control1167.degreeReading} and \node{Control1167.degreeModel}
+expand the two readings of the finite degree.}
+
+\subsection{Internal mathematics with ordinary Lean types}\label{sub:internal}
+
+We describe a convention which will apply throughout the negative
+construction. Let \(M\) be an arbitrary countable model obtained by
+Lemma~\ref{le:con}. A type carrying a coding has a specified injection
+into \(M\). A small coded type has as its range the members of a single
+set of \(M\). A definable map has a graph on codes given by a formula
+with parameters in \(M\). If its domain is small, replacement supplies
+the graph as a set. On the fixed domains of interest all internal maps
+are thus accounted for. The type \(\text{\node{Fn}}\,M\,A\,B\) consists of
+the coded maps, with their proof of definability. Given an internal
+graph, the graph itself can be a parameter.
+
+An internal cardinal is an initial ordinal of \(M\) with the internal
+comparison by injections. An internal well-order gives minima for
+nonempty definable classes in the relevant domain. Arguments by taking
+a least counterexample must therefore include a definition of that
+class. The recursions along such orders use internal histories, with
+existence, uniqueness and agreement checked on initial segments.
+A choice of witnesses over an internal set, when required as a graph,
+uses collection and choice in \(M\). A choice over the external countable
+enumeration is used to meet dense sets, never in place of one of
+these internal graphs. We suppress the codes below and work with
+this convention even when the ordinals of \(M\) are ill-founded from
+outside.
+
+\trace{The coding and order interfaces are \node{Puente.Cod}, \node{Small},
+\node{Df}, \node{Fn}, \node{IWO} and \node{Ic}. For recursion see
+\node{Certificado/Hilo.lean}. The language is shared with the
+construction of \cite{E1176}.}

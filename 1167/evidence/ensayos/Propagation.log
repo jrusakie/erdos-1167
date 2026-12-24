@@ -1,0 +1,48 @@
+checked 9 pins
+Thu Dec 24 12:53:03 UTC 2026
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+[disk usage omitted]
+System-wide memory free percentage: 84%
+@Supercompact.strongCompact.{u_1} : ∀ {κ : Cardinal.{u_1}}, Supercompact.{u_1} κ → StrongCompact.{u_1} κ
+'Propagation.Supercompact.strongCompact' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@StrongCompact.measurable.{u_1} : ∀ {κ : Cardinal.{u_1}}, StrongCompact.{u_1} κ → MeasurableAt.{u_1} κ
+'Propagation.StrongCompact.measurable' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@all_ae.{u_1} : ∀ {X I : Type u_1} {κ : Cardinal.{u_1}} {U : Ultrafilter.{u_1} I},
+  CompleteAt.{u_1} κ U →
+    LT.lt.{u_1 + 1} (Cardinal.mk.{u_1} X) κ →
+      ∀ {p : X → I → Prop}, (∀ (x : X), ∀ᶠ (i : I) in ↑U, p x i) → ∀ᶠ (i : I) in ↑U, ∀ (x : X), p x i
+'Propagation.all_ae' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@StrongCompact.obtainFilter.{u_1} : ∀ {X : Type u_1} {κ : Cardinal.{u_1}},
+  StrongCompact.{u_1} κ →
+    LE.le.{u_1 + 1} κ (Cardinal.mk.{u_1} X) → ∃ U, (Fine.{u_1} U fun i => ↑i) ∧ CountableInterFilter.{u_1} ↑U
+'Propagation.StrongCompact.obtainFilter' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@indexed_iff.{u_1} : ∀ {I : Type u_1} {κ : Cardinal.{u_1}} {U : Ultrafilter.{u_1} I},
+  Indexed.{u_1} κ U ↔ CompleteAt.{u_1} κ U
+'Compare436.indexed_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@consequence.{u_1} : ∀ {κ : Cardinal.{u_1}},
+  Supercompact.{u_1} κ →
+    StrongCompact.{u_1} κ ∧
+      MeasurableAt.{u_1} κ ∧
+        ∀ (lam : Cardinal.{u_1}),
+          LE.le.{u_1 + 1} κ lam → ∃ U, (Fine.{u_1} U fun s => ↑s) ∧ Indexed.{u_1} κ U ∧ Diagonal.{u_1} U
+'Compare436.consequence' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+        4.20 real         0.89 user         1.41 sys
+          1610039296  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              195325  page reclaims
+               30343  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                4413  voluntary context switches
+               32194  involuntary context switches
+          4434634231  instructions retired
+          1719497021  cycles elapsed
+           127841328  peak memory footprint
+Thu Dec 24 12:53:07 UTC 2026

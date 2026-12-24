@@ -1,0 +1,3 @@
+'Control1167.Boundary.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Control1167.Boundary.one_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Control1167.Boundary.weak_targets' depends on axioms: [propext, Classical.choice, Quot.sound]

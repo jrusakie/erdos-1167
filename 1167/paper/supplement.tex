@@ -1,0 +1,75 @@
+\input{preamble.tex}
+\newcommand{\runningtitle}{Two classical proofs}
+\hypersetup{pdftitle={Erdos 1167. Two classical proofs and their relation to the certificate}}
+\begin{document}
+
+\topmatter{Two classical proofs\\for the stepping-up question}{%
+This supplement to \emph{A finite supercompactness bound for negative
+stepping-up} develops the original set-theoretic arguments.
+Part~I starts from a supercompact cardinal and gives a forcing extension
+witnessing failure for pairs and triples. Thus consistency of ZFC with
+a supercompact cardinal suffices for consistency of the failure.
+Part~II proves the full implication from GCH and a restricted family
+of square principles. The constructible universe then gives positive
+consistency from consistency of ZFC alone. Both parts are arguments on
+paper with the indicated classical inputs.}
+
+\paragraph{How this compares with the formal theorem.}
+Part~I uses full Laver preparation and, in that prepared universe,
+\(\beth_{20}(\lambda)\) Cohen subsets. Its final homogeneous zero set
+has the stronger \emph{ordinal} target \(\lambda+1\).
+The main paper proves a \emph{cardinal} target, which is exactly what
+the problem asks for. Its finite-degree proof starts from one measure
+at \(\beth_{18}(k)\), uses a small preliminary forcing and a preparation
+for one support, and can use \(\beth_{17}(k)\) sites counted after
+preparation. It also has separate proofs from a strong limit support
+and from a supercompact. No formal verification of the full
+indestructibility theorem or of this stronger ordinal target is claimed.
+
+Part~II works with the usual ordinals, cardinals and subsets of a model
+of set theory. The main paper verifies the transfer of both schemes,
+the constructible interpretation and the combinatorics in that
+interpretation. In both texts \(+\) on the targets of the original
+problem means cardinal sum unless the ordinal variant is specified.
+
+\paragraph{Text and credit.}
+Both parts are adapted from the
+\href{https://github.com/jrusakie/erdos-1167/tree/092f3818bfd7bc0543532812620abf56ee525f65/paper}{supplement at revision \node{092f3818}}
+of Juan Rusakiewicz Serna. The original paper credits Claude Opus 5.6
+(Anthropic) with finding the model and writing the proofs, code and draft,
+and names GPT-6.3-Astra (OpenAI) and Claude as critical readers.
+OpenAI Codex (GPT-6) prepared this private revision. It retains the
+numbering within each part, expands details of the measures and index
+calculation, and updates the comparison with the formal proof.
+The numbered references to lemmas and displays are local to each part.
+The bracketed sources are listed at the end of Part~II.
+
+\bigskip
+{\small\sffamily\color{dim}
+\noindent\begin{tabularx}{\linewidth}{@{}lXr@{}}
+\toprule
+Part & Where to look & Page \\
+\midrule
+I & The two signs and the proposed strengthening of Corollary 25.7 & \pageref{sup:n0}\\
+ & Classical inputs, coherence and the indexing of the Magidor club & \pageref{sup:n1}\\
+ & Preservation of small sets and the failure for pairs & \pageref{sup:n2}\\
+ & Copying supports and transferring ultrafilters & \pageref{sup:n3}\\
+ & The three levels and the proof for every colouring of triples & \pageref{sup:n5}\\
+\midrule
+II & The implication, the ordinal variant and the conjecture under GCH & \pageref{sup:p0}\\
+ & Pair colourings and the reduction to one exceptional case & \pageref{sup:p1}\\
+ & The square sequence and the last colouring & \pageref{sup:p3}\\
+ & Conclusions and references & \pageref{sup:p4}\\
+\bottomrule
+\end{tabularx}}
+
+\clearpage
+\section*{Part I. A model in which the implication fails}
+\addcontentsline{toc}{section}{Part I}
+\input{supplement-negative.tex}
+
+\clearpage
+\section*{Part II. The implication holds under \texorpdfstring{\(V=L\)}{V = L}}
+\addcontentsline{toc}{section}{Part II}
+\input{supplement-positive.tex}
+\end{document}

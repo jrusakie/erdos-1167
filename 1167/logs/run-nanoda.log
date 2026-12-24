@@ -1,0 +1,4 @@
+root inventory verified 245 aa554a914b99301b60072b9ab4b383b18f83adb7a7b44af8d74c57a697cd17c1
+PIN nanoda_lib 7aa17cf6d5aca6a298db935f5a317076db2d1e25 cf94c44954e71bc4085c49337491d23f49513b08 https://github.com/ammkrn/nanoda_lib
+PIN lean4export 076e8e57707e813375e8f9da8bf989799ace9680 453ea26e6e04de481ae90be77bf1677e6759465c https://github.com/leanprover/lean4export
+nanoda: 29041 declarations checked; control passed

@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: >-
+  Private research extension. Credit the author of the underlying project,
+  identify the exact revision and retain the AI disclosures in PROVENANCE.md.
+  The public source revision is cited below. This file does not describe
+  a public release or a review by its author.
+title: "Erdős Problem 1167. A finite supercompactness bound for negative stepping-up"
+type: software
+authors:
+  - family-names: Rusakiewicz Serna
+    given-names: Juan
+    alias: jrusakie
+version: "private-4461620d79bf"
+abstract: >-
+  In Lean's metatheory, syntactic consistency of ZFC suffices for consistency
+  with the general negative stepping-up implication. Syntactic consistency
+  of ZFC with an uncountable cardinal kappa supercompact up to the
+  eighteenth iterated power set size starting at kappa suffices for
+  consistency with the negation and for non-derivability of either sign
+  from ZFC. From consistency with a supercompact cardinal, the negative
+  model can retain one. This private extension was generated and checked by
+  OpenAI Codex (GPT-6) on top of the original AI-assisted work.
+license: Apache-2.0
+references:
+  - type: software
+    authors:
+      - family-names: Rusakiewicz Serna
+        given-names: Juan
+    title: "Erdős Problem 1167: the general negative stepping-up lemma is independent of ZFC"
+    commit: 092f3818bfd7bc0543532812620abf56ee525f65
+    repository-code: "https://github.com/jrusakie/erdos-1167"
+    year: 2026
+

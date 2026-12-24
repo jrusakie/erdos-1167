@@ -1,0 +1,18 @@
+{
+  "command": [
+    "$PYTHON3",
+    "checks/replay.py"
+  ],
+  "cwd": "$ROOT",
+  "elapsed": 3590.317,
+  "end": "2026-12-24T20:09:20+00:00",
+  "exit": 0,
+  "length": 38403,
+  "maxrss_children_so_far": 6197542912,
+  "name": "leanchecker",
+  "paths_normalized": false,
+  "raw_sha256": "89485c10244fae2576f788e3e1f5c7726b455492dff280e20e3da0a79ae2faa0",
+  "session": "2815238e404469c25c22a71b3929e620",
+  "sha256": "89485c10244fae2576f788e3e1f5c7726b455492dff280e20e3da0a79ae2faa0",
+  "start": "2026-12-24T19:09:29+00:00"
+}

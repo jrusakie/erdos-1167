@@ -1,0 +1,239 @@
+\section{The positive consistency statement}\label{sec:positive}
+
+\subsection{Which model of constructibility?}
+
+There are two useful existence arguments. First let \(M\) be any
+model from \(\Con(\T)\). Translate formulas to the language of the
+constructible hierarchy development of \cite{Yes,JensenLean}. The domain
+and the interpretation of membership stay fixed. For the schemes one
+needs to translate an entire formula in a context, together with its
+valuation. The induction on formulas commutes with extending valuations.
+Consequently separation for the translated predicate gives exactly the
+required subset, and collection or replacement for the translated
+binary relation gives the required range, including the parameters.
+These translations apply in both directions. They identify the
+structure needed to form \(L^M\) and translate the resulting axioms back.
+
+On the restricted structure the constructible hierarchy theorems give
+ZF and \(V=L\). Choice, the generalized continuum hypothesis, and the
+coherent club theorem are applied there. The sets counted in the continuum
+theorem are precisely the subsets quantified over in this structure.
+The order bounding the square sequence is the Hartogs ordinal of its
+internal infinite cardinal. This gives
+\[
+  \Con(\T)\ \Longrightarrow\
+  \Con(\T+V=L+\GCH+\text{the club theorem})
+\]
+without a hypothesis on the external well-foundedness of the input.
+This implication by itself would still leave a combinatorial obligation.
+
+\trace{See \node{Enlace/Entrada}, \node{EntradaZF}, \node{Salida},
+\node{SalidaZF} and \node{Relectura}. In \node{Puente.Enlace} the
+main steps are \node{of_vl}, \node{inner_models},
+\node{jensen_consistency}, \node{continuum} and \node{walks}.}
+
+For the proof of \eqref{eq:pos} we can choose a particularly convenient
+input to the same construction. Inside Lean the cumulative hierarchy
+\node{ZFSet} satisfies \(\T\). Downward L\"owenheim--Skolem and the
+Mostowski collapse give a countable transitive structure. Transport
+its domain along an equivalence with a small type. The inverse image
+of membership is well-founded. Well-foundedness is inherited again by
+the restriction defining \(L\). This proves, in the metatheory, the
+existence of a countable well-founded model \(N\) having all the
+properties needed above.
+
+This choice allows induction on ordinary finite arities. Every natural
+number of \(N\) is a standard numeral and internally finite sets have
+the corresponding external finite enumerations. In addition, the
+collapse of a coded well-order to membership makes external induction
+on that order legitimate. The definitions of cardinal comparison,
+ordinal, colouring and homogeneous set still quantify over the objects
+of \(N\). For example an external enumeration of \(N\) does not give a
+small cardinality in \(N\) for any of its uncountable ordinals.
+
+Thus the proof never infers a transitive model from the consistency
+premise. In fact it proves \(\Con(\T+\Q)\) directly in Lean's
+metatheory. Weakening this theorem gives the requested implication.
+There is no claim here that \(\T\) proves this existence theorem.
+
+\trace{See \node{ZFUniverse.exists_countable_transitive_ZFC},
+\node{Enlace/BienFundado.lean}, \node{Enlace/Nucleo.lean},
+\node{Founded.stable}, \node{WO.wf} and \node{Reading.faithful}.
+The final application is \node{Enlace/Positiva.lean}.}
+
+\subsection{Reducing all arities and targets}
+
+Work throughout in \(N\). Write \(c=|I|\). We need the contrapositive
+of \eqref{eq:Q}, starting with any bad colouring at the lower arity.
+Under GCH the outstanding configuration for this argument can be
+stated as follows.
+\begin{lemma}\label{le:exception}
+If \(k,t\) are singular and \(\cf k=t^+\), then
+\[
+       k^+\narrows(k,(4)_{\cf t})^3 .
+\]
+\end{lemma}
+It suffices to obtain this colouring whenever a specified colour has
+target at least \(k\), all other targets are at least four, and
+\(c\ge\cf t\). Since \(\cf t\) is infinite one can assign its colours
+injectively away from the specified colour. Unused colours have
+positive targets larger than the arity.
+
+Here is the structure of the reduction. Part II of the supplement
+gives the classical proof, including the cardinal bounds used to
+select the exceptional case.
+\begin{itemize}
+\item Above arity three, the stepping-up construction is available
+with an infinite target. With only finite targets a finite palette
+is ruled out by Ramsey's theorem, and the infinite palette absorbs
+the auxiliary colours. At arity three the latter construction also
+handles an infinite palette with arbitrary targets.
+\item At arity three with a finite palette, first dispose of a target
+larger than the base, two infinite targets, or a regular infinite
+target. With just one infinite singular target \(k\le\lambda\),
+the case \(k=\lambda\) uses \(2^k\narrows(k,5)^4\).
+For \(k<\lambda\) the reduction to pairs contradicts the pair
+relation with one infinite target and finitely many finite targets.
+\item At arity two a target larger than the base or two infinite
+targets one of which is regular admit direct constructions. When
+\(c\) is infinite and \(\lambda\le2^c\), the negative triple relation
+on \(2^{2^c}\) for \(c\) targets four suffices. Outside this range
+all-finite targets are excluded by Ramsey or Erd\H os--Rado.
+\item For the remaining singular targets one distinguishes no
+maximum at the base, one infinite target, and a target equal to the
+base with other infinite targets. With no target at the base,
+cofinal targets admit an unbounded-family construction. A strict
+uniform bound \(v<\lambda\) forces
+\(\lambda=\max(v,c)^+\) by Erd\H os--Rado. The pair obstruction
+forces sufficiently many targets above every smaller bound and
+a singular predecessor in this case.
+\item If a target is the singular base, a second target exceeding
+its cofinality again gives a direct construction. For smaller
+targets one transfers the pair obstruction to the cofinality, using
+the least relevant bound on the remaining targets. The direct bound
+\(2^c\ge\cf\lambda\) for infinite \(c\) is useful here. The last
+case has \(\cf\lambda=t^+\) with \(t\) singular and \(\cf t\le c\),
+precisely the situation of Lemma~\ref{le:exception}. With just one
+infinite singular target the reduction first forces that target to
+be the base in the remaining range.
+\end{itemize}
+This accounting keeps the same target family while permitting
+auxiliary colours only where the required relabelling or a separate
+construction has been proved.
+
+\trace{In \node{Certificado} see \node{Paleta}, \node{Cuadruplas},
+\node{Ternas}, \node{Excepcion}, \node{Minimo}, \node{Pares} and
+\node{Paso}. The theorem \node{Partition.from_exceptional} uses
+\(\GCH\) and \node{Partition.Exceptional} in the chosen model.
+\node{Reading.NSU} uses the positive implication in \eqref{eq:Q}.}
+
+\subsection{The exceptional colouring}
+
+\begin{proof}[Proof of Lemma~\ref{le:exception}]
+Put \(\chi=t^+=\cf k\) and \(\rho=\cf t\). We use the method of
+\cite{Dot}. We give some details of the internal implementation since
+there are useful differences from the companion proof.
+
+\paragraph{Meeting large sets.}
+Construct \(\rho\) symmetric irreflexive triangle-free graphs \(E_i\)
+on \(\chi\) with the following property. For every \(A\subseteq\chi\)
+of size \(t\), all sufficiently late \(z<\chi\) have a neighbour in
+\(A\cap z\) in some \(E_i\). Neighbourhoods for distinct \(i\) may
+overlap. Indeed, \(t\) is a strong limit and \(2^t=t^+\). Enumerate
+the injections \(t\to\chi\) in length \(\chi\). At \(z\) distribute the
+earlier injections with range in \(z\) among \(\rho\) classes of sizes
+at most \(v_i\), with the \(v_i\) infinite and cofinal below \(t\).
+For a class of size at most \(v=v_i\), choose at most \(v\) neighbours
+below \(z\), independent in the earlier graph of index \(i\), meeting
+the range of each injection in the class.
+
+To justify the choice, orient earlier edges from smaller to larger.
+The in-degree is at most \(v\). For two positions \(x<y<t\), record
+both matrices of directed incidences between the values at \(x\) and
+the values at \(y\) of all the injections. There are at most \(2^v\)
+possibilities. Since \(2^{2^v}<t\), the pair theorem of Erd\H os--Rado
+gives homogeneous positions of order type at least \(v^{++}\).
+An entry set to one in either matrix would give more than \(v\)
+distinct incoming neighbours at a fixed position, by using a
+position with \(v^+\) predecessors and at least \(v^+\) successors.
+Both matrices are zero. Assign distinct positions to the injections
+and use their values. This proves independence, and the recursion
+therefore preserves triangle-freeness. Each prescribed injection
+eventually occurs at every stage, proving the property.
+
+\paragraph{Walking down clubs.}
+For a limit \(z<k^+\) take its coherent club \(C_z\), and at a
+successor take the singleton predecessor. What is required for each
+\(x<z\) is \(|C_z\cap x|<k\). An increasing embedding of the club
+into the initial ordinal \(k\) suffices. Map a club member at or above
+\(x\) into \(k\) and use the segment below that image to bound the
+cut. A bound on the cardinality of the entire club alone would not
+justify this step. No separate no-thread assertion is used.
+
+Take infinite \(m_i\) increasing cofinally in \(k\), for \(i<\chi\),
+starting at or above \(\chi\). From \(z\) walk to \(x<z\) by repeatedly
+taking the first member of the current row at least \(x\).
+Define \(q(x,z)<\chi\) as the maximum, along the walk before arrival,
+of the least \(i\) bounding the size of the cut at \(x\) by \(m_i\).
+The decreasing walk is finite. We need two properties.
+\begin{align}
+  |\{x<z:q(x,z)\le i\}| &\le m_i^+<k, \label{eq:walksmall}\\
+  q(x,z)&=\max(s_z,q(x,\delta))\quad
+     (\eta_z<x<\delta),\label{eq:walktrace}
+\end{align}
+where in \eqref{eq:walktrace} the limit \(\delta<z\) is fixed and
+\(\eta_z<\delta,\ s_z<\chi\) may depend on it. For the first bound
+record successive positions in the clubs. Each is an ordinal below
+\(m_i^+\), uniformly in \(z\). For the second, follow the walk to
+\(\delta\). Before its last step the traces below \(\delta\) are
+bounded by closedness. At the last step a bounded trace sends all
+sufficiently late \(x<\delta\) through \(\delta\). An unbounded trace
+equals \(C_\delta\) by coherence. This proves the formula in both cases.
+
+\paragraph{The two tests.}
+For \(x<y<z\) use the distinguished colour if both
+\[
+        E_i(q(x,y),q(x,z)),\qquad E_i(q(x,z),q(y,z))
+\]
+fail for every \(i\). Otherwise choose a successful test and record
+its position and \(i\). Four points of a common recorded colour
+produce a triangle in \(E_i\), using the three triples containing
+the first point for the first test or the last point for the second.
+
+Suppose that an increasing sequence \(e:k\to k^+\) lies in a
+homogeneous set for the distinguished colour. The first test implies
+that \(q(e(\alpha),z)\), over later points \(z\) of the sequence, has
+a strict bound \(r_\alpha<\chi\). Indeed, an unbounded set in \(\chi\)
+contains \(t\) elements and then a later element satisfying the
+neighbour property. Take a cofinal subsequence \(J\) of length
+\(\chi\). Choose \(t\) increasing points \(x_i=e(\alpha_i)\) such that
+for \(i<j<t\) and \(z\in J\) above \(x_j\),
+\[
+       q(x_i,z)<r_{\alpha_i}<q(x_j,z).
+\]
+At step \(j\) bound the earlier \(r_{\alpha_i}\) in \(\chi\).
+Equation~\eqref{eq:walksmall} excludes fewer than \(k\) points even
+after taking the union over \(J\), by the uniform bound. The earlier
+indices are also bounded in \(k\).
+
+Put \(\delta=\sup_{i<t}x_i\). It lies below cofinally many points
+of \(J\). For each such \(z\), after the first strict increase on
+the tail of \eqref{eq:walktrace}, the constant \(s_z\) drops out.
+As \(t<\cf\chi\), one starting index works for cofinally many \(z\).
+The common tail of values \(q(x_i,\delta)\) has size \(t\). Apply
+the neighbour property to this set and only now choose one further
+point \(y\) of the original sequence above all \(x_i\) with \(q(y,z)\)
+above the resulting bound for every later \(z\in J\). Again
+\eqref{eq:walksmall} permits the choice. For a sufficiently late
+aligned \(z\) this gives a successful second test on some
+\(x_i<y<z\), a contradiction.
+\end{proof}
+
+\trace{See \node{Transversal.net_local} in \node{Malla},
+\node{Enlace.short_cut}, \node{Walk.guide}, \node{Walk.tests},
+\node{Walk.align}, \node{Walk.no_quiet} and \node{Walk.nsu}.
+The last two are in \node{Certificado/Caminatas.lean}.}
+
+The reduction and Lemma~\ref{le:exception} prove \(\Q\) in the chosen
+structure, with every quantifier interpreted there. Soundness gives
+\eqref{eq:pos}. The use of a well-founded input stops here.

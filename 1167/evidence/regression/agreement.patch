@@ -1,0 +1,107 @@
+diff --git a/checks/PLAN.tsv b/checks/PLAN.tsv
+index 6ac892e..7bac9b7 100644
+--- a/checks/PLAN.tsv
++++ b/checks/PLAN.tsv
+@@ -142,6 +142,14 @@ Root10	reproduction	all locked names	omit Erdos1167.Certificate.Finite.not_force
+ Root11	reproduction	all locked names	omit Erdos1167.Certificate.Local.negative	missing or duplicate required root Erdos1167.Certificate.Local.negative	root lock
+ Root12	reproduction	all locked names	omit Erdos1167.Certificate.Local.joint	missing or duplicate required root Erdos1167.Certificate.Local.joint	root lock
+ Root13	reproduction	all locked names	omit Erdos1167.Certificate.Local.independence	missing or duplicate required root Erdos1167.Certificate.Local.independence	root lock
++GraphValid	reproduction	graph/roots.tsv	unchanged	pass	graph root comparison
++GraphD	reproduction	graph/roots.tsv	omit Erdos1167.Certificate.Finite.Degree	graph roots: missing ['Erdos1167.Certificate.Finite.Degree'], unexpected []	graph root comparison
++GraphB	reproduction	graph/roots.tsv	omit Erdos1167.Certificate.Local.Hyp	graph roots: missing ['Erdos1167.Certificate.Local.Hyp'], unexpected []	graph root comparison
++GraphSC	reproduction	graph/roots.tsv	omit Erdos1167.Certificate.SC	graph roots: missing ['Erdos1167.Certificate.SC'], unexpected []	graph root comparison
++GraphQ	reproduction	graph/roots.tsv	omit Erdos1167.FO.Q	graph roots: missing ['Erdos1167.FO.Q'], unexpected []	graph root comparison
++GraphFinal	reproduction	graph/roots.tsv	omit Erdos1167.Certificate.independence_of_zfc	graph roots: missing ['Erdos1167.Certificate.independence_of_zfc'], unexpected []	graph root comparison
++GraphRepeat	reproduction	graph/roots.tsv	repeat Erdos1167.Certificate.Local.Hyp	graph roots: duplicate entry	graph root comparison
++GraphSubstitute	reproduction	graph/roots.tsv	replace with an unlisted row Erdos1167.Certificate.Finite.Degree	graph roots: missing ['Erdos1167.Certificate.Finite.Degree'], unexpected ['ExtraFormula']	graph root comparison
+ ReportNewLog	reproduction	fresh and complete	unaltered log	pass	report, signature or inventory validator
+ ReportStale	reproduction	fresh and complete	reuse previous session	stale report	report, signature or inventory validator
+ ReportEmpty	reproduction	fresh and complete	checker exits 0 with no output	empty verifier output	report, signature or inventory validator
+diff --git a/checks/judge.py b/checks/judge.py
+index ea62e84..9703a5a 100644
+--- a/checks/judge.py
++++ b/checks/judge.py
+@@ -61,6 +61,14 @@ def export_controls(s):
+         found[key]=count
+     return found
+ 
++def check_graph_roots(path):
++    """The graph reports 245 theorems plus four formula diagnostics.
++    Spell the latter out independently of the graph writer."""
++    with path.open(encoding='utf-8',newline='') as f:
++        names=[r['root'] for r in csv.DictReader(f,delimiter='\t')]
++    exact_names(names,[*roots(),CERT+'Finite.Degree',CERT+'Local.Hyp',CERT+'SC','Erdos1167.FO.Q'],
++                'graph roots')
++
+ def reconcile(folder):
+     g=folder/'graph'
+     stats=json.loads((g/'summary.json').read_text())
+@@ -68,9 +76,7 @@ def reconcile(folder):
+     with (g/'nodes.tsv').open() as f:
+         graph={r['name']:r['kind'] for r in csv.DictReader(f,delimiter='\t')}
+     require(len(graph)==stats['nodes'] and stats['roots']==len(rt),'graph coverage mismatch')
+-    with (g/'roots.tsv').open() as f:
+-        graph_roots=[r['root'] for r in csv.DictReader(f,delimiter='\t')]
+-    exact_names(graph_roots,[*rt,CERT+'SC','Erdos1167.FO.Q'],'graph roots')
++    check_graph_roots(g/'roots.tsv')
+     inspect_signatures((folder/'signatures.log').read_text())
+     deps=(folder/'dependencies.log').read_text()
+     totals=list(map(int,re.findall(r'^constants (\d+): definitions ',deps,re.M)))
+diff --git a/checks/mutations.py b/checks/mutations.py
+index 0e78e10..2694b0e 100644
+--- a/checks/mutations.py
++++ b/checks/mutations.py
+@@ -54,6 +54,18 @@ FILES=[('NewLog','unaltered log','pass'),('Stale','reuse previous session','stal
+        ('Skipped','skip nanoda stage','performed stages: missing'),
+        ('Incomplete','omit a printed signature','signatures: missing')]
+ 
++# The output index has independent formula rows as well as locked theorems.
++# Keep these expectations separate from the graph writer and the judge.
++GRAPH_ROWS=[
++    ('GraphValid','unchanged',None,'pass'),
++    ('GraphD','omit',CERT+'Finite.Degree','graph roots: missing'),
++    ('GraphB','omit',CERT+'Local.Hyp','graph roots: missing'),
++    ('GraphSC','omit',CERT+'SC','graph roots: missing'),
++    ('GraphQ','omit','Erdos1167.FO.Q','graph roots: missing'),
++    ('GraphFinal','omit',PRINCIPAL[0],'graph roots: missing'),
++    ('GraphRepeat','repeat',CERT+'Local.Hyp','graph roots: duplicate entry'),
++    ('GraphSubstitute','replace with an unlisted row',CERT+'Finite.Degree','graph roots: missing')]
++
+ def plan():
+     rows=[]
+     for c in variants.fixtures():
+@@ -73,6 +85,13 @@ def plan():
+     for i,n in enumerate(CLOSED):
+         rows.append(Spec('Root'+str(i),'reproduction','all locked names','omit '+n,
+                          'missing or duplicate required root '+n,'root lock'))
++    for key,edit,target,expected in GRAPH_ROWS:
++        if edit=='omit':
++            expected=f"graph roots: missing ['{target}'], unexpected []"
++        if key=='GraphSubstitute':
++            expected=f"graph roots: missing ['{target}'], unexpected ['ExtraFormula']"
++        rows.append(Spec(key,'reproduction','graph/roots.tsv',edit+(' '+target if target else ''),
++                         expected,'graph root comparison'))
+     for key,edit,expected in FILES:
+         rows.append(Spec('Report'+key,'reproduction','fresh and complete',edit,expected,
+                          'report, signature or inventory validator'))
+@@ -137,6 +156,20 @@ def evidence_tests(folder,out,work,plans,record):
+         short=work/('roots'+str(i)+'.txt')
+         short.write_text(''.join(x+'\n' for x in names if x!=n))
+         run_one('Root'+str(i),lambda:roots(short))
++    header,*source=(folder/'graph/roots.tsv').read_text().splitlines()
++    for key,edit,target,_ in GRAPH_ROWS:
++        data=source.copy()
++        if target:
++            selected=[i for i,line in enumerate(data) if line.partition('\t')[0]==target]
++            require(len(selected)==1,'mutation input missing graph row '+target)
++            i=selected[0]
++            if edit=='omit':del data[i]
++            elif edit=='repeat':data.append(data[i])
++            elif key=='GraphSubstitute':data[i]='ExtraFormula'+data[i][len(target):]
++            else:require(False,'unknown graph mutation')
++        tmp=work/(key+'.tsv')
++        tmp.write_text('\n'.join([header,*data])+'\n')
++        run_one(key,lambda:judge.check_graph_roots(tmp))
+     def check(key):
+         d=work/key
+         d.mkdir()

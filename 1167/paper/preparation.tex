@@ -1,0 +1,380 @@
+\section{Preparing a single measure}\label{sec:prepare}
+
+We explain the argument for the finite degree since this gives the
+lowest bound proved here. The other routes are compared in
+\S\ref{sec:close}. Fix an ordinary \(d\ge17\).
+Choose by completeness a countable model of \(\T+\Dg_{d+1}\) and
+let \(k\) witness the sentence internally. By the restriction
+argument of \S\ref{sec:logic}, each support of size at most
+\(\theta_{d+1}(k)\) admits a normal fine measure. This implies that
+\(k\) is inaccessible.
+
+Here is the order of the extensions. A bar on a cardinal across one
+step means the cardinality of its checked representative. We reuse
+\(k,\mu\) for the corresponding cardinals after proving the required
+preservation at each step.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Extension & Operation & Information needed next\\
+\midrule
+\(M_0\to M_1\) & Small forcing below \(k\) &
+A singular \(\mu<k\) with \(2^\mu=\mu^+\), and the same degree at \(k\)\\
+\(M_1\to M_2\) & Initial part of the preparation &
+Inaccessible \(k\) and a site of size \(\theta_d(k)\) in \(M_2\)\\
+\(M_2\to M_3\) & Partial bit maps on this site &
+A measure up to the new \(2^k\), and a property of new families of colourings\\
+\(M_3\to M_4\) & A Magidor sequence &
+\(\lambda=\bar k\) singular, \(\cf\lambda=\mu^+\), both relations in \eqref{eq:witness}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The two middle filters are chosen together. It is important that the
+generic producing the colourings be the one for which the lifted
+measure was constructed.
+
+\subsection{Arranging the small singular}\label{sub:small}
+
+In \(M_0\) take \(\mu=\beth_\omega(\aleph_0)\), using the internal
+iteration of the power set. It is a strong limit of countable
+cofinality above \(2^{\aleph_0}\) and below \(k\). Force with partial
+bit maps on \(\mu^+\times\mu\) of size \(<\mu^+\). The forcing has
+size \(<k\) by inaccessibility. A sequence of at most \(\mu\)
+conditions decreasing in strength order has union of size at most
+\(\mu\). The associated decision argument adds no subsets of \(\mu\)
+and preserves \(\mu\) and its successor. For each old subset of
+\(\mu\), the conditions which reproduce its characteristic function
+on a row are dense. One can choose an unused row and assign it all
+at once. Thus in \(M_1\), \(2^\mu=\mu^+\). This step allows a collapse
+above \(\mu^+\). We have imposed no initial instance of GCH.
+
+The degree is preserved with the tower recomputed in \(M_1\). Two
+facts explain this. For forcing of size at most \(k\), the new subsets
+of a checked set \(A\), \(|A|\ge k\), are read from old relations on
+\(A\times P\). Thus the new power is bounded by the checked size of the
+old power. Iterate this inequality from \(k\). Secondly, for forcing
+of size strictly below \(k\), the identity action in the argument below
+works. Given dense requirements depending on a measure index, choose a
+refinement for each index. Completeness makes the chosen refinement
+constant on a large set. This lifts the measure on one old support.
+Restrict it in the extension using the iterated bound.
+
+\trace{See \node{Fragmento/Sucesor}, \node{Hileras} and \node{Pequena}
+for \node{Collapse.sch}, \node{small_preserves} and \node{Collapse.witness}.
+The iteration of the power inequality is \node{tower_up} in
+\node{Certificado/Parcial}. The joint output is \node{Finite.prepare}
+in \node{Fragmento/Reserva}.}
+
+\subsection{The preparation as a set of terms}
+
+Work in \(M_1\). Stages \(i\) are the inaccessibles with
+\(\mu<i\le k\). The site \(W_i\) is the \(d\)-fold power set of the
+initial ordinal \(i\). Let \(L_i\) denote the order strictly before
+stage \(i\). A term at \(i\) is a subset of
+\(L_i\times W_i\times 2\) of size at most
+\(\max(\aleph_0,|L_i|)\). It reports the bit \(b\) at \(x\) on
+\(r\in L_i\) if \((q,x,b)\) belongs to the term for some \(q\)
+weaker than or equal to \(r\).
+
+A condition is a set of terms tagged by their stages, ordered by
+reverse inclusion. Both the strict prefix and the row at stage \(i\)
+must have size \(<i\). On every strengthening of the prefix in \(L_i\)
+each term reports at most one coordinate, and all reports there on
+a common coordinate have equal bits. There is no requirement that
+each term report on every prefix. These tests are made at every
+active stage. The recursive definition of \(L_i\) tests the earlier
+stages and also requires total size \(<i\). An internal recursion
+using an a priori set of possible letters realizes this description.
+Denote by \(P\) the resulting full order, including stage \(k\), and
+by \(L_k\) the lower order.
+
+In addition to actual extension use the following comparison.
+Write \(p\preccurlyeq q\) if every extension of \(p\) is compatible
+with \(q\). A sufficient test is that at every stage, on every common
+strengthening of the two prefixes, the reports of \(q\) are included
+among those of \(p\). Indeed, given an extension of \(p\), add the terms
+of \(q\) and check the row tests on common prefixes. This distinction
+allows one to replace terms by terms carrying a guard.
+
+\trace{See \node{Prepare.Allowed}, \node{Schedule.Start},
+\node{Schedule.Valid}, \node{Schedule.Mimics} and \node{Sim}
+in \node{Terminos}, \node{Iteracion}, \node{Guardas} and
+\node{Elevador}. Unions and prefix operations are in \node{Plano}
+and \node{Amalgama}.}
+
+\subsection{Projection to a small stage}
+
+Take \(Y=H_{\theta_d(k)^+}\) in \(M_1\), where \(H_\alpha\)
+consists of the sets of hereditary size less than \(\alpha\).
+The size and closure verifications are given in \S\ref{sec:degree}.
+They permit a normal fine measure \(D\) on small subsets of \(Y\).
+We speak of almost all \(s\) for this measure. Write \(\pi_s\) for
+the internal collapse of the membership trace on \(s\), so that
+\(\pi_s(x)=\{\pi_s(y):y\in s\cap x\}\). The following facts about
+a trace will also be used later.
+\begin{itemize}
+\item Each fixed parameter in \(Y\) is in almost all \(s\).
+For a definable family of measure-one requirements indexed by
+elements of \(Y\), almost every \(s\) satisfies all the requirements
+whose indices are in \(s\). This is the diagonal clause.
+\item A definable choice \(u_s\in\pi_s(X)\) almost everywhere,
+for \(X\in Y\), is almost everywhere \(\pi_s(u)\) for one
+\(u\in X\). Take a preimage in \(s\cap X\) and use normality.
+The resulting witness argument, with the Boolean connectives, transfers
+bounded tests on the indicated parameters. Equality and membership
+on each fixed tuple are preserved and reflected almost everywhere.
+\item Almost everywhere \(s\cap k\) is an initial segment
+\(i=\pi_s(k)<k\). Fineness and completeness put each fixed
+segment of size \(<k\) into almost all \(s\). Taking the diagonal
+intersection gives the initial segment assertion, and smallness
+gives strictness. The bounded tests for inaccessibility give that
+\(i\) is inaccessible. It is above \(\mu\).
+\end{itemize}
+
+Here we need more than the transfer of individual formulas. Almost
+everywhere we have simultaneously
+\begin{equation}\label{eq:synch}
+\begin{split}
+ \pi_s(L_k)&=L_i=L_k\cap s,\qquad
+ \pi_s\res L_i=\mathrm{id},\\
+ \pi_s(W_k)&=W_i,\qquad
+ \pi_s(P)=P_{\le i},\\
+ \pi_s(p)&=p_{<k}\cup
+      \{(i,t):t\in\pi_s(p_k)\}\quad(p\in s\cap P).
+\end{split}
+\end{equation}
+Here \(p_k\) is the row with the tag removed. To see the first
+equality, bound \(|L_j|\le j\) at every active \(j\) and use small
+transitive sets enclosing the data of bounded initial portions of
+the recursion. For each bound below \(i\) the enclosing set is
+contained in the trace by diagonal intersection. Its members are
+fixed by collapse. Conversely the size restriction on a prefix in
+\(s\) reflects below \(i\), with its stages bounded there. This
+identifies the fixed prefix order. The power-set comparison gives
+the sites. The order up to and including \(i\) can be tested using
+the prefix order and the single last-row condition. Transfer that
+test, including its quantifier over stronger prefixes. This gives
+the remaining equalities. In particular the collapsed image of a
+full condition is again usable as a prefix in \(L_k\).
+
+\trace{See \node{Sky.cover}, \node{Sky.Room}, \node{Fragmento/Critica},
+\node{Fijas}, \node{Guardia} and \node{Reflejada}. The statements
+\node{Short.cut}, \node{Short.projected}, \node{Short.split} and
+\node{Short.sync} keep the equalities in \eqref{eq:synch} together.}
+
+\subsection{One condition for many projections}\label{sub:master}
+
+At a trace satisfying \eqref{eq:synch}, form a condition supported
+just at \(k\). For each \(p\in P\cap s\) include its last-row terms
+with the added guard that the lower condition must extend
+\(\pi_s(p)\). A guarded term reports exactly when its original term
+reports and the guard holds. The bound on term size survives this
+operation as shown below. The entire row has fewer than \(k\) terms
+by regularity and \(|s|<k\).
+
+Suppose two guards for \(p,q\) hold on \(r\in L_k\). At the reflected
+stage \(i\) the union of the two projected rows is allowed over
+\(r_{<i}\), since both rows are included in the row of \(r\).
+By \eqref{eq:synch}, \(r_{<i}\) is fixed and belongs to \(s\).
+The diagonal instance of the last-row test for \(p,q,r_{<i}\)
+therefore gives coherence of the two original rows above that prefix.
+This proves validity of the guarded row. Call the resulting condition
+\(m_s\). In particular
+\[
+               m_s\cup\pi_s(p)\preccurlyeq p
+                     \qquad(p\in P\cap s).
+\]
+The guard is needed because the original rows need not be jointly
+consistent in the absence of their lower conditions.
+
+\paragraph{Meeting the dense requirements.}
+Let \(z_s\) be a definable seed taking values in a coded set \(Z\).
+We want one function \(a_s:P\to P\), chosen before the generic, with
+the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item For every \(q\le p\), \(a_s(q)\le a_s(p)\) almost everywhere.
+\item For every \(p\), \(a_s(p)\preccurlyeq p\) almost everywhere.
+\item For every coded family \(R\subseteq Z\times P\) with all
+sections dense and every \(p\), there is \(q\le p\) such that
+\[
+       \text{for almost all }s,\quad
+          \exists r\in R_{z_s}\ (a_s(q)\preccurlyeq r).
+\]
+\end{enumerate}
+The order of \(q\) and \(s\) in (iii) is essential.
+
+For a fixed \(s\), work above stage \(i\), starting with \(m_s\).
+Consider each test \(R\) whose code is in \(s\) and each condition
+\(u\) through \(i\). For a test with dense section at \(z_s\), refine
+the upper tail so that for some \(v\le u\) through \(i\) its union
+with \(v\) implies, in the sense of \(\preccurlyeq\), a member
+of that section. This is possible by extending the full condition
+to meet the section and guarding the new upper terms by their required
+lower prefixes. Strengthening the tail preserves what was obtained.
+The number of tasks is smaller than every later active stage
+(\S\ref{sec:degree}). At limits use unions of the directed family of
+tails. At any one stage the row and its strict prefix stay small,
+and coherence is a test on two terms. Let \(f_s\) be the final tail.
+Use definable choice on the successful traces, with arbitrary defaults
+elsewhere, and set
+\[
+        a_s(p)=f_s\cup\pi_s(p)
+\]
+when valid, with the empty condition as fallback. The master property
+and inclusion comparison give (i) and (ii).
+
+For (iii), fix \(R,p\). Both are in almost all traces. Use the task
+with \(u=\pi_s(p)\) and choose \(v_s\) as above. Since
+\(v_s\in\pi_s(P)\), the preimage argument gives one \(q\in P\)
+with \(v_s=\pi_s(q)\) almost everywhere. Reflect inclusion to get
+\(q\le p\). This proves the required uniform statement.
+
+\trace{See \node{Guardas}, \node{Maestra}, \node{Fusion} and
+\node{Predensos}, in particular \node{Above.predict}.
+In \node{Fragmento/Reflejada} and \node{Trazas} use
+\node{Short.master_exists}, \node{Short.forecastFinite},
+\node{Short.compress} and \node{Short.finiteAction}.}
+
+\subsection{A measure in the full extension}
+
+For the chosen support \(X\) of size at least \(k\) the seed records
+the trace on \(X\). We write \(z_s\in Z\) and \(x\in z_s\) for the
+corresponding coded incidence. This relation is small, fine and
+normal for \(D\). Let \(U\) be full generic. The following construction
+of a filter on \(Z^U\) also works for the identity action in
+\S\ref{sub:small}.
+
+A ground relation \(R\subseteq Z\times P\) is downward closed if its
+sections are. Say that \(R\) is strong at \(p\) if, almost everywhere,
+\(R_{z_s}\) is dense below \(a_s(p)\). Put a set in the derived filter
+if it contains
+\[
+              R[U]=\{y^U:\exists r\in U,\ R(y,r)\}
+\]
+for a downward closed \(R\) strong at some \(p\in U\). The definition
+on internal subsets is itself coded in the extension. It quantifies
+over the checked set of relations, using the checked predicate of
+strength and the generic. It extends the old large-set decisions
+by using constant sections.
+
+Directedness and (i) give finite intersections. To prove properness,
+given \(q\le p\) use (i) and (ii) to choose \(s\) such that the
+section is dense below \(a_s(q)\) and \(a_s(q)\preccurlyeq q\).
+A refinement meeting the section has a further common extension
+with \(q\). Thus the set of conditions lying in some section is dense
+below \(p\), and \(R[U]\) is nonempty.
+
+Every internal subset of \(Z^U\) has a downward closed name \(R\)
+of this kind of arity, by \eqref{eq:truth}. Test the dense sections
+which either enter \(R_y\) or rule it out below the current condition.
+Property (iii) and genericity give a single \(p\in U\) with the
+corresponding responses almost everywhere. The old ultrafilter
+chooses one alternative on a large set of traces. By the definition
+of \(\preccurlyeq\) that alternative is dense below \(a_s(p)\).
+This proves the ultrafilter assertion for \emph{new} subsets.
+
+Apply the decision argument to the rows of a table for any new
+function on \(Z^U\) with checked range. If it is regressive for the
+incidence relation, then almost everywhere one may take a decision
+whose value lies in \(z_s\). Otherwise the opposite decisions would
+make the function nonregressive on a derived large set. Pressing down
+in the ground gives one common value, hence constancy on a derived
+large set. For checked ranges of size below \(k\), constancy follows
+in the same way from completeness. This also precludes an injection
+of the checked \(k\) into any such range. Indeed choose at each small
+seed a missing index in a fixed injection \(k\to X\). Fineness makes
+this choice avoid each fixed index almost everywhere. Composing with
+a proposed injection would contradict constancy.
+
+Write \(\bar k=|k^U|\). We have just shown that every checked smaller
+size is still strictly below \(\bar k\). Conversely, a type of size
+below \(\bar k\) in the extension embeds into a checked proper
+segment of \(k\). Compare its size with the checked well-order and
+take a sufficiently long proper initial segment. This promotes the
+constancy result to \(\bar k\)-completeness. The pressing-down
+assertion gives diagonal intersections by choosing a regressive
+counterexample on the complement. Fineness lifts from the ground and
+smallness follows from the strict size comparisons. We thus have a
+normal fine measure, and \(\bar k\) is inaccessible.
+
+\trace{See \node{Action.derived}, \node{proper}, \node{definable},
+\node{response}, \node{split}, \node{press}, \node{constant},
+\node{no_fold}, \node{ultra} and \node{normal} in
+\node{Actividad} through \node{Conserva}. The size comparisons are
+\node{NoFold} and \node{cover_any}.}
+
+\subsection{Recovering an actual Cohen extension}\label{sub:factor}
+
+Project \(U\) to \(F\) on \(L_k\) by cutting off the last row.
+Extending a prefix is possible without changing the last row, so
+\(F\) is generic. Predicate names on checked domains in \(M_1[F]\)
+are read in \(M_1[U]\) by using the cut, including predicates on
+products. Thus a folding injection in the lower extension would
+persist in the full one. Small subsets of checked sets are still
+small in the full extension, by covering them with checked segments.
+An internal short cofinal map would contradict regularity there,
+and \(k\) many distinct lower subsets of a checked smaller size
+would contradict the strong limit property there. The lower copy of
+\(k\) is therefore inaccessible.
+
+For \(p\) with \(p_{<k}\in F\), evaluate the top row by collecting
+its reports on members of \(F\). Directedness and coherence make
+the result a partial function, and the size comparison makes it
+small. Let \(H\) be generated by these evaluations for \(p\in U\).
+Two details show that \(H\) works for the entire Cohen order of
+\(M_2=M_1[F]\).
+\begin{enumerate}
+\item Every new small nonempty graph in this order can be enumerated
+from a checked segment of \(k\) of old size \(<k\). Use
+Lemma~\ref{le:table} to turn the enumeration into a ground row,
+one term per argument. The empty graph uses the empty row. A
+conflict between reports would have a witness involving only two
+terms. Since no conflict occurs in \(F\), genericity gives a single
+prefix in \(F\) below which the row tests are valid. One applies
+this to the union with the old row when lifting a strengthening.
+Thus \emph{every} strengthening of an evaluation is realized
+exactly by a stronger full condition with legal prefix.
+\item If two evaluations have a common extension, the two rows can
+likewise be joined and localized below a common prefix in \(F\).
+This reflects compatibility to the full order.
+\end{enumerate}
+The first property pulls each dense set of \(M_2\) back to a
+requirement in the quotient over \(F\), which \(U\) meets. The
+quotient assertion follows by taking a lower name for the dense
+predicate, localizing density and lifting refinements of the cut.
+The second property, applied to conditions in \(U\) incompatible
+with a given condition outside it, proves the recovery equation
+\begin{equation}\label{eq:recover}
+      p\in U\quad\Longleftrightarrow\quad
+      p_{<k}\in F\ \land\ \operatorname{eval}_F(p)\in H ,
+\end{equation}
+where the evaluation on the right is formed only for a legal prefix.
+
+Using \eqref{eq:recover}, the checked domains in \(M_1[U]\) and
+the twice checked domains in \(M_3=M_2[H]\) have the same internal
+predicates under their natural correspondence. In one direction
+rewrite the name in terms of \(F,H\). In the other, name the
+predicate in the top forcing, replace its conditions by evaluations,
+then name the resulting lower predicate on a checked product.
+This also transfers relations and maps. To transfer the \emph{measure},
+use the checked index set of full predicate names and evaluate the
+measure on the indexed subsets. This gives a coded membership
+test on all internal subsets in \(M_3\). For completeness cover a
+short index set twice by checked segments. For diagonal intersections
+use the correspondence on relations. These steps yield normality
+in \(M_3\) and avoid an assumption that merely transferring the
+ground subsets would be enough.
+
+Finally the lower order is closed under the directed unions required
+for decisions on domains of size at most \(\mu\), since all stages
+are above \(\mu\). The Cohen step has the same short-map property.
+The comparisons at \(k\) and the absence of new small maps preserve
+the singular witness and its arithmetic from \S\ref{sub:small}.
+
+\trace{See \node{Cociente}, \node{Intermedio}, \node{Proteccion},
+\node{Descenso} and \node{Bounded.descent}. The lifting statements
+are \node{complete_eval} and \node{compatible_eval}. Use
+\node{Projects.upper_gen}, \node{Projects.recovers},
+\node{Factor.up_pred}, \node{Factor.down_pred}, \node{Factor.measure_df}
+and \node{Factor.normal}. For the small witness see
+\node{Fragmento/Protege} and \node{Conservativa}.}

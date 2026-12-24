@@ -1,0 +1,19 @@
+{
+  "command": [
+    "$PYTHON3",
+    "checks/modules.py",
+    "$REPORT/graph"
+  ],
+  "cwd": "$ROOT",
+  "elapsed": 0.938,
+  "end": "2026-12-24T18:57:38+00:00",
+  "exit": 0,
+  "length": 92,
+  "maxrss_children_so_far": 6197542912,
+  "name": "module-map",
+  "paths_normalized": false,
+  "raw_sha256": "c2b2fa463aea2fba51ab753583af3fb6d617d5ac692c97968333934bf5fd339a",
+  "session": "2815238e404469c25c22a71b3929e620",
+  "sha256": "c2b2fa463aea2fba51ab753583af3fb6d617d5ac692c97968333934bf5fd339a",
+  "start": "2026-12-24T18:57:37+00:00"
+}

@@ -1,0 +1,2355 @@
+Erdos1167.Certificate.independence_of_zfc : OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        OAI.PartitionConsistency.SetLanguage.ZF
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+      (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+        (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) Erdos1167.Certificate.SC)) →
+  And
+    (Not
+      (@OAI.PartitionConsistency.Derives (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@Union.union.{0}
+          (Set.{0} (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          (@Set.instUnion.{0}
+            (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          OAI.PartitionConsistency.SetLanguage.ZF
+          (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence
+            (Set.{0} (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            (@Set.instSingletonSet.{0}
+              (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            OAI.PartitionConsistency.SetLanguage.AC))
+        Erdos1167.FO.Q))
+    (Not
+      (@OAI.PartitionConsistency.Derives (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@Union.union.{0}
+          (Set.{0} (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          (@Set.instUnion.{0}
+            (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          OAI.PartitionConsistency.SetLanguage.ZF
+          (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence
+            (Set.{0} (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            (@Set.instSingletonSet.{0}
+              (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            OAI.PartitionConsistency.SetLanguage.AC))
+        (@OAI.PartitionConsistency.Formula.neg (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+          Erdos1167.FO.Q)))
+Erdos1167.Certificate.joint_relative_consistency : OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        OAI.PartitionConsistency.SetLanguage.ZF
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+      (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+        (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) Erdos1167.Certificate.SC)) →
+  And
+    (OAI.PartitionConsistency.Consistent
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+          OAI.PartitionConsistency.SetLanguage.ZF
+          (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+            (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) Erdos1167.FO.Q)))
+    (OAI.PartitionConsistency.Consistent
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+          OAI.PartitionConsistency.SetLanguage.ZF
+          (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+            (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+        (@Singleton.singleton.{0, 0}
+          (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+          OAI.PartitionConsistency.Theory (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence)
+          (@OAI.PartitionConsistency.Formula.neg (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+            Erdos1167.FO.Q))))
+Erdos1167.Certificate.positive_relative_consistency : OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      OAI.PartitionConsistency.SetLanguage.ZF
+      (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+        (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC)) →
+  OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        OAI.PartitionConsistency.SetLanguage.ZF
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+      (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+        (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) Erdos1167.FO.Q))
+Erdos1167.Certificate.negative_relative_consistency : OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        OAI.PartitionConsistency.SetLanguage.ZF
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+      (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+        (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) Erdos1167.Certificate.SC)) →
+  OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        OAI.PartitionConsistency.SetLanguage.ZF
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+      (@Singleton.singleton.{0, 0}
+        (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+        OAI.PartitionConsistency.Theory (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence)
+        (@OAI.PartitionConsistency.Formula.neg (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+          Erdos1167.FO.Q)))
+Erdos1167.Certificate.positive_nonrefutability : OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      OAI.PartitionConsistency.SetLanguage.ZF
+      (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+        (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC)) →
+  Not
+    (@OAI.PartitionConsistency.Derives (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (@Union.union.{0}
+        (Set.{0} (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+        (@Set.instUnion.{0}
+          (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+        OAI.PartitionConsistency.SetLanguage.ZF
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence
+          (Set.{0} (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          (@Set.instSingletonSet.{0}
+            (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          OAI.PartitionConsistency.SetLanguage.AC))
+      (@OAI.PartitionConsistency.Formula.neg (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        Erdos1167.FO.Q))
+Erdos1167.Certificate.Finite.independence : OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        OAI.PartitionConsistency.SetLanguage.ZF
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+      (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+        (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence)
+        (Erdos1167.Certificate.Finite.Degree (@OfNat.ofNat.{0} Nat (nat_lit 18) (instOfNatNat (nat_lit 18)))))) →
+  And
+    (Not
+      (@OAI.PartitionConsistency.Derives (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@Union.union.{0}
+          (Set.{0} (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          (@Set.instUnion.{0}
+            (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          OAI.PartitionConsistency.SetLanguage.ZF
+          (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence
+            (Set.{0} (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            (@Set.instSingletonSet.{0}
+              (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            OAI.PartitionConsistency.SetLanguage.AC))
+        Erdos1167.FO.Q))
+    (Not
+      (@OAI.PartitionConsistency.Derives (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@Union.union.{0}
+          (Set.{0} (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          (@Set.instUnion.{0}
+            (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          OAI.PartitionConsistency.SetLanguage.ZF
+          (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence
+            (Set.{0} (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            (@Set.instSingletonSet.{0}
+              (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            OAI.PartitionConsistency.SetLanguage.AC))
+        (@OAI.PartitionConsistency.Formula.neg (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+          Erdos1167.FO.Q)))
+Erdos1167.Certificate.Finite.joint : OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        OAI.PartitionConsistency.SetLanguage.ZF
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+      (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+        (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence)
+        (Erdos1167.Certificate.Finite.Degree (@OfNat.ofNat.{0} Nat (nat_lit 18) (instOfNatNat (nat_lit 18)))))) →
+  And
+    (OAI.PartitionConsistency.Consistent
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+          OAI.PartitionConsistency.SetLanguage.ZF
+          (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+            (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) Erdos1167.FO.Q)))
+    (OAI.PartitionConsistency.Consistent
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+          OAI.PartitionConsistency.SetLanguage.ZF
+          (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+            (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+        (@Singleton.singleton.{0, 0}
+          (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+          OAI.PartitionConsistency.Theory (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence)
+          (@OAI.PartitionConsistency.Formula.neg (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+            Erdos1167.FO.Q))))
+Erdos1167.Certificate.Finite.negative : OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        OAI.PartitionConsistency.SetLanguage.ZF
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+      (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+        (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence)
+        (Erdos1167.Certificate.Finite.Degree (@OfNat.ofNat.{0} Nat (nat_lit 18) (instOfNatNat (nat_lit 18)))))) →
+  OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        OAI.PartitionConsistency.SetLanguage.ZF
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+      (@Singleton.singleton.{0, 0}
+        (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+        OAI.PartitionConsistency.Theory (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence)
+        (@OAI.PartitionConsistency.Formula.neg (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+          Erdos1167.FO.Q)))
+Erdos1167.Certificate.Finite.no_gch : OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        OAI.PartitionConsistency.SetLanguage.ZF
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+      (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+        (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence)
+        (Erdos1167.Certificate.Finite.Degree (@OfNat.ofNat.{0} Nat (nat_lit 18) (instOfNatNat (nat_lit 18)))))) →
+  OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+          OAI.PartitionConsistency.SetLanguage.ZF
+          (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+            (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+        (@Singleton.singleton.{0, 0}
+          (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+          OAI.PartitionConsistency.Theory (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence)
+          (@OAI.PartitionConsistency.Formula.neg (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+            Erdos1167.FO.Q)))
+      (@Singleton.singleton.{0, 0}
+        (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+        OAI.PartitionConsistency.Theory (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence)
+        (@OAI.PartitionConsistency.Formula.neg (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+          Puente.Enlace.CHall)))
+Erdos1167.Certificate.Finite.retained : OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        OAI.PartitionConsistency.SetLanguage.ZF
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+      (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+        (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) Erdos1167.Certificate.SC)) →
+  OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+          (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+            OAI.PartitionConsistency.SetLanguage.ZF
+            (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+              (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+          (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+            (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) Erdos1167.Certificate.SC))
+        (@Singleton.singleton.{0, 0}
+          (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+          OAI.PartitionConsistency.Theory (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence)
+          (@OAI.PartitionConsistency.Formula.neg (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+            Erdos1167.FO.Q)))
+      (@Singleton.singleton.{0, 0}
+        (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+        OAI.PartitionConsistency.Theory (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence)
+        (@OAI.PartitionConsistency.Formula.neg (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+          Puente.Enlace.CHall)))
+Erdos1167.Certificate.Finite.not_forced : OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        OAI.PartitionConsistency.SetLanguage.ZF
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+      (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+        (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) Erdos1167.Certificate.SC)) →
+  Not
+    (@OAI.PartitionConsistency.Derives (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (@Union.union.{0}
+        (Set.{0} (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+        (@Set.instUnion.{0}
+          (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+        (@Union.union.{0}
+          (Set.{0} (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          (@Set.instUnion.{0}
+            (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          OAI.PartitionConsistency.SetLanguage.ZF
+          (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence
+            (Set.{0} (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            (@Set.instSingletonSet.{0}
+              (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            OAI.PartitionConsistency.SetLanguage.AC))
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence
+          (Set.{0} (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          (@Set.instSingletonSet.{0}
+            (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          Erdos1167.Certificate.SC))
+      Erdos1167.FO.Q)
+Erdos1167.Certificate.Local.negative : OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        OAI.PartitionConsistency.SetLanguage.ZF
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+      (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+        (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) Erdos1167.Certificate.Local.Hyp)) →
+  OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        OAI.PartitionConsistency.SetLanguage.ZF
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+      (@Singleton.singleton.{0, 0}
+        (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+        OAI.PartitionConsistency.Theory (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence)
+        (@OAI.PartitionConsistency.Formula.neg (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+          Erdos1167.FO.Q)))
+Erdos1167.Certificate.Local.joint : OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        OAI.PartitionConsistency.SetLanguage.ZF
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+      (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+        (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) Erdos1167.Certificate.Local.Hyp)) →
+  And
+    (OAI.PartitionConsistency.Consistent
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+          OAI.PartitionConsistency.SetLanguage.ZF
+          (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+            (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) Erdos1167.FO.Q)))
+    (OAI.PartitionConsistency.Consistent
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+          OAI.PartitionConsistency.SetLanguage.ZF
+          (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+            (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+        (@Singleton.singleton.{0, 0}
+          (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+          OAI.PartitionConsistency.Theory (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence)
+          (@OAI.PartitionConsistency.Formula.neg (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+            Erdos1167.FO.Q))))
+Erdos1167.Certificate.Local.independence : OAI.PartitionConsistency.Consistent
+    (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+      (@Union.union.{0} OAI.PartitionConsistency.Theory (@Set.instUnion.{0} OAI.PartitionConsistency.Sentence)
+        OAI.PartitionConsistency.SetLanguage.ZF
+        (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+          (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) OAI.PartitionConsistency.SetLanguage.AC))
+      (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence OAI.PartitionConsistency.Theory
+        (@Set.instSingletonSet.{0} OAI.PartitionConsistency.Sentence) Erdos1167.Certificate.Local.Hyp)) →
+  And
+    (Not
+      (@OAI.PartitionConsistency.Derives (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@Union.union.{0}
+          (Set.{0} (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          (@Set.instUnion.{0}
+            (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          OAI.PartitionConsistency.SetLanguage.ZF
+          (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence
+            (Set.{0} (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            (@Set.instSingletonSet.{0}
+              (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            OAI.PartitionConsistency.SetLanguage.AC))
+        Erdos1167.FO.Q))
+    (Not
+      (@OAI.PartitionConsistency.Derives (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+        (@Union.union.{0}
+          (Set.{0} (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          (@Set.instUnion.{0}
+            (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+          OAI.PartitionConsistency.SetLanguage.ZF
+          (@Singleton.singleton.{0, 0} OAI.PartitionConsistency.Sentence
+            (Set.{0} (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            (@Set.instSingletonSet.{0}
+              (OAI.PartitionConsistency.Formula (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            OAI.PartitionConsistency.SetLanguage.AC))
+        (@OAI.PartitionConsistency.Formula.neg (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+          Erdos1167.FO.Q)))
+def Erdos1167.Statement.{u} : Prop :=
+∀ (r : ℕ),
+  2 ≤ r →
+    ∀ (lam : Cardinal.{u}),
+      Cardinal.aleph0 ≤ lam →
+        ∀ (γ : Ordinal.{u}),
+          2 ≤ γ →
+            ∀ (κ : γ.ToType → Cardinal.{u}),
+              (∀ (α : γ.ToType), ↑r < κ α) →
+                (Combinatorics.cardinalPartitionRel (2 ^ lam) (r + 1) γ fun α => κ α + 1) →
+                  Combinatorics.cardinalPartitionRel lam r γ κ
+def Combinatorics.cardinalPartitionRel.{u} : Cardinal.{u} → ℕ → (γ : Ordinal.{u}) → (γ.ToType → Cardinal.{u}) → Prop :=
+fun μ r γ ν =>
+  ∀ (A : Type u),
+    Cardinal.mk A = μ →
+      ∀ (col : { s // s.card = r } → γ.ToType),
+        ∃ i H, Cardinal.mk ↑H = ν i ∧ ∀ (s : Finset A) (hs : s.card = r), ↑s ⊆ H → col ⟨s, hs⟩ = i
+def Erdos1167.FO.Q : OAI.PartitionConsistency.Sentence :=
+((Erdos1176.Sent.isOmega 0).imp
+    (Erdos1176.Sent.bAll 0
+      ((Erdos1167.FO.two 1).imp
+        ((OAI.PartitionConsistency.SetLanguage.successor 2 1).imp
+            ((Erdos1176.Sent.injects 0 3).imp
+                ((Erdos1167.FO.two 4).imp
+                    ((OAI.PartitionConsistency.SetLanguage.functionOn 5 4).imp
+                        (((OAI.PartitionConsistency.SetLanguage.edge 5 6 7).imp
+                                  (Erdos1176.Sent.injects 2 7)).all.all.imp
+                          ((Erdos1167.FO.isPow 6 3).imp
+                              ((Erdos1167.FO.arrow1 6 2 4 5).imp
+                                (Erdos1167.FO.arrow 3 1 4 5))).all)).all).all).all).all))).all
+def Erdos1167.Certificate.SC : OAI.PartitionConsistency.Sentence :=
+((Erdos1176.Sent.isOmega 1).conj ((Erdos1176.Sent.injects 0 1).neg.conj (Erdos1167.Certificate.Measure.global 0))).ex.ex
+def Erdos1167.Certificate.Local.Hyp : OAI.PartitionConsistency.Sentence :=
+((Erdos1176.Sent.isOmega 1).conj
+        ((Erdos1176.Sent.injects 0 1).neg.conj
+          ((Erdos1176.Sent.injects 2 0).neg.conj
+            ((Erdos1167.Certificate.Local.limitAt 2).conj (Erdos1167.Certificate.Local.oneMeasure 0 2))))).ex.ex.ex
+def Erdos1167.Certificate.Local.limitAt : {n : ℕ} → Fin n → OAI.PartitionConsistency.Formula n :=
+fun {n} j =>
+  OAI.PartitionConsistency.Formula.rename ![j]
+    ((Erdos1176.Sent.injects 0 1).neg.imp ((Erdos1167.FO.isPow 2 1).conj (Erdos1176.Sent.injects 0 2).neg).ex).all
+def Erdos1167.Certificate.Local.oneMeasure : {n : ℕ} → Fin n → Fin n → OAI.PartitionConsistency.Formula n :=
+fun {n} k d =>
+  OAI.PartitionConsistency.Formula.rename ![k, d]
+    ((Erdos1167.FO.isPow 2 1).conj (Erdos1167.Certificate.Measure.onSet 0 1 2 3).ex).ex
+def Erdos1167.Certificate.Finite.layers : ℕ → OAI.PartitionConsistency.Formula 2 :=
+fun x => Nat.brecOn x Erdos1167.Certificate.Finite.layers._f
+def Erdos1167.Certificate.Finite.Degree : ℕ → OAI.PartitionConsistency.Sentence :=
+fun n =>
+  ((Erdos1176.Sent.isOmega 1).conj
+        ((Erdos1176.Sent.injects 0 1).neg.conj
+          (OAI.PartitionConsistency.Formula.rename ![0, 0] (Erdos1167.Certificate.Finite.layers n)))).ex.ex
+def Erdos1167.Certificate.Finite.height.{u} : Cardinal.{u} → ℕ → Cardinal.{u} :=
+fun κ n => (fun δ => 2 ^ δ)^[n] κ
+def Puente.PartialSC : {M : Type} → [inst : Puente.SetModel M] → Puente.Ic M → Puente.Ic M → Prop :=
+fun {M} [Puente.SetModel M] k r =>
+  Puente.Ic.omega M < k ∧
+    ∀ (X : Type) [inst_1 : Puente.Cod M X] [inst_2 : Puente.Small M X], Puente.Ic.mk M X ≤ r → Puente.Supports k X
+def Puente.Supports : {M : Type} →
+  [inst : Puente.SetModel M] → Puente.Ic M → (X : Type) → [inst_1 : Puente.Cod M X] → [Puente.Small M X] → Prop :=
+fun {M} [Puente.SetModel M] k X [Puente.Cod M X] [Puente.Small M X] => ∃ D, Puente.Normal k D fun s b => s.toFun b
+def Puente.Bounded.Finite.Profile : Prop → ℕ → (M : Type) → [Puente.SetModel M] → Prop :=
+fun b d M [Puente.SetModel M] =>
+  ∃ L x,
+    ∃ (x_1 : Puente.Small M L),
+      ∃ x_2,
+        ∃ (_ : Puente.IWO M L),
+          ∃ μ,
+            Puente.Witness (Puente.Ic.mk M L) μ ∧
+              (Puente.Ic.mk M L).cf = μ.succ ∧
+                Puente.Bounded.Above b (Puente.Ic.mk M L) ∧
+                  Puente.Bounded.next (Puente.Ic.mk M L) d ≤ (Puente.Ic.mk M L).exp ∧
+                    (Puente.Ic.mk M L).Singular ∧
+                      (Puente.Ic.omega M).exp < (Puente.Ic.mk M L).cf ∧
+                        (∀ i < Puente.Ic.mk M L, i.exp < Puente.Ic.mk M L) ∧
+                          Puente.NoPairs M L Puente.Om.zero ∧
+                            ∃ X x_4,
+                              ∃ (x_5 : Puente.Small M X),
+                                ∃ x_6,
+                                  ∃ (_ : Puente.IWO M X),
+                                    Puente.Ic.mk M X = (Puente.Ic.mk M L).exp ∧
+                                      Puente.Triples (Puente.Ic.mk M L) X Puente.Om.zero
+def Puente.Bounded.Above : {M : Type} → [inst : Puente.SetModel M] → Prop → Puente.Ic M → Prop :=
+fun {M} [Puente.SetModel M] b k => b → ∃ Ω, Puente.Super Ω ∧ k < Ω
+def Puente.Bounded.next : {M : Type} → [inst : Puente.SetModel M] → Puente.Ic M → ℕ → Puente.Ic M :=
+fun {M} [Puente.SetModel M] k x => Nat.brecOn x (Puente.Bounded.next._f k)
+def Puente.Bounded.Finite.Stock : Prop → ℕ → (M : Type) → [Puente.SetModel M] → Prop :=
+fun b d M [Puente.SetModel M] =>
+  ∃ k μ, Puente.PartialSC k (k.tower (d + 1)) ∧ Puente.Witness k μ ∧ Puente.Bounded.Above b k
+def Erdos1167.Certificate.Measure.ultra : {n : ℕ} → Fin n → Fin n → OAI.PartitionConsistency.Formula n :=
+fun {n} P U =>
+  OAI.PartitionConsistency.Formula.rename ![P, U]
+    ((OAI.PartitionConsistency.Formula.mem 0 1).conj
+      ((Erdos1176.Sent.bAll 1
+            ((OAI.PartitionConsistency.SetLanguage.subset 2 0).conj
+              (OAI.PartitionConsistency.SetLanguage.nonempty 2))).conj
+        ((Erdos1176.Sent.bAll 1
+              ((OAI.PartitionConsistency.SetLanguage.subset 2 3).imp
+                  ((OAI.PartitionConsistency.SetLanguage.subset 3 0).imp
+                    (OAI.PartitionConsistency.Formula.mem 3 1))).all).conj
+          ((Erdos1176.Sent.bAll 1
+                (Erdos1176.Sent.bAll 1
+                  (Erdos1176.Sent.bEx 1
+                    ((OAI.PartitionConsistency.SetLanguage.subset 4 2).conj
+                      (OAI.PartitionConsistency.SetLanguage.subset 4 3))))).conj
+            ((OAI.PartitionConsistency.SetLanguage.subset 2 0).imp
+                ((OAI.PartitionConsistency.Formula.mem 2 1).disj
+                  (Erdos1176.Sent.bEx 1
+                    (Erdos1176.Sent.bAll 3 (OAI.PartitionConsistency.Formula.mem 4 2).neg)))).all))))
+def Erdos1167.Certificate.Measure.complete : {n : ℕ} → Fin n → Fin n → OAI.PartitionConsistency.Formula n :=
+fun {n} K U =>
+  OAI.PartitionConsistency.Formula.rename ![K, U]
+    ((OAI.PartitionConsistency.SetLanguage.subset 2 1).imp
+        ((Erdos1176.Sent.injects 0 2).neg.imp
+          (Erdos1176.Sent.bEx 1 (Erdos1176.Sent.bAll 2 (OAI.PartitionConsistency.SetLanguage.subset 3 4))))).all
+def Erdos1167.Certificate.Measure.small : {n : ℕ} → Fin n → Fin n → OAI.PartitionConsistency.Formula n :=
+fun {n} K U =>
+  OAI.PartitionConsistency.Formula.rename ![K, U]
+    (Erdos1176.Sent.bEx 1 (Erdos1176.Sent.bAll 2 (Erdos1176.Sent.injects 0 3).neg))
+def Erdos1167.Certificate.Measure.fine : {n : ℕ} → Fin n → Fin n → OAI.PartitionConsistency.Formula n :=
+fun {n} X U =>
+  OAI.PartitionConsistency.Formula.rename ![X, U]
+    (Erdos1176.Sent.bAll 0 (Erdos1176.Sent.bEx 1 (Erdos1176.Sent.bAll 3 (OAI.PartitionConsistency.Formula.mem 2 4))))
+def Erdos1167.Certificate.Measure.normal : {n : ℕ} → Fin n → Fin n → OAI.PartitionConsistency.Formula n :=
+fun {n} X U =>
+  OAI.PartitionConsistency.Formula.rename ![X, U]
+    ((OAI.PartitionConsistency.SetLanguage.mapsTo 2 0 1).imp
+        (Erdos1176.Sent.bEx 1
+          (Erdos1176.Sent.bAll 3
+            (Erdos1176.Sent.bAll 4
+              ((OAI.PartitionConsistency.SetLanguage.edge 2 5 6).imp
+                  (OAI.PartitionConsistency.Formula.mem 4 6)).all)))).all
+def Erdos1167.Certificate.Measure.onSet : {n : ℕ} →
+  Fin n → Fin n → Fin n → Fin n → OAI.PartitionConsistency.Formula n :=
+fun {n} K X P U =>
+  (Erdos1167.Certificate.Measure.ultra P U).conj
+    ((Erdos1167.Certificate.Measure.complete K U).conj
+      ((Erdos1167.Certificate.Measure.small K U).conj
+        ((Erdos1167.Certificate.Measure.fine X U).conj (Erdos1167.Certificate.Measure.normal X U))))
+def Erdos1167.Certificate.Measure.global : {n : ℕ} → Fin n → OAI.PartitionConsistency.Formula n :=
+fun {n} K =>
+  OAI.PartitionConsistency.Formula.rename ![K]
+    ((Erdos1167.FO.isPow 2 1).conj (Erdos1167.Certificate.Measure.onSet 0 1 2 3).ex).ex.all
+def OAI.PartitionConsistency.SetLanguage.ZF : OAI.PartitionConsistency.Theory :=
+{p | OAI.PartitionConsistency.SetLanguage.IsZFAxiom p}
+def OAI.PartitionConsistency.SetLanguage.AC : OAI.PartitionConsistency.Sentence :=
+(((OAI.PartitionConsistency.Formula.mem 1 0).imp (OAI.PartitionConsistency.SetLanguage.nonempty 1)).all.imp
+    (OAI.PartitionConsistency.SetLanguage.choiceOn 1 0).ex).all
+def OAI.PartitionConsistency.Consistent : OAI.PartitionConsistency.Theory → Prop :=
+fun T => ∀ (n : ℕ), ¬OAI.PartitionConsistency.Derives (T.at n) OAI.PartitionConsistency.Formula.bot
+def OAI.PartitionConsistency.Theory.at : OAI.PartitionConsistency.Theory →
+  (n : ℕ) → Set (OAI.PartitionConsistency.Formula n) :=
+fun T n => OAI.PartitionConsistency.Formula.rename Fin.elim0 '' T
+inductive OAI.PartitionConsistency.Derives : {n : ℕ} →
+  Set (OAI.PartitionConsistency.Formula n) → OAI.PartitionConsistency.Formula n → Prop
+number of parameters: 0
+constructors:
+OAI.PartitionConsistency.Derives.hyp : ∀ {n : ℕ} {Γ : Set (OAI.PartitionConsistency.Formula n)}
+  {p : OAI.PartitionConsistency.Formula n}, p ∈ Γ → OAI.PartitionConsistency.Derives Γ p
+OAI.PartitionConsistency.Derives.weaken : ∀ {n : ℕ} {Γ Δ : Set (OAI.PartitionConsistency.Formula n)}
+  {p : OAI.PartitionConsistency.Formula n},
+  Γ ⊆ Δ → OAI.PartitionConsistency.Derives Γ p → OAI.PartitionConsistency.Derives Δ p
+OAI.PartitionConsistency.Derives.impI : ∀ {n : ℕ} {Γ : Set (OAI.PartitionConsistency.Formula n)}
+  {p q : OAI.PartitionConsistency.Formula n},
+  OAI.PartitionConsistency.Derives (insert p Γ) q → OAI.PartitionConsistency.Derives Γ (p.imp q)
+OAI.PartitionConsistency.Derives.impE : ∀ {n : ℕ} {Γ : Set (OAI.PartitionConsistency.Formula n)}
+  {p q : OAI.PartitionConsistency.Formula n},
+  OAI.PartitionConsistency.Derives Γ (p.imp q) →
+    OAI.PartitionConsistency.Derives Γ p → OAI.PartitionConsistency.Derives Γ q
+OAI.PartitionConsistency.Derives.botE : ∀ {n : ℕ} {Γ : Set (OAI.PartitionConsistency.Formula n)}
+  {p : OAI.PartitionConsistency.Formula n},
+  OAI.PartitionConsistency.Derives Γ OAI.PartitionConsistency.Formula.bot → OAI.PartitionConsistency.Derives Γ p
+OAI.PartitionConsistency.Derives.classical : ∀ {n : ℕ} {Γ : Set (OAI.PartitionConsistency.Formula n)}
+  {p : OAI.PartitionConsistency.Formula n},
+  OAI.PartitionConsistency.Derives (insert p.neg Γ) OAI.PartitionConsistency.Formula.bot →
+    OAI.PartitionConsistency.Derives Γ p
+OAI.PartitionConsistency.Derives.conjI : ∀ {n : ℕ} {Γ : Set (OAI.PartitionConsistency.Formula n)}
+  {p q : OAI.PartitionConsistency.Formula n},
+  OAI.PartitionConsistency.Derives Γ p →
+    OAI.PartitionConsistency.Derives Γ q → OAI.PartitionConsistency.Derives Γ (p.conj q)
+OAI.PartitionConsistency.Derives.conjL : ∀ {n : ℕ} {Γ : Set (OAI.PartitionConsistency.Formula n)}
+  {p q : OAI.PartitionConsistency.Formula n},
+  OAI.PartitionConsistency.Derives Γ (p.conj q) → OAI.PartitionConsistency.Derives Γ p
+OAI.PartitionConsistency.Derives.conjR : ∀ {n : ℕ} {Γ : Set (OAI.PartitionConsistency.Formula n)}
+  {p q : OAI.PartitionConsistency.Formula n},
+  OAI.PartitionConsistency.Derives Γ (p.conj q) → OAI.PartitionConsistency.Derives Γ q
+OAI.PartitionConsistency.Derives.disjL : ∀ {n : ℕ} {Γ : Set (OAI.PartitionConsistency.Formula n)}
+  {p q : OAI.PartitionConsistency.Formula n},
+  OAI.PartitionConsistency.Derives Γ p → OAI.PartitionConsistency.Derives Γ (p.disj q)
+OAI.PartitionConsistency.Derives.disjR : ∀ {n : ℕ} {Γ : Set (OAI.PartitionConsistency.Formula n)}
+  {p q : OAI.PartitionConsistency.Formula n},
+  OAI.PartitionConsistency.Derives Γ q → OAI.PartitionConsistency.Derives Γ (p.disj q)
+OAI.PartitionConsistency.Derives.disjE : ∀ {n : ℕ} {Γ : Set (OAI.PartitionConsistency.Formula n)}
+  {p q r : OAI.PartitionConsistency.Formula n},
+  OAI.PartitionConsistency.Derives Γ (p.disj q) →
+    OAI.PartitionConsistency.Derives (insert p Γ) r →
+      OAI.PartitionConsistency.Derives (insert q Γ) r → OAI.PartitionConsistency.Derives Γ r
+OAI.PartitionConsistency.Derives.allI : ∀ {n : ℕ} {Γ : Set (OAI.PartitionConsistency.Formula n)}
+  {p : OAI.PartitionConsistency.Formula (n + 1)},
+  OAI.PartitionConsistency.Derives (OAI.PartitionConsistency.Formula.raise '' Γ) p →
+    OAI.PartitionConsistency.Derives Γ p.all
+OAI.PartitionConsistency.Derives.allE : ∀ {n : ℕ} {Γ : Set (OAI.PartitionConsistency.Formula n)}
+  {p : OAI.PartitionConsistency.Formula (n + 1)} (t : Fin n),
+  OAI.PartitionConsistency.Derives Γ p.all → OAI.PartitionConsistency.Derives Γ (p.instantiate t)
+OAI.PartitionConsistency.Derives.exI : ∀ {n : ℕ} {Γ : Set (OAI.PartitionConsistency.Formula n)}
+  {p : OAI.PartitionConsistency.Formula (n + 1)} (t : Fin n),
+  OAI.PartitionConsistency.Derives Γ (p.instantiate t) → OAI.PartitionConsistency.Derives Γ p.ex
+OAI.PartitionConsistency.Derives.exE : ∀ {n : ℕ} {Γ : Set (OAI.PartitionConsistency.Formula n)}
+  {p : OAI.PartitionConsistency.Formula (n + 1)} {q : OAI.PartitionConsistency.Formula n},
+  OAI.PartitionConsistency.Derives Γ p.ex →
+    OAI.PartitionConsistency.Derives (insert p (OAI.PartitionConsistency.Formula.raise '' Γ)) q.raise →
+      OAI.PartitionConsistency.Derives Γ q
+OAI.PartitionConsistency.Derives.eqRefl : ∀ {n : ℕ} {Γ : Set (OAI.PartitionConsistency.Formula n)} (t : Fin n),
+  OAI.PartitionConsistency.Derives Γ (OAI.PartitionConsistency.Formula.equal t t)
+OAI.PartitionConsistency.Derives.eqSubst : ∀ {n : ℕ} {Γ : Set (OAI.PartitionConsistency.Formula n)} {s t : Fin n}
+  (p : OAI.PartitionConsistency.Formula (n + 1)),
+  OAI.PartitionConsistency.Derives Γ (OAI.PartitionConsistency.Formula.equal s t) →
+    OAI.PartitionConsistency.Derives Γ (p.instantiate s) → OAI.PartitionConsistency.Derives Γ (p.instantiate t)
+OAI.PartitionConsistency.Derives.rename : ∀ {n m : ℕ} {Γ : Set (OAI.PartitionConsistency.Formula n)}
+  {p : OAI.PartitionConsistency.Formula n} (r : Fin n → Fin m),
+  OAI.PartitionConsistency.Derives Γ p →
+    OAI.PartitionConsistency.Derives (OAI.PartitionConsistency.Formula.rename r '' Γ)
+      (OAI.PartitionConsistency.Formula.rename r p)
+def Puente.Counterexample : (M : Type) → [Puente.SetModel M] → Prop :=
+fun M [Puente.SetModel M] =>
+  ∃ L x,
+    ∃ (x_1 : Puente.Small M L),
+      ∃ x_2,
+        ∃ (_ : Puente.IWO M L),
+          (Puente.Ic.mk M L).Singular ∧
+            (Puente.Ic.omega M).exp < (Puente.Ic.mk M L).cf ∧
+              (∀ i < Puente.Ic.mk M L, i.exp < Puente.Ic.mk M L) ∧
+                Puente.NoPairs M L Puente.Om.zero ∧
+                  ∃ X x_4,
+                    ∃ (x_5 : Puente.Small M X),
+                      ∃ x_6,
+                        ∃ (_ : Puente.IWO M X),
+                          Puente.Ic.mk M X ≤ (Puente.Ic.mk M L).exp ∧ Puente.Triples (Puente.Ic.mk M L) X Puente.Om.zero
+def Puente.Triples : {M : Type} →
+  [inst : Puente.SetModel M] →
+    Puente.Ic M →
+      (X : Type) →
+        [inst_1 : Puente.Cod M X] → [Puente.Small M X] → [LinearOrder X] → {S : Type} → [Puente.Cod M S] → S → Prop :=
+fun {M} [Puente.SetModel M] l X [Puente.Cod M X] [Puente.Small M X] [LinearOrder X] {S} [Puente.Cod M S] o =>
+  ∀ (F : X → X → X → S),
+    (Puente.Df M fun z => F z.1 z.2.1 z.2.2) →
+      Puente.Symmetric3 F →
+        Puente.NoFour F o →
+          ∃ p, Puente.Df M p ∧ l ≤ Puente.num M p ∧ ∀ (x y z : X), p x → p y → p z → x < y → y < z → F x y z = o
+def Puente.NoPairs : (M A : Type) →
+  [inst : Puente.SetModel M] →
+    [inst_1 : Puente.Cod M A] → [Puente.Small M A] → [LinearOrder A] → {C : Type} → [Puente.Cod M C] → C → Prop :=
+fun M A [Puente.SetModel M] [Puente.Cod M A] [Puente.Small M A] [LinearOrder A] {C} [Puente.Cod M C] z =>
+  ∃ f,
+    (Puente.Df M fun t => f t.1 t.2) ∧
+      (∀ (i : C), i ≠ z → ∀ (x y w : A), x < y → y < w → f x y = i → f x w = i → f y w = i → False) ∧
+        ∀ (p : A → Prop), Puente.Df M p → Puente.Ic.mk M A ≤ Puente.num M p → ∃ x y, p x ∧ p y ∧ x < y ∧ f x y ≠ z
+Erdos1167.Certificate.independence_of_zfc : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Erdos1167.Certificate.SC}) →
+  ¬OAI.PartitionConsistency.Derives
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC}) Erdos1167.FO.Q ∧
+    ¬OAI.PartitionConsistency.Derives
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC})
+        (OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q)
+'Erdos1167.Certificate.independence_of_zfc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.joint_relative_consistency : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Erdos1167.Certificate.SC}) →
+  OAI.PartitionConsistency.Consistent
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Erdos1167.FO.Q}) ∧
+    OAI.PartitionConsistency.Consistent
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+        {OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q})
+'Erdos1167.Certificate.joint_relative_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.positive_relative_consistency : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC}) →
+  OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Erdos1167.FO.Q})
+'Erdos1167.Certificate.positive_relative_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.negative_relative_consistency : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Erdos1167.Certificate.SC}) →
+  OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+      {OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q})
+'Erdos1167.Certificate.negative_relative_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.positive_nonrefutability : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC}) →
+  ¬OAI.PartitionConsistency.Derives
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC})
+      (OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q)
+'Erdos1167.Certificate.positive_nonrefutability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.positive_consistency : OAI.PartitionConsistency.Consistent
+  (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Erdos1167.FO.Q})
+'Erdos1167.Certificate.positive_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+Control1167.positive : (∀ (n : ℕ),
+    ¬OAI.PartitionConsistency.Derives
+        ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC}).at n)
+        OAI.PartitionConsistency.Formula.bot) →
+  ∀ (n : ℕ),
+    ¬OAI.PartitionConsistency.Derives
+        ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Erdos1167.FO.Q}).at n)
+        OAI.PartitionConsistency.Formula.bot
+'Control1167.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Control1167.negative : (∀ (n : ℕ),
+    ¬OAI.PartitionConsistency.Derives
+        ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+              {Erdos1167.Certificate.SC}).at
+          n)
+        OAI.PartitionConsistency.Formula.bot) →
+  ∀ (n : ℕ),
+    ¬OAI.PartitionConsistency.Derives
+        ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+              {OAI.PartitionConsistency.Formula.imp Erdos1167.FO.Q OAI.PartitionConsistency.Formula.bot}).at
+          n)
+        OAI.PartitionConsistency.Formula.bot
+'Control1167.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Control1167.joint : (∀ (n : ℕ),
+    ¬OAI.PartitionConsistency.Derives
+        ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+              {Erdos1167.Certificate.SC}).at
+          n)
+        OAI.PartitionConsistency.Formula.bot) →
+  (∀ (n : ℕ),
+      ¬OAI.PartitionConsistency.Derives
+          ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Erdos1167.FO.Q}).at
+            n)
+          OAI.PartitionConsistency.Formula.bot) ∧
+    ∀ (n : ℕ),
+      ¬OAI.PartitionConsistency.Derives
+          ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+                {OAI.PartitionConsistency.Formula.imp Erdos1167.FO.Q OAI.PartitionConsistency.Formula.bot}).at
+            n)
+          OAI.PartitionConsistency.Formula.bot
+'Control1167.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Control1167.independence : (∀ (n : ℕ),
+    ¬OAI.PartitionConsistency.Derives
+        ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+              {Erdos1167.Certificate.SC}).at
+          n)
+        OAI.PartitionConsistency.Formula.bot) →
+  ¬OAI.PartitionConsistency.Derives
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC}) Erdos1167.FO.Q ∧
+    ¬OAI.PartitionConsistency.Derives
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC})
+        (OAI.PartitionConsistency.Formula.imp Erdos1167.FO.Q OAI.PartitionConsistency.Formula.bot)
+'Control1167.independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Control1167.nonrefutation : (∀ (n : ℕ),
+    ¬OAI.PartitionConsistency.Derives
+        ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC}).at n)
+        OAI.PartitionConsistency.Formula.bot) →
+  ¬OAI.PartitionConsistency.Derives
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC})
+      (OAI.PartitionConsistency.Formula.imp Erdos1167.FO.Q OAI.PartitionConsistency.Formula.bot)
+'Control1167.nonrefutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Certificate.assemble : ∀ {T : OAI.PartitionConsistency.Theory} {φ : OAI.PartitionConsistency.Sentence},
+  OAI.PartitionConsistency.Consistent (T ∪ {φ}) →
+    OAI.PartitionConsistency.Consistent (T ∪ {OAI.PartitionConsistency.Formula.neg φ}) →
+      ¬OAI.PartitionConsistency.Derives T φ ∧
+        ¬OAI.PartitionConsistency.Derives T (OAI.PartitionConsistency.Formula.neg φ)
+'Erdos1167.Certificate.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Certificate.consistent_iff_closed_of_ZF : ∀ {T : OAI.PartitionConsistency.Theory},
+  OAI.PartitionConsistency.SetLanguage.ZF ⊆ T →
+    (OAI.PartitionConsistency.Consistent T ↔ ¬OAI.PartitionConsistency.Derives T OAI.PartitionConsistency.Formula.bot)
+'Erdos1167.Certificate.consistent_iff_closed_of_ZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.zero_variables_insufficient : ¬OAI.PartitionConsistency.Derives {Erdos1167.Certificate.emptyOnly}
+      OAI.PartitionConsistency.Formula.bot ∧
+  ¬OAI.PartitionConsistency.Consistent {Erdos1167.Certificate.emptyOnly}
+'Erdos1167.Certificate.zero_variables_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Certificate.Internal.sc_iff : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 Erdos1167.Certificate.SC ↔
+    ∃ K, Erdos1167.Certificate.Internal.Supercompact E K
+'Erdos1167.Certificate.Internal.sc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Certificate.Internal.zfc_iff : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Models E
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC}) ↔
+    Erdos1167.Certificate.Internal.ZFC E
+'Erdos1167.Certificate.Internal.zfc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Certificate.Internal.q_iff : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 Erdos1167.FO.Q ↔ Erdos1167.Certificate.Internal.Partition E
+'Erdos1167.Certificate.Internal.q_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Internal.supercompact_world : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Erdos1167.Certificate.SC}) ↔
+  Erdos1167.Certificate.Internal.World fun {D} e => ∃ k, Erdos1167.Certificate.Internal.Supercompact e k
+'Erdos1167.Certificate.Internal.supercompact_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Measure.faithful_SC : OAI.PartitionConsistency.Formula.Realize
+    OAI.PartitionConsistency.ZFUniverse.E Fin.elim0 Erdos1167.Certificate.SC ↔
+  ∃ L, Cardinal.aleph0 < Cardinal.mk L ∧ ∀ (X : Type u_1), Erdos1167.Textbook.NormalFine L X
+'Erdos1167.Certificate.Measure.faithful_SC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Measure.supercompact_iff : OAI.PartitionConsistency.Formula.Realize
+    OAI.PartitionConsistency.ZFUniverse.E Fin.elim0 Erdos1167.Certificate.SC ↔
+  ∃ κ, κ.IsSupercompact
+'Erdos1167.Certificate.Measure.supercompact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Certificate.Measure.local_iff : ∀ {L : Type u_1} {ρ : Cardinal.{u_1}},
+  Cardinal.aleph0 < Cardinal.mk L →
+    Cardinal.mk L ≤ ρ → (Erdos1167.SupercompactUpTo ρ L ↔ (Cardinal.mk L).IsLambdaSupercompact ρ)
+'Erdos1167.Certificate.Measure.local_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Certificate.Names.local_graph : ∀ {P X S : Type u_1} [inst : PartialOrder P] [inst_1 : OrderTop P]
+  {a : X → ZFSet.{u_1}} {b : S → ZFSet.{u_1}} {p : P} {f : (Erdos1176.Force.sys P).Name},
+  Erdos1167.Certificate.Names.Maps p f a b →
+    Function.Injective b → ∃ c, (Erdos1176.Force.sys P).atomic.EqF p f (Erdos1167.FO.graph a b c)
+'Erdos1167.Certificate.Names.local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Certificate.Names.cohen_ordinary : ∀ {L : Type u_1} [inst : LinearOrder L] [WellFoundedLT L],
+  (Cardinal.mk L).IsRegular →
+    Cardinal.aleph0 < Cardinal.mk L →
+      (∀ (a : L), Cardinal.mk ↑(Set.Iio a) < Cardinal.mk L) →
+        (∀ c < Cardinal.mk L, 2 ^ c < Cardinal.mk L) →
+          ∀ (p : Erdos1167.FO.Topped (Erdos1167.Textbook.Add (Erdos1167.cohenW (Cardinal.mk L) 3) (Cardinal.mk L))),
+            Erdos1167.Certificate.Names.ordinary
+              ((Erdos1167.PhiV (Erdos1167.cohenW (Cardinal.mk L) 3) L (Erdos1167.cohenW (Cardinal.mk L) 3)
+                    (Erdos1167.frameSystems (Erdos1167.cohenW (Cardinal.mk L) 3) L (Erdos1167.cohenW (Cardinal.mk L) 3)
+                      (Erdos1167.cohenW (Cardinal.mk L)))).fm
+                (Erdos1167.Certificate.Names.Raw
+                  (Erdos1167.FO.Topped (Erdos1167.Textbook.Add (Erdos1167.cohenW (Cardinal.mk L) 3) (Cardinal.mk L)))))
+              p
+'Erdos1167.Certificate.Names.cohen_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Certificate.Squares.jensen_of_hasSquare : ∀ {κ : Cardinal.{u_1}},
+  Erdos1167.Singular κ → κ.HasSquare → Erdos1167.Textbook.JensenSquare κ
+'Erdos1167.Certificate.Squares.jensen_of_hasSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Transfer.positive_interface : OAI.PartitionConsistency.Derives Erdos1167.Certificate.Transfer.T
+    (Puente.itp Erdos1167.FO.Q) ↔
+  ∀ (M : Type) [inst : Puente.SetModel M] [Countable M], Erdos1167.Certificate.Internal.Partition Puente.EE
+'Erdos1167.Certificate.Transfer.positive_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Transfer.negative_interface : OAI.PartitionConsistency.Derives
+    (Erdos1167.Certificate.Transfer.T ∪ {Erdos1167.Certificate.SC})
+    (Puente.forceable (OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q)) ↔
+  ∀ (M : Type) [m : Puente.SetModel M] [Countable M],
+    (∃ k, Erdos1167.Certificate.Internal.Supercompact Puente.SetModel.E k) →
+      ∃ P R, ∃ (ho : Puente.IsOrd P R), Puente.Forced ho (OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q)
+'Erdos1167.Certificate.Transfer.negative_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Tables.local_graph : ∀ {M : Type} [inst : Puente.SetModel M] {P : Type} [inst_1 : Puente.Cod M P]
+  [inst_2 : Puente.Small M P] [inst_3 : Preorder P] [hP : Puente.DfOrder M P] {X S : Type} [inst_4 : Puente.Cod M X]
+  [inst_5 : Puente.Small M X] [inst_6 : Puente.Cod M S] [inst_7 : Puente.Small M S] {p : P} {τ : M} [Countable M],
+  Puente.Tables.Typed X S p τ → ∃ c, Puente.EqF p τ c.graph ∧ Puente.Tables.Corresponds p c τ
+'Puente.Tables.local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Tables.onto : ∀ {M : Type} [inst : Puente.SetModel M] {P : Type} [inst_1 : Puente.Cod M P]
+  [inst_2 : Puente.Small M P] [inst_3 : Preorder P] [hP : Puente.DfOrder M P] {X S : Type} [inst_4 : Puente.Cod M X]
+  [inst_5 : Puente.Small M X] [inst_6 : Puente.Cod M S] [inst_7 : Puente.Small M S]
+  {G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter P} [hG : Fact (Puente.Gen M G)] [Countable M]
+  (F : Puente.Tables.New M G X S),
+  ∃ τ p c,
+    Puente.Gm G p ∧
+      Puente.Tables.Typed X S p τ ∧
+        Puente.cd F = Puente.vl G τ ∧ ∀ (x : X) (s : S), c.Hit G x s ↔ s = (F.toFun { dn := x }).dn
+'Puente.Tables.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Fragment.Form.truth : ∀ {M : Type} [inst : Puente.SetModel M] {P : Type} [inst_1 : Puente.Cod M P]
+  [inst_2 : Puente.Small M P] [inst_3 : Preorder P] [hP : Puente.DfOrder M P]
+  {G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter P} {A : Puente.Fragment.Obj M} {n : ℕ}
+  {Γ : Fin n → Puente.Fragment.Arrow M} [hG : Fact (Puente.Gen M G)] (φ : Puente.Fragment.Form M A Γ) (a : A.ty)
+  (v : Fin n → M), Puente.Fragment.Finds G (φ.raw a v) ↔ Puente.Fragment.Form.holds G φ a (Puente.vl G ∘ v)
+'Puente.Fragment.Form.truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Fragment.Form.simple_ordinary : ∀ {M : Type} [inst : Puente.SetModel M] {P : Type} [inst_1 : Puente.Cod M P]
+  [inst_2 : Puente.Small M P] [inst_3 : Preorder P] [hP : Puente.DfOrder M P] {A : Puente.Fragment.Obj M} {n : ℕ}
+  {Γ : Fin n → Puente.Fragment.Arrow M} [Countable M] (φ : Puente.Fragment.Form M A Γ) (a : A.ty)
+  {c : Puente.Fragment.Env M P Γ} {v : Fin n → M} {p : P},
+  Puente.Fragment.Match p c v →
+    (φ.simple a c p ↔ Puente.Fo (Puente.Fragment.Form.names P φ a v) p (Puente.Fragment.Form.compile P φ).body)
+'Puente.Fragment.Form.simple_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Fragment.Form.closed_ordinary : ∀ {M : Type} [inst : Puente.SetModel M] {P : Type} [inst_1 : Puente.Cod M P]
+  [inst_2 : Puente.Small M P] [inst_3 : Preorder P] [hP : Puente.DfOrder M P] {A : Puente.Fragment.Obj M} [Countable M]
+  (φ : Puente.Fragment.Form M A Fin.elim0) (a : A.ty) (p : P),
+  φ.simple a (fun i => i.elim0) p ↔
+    Puente.Fo (Puente.Fragment.Form.names P φ a Fin.elim0) p (Puente.Fragment.Form.compile P φ).body
+'Puente.Fragment.Form.closed_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Puente.Enlace.input : ∀ (M : Type) [inst : Puente.SetModel M], (Puente.Enlace.S M).Models YesMetaZFC.SetTheory.ZF
+'Puente.Enlace.input' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Enlace.output : ∀ {N : YesMetaZFC.SetTheory.Structure},
+  N.Models YesMetaZFC.SetTheory.ZFC →
+    OAI.PartitionConsistency.Models N.mem
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC})
+'Puente.Enlace.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Enlace.internalize_iff : ∀ {N : YesMetaZFC.SetTheory.Structure},
+  YesMetaZFC.SetTheory.Extensional N →
+    ∀ (p : YesMetaZFC.SetTheory.Definitional.Project.Sentence),
+      OAI.PartitionConsistency.Formula.Realize N.mem Fin.elim0 (Puente.Enlace.internalize p) ↔ N.SatisfiesSentence p
+'Puente.Enlace.internalize_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfinitaryCombinatorics.Jensen.Square.constructible : ∀ {M : YesMetaZFC.SetTheory.Structure} {ω κ θ : M.Domain}
+  (Z : M.Models YesMetaZFC.SetTheory.ZF),
+  M.SatisfiesSentence YesMetaZFC.SetTheory.Axioms.vl_axiom →
+    M.IsOmega ω →
+      YesMetaZFC.SetTheory.Structure.IsInfiniteCardinal (InfinitaryCombinatorics.Jensen.Square.pairs Z) ω κ →
+        YesMetaZFC.SetTheory.Structure.IsHartogsNumber (InfinitaryCombinatorics.Jensen.Square.pairs Z) θ κ →
+          InfinitaryCombinatorics.Jensen.Square.Holds κ θ
+'InfinitaryCombinatorics.Jensen.Square.constructible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@YesMetaZFC.SetTheory.InnerModel.js_gch_l : ∀ {M : YesMetaZFC.SetTheory.Structure}
+  (hZF : M.Models YesMetaZFC.SetTheory.ZF),
+  M.SatisfiesSentence YesMetaZFC.SetTheory.Axioms.vl_axiom →
+    YesMetaZFC.SetTheory.GCH_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l ⋯)
+'YesMetaZFC.SetTheory.InnerModel.js_gch_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+Puente.Enlace.jensen_consistency : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC}) →
+  OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+      {Puente.Enlace.VL, Puente.Enlace.CHall, Puente.Enlace.BoxAll})
+'Puente.Enlace.jensen_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+Puente.Enlace.unconditional_jensen : OAI.PartitionConsistency.Consistent Puente.Enlace.strengthened
+'Puente.Enlace.unconditional_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Enlace.continuum : ∀ {M : Type} [inst : Puente.SetModel M],
+  OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0 Puente.Enlace.CHall →
+    ∀ (k : Puente.Ic M), Puente.Ic.omega M ≤ k → k.exp = k.succ
+'Puente.Enlace.continuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Enlace.walks : ∀ {M : Type} [inst : Puente.SetModel M],
+  OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0 Puente.Enlace.BoxAll →
+    ∀ (k : Puente.Ic M), Puente.Ic.omega M ≤ k → Puente.Walk.Square k
+'Puente.Enlace.walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Puente.Enlace.positive_of_nsu : (∀ (M : Type) [inst : Puente.SetModel M] [inst_1 : Puente.Founded M],
+    Puente.Enlace.Arithmetic M → Puente.Enlace.ClubSystems M → Puente.Reading.NSU M) →
+  OAI.PartitionConsistency.Consistent (Puente.Enlace.T ∪ {Erdos1167.FO.Q})
+'Puente.Enlace.positive_of_nsu' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Walk.nsu : ∀ {M : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Founded M],
+  Puente.CHolds M → (∀ (k : Puente.Ic M), k.Singular → Puente.Walk.Square k) → Puente.Reading.NSU M
+'Puente.Walk.nsu' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Reading.faithful : ∀ {M : Type} [inst : Puente.SetModel M] [inst_1 : Puente.StableOmega M],
+  OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0 Erdos1167.FO.Q ↔ Puente.Reading.NSU M
+'Puente.Reading.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.internal_super : ∀ {M : Type} [inst : Puente.SetModel M] {K : M},
+  Erdos1167.Certificate.Internal.Supercompact Puente.SetModel.E K → Puente.Super (Puente.Ic.card K)
+'Puente.internal_super' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Prepare.Schedule.Base.master_exists : ∀ {M : Type} [inst : Puente.SetModel M] {c : Puente.Prepare.Schedule M}
+  {t : Puente.Sky c.k},
+  c.Base t →
+    ∀ᶠ (s : t.S) in t.D,
+      ∃ i,
+        Puente.Prepare.Schedule.Sync s i ∧
+          Puente.Prepare.Schedule.Above i (c.crown ↑s) ∧
+            ∀ (p : M), p ε ↑s → c.Valid p → c.Mimics (Puente.un (c.crown ↑s) (Puente.Trace.pi (↑s) p)) p
+'Puente.Prepare.Schedule.Base.master_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Prepare.Schedule.Base.action : ∀ {M Z : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M Z]
+  [inst_2 : Puente.Small M Z] {c : Puente.Prepare.Schedule M} {t : Puente.Sky c.k},
+  c.Base t →
+    Puente.all M (c.Tests Z) ε t.Y →
+      c.k.heap ε t.Y →
+        ∀ {n : ℕ},
+          Puente.Ic.mk M Z ≤ c.k.beth.tower n → ∀ {z : t.S → Z}, Puente.Df M z → Nonempty (Puente.Action M t.D z c.Cond)
+'Puente.Prepare.Schedule.Base.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Action.normal : ∀ {M A P Z X : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M A]
+  [inst_2 : Puente.Small M A] [inst_3 : Puente.Cod M X] [inst_4 : Puente.Small M X] [inst_5 : Puente.Cod M Z]
+  [inst_6 : Puente.Small M Z] {D : Filter A} {k : Puente.Ic M} {z : A → Z} {t : Z → X → Prop} [Countable M]
+  [inst_8 : Puente.Cod M P] [inst_9 : Puente.Small M P] [inst_10 : Preorder P] [inst_11 : Puente.DfOrder M P]
+  (a : Puente.Action M D z P) (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter P)
+  [hG : Fact (Puente.Gen M G)],
+  Puente.Ic.omega M ≤ k →
+    k ≤ Puente.Ic.mk M X →
+      (Puente.Normal k D fun a => t (z a)) →
+        (Puente.Df M fun x => t x.1 x.2) →
+          Puente.Df M z → Puente.Normal (Puente.target G k) (a.derived G) fun y b => t y.dn b.dn
+'Puente.Action.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Prepare.Schedule.Factor.normal : ∀ {M A B : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M A]
+  [inst_2 : Puente.Small M A] [inst_3 : Puente.Cod M B] [inst_4 : Puente.Small M B] {c : Puente.Prepare.Schedule M}
+  {F : OAI.PartitionConsistency.ForcingQuotient.GenericFilter c.Low} [hF : Fact (Puente.Gen M F)]
+  {U : OAI.PartitionConsistency.ForcingQuotient.GenericFilter c.Cond} [hU : Fact (Puente.Gen M U)]
+  {H : OAI.PartitionConsistency.ForcingQuotient.GenericFilter (Puente.Prepare.Schedule.Upper F)}
+  [hH : Fact (Puente.Gen (Puente.Ext M F) H)],
+  Puente.Prepare.Schedule.Factor U F H →
+    ∀ {D : Filter (Puente.Ck M U A)},
+      Puente.NoFold U c.k →
+        ∀ {s : Puente.Ck M U A → Puente.Ck M U B → Prop},
+          Puente.Normal (Puente.target U c.k) D s →
+            Puente.Normal (Puente.Prepare.Schedule.Factor.finalK H) (Filter.map Puente.Prepare.Schedule.across D)
+              fun z x => s (Puente.Prepare.Schedule.down z) (Puente.Prepare.Schedule.down x)
+'Puente.Prepare.Schedule.Factor.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Prepare.Schedule.Projects.upper_gen : ∀ {M : Type} [inst : Puente.SetModel M] {c : Puente.Prepare.Schedule M}
+  {F : OAI.PartitionConsistency.ForcingQuotient.GenericFilter c.Low} [hF : Fact (Puente.Gen M F)]
+  {U : OAI.PartitionConsistency.ForcingQuotient.GenericFilter c.Cond} [hU : Fact (Puente.Gen M U)]
+  (h : Puente.Prepare.Schedule.Projects U F) (e : Puente.NoFold F c.k) [Countable M],
+  Puente.Gen (Puente.Ext M F) (h.upperFilter e)
+'Puente.Prepare.Schedule.Projects.upper_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Solovay.sch : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M},
+  k.Inacc → Puente.Supports k k.beth.succ.V → k.beth.exp = k.beth.succ
+'Puente.Solovay.sch' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.PartialSC.witness : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M},
+  Puente.PartialSC k (k.beth.tower 3) → ∃ μ, Puente.Witness k μ
+'Puente.PartialSC.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Mag.coherent_sequence : ∀ {M : Type} [inst : Puente.SetModel M] {k χ r : Puente.Ic M},
+  Puente.PartialSC k r → k.exp ≤ r → Puente.Ic.omega M < χ → χ.exp < k → Nonempty (Puente.Mag.Sequence k χ)
+'Puente.Mag.coherent_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Mag.Sequence.Name.pure : ∀ {M S : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M S]
+  [inst_2 : Puente.Small M S] {k χ : Puente.Ic M} {c : Puente.Mag.Sequence k χ} {e : Puente.Mag.Point k}
+  {t : Puente.Mag.Sequence.Code k S},
+  c.Name e t → ((∃ i, c.Active e i) → Puente.Ic.mk M S < Puente.Mag.width e) → ∃ B, c.Pure e t B
+'Puente.Mag.Sequence.Name.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Mag.Sequence.old : ∀ {M S I : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M S]
+  [inst_2 : Puente.Small M S] [inst_3 : Puente.Cod M I] [inst_4 : Puente.Small M I] {k χ : Puente.Ic M}
+  {c : Puente.Mag.Sequence k χ} {e : Puente.Mag.Point k}
+  {G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter (c.Cond e)} [g : Fact (Puente.Gen M G)] [Countable M],
+  Puente.Ic.mk M I ≤ χ.exp →
+    Puente.Ic.mk M S ≤ χ.exp → ∀ (F : Puente.Tables.New M G I S), Puente.Df M fun i => (F.toFun { dn := i }).dn
+'Puente.Mag.Sequence.old' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Mag.Sequence.no_fold : ∀ {M : Type} [inst : Puente.SetModel M] {k χ : Puente.Ic M} {c : Puente.Mag.Sequence k χ}
+  [Countable M] (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter c.Forcing) [g : Fact (Puente.Gen M G)],
+  Puente.NoFold G k
+'Puente.Mag.Sequence.no_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Mag.Sequence.limit : ∀ {M : Type} [inst : Puente.SetModel M] {k χ : Puente.Ic M} {c : Puente.Mag.Sequence k χ}
+  (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter c.Forcing) [g : Fact (Puente.Gen M G)] [Countable M],
+  ∀ i < Puente.target G k, i.exp < Puente.target G k
+'Puente.Mag.Sequence.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Mag.Sequence.cof : ∀ {M : Type} [inst : Puente.SetModel M] [Countable M] {k χ : Puente.Ic M}
+  {c : Puente.Mag.Sequence k χ} (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter c.Forcing)
+  [g : Fact (Puente.Gen M G)], χ.Regular → (Puente.target G k).cf = Puente.target G χ
+'Puente.Mag.Sequence.cof' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Mag.Sequence.obstruction : ∀ {M : Type} [inst : Puente.SetModel M] {k χ : Puente.Ic M}
+  {c : Puente.Mag.Sequence k χ} (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter c.Forcing)
+  [g : Fact (Puente.Gen M G)] [Countable M] {f : χ.V → χ.V → Puente.Om M},
+  Puente.Obstacle χ f → Puente.NoPairs (Puente.Ext M G) (Puente.Ck M G k.V) { dn := Puente.Om.zero }
+'Puente.Mag.Sequence.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Cohen.three : ∀ {M X W : Type} [inst : Puente.SetModel M] [Countable M] [inst_2 : Puente.Cod M X]
+  [inst_3 : Puente.Small M X] [inst_4 : Puente.Cod M W] [inst_5 : Puente.Small M W] [inst_6 : LinearOrder W]
+  [Puente.IWO M W] {k : Puente.Ic M} {G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter (Puente.Cohen k X)}
+  [inst_8 : Fact (Puente.Gen M G)] [Nonempty X],
+  k.Inacc →
+    (Puente.target G k).Inacc →
+      Puente.NoFold G k → k.tower 16 < Puente.Ic.mk M W → Puente.Points.Three (Puente.target G k) (Puente.Ck M G W)
+'Puente.Cohen.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Cohen.Layer.transfer : ∀ {M X W : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M X]
+  [inst_2 : Puente.Small M X] [inst_3 : Puente.Cod M W] [inst_4 : Puente.Small M W] [inst_5 : LinearOrder W]
+  [Puente.IWO M W] {k : Puente.Ic M} {D E : Puente.Cohen.Axes k X W} {Z R S : W → Prop}
+  (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter (Puente.Cohen k X)) [g : Fact (Puente.Gen M G)] {y : W},
+  Puente.Cohen.Layer D E R S →
+    k.Inacc →
+      Puente.Df M S →
+        Puente.Df M Z →
+          Puente.num M Z < k →
+            (∀ (x : W), Z x → S x) →
+              S y →
+                ¬Z y →
+                  Puente.Cohen.Plenty k S y →
+                    ∀ (b : k.V),
+                      ∃ z,
+                        R z ∧
+                          y < z ∧
+                            ∃ c,
+                              ∀ (v : W),
+                                Puente.Cohen.Gap R y (Puente.Cohen.add Z z) v →
+                                  Puente.Cohen.Shadow G D y v (Puente.Cohen.add Z z) c →
+                                    ∀ (u : k.V),
+                                      ∃ w,
+                                        Puente.Cohen.Gap S y Z w ∧
+                                          Puente.Cohen.Shadow G E y w Z b ∧
+                                            Puente.Cohen.Shadow G D v w (Puente.Cohen.add Z y) u
+'Puente.Cohen.Layer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Points.Window.Ready.extend : ∀ {M W B : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M W]
+  [inst_2 : Puente.Small M W] [inst_3 : Puente.Cod M B] [inst_4 : Puente.Small M B] {k : Puente.Ic M}
+  {p : Puente.Points.Window k W} {A : Puente.Points.Aim k W} {G : Puente.Points.Values k W B} [inst_5 : LinearOrder W]
+  [Puente.IWO M W],
+  p.Ready A →
+    k.Inacc →
+      Puente.Supports k (W × k.V) →
+        Puente.Points.Few G →
+          ∃ L,
+            (∀ (y z : W) (i : k.V), ∃ w, G.toFun (y, z, w, i) = L.toFun (y, z, i)) ∧
+              p.Ready (Puente.Points.Extend A G L)
+'Puente.Points.Window.Ready.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Mag.Levels.triples_magidor : ∀ {M W : Type} [inst : Puente.SetModel M] [Countable M] [inst_2 : Puente.Cod M W]
+  [inst_3 : Puente.Small M W] [inst_4 : LinearOrder W] [Puente.IWO M W] {k χ : Puente.Ic M}
+  {c : Puente.Mag.Sequence k χ} (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter c.Forcing)
+  [g : Fact (Puente.Gen M G)] (plan : Puente.Points.Scheme k W),
+  χ.Regular →
+    (Puente.Ic.omega M).exp < χ → Puente.Triples (Puente.target G k) (Puente.Ck M G W) { dn := Puente.Om.zero }
+'Puente.Mag.Levels.triples_magidor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.counterexample : ∀ {M : Type} [inst : Puente.SetModel M] [Countable M],
+  OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0 Erdos1167.Certificate.SC →
+    ∃ N x, ∃ (_ : Countable N), Puente.Counterexample N
+'Puente.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Reading.reject_pairs : ∀ {M L : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M L]
+  [inst_2 : Puente.Small M L] [inst_3 : LinearOrder L] [Puente.IWO M L],
+  Puente.NoPairs M L Puente.Om.zero →
+    ¬Erdos1167.FO.Controls.Arrow Puente.SetModel.E (Erdos1167.FO.Controls.Le Puente.SetModel.E) (Puente.all M L)
+        (↑(Puente.numeral M 2)) (Puente.omega M) (Puente.cd (Puente.Reading.targets (Puente.all M L)))
+'Puente.Reading.reject_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Reading.accept_triples : ∀ {M X : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M X]
+  [inst_2 : Puente.Small M X] [inst_3 : LinearOrder X] {L : M},
+  Puente.Ic.omega M ≤ Puente.Ic.card L →
+    Puente.Ic.mk M X ≤ (Puente.Ic.card L).exp →
+      Puente.Triples (Puente.Ic.card L) X Puente.Om.zero →
+        Erdos1167.FO.Controls.Arrow Puente.SetModel.E (Erdos1167.FO.Controls.Le1 Puente.SetModel.E) (Puente.pow L)
+          (↑(Puente.numeral M 3)) (Puente.omega M) (Puente.cd (Puente.Reading.targets L))
+'Puente.Reading.accept_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Reading.failure : ∀ {M : Type} [inst : Puente.SetModel M],
+  Puente.Counterexample M →
+    OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0
+      (OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q)
+'Puente.Reading.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Control1167.internal_preparation : ∀ {M : Type} [inst : Puente.SetModel M] [Countable M],
+  OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0 Erdos1167.Certificate.SC →
+    ∃ k,
+      Puente.Ic.omega M < k ∧
+        ∀ l < k,
+          ∀ (n : ℕ),
+            ∃ c,
+              c.k = k ∧
+                c.low = l ∧
+                  c.depth = n ∧
+                    ∀ (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter c.Cond)
+                      [inst_2 : Fact (Puente.Gen M G)],
+                      (Puente.target G k).Inacc ∧
+                        ∀ (j : ℕ), Puente.PartialSC (Puente.target G k) ((Puente.target G k).tower j)
+'Control1167.internal_preparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Control1167.prepared_cohen : ∀ {M : Type} [inst : Puente.SetModel M] [Countable M],
+  OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0 Erdos1167.Certificate.SC →
+    ∃ k,
+      Puente.Ic.omega M < k ∧
+        ∀ l < k,
+          ∀ (n : ℕ),
+            ∃ c,
+              c.k = k ∧
+                c.low = l ∧
+                  c.depth = n ∧
+                    ∃ F,
+                      ∃ (x : Fact (Puente.Gen M F)),
+                        Puente.NoFold F k ∧
+                          (Puente.target F k).Inacc ∧
+                            Puente.Ic.mk (Puente.Ext M F) (Puente.Prepare.Schedule.Site F) =
+                                (Puente.target F k).tower n ∧
+                              ∃ H,
+                                ∃ (x_1 : Fact (Puente.Gen (Puente.Ext M F) H)),
+                                  Puente.NoFold H (Puente.target F k) ∧
+                                    (Puente.target H (Puente.target F k)).Inacc ∧
+                                      ∀ (j : ℕ),
+                                        Puente.PartialSC (Puente.target H (Puente.target F k))
+                                          ((Puente.target H (Puente.target F k)).beth.tower j)
+'Control1167.prepared_cohen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Control1167.after_cohen : ∀ {M : Type} [inst : Puente.SetModel M] [Countable M],
+  OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0 Erdos1167.Certificate.SC →
+    ∀ (n : ℕ),
+      ∃ N x,
+        ∃ (_ : Countable N),
+          ∃ k,
+            k.Inacc ∧
+              ∃ X x_2,
+                ∃ (x_3 : Puente.Small N X),
+                  Puente.Ic.mk N X = k.tower n ∧
+                    ∃ H,
+                      ∃ (x_4 : Fact (Puente.Gen N H)),
+                        Puente.NoFold H k ∧
+                          (Puente.target H k).Inacc ∧
+                            (∀ (j : ℕ), Puente.PartialSC (Puente.target H k) ((Puente.target H k).beth.tower j)) ∧
+                              ∃ μ, Puente.Witness (Puente.target H k) μ
+'Control1167.after_cohen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Control1167.after_magidor : ∀ {M : Type} [inst : Puente.SetModel M] [Countable M],
+  OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0 Erdos1167.Certificate.SC →
+    ∀ (n : ℕ),
+      ∃ N x,
+        ∃ (_ : Countable N),
+          ∃ k,
+            k.Inacc ∧
+              ∃ X x_2,
+                ∃ (x_3 : Puente.Small N X),
+                  Puente.Ic.mk N X = k.tower n ∧
+                    ∃ H,
+                      ∃ (x_4 : Fact (Puente.Gen N H)),
+                        Puente.NoFold H k ∧
+                          (Puente.target H k).Inacc ∧
+                            (∀ (j : ℕ), Puente.PartialSC (Puente.target H k) ((Puente.target H k).beth.tower j)) ∧
+                              ∃ μ,
+                                Puente.Witness (Puente.target H k) μ ∧
+                                  ∃ c G,
+                                    ∃ (x_5 : Fact (Puente.Gen (Puente.Ext N H) G)),
+                                      Puente.NoFold G μ.succ ∧
+                                        Puente.NoFold G (Puente.target H k) ∧
+                                          (Puente.target G (Puente.target H k)).cf = Puente.target G μ.succ ∧
+                                            (Puente.target G (Puente.target H k)).Singular ∧
+                                              (Puente.Ic.omega (Puente.Ext (Puente.Ext N H) G)).exp <
+                                                  (Puente.target G (Puente.target H k)).cf ∧
+                                                (∀ i < Puente.target G (Puente.target H k),
+                                                    i.exp < Puente.target G (Puente.target H k)) ∧
+                                                  Puente.NoPairs (Puente.Ext (Puente.Ext N H) G)
+                                                    (Puente.Ck (Puente.Ext N H) G (Puente.target H k).V)
+                                                    { dn := Puente.Om.zero }
+'Control1167.after_magidor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Control1167.same_world : ∀ {M : Type} [inst : Puente.SetModel M] [Countable M],
+  OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0 Erdos1167.Certificate.SC →
+    ∃ N x, ∃ (_ : Countable N), Puente.Counterexample N
+'Control1167.same_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.FO.faithful : OAI.PartitionConsistency.Formula.Realize OAI.PartitionConsistency.ZFUniverse.E Fin.elim0
+    Erdos1167.FO.Q ↔
+  Erdos1167.Statement
+'Erdos1167.FO.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.forced_PhiV : ∀ {L : Type u_1} [inst : LinearOrder L] [WellFoundedLT L],
+  (Cardinal.mk L).IsRegular →
+    Cardinal.aleph0 < Cardinal.mk L →
+      (∀ (a : L), Cardinal.mk ↑(Set.Iio a) < Cardinal.mk L) →
+        (∀ c < Cardinal.mk L, 2 ^ c < Cardinal.mk L) →
+          (Erdos1167.PhiV (Erdos1167.cohenW (Cardinal.mk L) 3) L (Erdos1167.cohenW (Cardinal.mk L) 3)
+                (Erdos1167.frameSystems (Erdos1167.cohenW (Cardinal.mk L) 3) L (Erdos1167.cohenW (Cardinal.mk L) 3)
+                  (Erdos1167.cohenW (Cardinal.mk L)))).Forced
+            (Erdos1167.Cond (Erdos1167.cohenW (Cardinal.mk L) 3) (Cardinal.mk L))
+'Erdos1167.forced_PhiV' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.FO.exists_model : Erdos1167.FO.CohenSupercompact →
+  ∃ M,
+    ∃ (_ : Countable M),
+      ∃ E,
+        (∀ φ ∈ OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC},
+            OAI.PartitionConsistency.Formula.Realize E Fin.elim0 φ) ∧
+          ¬OAI.PartitionConsistency.Formula.Realize E Fin.elim0 Erdos1167.FO.Q
+'Erdos1167.FO.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.FO.not_provable : Erdos1167.FO.CohenSupercompact →
+  ¬OAI.PartitionConsistency.Derives
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC}) Erdos1167.FO.Q
+'Erdos1167.FO.not_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.FO.consistent_not_Q : Erdos1167.FO.CohenSupercompact →
+  OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+      {OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q})
+'Erdos1167.FO.consistent_not_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.FO.not_refutable : Erdos1167.GCH →
+  (∀ (κ : Cardinal.{u_1}), Erdos1167.Singular κ → Erdos1167.Square κ) →
+    ¬OAI.PartitionConsistency.Derives
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC})
+        (OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q)
+'Erdos1167.FO.not_refutable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.statement_of_gch_of_square : Erdos1167.GCH →
+  (∀ (κ : Cardinal.{u_1}), Erdos1167.Singular κ → Erdos1167.Square κ) → Erdos1167.Statement
+'Erdos1167.statement_of_gch_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Textbook.statement_of_gch_of_jensen : Erdos1167.GCH →
+  (∀ (κ : Cardinal.{u_1}), Erdos1167.Singular κ → Erdos1167.Textbook.JensenSquare κ) → Erdos1167.Statement
+'Erdos1167.Textbook.statement_of_gch_of_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Textbook.not_refutable_of_jensen : Erdos1167.GCH →
+  (∀ (κ : Cardinal.{u_1}), Erdos1167.Singular κ → Erdos1167.Textbook.JensenSquare κ) →
+    ¬OAI.PartitionConsistency.Derives
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC})
+        (OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q)
+'Erdos1167.Textbook.not_refutable_of_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.holds_of_generic : ∀ (Φ : Erdos1167.Fm.Closed) {P : Type u_1} [inst : Preorder P] {G : Set P}
+  {𝒩 : (X S : Type u_1) → Set (X → Erdos1167.PName P S)},
+  G.Nonempty →
+    (∀ p ∈ G, ∀ q ∈ G, ∃ r ∈ G, r ≤ p ∧ r ≤ q) →
+      (∀ (X S : Type u_1), ∀ c ∈ 𝒩 X S, ∃ f, ∀ (x : X), ∃ q ∈ G, (c x).forces q (f x)) →
+        (∀ (X S : Type u_1) (f : X → S), ∃ c ∈ 𝒩 X S, ∀ (x : X), ∃ q ∈ G, (c x).forces q (f x)) →
+          (∀ D ∈ Erdos1167.Fm.sets (Erdos1167.Fm.subNm 𝒩) (Φ.fm (Erdos1167.Fm.Sub 𝒩)),
+              (∀ (p : P), ∃ q ≤ p, q ∈ D) → ∃ p ∈ G, p ∈ D) →
+            (∀ (p : P), Erdos1167.Fm.forced (Erdos1167.Fm.subNm 𝒩) (Φ.fm (Erdos1167.Fm.Sub 𝒩)) p) → Φ.Holds
+'Erdos1167.holds_of_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.exists_name_of_table : ∀ {P X S : Type u_1} [inst : Preorder P] (p₀ : P) (s₀ : S) (D : X → P → S → Prop),
+  (∀ (x : X) (q : P) (s : S), D x q s → q ≤ p₀) →
+    (∀ (x : X) (q r : P) (s : S), r ≤ q → D x q s → D x r s) →
+      (∀ (x : X) (q : P) (s t : S), D x q s → D x q t → s = t) →
+        (∀ (x : X), ∀ q ≤ p₀, ∃ r ≤ q, ∃ s, D x r s) →
+          ∃ c,
+            (∀ (x : X) (q : P) (s : S), (c x).forces q s ↔ D x q s ∨ (¬∃ r ≤ q, r ≤ p₀) ∧ s = s₀) ∧
+              ∀ (G : Set P) (f : X → S), (∀ (x : X), ∃ q ∈ G, D x q (f x)) → ∀ (x : X), ∃ q ∈ G, (c x).forces q (f x)
+'Erdos1167.exists_name_of_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.default_needed : ¬∃ c, ∀ (q : Erdos1167.TwoConditions) (s : PUnit.{u_1 + 1}), c.forces q s ↔ q ≤ { b := true }
+'Erdos1167.default_needed' depends on axioms: [propext]
+@Erdos1167.PhiV_holds_iff : ∀ {K L B : Type u_1} [inst : LinearOrder K] [inst_1 : LinearOrder L]
+  {D : Erdos1167.Systems K L B},
+  (Erdos1167.PhiV K L B D).Holds ↔
+    (∀ (H : K → Erdos1167.PName.Bit),
+        (∃ x, H x = Erdos1167.PName.tt) → ∃ x, H x = Erdos1167.PName.tt ∧ ∀ y < x, ¬H y = Erdos1167.PName.tt) ∧
+      (∀ (H : L → Erdos1167.PName.Bit),
+          (∃ x, H x = Erdos1167.PName.tt) → ∃ x, H x = Erdos1167.PName.tt ∧ ∀ y < x, ¬H y = Erdos1167.PName.tt) ∧
+        (∀ (b : L) (g : { x // x < b } → L), ∃ d, ∀ (j : { x // x < b }) (y : L), g j = y → y < d) ∧
+          (∃ b, ∀ (s : Finset L), ∃ x < b, x ∉ s) ∧
+            (∀ (b : L),
+                ∃ d E,
+                  ∀ (H : { x // x < b } → Erdos1167.PName.Bit),
+                    ∃ j, ∀ (x : { x // x < b }) (s : Erdos1167.PName.Bit), H x = s → E (j, x) = s) ∧
+              (∃ R, ∀ (y y' : K), y ≠ y' → ∃ x b, R (y, x) = b ∧ ¬R (y', x) = b) ∧
+                ∃ g,
+                  (∃ x, True) ∧
+                    (∀ (n : ULift.{u_1, 0} ℕ) (σ : D.Fr n.down),
+                        (∀ y ∈ D.X n.down σ,
+                            Erdos1167.LimW L (D.X n.down σ) y →
+                              ∀ (b : L) (z : { x // x < b } → K),
+                                (∀ (j : { x // x < b }) (u : K), z j = u → u ∈ D.X n.down σ ∧ u ≠ y) →
+                                  ∀ (d : L) (r : Finset K × L → Erdos1167.PName.Bit),
+                                    ∃ w,
+                                      (w ∈ D.X n.down σ ∧ w < y) ∧
+                                        (∀ (j : { x // x < b }) (u : K), z j = u → u ≠ w ∧ (u < w ↔ u < y)) ∧
+                                          ∀ (v : Finset K),
+                                            v.card ≤ 2 →
+                                              (∀ (u : K), u ∈ v ∧ u ≠ y → ∃ j, z j = u) →
+                                                ∀ x < d, ∃ s, g (D.pt n.down σ (insert w v) x) = s ∧ r (v, x) = s) ∧
+                          ∃ y ∈ D.X n.down σ, Erdos1167.LimW L (D.X n.down σ) y) ∧
+                      ∀ (n : ULift.{u_1, 0} ℕ) (σ : D.Fr (n.down + 1)), (Erdos1167.stepF D g n.down σ).holds
+'Erdos1167.PhiV_holds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.stepF_holds_iff : ∀ {K L B : Type u_1} [inst : LinearOrder K] [inst_1 : LinearOrder L]
+  {D : Erdos1167.Systems K L B} {g : B → Erdos1167.PName.Bit} {n : ℕ} {σ : D.Fr (n + 1)},
+  (Erdos1167.stepF D g n σ).holds ↔
+    ∀ (F : Finset K × L → L),
+      ∃ σ',
+        (∀ x ∈ D.X n σ',
+            x ∈ D.X (n + 1) σ ∧
+              ∀ (b : L) (z : { x // x < b } → K),
+                (∀ (j : { x // x < b }) (u : K), z j = u → u ∈ D.X (n + 1) σ ∧ u < x) →
+                  ∃ w, (w ∈ D.X (n + 1) σ ∧ w < x) ∧ ∀ (j : { x // x < b }) (u : K), z j = u → u < w) ∧
+          (∃ i,
+              (∀ (m : ULift.{u_1, 0} ℕ) (x x' z : L), i (m, x) = z → i (m, x') = z → x = x') ∧
+                ∀ (v : Finset K),
+                  ↑v ⊆ D.X n σ' ∧ v.card ≤ 3 →
+                    ∀ (x z : L), i ({ down := v.card }, x) = z → D.pt (n + 1) σ v x = D.pt n σ' v z) ∧
+            ∀ (y : K) (t : Finset K),
+              y ∈ D.X n σ' ∧ ↑t ⊆ D.X n σ' ∧ y ∉ t ∧ t.card ≤ 2 →
+                ∀ (a : L),
+                  ∃ d,
+                    ∀ (w : K),
+                      w ∈ D.X n σ' ∧ Erdos1167.SamePos (↑t) w y →
+                        (∀ v ⊆ t, ∀ x < d, ∃ s, g (D.pt n σ' (insert w v) x) = s ∧ g (D.pt n σ' (insert y v) x) = s) →
+                          ∃ s, F (insert w t, a) = s ∧ F (insert y t, a) = s
+'Erdos1167.stepF_holds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.PhiW_holds_iff : ∀ {K L : Type u_1} [inst : LinearOrder L],
+  (Erdos1167.PhiW K L).Holds ↔
+    (∀ (s : Finset L), ∃ x, x ∉ s) ∧
+      (∀ (H : L → Erdos1167.PName.Bit),
+          (∃ x, H x = Erdos1167.PName.tt) → ∃ x, H x = Erdos1167.PName.tt ∧ ∀ y < x, ¬H y = Erdos1167.PName.tt) ∧
+        (∀ (b : L) (g : { x // x < b } → L), ∃ y, ∀ (j : { x // x < b }), ¬g j = y) ∧
+          (∃ f,
+              (∀ (n : Erdos1167.Colour),
+                  n ≠ none → ∀ (x y z : L), x < y ∧ y < z → ¬(f {x, y} = n ∧ f {x, z} = n ∧ f {y, z} = n)) ∧
+                ∀ (H : L → Erdos1167.PName.Bit),
+                  (∀ (x y : L), x < y → H x = Erdos1167.PName.tt → H y = Erdos1167.PName.tt → f {x, y} = none) →
+                    ∃ b g, ∀ (x : L), H x = Erdos1167.PName.tt → ∃ j, g j = x) ∧
+            (∀ (F : Finset K → Erdos1167.Colour),
+                (∃ n, n ≠ none ∧ ∃ s, s.card = 4 ∧ ∀ (t : Finset K), t ⊆ s ∧ t.card = 3 → F t = n) ∨
+                  ∃ H,
+                    (∀ (t : Finset K), t.card = 3 → (∀ x ∈ t, H x = Erdos1167.PName.tt) → F t = none) ∧
+                      ∀ (b : L) (g : { x // x < b } → K),
+                        ∃ x, H x = Erdos1167.PName.tt ∧ ∀ (j : { x // x < b }), ¬g j = x) ∧
+              ∃ R, ∀ (y y' : K), y ≠ y' → ∃ x b, R (y, x) = b ∧ ¬R (y', x) = b
+'Erdos1167.PhiW_holds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.exists_forced_PhiW : ∀ {K L B : Type u_1} [inst : LinearOrder K] [inst_1 : LinearOrder L]
+  {D : Erdos1167.Systems K L B},
+  (Erdos1167.PhiV K L B D).Holds →
+    Erdos1167.SupercompactUpTo (Order.succ (Erdos1167.bethOmega (Cardinal.mk L))) L →
+      ∃ I x C, Nonempty (C.Cnd ⊤) ∧ Cardinal.mk (C.Cnd ⊤) ≤ 2 ^ Cardinal.mk L ∧ (Erdos1167.PhiW K L).Forced (C.Cnd ⊤)
+'Erdos1167.exists_forced_PhiW' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.exists_forced_PhiW_full : ∀ {K L B : Type u_1} [inst : LinearOrder K] [inst_1 : LinearOrder L]
+  {D : Erdos1167.Systems K L B},
+  (Erdos1167.PhiV K L B D).Holds →
+    Erdos1167.SupercompactUpTo (Order.succ (Erdos1167.bethOmega (Cardinal.mk L))) L →
+      (Cardinal.mk L).IsRegular ∧
+        Cardinal.aleph0 < Cardinal.mk L ∧
+          (∀ c < Cardinal.mk L, 2 ^ c < Cardinal.mk L) ∧
+            Cardinal.mk K ≤ 2 ^ Cardinal.mk L ∧
+              Nonempty (Erdos1167.CohenClass K L) ∧
+                ∃ μ,
+                  2 ^ Cardinal.aleph0 < μ ∧
+                    μ < Cardinal.mk L ∧
+                      μ.ord.cof = Cardinal.aleph0 ∧
+                        2 ^ μ = Order.succ μ ∧
+                          ∃ C,
+                            Nonempty (C.Cnd ⊤) ∧
+                              Cardinal.mk (C.Cnd ⊤) ≤ 2 ^ Cardinal.mk L ∧ (Erdos1167.PhiW K L).Forced (C.Cnd ⊤)
+'Erdos1167.exists_forced_PhiW_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.not_statement_of_holds : ∀ {K L : Type u_1} [inst : LinearOrder L],
+  (Erdos1167.PhiW K L).Holds → ¬Erdos1167.Statement
+'Erdos1167.not_statement_of_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.not_statement_of_generic : ∀ {K L P : Type u_1} [inst : LinearOrder L] [inst_1 : Preorder P] {G : Set P}
+  {𝒩 : (X S : Type u_1) → Set (X → Erdos1167.PName P S)},
+  G.Nonempty →
+    (∀ p ∈ G, ∀ q ∈ G, ∃ r ∈ G, r ≤ p ∧ r ≤ q) →
+      (∀ (X S : Type u_1), ∀ c ∈ 𝒩 X S, ∃ f, ∀ (x : X), ∃ q ∈ G, (c x).forces q (f x)) →
+        (∀ (X S : Type u_1) (f : X → S), ∃ c ∈ 𝒩 X S, ∀ (x : X), ∃ q ∈ G, (c x).forces q (f x)) →
+          (∀ D ∈ Erdos1167.Fm.sets (Erdos1167.Fm.subNm 𝒩) ((Erdos1167.PhiW K L).fm (Erdos1167.Fm.Sub 𝒩)),
+              (∀ (p : P), ∃ q ≤ p, q ∈ D) → ∃ p ∈ G, p ∈ D) →
+            (∀ (p : P), Erdos1167.Fm.forced (Erdos1167.Fm.subNm 𝒩) ((Erdos1167.PhiW K L).fm (Erdos1167.Fm.Sub 𝒩)) p) →
+              ¬Erdos1167.Statement
+'Erdos1167.not_statement_of_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.positive_relation_magidor : ∀ {K L I Γ : Type u_1} [inst : LinearOrder K] [WellFoundedLT K]
+  [inst_2 : LinearOrder L] [WellFoundedLT L] [inst_4 : LinearOrder I] [WellFoundedLT I],
+  (Cardinal.mk L).IsRegular →
+    (∀ (a : L), Cardinal.mk ↑(Set.Iio a) < Cardinal.mk L) →
+      (∀ c < Cardinal.mk L, 2 ^ c < Cardinal.mk L) →
+        (Cardinal.mk I).IsRegular →
+          (∀ (i : I), Cardinal.mk ↑(Set.Iio i) < Cardinal.mk I) →
+            Cardinal.mk I < Cardinal.mk L →
+              2 ^ Cardinal.mk Γ < Cardinal.mk I →
+                Cardinal.aleph0 ≤ Cardinal.mk Γ →
+                  ∀ (C : Erdos1167.CoherentSeq L I),
+                    Erdos1167.TypicalPoints K L →
+                      ∀ (o : Γ) (c : Finset K → Erdos1167.PName (C.Cnd ⊤) Γ) (p₀ : C.Cnd ⊤),
+                        ∃ p ≤ p₀, Erdos1167.Forces c o p
+'Erdos1167.positive_relation_magidor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.SupercompactUpTo.exists_mu : ∀ {L : Type u_1} [inst : LinearOrder L] [WellFoundedLT L],
+  Erdos1167.SupercompactUpTo (Order.succ (Erdos1167.bethOmega (Cardinal.mk L))) L →
+    (Cardinal.mk L).IsRegular →
+      Cardinal.aleph0 < Cardinal.mk L →
+        (∀ (a : L), Cardinal.mk ↑(Set.Iio a) < Cardinal.mk L) →
+          (∀ c < Cardinal.mk L, 2 ^ c < Cardinal.mk L) →
+            ∃ μ, 2 ^ Cardinal.aleph0 < μ ∧ μ < Cardinal.mk L ∧ μ.ord.cof = Cardinal.aleph0 ∧ 2 ^ μ = Order.succ μ
+'Erdos1167.SupercompactUpTo.exists_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Textbook.denseIn_toAdd : ∀ {B : Type u_1} {c : Cardinal.{u_1}}, Erdos1167.FO.DenseIn Erdos1167.Textbook.toAdd
+'Erdos1167.Textbook.denseIn_toAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Textbook.forced_PhiV_add : ∀ {L : Type u_1} [inst : LinearOrder L] [WellFoundedLT L],
+  (Cardinal.mk L).IsRegular →
+    Cardinal.aleph0 < Cardinal.mk L →
+      (∀ (a : L), Cardinal.mk ↑(Set.Iio a) < Cardinal.mk L) →
+        (∀ c < Cardinal.mk L, 2 ^ c < Cardinal.mk L) →
+          (Erdos1167.PhiV (Erdos1167.cohenW (Cardinal.mk L) 3) L (Erdos1167.cohenW (Cardinal.mk L) 3)
+                (Erdos1167.frameSystems (Erdos1167.cohenW (Cardinal.mk L) 3) L (Erdos1167.cohenW (Cardinal.mk L) 3)
+                  (Erdos1167.cohenW (Cardinal.mk L)))).Forced
+            (Erdos1167.Textbook.Add (Erdos1167.cohenW (Cardinal.mk L) 3) (Cardinal.mk L))
+'Erdos1167.Textbook.forced_PhiV_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Textbook.supercompactUpTo_of_one : ∀ {ρ : Cardinal.{u_1}} {L X : Type u_1},
+  ρ ≤ Cardinal.mk X → Erdos1167.Textbook.NormalFine L X → Erdos1167.SupercompactUpTo ρ L
+'Erdos1167.Textbook.supercompactUpTo_of_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Textbook.square_of_jensen : ∀ {κ : Cardinal.{u_1}},
+  Erdos1167.Singular κ → Erdos1167.Textbook.JensenSquare κ → Erdos1167.Square κ
+'Erdos1167.Textbook.square_of_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.not_statement_without_two_colours : ¬∀ (r : ℕ),
+    2 ≤ r →
+      ∀ (lam : Cardinal.{u_1}),
+        Cardinal.aleph0 ≤ lam →
+          ∀ (γ : Ordinal.{u_1}) (κ : γ.ToType → Cardinal.{u_1}),
+            (∀ (α : γ.ToType), ↑r < κ α) →
+              (Combinatorics.cardinalPartitionRel (2 ^ lam) (r + 1) γ fun α => κ α + 1) →
+                Combinatorics.cardinalPartitionRel lam r γ κ
+'Erdos1167.not_statement_without_two_colours' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.not_statement_with_small_target : ¬∀ (r : ℕ),
+    2 ≤ r →
+      ∀ (lam : Cardinal.{u_1}),
+        Cardinal.aleph0 ≤ lam →
+          ∀ (γ : Ordinal.{u_1}),
+            2 ≤ γ →
+              ∀ (κ : γ.ToType → Cardinal.{u_1}),
+                (∀ (α : γ.ToType), ↑r ≤ κ α) →
+                  (Combinatorics.cardinalPartitionRel (2 ^ lam) (r + 1) γ fun α => κ α + 1) →
+                    Combinatorics.cardinalPartitionRel lam r γ κ
+'Erdos1167.not_statement_with_small_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.forced_unit_iff : ∀ (Φ : Erdos1167.Fm.Closed), Φ.Forced PUnit.{u_1 + 1} ↔ Φ.Holds
+'Erdos1167.forced_unit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.not_forced_both : ∀ {V : Type u_1 → Type u_1 → Type u_1} {P : Type u_1} [inst : Preorder P]
+  {nm : (X S : Type u_1) → V X S → X → Erdos1167.PName P S} {φ : Erdos1167.Fm V} {p : P},
+  Erdos1167.Fm.forced nm φ p → Erdos1167.Fm.forced nm φ.neg p → False
+'Erdos1167.not_forced_both' does not depend on any axioms
+Erdos1167.newF_not_holds : ¬Erdos1167.newF.Holds
+'Erdos1167.newF_not_holds' does not depend on any axioms
+Erdos1167.newF_forced : Erdos1167.newF.Forced (Erdos1167.Cond (ULift.{u_1, 0} ℕ) (Cardinal.mk (ULift.{u_1, 0} ℕ)))
+'Erdos1167.newF_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.fr_four_empty : ∀ {c : Cardinal.{u_1}} (L : Type u_1) (n : ℕ),
+  4 ≤ n → IsEmpty ((Erdos1167.frameSystems (Erdos1167.cohenW c 3) L (Erdos1167.cohenW c 3) (Erdos1167.cohenW c)).Fr n)
+'Erdos1167.fr_four_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.FO.Controls.realize_Q : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 Erdos1167.FO.Q ↔
+    ∀ (ω : M),
+      Erdos1167.FO.Controls.IsOmega E ω →
+        ∀ (r : M),
+          E r ω →
+            Erdos1167.FO.Controls.Two E r →
+              ∀ (r' : M),
+                Erdos1167.FO.Controls.IsSucc E r' r →
+                  ∀ (L : M),
+                    Erdos1167.FO.Controls.Le E ω L →
+                      ∀ (Γ : M),
+                        Erdos1167.FO.Controls.Two E Γ →
+                          ∀ (T : M),
+                            Erdos1167.FO.Controls.FunOn E T Γ →
+                              (∀ (i t : M), Erdos1167.FO.Controls.Edge E T i t → Erdos1167.FO.Controls.Le E r' t) →
+                                ∀ (Pw : M),
+                                  Erdos1167.FO.Controls.IsPow E Pw L →
+                                    Erdos1167.FO.Controls.Arrow E (Erdos1167.FO.Controls.Le1 E) Pw r' Γ T →
+                                      Erdos1167.FO.Controls.Arrow E (Erdos1167.FO.Controls.Le E) L r Γ T
+'Erdos1167.FO.Controls.realize_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.FO.Controls.realize_extensionality : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 OAI.PartitionConsistency.SetLanguage.extensionality ↔
+    ∀ (a b : M), (∀ (x : M), E x a ↔ E x b) → a = b
+'Erdos1167.FO.Controls.realize_extensionality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.FO.Controls.realize_emptySet : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 OAI.PartitionConsistency.SetLanguage.emptySet ↔
+    ∃ a, ∀ (x : M), ¬E x a
+'Erdos1167.FO.Controls.realize_emptySet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.FO.Controls.realize_pairing : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 OAI.PartitionConsistency.SetLanguage.pairing ↔
+    ∀ (a b : M), ∃ p, ∀ (z : M), E z p ↔ z = a ∨ z = b
+'Erdos1167.FO.Controls.realize_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.FO.Controls.realize_union : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 OAI.PartitionConsistency.SetLanguage.union ↔
+    ∀ (A : M), ∃ U, ∀ (x : M), E x U ↔ ∃ y, E y A ∧ E x y
+'Erdos1167.FO.Controls.realize_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.FO.Controls.realize_powerSet : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 OAI.PartitionConsistency.SetLanguage.powerSet ↔
+    ∀ (A : M), ∃ P, ∀ (x : M), E x P ↔ ∀ (z : M), E z x → E z A
+'Erdos1167.FO.Controls.realize_powerSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.FO.Controls.realize_infinity : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 OAI.PartitionConsistency.SetLanguage.infinity ↔
+    ∃ I, (∃ e, E e I ∧ ∀ (x : M), ¬E x e) ∧ ∀ (x : M), E x I → ∃ s, E s I ∧ ∀ (z : M), E z s ↔ E z x ∨ z = x
+'Erdos1167.FO.Controls.realize_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.FO.Controls.realize_foundation : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 OAI.PartitionConsistency.SetLanguage.foundation ↔
+    ∀ (a : M), (∃ x, E x a) → ∃ y, E y a ∧ ∀ (z : M), E z y → ¬E z a
+'Erdos1167.FO.Controls.realize_foundation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.FO.Controls.realize_separation : ∀ {M : Type u_1} (E : M → M → Prop) {n : ℕ}
+  (φ : OAI.PartitionConsistency.Formula (n + 1)),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 (OAI.PartitionConsistency.SetLanguage.separation φ) ↔
+    ∀ (v : Fin n → M) (a : M),
+      ∃ b, ∀ (x : M), E x b ↔ E x a ∧ OAI.PartitionConsistency.Formula.Realize E (Fin.snoc v x) φ
+'Erdos1167.FO.Controls.realize_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.FO.Controls.realize_replacement : ∀ {M : Type u_1} (E : M → M → Prop) {n : ℕ}
+  (φ : OAI.PartitionConsistency.Formula (n + 2)),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 (OAI.PartitionConsistency.SetLanguage.replacement φ) ↔
+    ∀ (v : Fin n → M) (a : M),
+      (∀ (x : M),
+          E x a →
+            ∃ y,
+              OAI.PartitionConsistency.Formula.Realize E (Fin.snoc (Fin.snoc v x) y) φ ∧
+                ∀ (z : M), OAI.PartitionConsistency.Formula.Realize E (Fin.snoc (Fin.snoc v x) z) φ → z = y) →
+        ∃ b, ∀ (y : M), E y b ↔ ∃ x, E x a ∧ OAI.PartitionConsistency.Formula.Realize E (Fin.snoc (Fin.snoc v x) y) φ
+'Erdos1167.FO.Controls.realize_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.FO.Controls.realize_AC : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 OAI.PartitionConsistency.SetLanguage.AC ↔
+    ∀ (A : M),
+      (∀ (a : M), E a A → ∃ x, E x a) →
+        ∃ c, Erdos1167.FO.Controls.FunOn E c A ∧ ∀ (a : M), E a A → ∃ y, Erdos1167.FO.Controls.Edge E c a y ∧ E y a
+'Erdos1167.FO.Controls.realize_AC' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.FO.Controls.derives_iff : ∀ {T : OAI.PartitionConsistency.Theory},
+  OAI.PartitionConsistency.SetLanguage.ZF ⊆ T →
+    ∀ (φ : OAI.PartitionConsistency.Sentence),
+      OAI.PartitionConsistency.Derives T φ ↔
+        ∀ (M : Type),
+          Countable M →
+            ∀ (E : M → M → Prop),
+              (∀ ψ ∈ T, OAI.PartitionConsistency.Formula.Realize E Fin.elim0 ψ) →
+                OAI.PartitionConsistency.Formula.Realize E Fin.elim0 φ
+'Erdos1167.FO.Controls.derives_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.KnownCases.palette_or_quartet : ∀ {r : ℕ},
+  3 ≤ r →
+    ∀ (lam : Cardinal.{u_1}) {Γ : Type u_1} {κ : Γ → Cardinal.{u_1}},
+      (∀ (a : Γ), ↑r < κ a) →
+        (Cardinal.aleph0 ≤ Cardinal.mk Γ ∨
+            ∃ b, Cardinal.aleph0 ≤ κ b ∧ Erdos1167.Arrow (κ b) 4 (Erdos1167.tg (κ b) 5)) →
+          (Erdos1167.Arrow (2 ^ lam) (r + 1) fun a => κ a + 1) → Erdos1167.Arrow lam r κ
+'Erdos1167.KnownCases.palette_or_quartet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.KnownCases.countable_target : ∀ {r : ℕ},
+  3 ≤ r →
+    ∀ (lam : Cardinal.{u_1}) {Γ : Type u_1} {κ : Γ → Cardinal.{u_1}},
+      (∀ (a : Γ), ↑r < κ a) →
+        ∀ {b : Γ},
+          κ b = Cardinal.aleph0 → (Erdos1167.Arrow (2 ^ lam) (r + 1) fun a => κ a + 1) → Erdos1167.Arrow lam r κ
+'Erdos1167.KnownCases.countable_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.KnownCases.pairs_three_cases : ∀ {lam : Cardinal.{u_1}} {Γ : Type u_1} {κ : Γ → Cardinal.{u_1}},
+  (∀ (a : Γ), 2 < κ a) →
+    ∀ {a₁ : Γ},
+      Cardinal.aleph0 ≤ Cardinal.mk { a // a ≠ a₁ } →
+        Cardinal.aleph0 ≤ κ a₁ →
+          (κ a₁).IsRegular ∨ lam < κ a₁ ∨ lam = κ a₁ ∧ (κ a₁).ord.cof ≤ 2 ^ Cardinal.mk { a // a ≠ a₁ } →
+            (Erdos1167.Arrow (2 ^ lam) 3 fun a => κ a + 1) → Erdos1167.Arrow lam 2 κ
+'Erdos1167.KnownCases.pairs_three_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.KnownCases.two_infinite_or_large : ∀ {r : ℕ} {lam : Cardinal.{u_1}},
+  Cardinal.aleph0 ≤ lam →
+    ∀ {Γ : Type u_1},
+      2 ≤ Cardinal.mk Γ →
+        ∀ {κ : Γ → Cardinal.{u_1}},
+          (∀ (a : Γ), ↑r < κ a) →
+            (r = 3 ∧ ∃ a b, a ≠ b ∧ Cardinal.aleph0 ≤ κ a ∧ Cardinal.aleph0 ≤ κ b) ∨ 4 ≤ r →
+              (Erdos1167.Arrow (2 ^ lam) (r + 1) fun a => κ a + 1) → Erdos1167.Arrow lam r κ
+'Erdos1167.KnownCases.two_infinite_or_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.KnownCases.large_exponent : ∀ {r : ℕ},
+  4 ≤ r →
+    ∀ {lam : Cardinal.{u_1}},
+      Cardinal.aleph0 ≤ lam →
+        ∀ {Γ : Type u_1},
+          2 ≤ Cardinal.mk Γ →
+            ∀ {κ : Γ → Cardinal.{u_1}},
+              (∀ (a : Γ), ↑r < κ a) → (Erdos1167.Arrow (2 ^ lam) (r + 1) fun a => κ a + 1) → Erdos1167.Arrow lam r κ
+'Erdos1167.KnownCases.large_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.KnownCases.remaining_cases : ∀ {r : ℕ},
+  2 ≤ r →
+    ∀ {lam : Cardinal.{u_1}},
+      Cardinal.aleph0 ≤ lam →
+        ∀ {Γ : Type u_1},
+          2 ≤ Cardinal.mk Γ →
+            ∀ {κ : Γ → Cardinal.{u_1}},
+              (∀ (a : Γ), ↑r < κ a) →
+                (Erdos1167.Arrow (2 ^ lam) (r + 1) fun a => κ a + 1) →
+                  ¬Erdos1167.Arrow lam r κ →
+                    (∀ (a : Γ), κ a ≤ lam) ∧
+                      ∃ a₁,
+                        Cardinal.aleph0 ≤ κ a₁ ∧
+                          (∀ (a : Γ), Cardinal.aleph0 ≤ κ a → Erdos1167.Singular (κ a)) ∧
+                            ((r = 3 ∧ Cardinal.mk Γ < Cardinal.aleph0 ∧ ∀ (a : Γ), a ≠ a₁ → κ a < Cardinal.aleph0) ∨
+                              r = 2 ∧ (Cardinal.aleph0 ≤ Cardinal.mk Γ ∨ ∃ a, a ≠ a₁ ∧ Cardinal.aleph0 ≤ κ a))
+'Erdos1167.KnownCases.remaining_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.KnownCases.two_pow_lt_of_arrow : ∀ {lam : Cardinal.{u_1}},
+  Cardinal.aleph0 ≤ lam →
+    ∀ {J : Type u_1} (j : J),
+      Erdos1167.Arrow (2 ^ lam) 3 (Erdos1167.tg lam 4) → ∀ {ρ : Cardinal.{u_1}}, ρ < lam → 2 ^ ρ < 2 ^ lam
+'Erdos1167.KnownCases.two_pow_lt_of_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.KnownCases.counterexample_shape : ∀ {lam : Cardinal.{u_1}},
+  Cardinal.aleph0 ≤ lam →
+    ∀ {J : Type u_1},
+      Cardinal.aleph0 ≤ Cardinal.mk J →
+        Erdos1167.Arrow (2 ^ lam) 3 (Erdos1167.tg lam 4) →
+          ¬Erdos1167.Arrow lam 2 (Erdos1167.tg lam 3) →
+            Erdos1167.Singular lam ∧ 2 ^ Cardinal.mk J < lam.ord.cof ∧ ∀ ρ < lam, 2 ^ ρ < 2 ^ lam
+'Erdos1167.KnownCases.counterexample_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.KnownCases.cof_gt_of_arrow : ∀ {lam : Cardinal.{u_1}},
+  Cardinal.aleph0 ≤ lam →
+    ∀ {J : Type u_1}, Erdos1167.Arrow (2 ^ lam) 3 (Erdos1167.tg lam 4) → 2 ^ Cardinal.mk J < lam.ord.cof
+'Erdos1167.KnownCases.cof_gt_of_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.KnownCases.shape_of_holds : ∀ {K L : Type u_1} [inst : LinearOrder L],
+  (Erdos1167.PhiW K L).Holds →
+    Erdos1167.Singular (Cardinal.mk L) ∧
+      2 ^ Cardinal.aleph0 < (Cardinal.mk L).ord.cof ∧ ∀ ρ < Cardinal.mk L, 2 ^ ρ < 2 ^ Cardinal.mk L
+'Erdos1167.KnownCases.shape_of_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.KnownCases.statement_of_gch_of_weak_square : Erdos1167.GCH →
+  (∀ (κ τ : Cardinal.{u_1}),
+      Erdos1167.Singular κ → Erdos1167.Singular τ → κ.ord.cof = Order.succ τ → Erdos1167.Square κ) →
+    Erdos1167.Statement
+'Erdos1167.KnownCases.statement_of_gch_of_weak_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.CoherentSeq.dense_decide : ∀ {L I : Type u_1} [inst : LinearOrder L] [inst_1 : LinearOrder I]
+  {C : Erdos1167.CoherentSeq L I} [WellFoundedLT L] {S : Type u_1},
+  Cardinal.mk S ≤ 2 ^ Cardinal.mk I →
+    ∀ (α : WithTop L) (τ : I → Erdos1167.PName (C.Cnd α) S) (p : C.Cnd α), ∃ p' ≤ p, ∀ (i : I), ∃ s, (τ i).Val p' s
+'Erdos1167.CoherentSeq.dense_decide' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.CoherentSeq.exists_club : ∀ {L I : Type u_1} [inst : LinearOrder L] [inst_1 : LinearOrder I]
+  {C : Erdos1167.CoherentSeq L I} [WellFoundedLT L] [WellFoundedLT I] [Nonempty I],
+  Cardinal.aleph0 < Cardinal.mk I →
+    (∀ (i : I), Cardinal.mk ↑(Set.Iio i) < Cardinal.mk I) →
+      ∃ pt,
+        (∀ (p p' : C.Cnd ⊤) (a : L) (i : I), p' ≤ p → pt p a i → pt p' a i) ∧
+          (∀ (p : C.Cnd ⊤) (a a' : L) (i i' : I), pt p a i → pt p a' i' → (a < a' ↔ i < i')) ∧
+            (∀ (p : C.Cnd ⊤) (i : I), ∃ p' ≤ p, ∃ a, pt p' a i) ∧
+              ∀ (p : C.Cnd ⊤) (b : L), ∃ p' ≤ p, ∃ a i, pt p' a i ∧ b < a
+'Erdos1167.CoherentSeq.exists_club' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Finite.independence : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+      {Erdos1167.Certificate.Finite.Degree 18}) →
+  ¬OAI.PartitionConsistency.Derives
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC}) Erdos1167.FO.Q ∧
+    ¬OAI.PartitionConsistency.Derives
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC})
+        (OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q)
+'Erdos1167.Certificate.Finite.independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Finite.joint : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+      {Erdos1167.Certificate.Finite.Degree 18}) →
+  OAI.PartitionConsistency.Consistent
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Erdos1167.FO.Q}) ∧
+    OAI.PartitionConsistency.Consistent
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+        {OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q})
+'Erdos1167.Certificate.Finite.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Finite.negative : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+      {Erdos1167.Certificate.Finite.Degree 18}) →
+  OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+      {OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q})
+'Erdos1167.Certificate.Finite.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Finite.no_gch : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+      {Erdos1167.Certificate.Finite.Degree 18}) →
+  OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+        {OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q} ∪
+      {OAI.PartitionConsistency.Formula.neg Puente.Enlace.CHall})
+'Erdos1167.Certificate.Finite.no_gch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Finite.retained : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Erdos1167.Certificate.SC}) →
+  OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Erdos1167.Certificate.SC} ∪
+        {OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q} ∪
+      {OAI.PartitionConsistency.Formula.neg Puente.Enlace.CHall})
+'Erdos1167.Certificate.Finite.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Finite.not_forced : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Erdos1167.Certificate.SC}) →
+  ¬OAI.PartitionConsistency.Derives
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Erdos1167.Certificate.SC})
+      Erdos1167.FO.Q
+'Erdos1167.Certificate.Finite.not_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Finite.profile : ∀ (d : ℕ),
+  17 ≤ d →
+    OAI.PartitionConsistency.Consistent
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+          {Erdos1167.Certificate.Finite.Degree (d + 1)}) →
+      ∃ M x, ∃ (_ : Countable M), Puente.Bounded.Finite.Profile False d M
+'Erdos1167.Certificate.Finite.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Finite.profile_high : ∀ (d : ℕ),
+  17 ≤ d →
+    OAI.PartitionConsistency.Consistent
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+          {Erdos1167.Certificate.SC}) →
+      ∃ M x, ∃ (_ : Countable M), Puente.Bounded.Finite.Profile True d M
+'Erdos1167.Certificate.Finite.profile_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Finite.from_supercompact : ∀ (n : ℕ),
+  OAI.PartitionConsistency.Consistent
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+        {Erdos1167.Certificate.SC}) →
+    OAI.PartitionConsistency.Consistent
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+        {Erdos1167.Certificate.Finite.Degree n})
+'Erdos1167.Certificate.Finite.from_supercompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Finite.from_limit : ∀ (n : ℕ),
+  OAI.PartitionConsistency.Consistent
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+        {Erdos1167.Certificate.Local.Hyp}) →
+    OAI.PartitionConsistency.Consistent
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+        {Erdos1167.Certificate.Finite.Degree n})
+'Erdos1167.Certificate.Finite.from_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Certificate.Finite.layers_iff : ∀ {D : Type u_1} (e : D → D → Prop) (P : D → D) (A : D → D → Prop),
+  (∀ (v : Fin 3 → D), OAI.PartitionConsistency.Formula.Realize e v (Erdos1167.FO.isPow 2 1) ↔ v 2 = P (v 1)) →
+    (∀ (v : Fin 2 → D),
+        OAI.PartitionConsistency.Formula.Realize e v (Erdos1167.Certificate.Local.oneMeasure 0 1) ↔ A (v 0) (v 1)) →
+      ∀ (n : ℕ) (v : Fin 2 → D),
+        OAI.PartitionConsistency.Formula.Realize e v (Erdos1167.Certificate.Finite.layers n) ↔ A (v 0) (P^[n] (v 1))
+'Erdos1167.Certificate.Finite.layers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Certificate.Finite.read : ∀ {M : Type} [inst : Puente.SetModel M] (n : ℕ),
+  OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0 (Erdos1167.Certificate.Finite.Degree n) ↔
+    ∃ k, Puente.PartialSC k (k.tower n)
+'Erdos1167.Certificate.Finite.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Finite.faithful : ∀ (n : ℕ),
+  OAI.PartitionConsistency.Formula.Realize OAI.PartitionConsistency.ZFUniverse.E Fin.elim0
+      (Erdos1167.Certificate.Finite.Degree n) ↔
+    ∃ κ, Cardinal.aleph0 < κ ∧ κ.IsLambdaSupercompact (Erdos1167.Certificate.Finite.height κ n)
+'Erdos1167.Certificate.Finite.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Finite.models : ∀ (n : ℕ),
+  OAI.PartitionConsistency.Consistent
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+        {Erdos1167.Certificate.Finite.Degree n}) ↔
+    ∃ N x, ∃ (_ : Countable N), ∃ k, Puente.PartialSC k (k.tower n)
+'Erdos1167.Certificate.Finite.models' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Certificate.Finite.down : ∀ {n d : ℕ},
+  n ≤ d →
+    ∀ {M : Type} [inst : Puente.SetModel M],
+      OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0 (Erdos1167.Certificate.Finite.Degree d) →
+        OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0 (Erdos1167.Certificate.Finite.Degree n)
+'Erdos1167.Certificate.Finite.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Finite.separate_degrees : ∀ (n d : ℕ),
+  n + 3 ≤ d →
+    OAI.PartitionConsistency.Consistent
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+          {Erdos1167.Certificate.Finite.Degree n}) →
+      OAI.PartitionConsistency.Consistent
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+            {Erdos1167.Certificate.Finite.Degree n} ∪
+          {OAI.PartitionConsistency.Formula.neg (Erdos1167.Certificate.Finite.Degree d)})
+'Erdos1167.Certificate.Finite.separate_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Finite.not_higher : ∀ (n d : ℕ),
+  n + 3 ≤ d →
+    OAI.PartitionConsistency.Consistent
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+          {Erdos1167.Certificate.Finite.Degree n}) →
+      ¬OAI.PartitionConsistency.Derives
+          (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+            {Erdos1167.Certificate.Finite.Degree n})
+          (Erdos1167.Certificate.Finite.Degree d)
+'Erdos1167.Certificate.Finite.not_higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Finite.separation : ∀ (n : ℕ),
+  OAI.PartitionConsistency.Consistent
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+        {Erdos1167.Certificate.Finite.Degree n}) →
+    OAI.PartitionConsistency.Consistent
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+            {Erdos1167.Certificate.Finite.Degree n} ∪
+          {OAI.PartitionConsistency.Formula.neg Erdos1167.Certificate.Local.Hyp} ∪
+        {OAI.PartitionConsistency.Formula.neg Erdos1167.Certificate.SC})
+'Erdos1167.Certificate.Finite.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Finite.nonimplication : ∀ (n : ℕ),
+  OAI.PartitionConsistency.Consistent
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+        {Erdos1167.Certificate.Finite.Degree n}) →
+    ¬OAI.PartitionConsistency.Derives
+          (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+            {Erdos1167.Certificate.Finite.Degree n})
+          Erdos1167.Certificate.Local.Hyp ∧
+      ¬OAI.PartitionConsistency.Derives
+          (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+            {Erdos1167.Certificate.Finite.Degree n})
+          Erdos1167.Certificate.SC
+'Erdos1167.Certificate.Finite.nonimplication' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Local.negative : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+      {Erdos1167.Certificate.Local.Hyp}) →
+  OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+      {OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q})
+'Erdos1167.Certificate.Local.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Local.joint : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+      {Erdos1167.Certificate.Local.Hyp}) →
+  OAI.PartitionConsistency.Consistent
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Erdos1167.FO.Q}) ∧
+    OAI.PartitionConsistency.Consistent
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+        {OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q})
+'Erdos1167.Certificate.Local.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Local.independence : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+      {Erdos1167.Certificate.Local.Hyp}) →
+  ¬OAI.PartitionConsistency.Derives
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC}) Erdos1167.FO.Q ∧
+    ¬OAI.PartitionConsistency.Derives
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC})
+        (OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q)
+'Erdos1167.Certificate.Local.independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Local.from_supercompact : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Erdos1167.Certificate.SC}) →
+  OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+      {Erdos1167.Certificate.Local.Hyp})
+'Erdos1167.Certificate.Local.from_supercompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Certificate.Local.read : ∀ {M : Type u_1} (e : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize e Fin.elim0 Erdos1167.Certificate.Local.Hyp ↔
+    Erdos1167.Certificate.Local.Holds e
+'Erdos1167.Certificate.Local.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Local.models : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+      {Erdos1167.Certificate.Local.Hyp}) ↔
+  Erdos1167.Certificate.Internal.World @Erdos1167.Certificate.Local.Holds
+'Erdos1167.Certificate.Local.models' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Local.faithful : OAI.PartitionConsistency.Formula.Realize OAI.PartitionConsistency.ZFUniverse.E
+    Fin.elim0 Erdos1167.Certificate.Local.Hyp ↔
+  ∃ κ δ, Cardinal.aleph0 < κ ∧ κ < δ ∧ δ.IsStrongLimit ∧ κ.IsLambdaSupercompact δ
+'Erdos1167.Certificate.Local.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+Control1167.degreeReading : ∀ (n : ℕ),
+  OAI.PartitionConsistency.Formula.Realize OAI.PartitionConsistency.ZFUniverse.E Fin.elim0
+      (Erdos1167.Certificate.Finite.Degree n) ↔
+    ∃ κ, Cardinal.aleph0 < κ ∧ κ.IsLambdaSupercompact ((fun x => 2 ^ x)^[n] κ)
+'Control1167.degreeReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Control1167.degreeModel : ∀ {M : Type} [inst : Puente.SetModel M] (n : ℕ),
+  OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0 (Erdos1167.Certificate.Finite.Degree n) ↔
+    ∃ k,
+      Puente.Ic.omega M < k ∧
+        ∀ (X : Type) [inst_1 : Puente.Cod M X] [inst_2 : Puente.Small M X],
+          Puente.Ic.mk M X ≤ k.tower n → ∃ D, Puente.Normal k D fun s x => s.toFun x
+'Control1167.degreeModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Control1167.limitReading : OAI.PartitionConsistency.Formula.Realize OAI.PartitionConsistency.ZFUniverse.E Fin.elim0
+    Erdos1167.Certificate.Local.Hyp ↔
+  ∃ κ δ, Cardinal.aleph0 < κ ∧ κ < δ ∧ δ.IsStrongLimit ∧ κ.IsLambdaSupercompact δ
+'Control1167.limitReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+Control1167.finiteNegative : (∀ (n : ℕ),
+    ¬OAI.PartitionConsistency.Derives
+        ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+              {Erdos1167.Certificate.Finite.Degree 18}).at
+          n)
+        OAI.PartitionConsistency.Formula.bot) →
+  ∀ (n : ℕ),
+    ¬OAI.PartitionConsistency.Derives
+        ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+              {OAI.PartitionConsistency.Formula.imp Erdos1167.FO.Q OAI.PartitionConsistency.Formula.bot}).at
+          n)
+        OAI.PartitionConsistency.Formula.bot
+'Control1167.finiteNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Control1167.finiteJoint : (∀ (n : ℕ),
+    ¬OAI.PartitionConsistency.Derives
+        ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+              {Erdos1167.Certificate.Finite.Degree 18}).at
+          n)
+        OAI.PartitionConsistency.Formula.bot) →
+  (∀ (n : ℕ),
+      ¬OAI.PartitionConsistency.Derives
+          ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Erdos1167.FO.Q}).at
+            n)
+          OAI.PartitionConsistency.Formula.bot) ∧
+    ∀ (n : ℕ),
+      ¬OAI.PartitionConsistency.Derives
+          ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+                {OAI.PartitionConsistency.Formula.imp Erdos1167.FO.Q OAI.PartitionConsistency.Formula.bot}).at
+            n)
+          OAI.PartitionConsistency.Formula.bot
+'Control1167.finiteJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Control1167.finiteIndependent : (∀ (n : ℕ),
+    ¬OAI.PartitionConsistency.Derives
+        ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+              {Erdos1167.Certificate.Finite.Degree 18}).at
+          n)
+        OAI.PartitionConsistency.Formula.bot) →
+  ¬OAI.PartitionConsistency.Derives
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC}) Erdos1167.FO.Q ∧
+    ¬OAI.PartitionConsistency.Derives
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC})
+        (OAI.PartitionConsistency.Formula.imp Erdos1167.FO.Q OAI.PartitionConsistency.Formula.bot)
+'Control1167.finiteIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Control1167.finiteGap : (∀ (n : ℕ),
+    ¬OAI.PartitionConsistency.Derives
+        ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+              {Erdos1167.Certificate.Finite.Degree 18}).at
+          n)
+        OAI.PartitionConsistency.Formula.bot) →
+  ∀ (n : ℕ),
+    ¬OAI.PartitionConsistency.Derives
+        ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+                {OAI.PartitionConsistency.Formula.imp Erdos1167.FO.Q OAI.PartitionConsistency.Formula.bot} ∪
+              {OAI.PartitionConsistency.Formula.imp Puente.Enlace.CHall OAI.PartitionConsistency.Formula.bot}).at
+          n)
+        OAI.PartitionConsistency.Formula.bot
+'Control1167.finiteGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Control1167.keepSuper : (∀ (n : ℕ),
+    ¬OAI.PartitionConsistency.Derives
+        ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+              {Erdos1167.Certificate.SC}).at
+          n)
+        OAI.PartitionConsistency.Formula.bot) →
+  ∀ (n : ℕ),
+    ¬OAI.PartitionConsistency.Derives
+        ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+                  {Erdos1167.Certificate.SC} ∪
+                {OAI.PartitionConsistency.Formula.imp Erdos1167.FO.Q OAI.PartitionConsistency.Formula.bot} ∪
+              {OAI.PartitionConsistency.Formula.imp Puente.Enlace.CHall OAI.PartitionConsistency.Formula.bot}).at
+          n)
+        OAI.PartitionConsistency.Formula.bot
+'Control1167.keepSuper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Control1167.finiteWeaker : ∀ (d : ℕ),
+  (∀ (n : ℕ),
+      ¬OAI.PartitionConsistency.Derives
+          ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+                {Erdos1167.Certificate.Finite.Degree d}).at
+            n)
+          OAI.PartitionConsistency.Formula.bot) →
+    ∀ (n : ℕ),
+      ¬OAI.PartitionConsistency.Derives
+          ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+                    {Erdos1167.Certificate.Finite.Degree d} ∪
+                  {OAI.PartitionConsistency.Formula.imp Erdos1167.Certificate.Local.Hyp
+                      OAI.PartitionConsistency.Formula.bot} ∪
+                {OAI.PartitionConsistency.Formula.imp Erdos1167.Certificate.SC OAI.PartitionConsistency.Formula.bot}).at
+            n)
+          OAI.PartitionConsistency.Formula.bot
+'Control1167.finiteWeaker' depends on axioms: [propext, Classical.choice, Quot.sound]
+Control1167.noHigher : ∀ (d e : ℕ),
+  d + 3 ≤ e →
+    (∀ (n : ℕ),
+        ¬OAI.PartitionConsistency.Derives
+            ((OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+                  {Erdos1167.Certificate.Finite.Degree d}).at
+              n)
+            OAI.PartitionConsistency.Formula.bot) →
+      ¬OAI.PartitionConsistency.Derives
+          (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+            {Erdos1167.Certificate.Finite.Degree d})
+          (Erdos1167.Certificate.Finite.Degree e)
+'Control1167.noHigher' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Enlace.project_df : ∀ {M A : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M A] {n : ℕ}
+  (φ : YesMetaZFC.SetTheory.Definitional.Project.Formula 1 n) {r : A → YesMetaZFC.SetTheory.Env (Puente.Enlace.S M) n},
+  Puente.Enlace.Good r → Puente.Df M fun a => YesMetaZFC.SetTheory.Definitional.Project.Formula.satisfies (r a) φ
+'Puente.Enlace.project_df' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Enlace.translate_iff : ∀ {n : ℕ} {N : YesMetaZFC.SetTheory.Structure},
+  YesMetaZFC.SetTheory.Extensional N →
+    ∀ (p : Puente.Enlace.Old n) (v : Fin n → N.Domain),
+      YesMetaZFC.SetTheory.Definitional.Project.Formula.satisfies (Puente.Enlace.rho N v) (Puente.Enlace.translate p) ↔
+        OAI.PartitionConsistency.Formula.Realize N.mem v p
+'Puente.Enlace.translate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Enlace.separation_out : ∀ {n : ℕ} {N : YesMetaZFC.SetTheory.Structure},
+  N.Models YesMetaZFC.SetTheory.ZF →
+    ∀ (p : Puente.Enlace.Old (n + 1)),
+      OAI.PartitionConsistency.Formula.Realize N.mem Fin.elim0 (OAI.PartitionConsistency.SetLanguage.separation p)
+'Puente.Enlace.separation_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Enlace.replacement_out : ∀ {n : ℕ} {N : YesMetaZFC.SetTheory.Structure},
+  N.Models YesMetaZFC.SetTheory.ZF →
+    ∀ (p : Puente.Enlace.Old (n + 2)),
+      OAI.PartitionConsistency.Formula.Realize N.mem Fin.elim0 (OAI.PartitionConsistency.SetLanguage.replacement p)
+'Puente.Enlace.replacement_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+Puente.Enlace.inner_models : ∀ (M : Type) [inst : Puente.SetModel M],
+  OAI.PartitionConsistency.Models (Puente.Enlace.inner M).mem Puente.Enlace.strengthened
+'Puente.Enlace.inner_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Enlace.of_vl : ∀ {N : YesMetaZFC.SetTheory.Structure},
+  N.Models YesMetaZFC.SetTheory.ZF →
+    N.SatisfiesSentence YesMetaZFC.SetTheory.Axioms.vl_axiom →
+      OAI.PartitionConsistency.Models N.mem Puente.Enlace.strengthened
+'Puente.Enlace.of_vl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.tr : ∀ {M : Type} [inst : Puente.SetModel M] {P : Type} [inst_1 : Puente.Cod M P] [inst_2 : Puente.Small M P]
+  [inst_3 : Preorder P] [hP : Puente.DfOrder M P] {G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter P}
+  {n : ℕ},
+  Puente.Gen M G →
+    ∀ (φ : OAI.PartitionConsistency.Formula n) (v : Fin n → M),
+      OAI.PartitionConsistency.Formula.Realize (Puente.EN G) (Puente.vl G ∘ v) φ ↔ ∃ p, Puente.Gm G p ∧ Puente.Fo v p φ
+'Puente.tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.models_N : ∀ {M : Type} [inst : Puente.SetModel M] {P : Type} [inst_1 : Puente.Cod M P]
+  [inst_2 : Puente.Small M P] [inst_3 : Preorder P] [hP : Puente.DfOrder M P]
+  {G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter P},
+  Puente.Gen M G → OAI.PartitionConsistency.Models (Puente.EN G) Erdos1176.Sent.ZFC
+'Puente.models_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Mag.Sequence.chain : ∀ {M : Type} [inst : Puente.SetModel M] {k χ : Puente.Ic M} (c : Puente.Mag.Sequence k χ),
+  Puente.Bounded.Chain k c.Forcing
+'Puente.Mag.Sequence.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.toBound : ∀ {M : Type} [inst : Puente.SetModel M],
+  Erdos1167.Certificate.Local.Holds Puente.SetModel.E → ∃ k b, Puente.Bounded.Bound k b
+'Puente.Bounded.toBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.least_iff : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M},
+  (∃ b, Puente.Bounded.Bound k b) ↔ Puente.PartialSC k k.beth
+'Puente.Bounded.least_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Bound.enclose : ∀ {M : Type} [inst : Puente.SetModel M] {k b : Puente.Ic M},
+  Puente.Bounded.Bound k b → ∀ {T : M}, Puente.Bounded.TransSet T → Puente.Ic.card T < b → ∃ t, t.Full ∧ T ε t.Y
+'Puente.Bounded.Bound.enclose' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.amplify : ∀ {M X I : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M X]
+  [inst_2 : Puente.Small M X] [inst_3 : Puente.Cod M I] [inst_4 : Puente.Small M I] {k : Puente.Ic M},
+  k.Inacc → Puente.Ic.mk M I < k → Puente.Supports k X → Puente.Supports k (Puente.Fn M I X)
+'Puente.Bounded.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.expandBeth : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M},
+  k.Inacc → Puente.Supports k k.beth.V → Puente.PartialSC k k.beth.exp
+'Puente.Bounded.expandBeth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.localSch : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M},
+  k.Inacc → Puente.Supports k k.beth.V → k.beth.exp = k.beth.succ
+'Puente.Bounded.localSch' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Reflection.witness : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M},
+  k.Inacc → Puente.Supports k k.beth.V → ∃ μ, Puente.Witness k μ
+'Puente.Bounded.Reflection.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.lowOld : ∀ {M : Type} [inst : Puente.SetModel M] {c : Puente.Prepare.Schedule M} [Countable M]
+  (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter c.Low) [g : Fact (Puente.Gen M G)],
+  Puente.Bounded.Old G c.low
+'Puente.Bounded.lowOld' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.cohenOld : ∀ {M A : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M A]
+  [inst_2 : Puente.Small M A] [Countable M] {k μ : Puente.Ic M}
+  (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter (Puente.Cohen k A)) [inst_4 : Fact (Puente.Gen M G)],
+  k.Inacc → μ < k → Puente.Bounded.Old G μ
+'Puente.Bounded.cohenOld' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.cohen : ∀ {M : Type} [inst : Puente.SetModel M] {b k : Puente.Ic M} [Countable M],
+  Puente.Bounded.Bound k b →
+    ∀ (n : ℕ),
+      ∃ N x,
+        ∃ (_ : Countable N),
+          ∃ j,
+            j.Inacc ∧
+              ∃ X x_2,
+                ∃ (x_3 : Puente.Small N X),
+                  Puente.Ic.mk N X = j.tower n ∧
+                    ∃ H,
+                      ∃ (x_4 : Fact (Puente.Gen N H)),
+                        Puente.NoFold H j ∧
+                          (Puente.target H j).Inacc ∧
+                            Puente.PartialSC (Puente.target H j) (Puente.target H j).exp ∧
+                              ∃ μ, Puente.Witness (Puente.target H j) μ
+'Puente.Bounded.cohen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.counter : ∀ {M : Type} [inst : Puente.SetModel M] [Countable M] {k b : Puente.Ic M},
+  Puente.Bounded.Bound k b → ∃ N x, ∃ (_ : Countable N), Puente.Counterexample N
+'Puente.Bounded.counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.realize_support : ∀ {M : Type} [inst : Puente.SetModel M] {K X : M},
+  Puente.Supports (Puente.Ic.card K) (Puente.El X) ↔
+    ∃ P,
+      Erdos1167.FO.Controls.IsPow Puente.SetModel.E P X ∧
+        ∃ U, Erdos1167.Certificate.Internal.NormalFine Puente.SetModel.E K X P U
+'Puente.Bounded.realize_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Hereditary.exists_model : ∀ {M : Type} [inst : Puente.SetModel M] {θ : Puente.Ic M},
+  Puente.Ic.omega M ≤ θ → ∃ Y, Puente.Bounded.Hereditary.Model θ Y ∧ Puente.Ic.card Y ≤ θ.exp
+'Puente.Bounded.Hereditary.exists_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.small_preserves : ∀ {M P : Type} [inst : Puente.SetModel M] {k : Puente.Ic M} [inst_1 : Puente.Cod M P]
+  [inst_2 : Puente.Small M P] [inst_3 : Preorder P] [inst_4 : Puente.DfOrder M P] [Countable M] {n : ℕ},
+  Puente.PartialSC k (k.tower n) →
+    Puente.Ic.mk M P < k →
+      ∀ (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter P) [inst_6 : Fact (Puente.Gen M G)],
+        Puente.NoFold G k ∧ Puente.PartialSC (Puente.target G k) ((Puente.target G k).tower n)
+'Puente.Bounded.small_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.small_super : ∀ {M P : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M P]
+  [inst_2 : Puente.Small M P] [inst_3 : Preorder P] [inst_4 : Puente.DfOrder M P] {Ω : Puente.Ic M} [Countable M],
+  Puente.Super Ω →
+    Puente.Ic.mk M P < Ω →
+      ∀ (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter P) [inst_6 : Fact (Puente.Gen M G)],
+        Puente.NoFold G Ω ∧ Puente.Super (Puente.target G Ω)
+'Puente.Bounded.small_super' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Collapse.closure : ∀ {M X J : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M X]
+  [inst_2 : Puente.Small M X] {μ : Puente.Ic M} [inst_3 : Puente.Cod M J] [inst_4 : Puente.Small M J],
+  Puente.Ic.omega M ≤ μ →
+    Puente.Ic.mk M J < μ.succ →
+      ∀ {R : J → Puente.Cohen μ.succ X → Prop},
+        (Puente.Df M fun z => R z.1 z.2) →
+          (∀ (i : J) (p : Puente.Cohen μ.succ X), ∃ q ≤ p, R i q) →
+            ∀ (p : Puente.Cohen μ.succ X), ∃ q ≤ p, ∀ (i : J), ∃ r, q ≤ r ∧ R i r
+'Puente.Bounded.Collapse.closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Collapse.enumerate : ∀ {M : Type} [inst : Puente.SetModel M] {μ : Puente.Ic M}
+  (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter (Puente.Bounded.Collapse.Matrix μ))
+  [g : Fact (Puente.Gen M G)],
+  Puente.Ic.omega M ≤ μ → ∀ (F : Puente.Fn M μ.V Prop), ∃ i, ∀ (j : μ.V), Puente.Cohen.bit G (i, j) = F.toFun j
+'Puente.Bounded.Collapse.enumerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Collapse.sch : ∀ {M : Type} [inst : Puente.SetModel M] {μ : Puente.Ic M}
+  (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter (Puente.Bounded.Collapse.Matrix μ))
+  [g : Fact (Puente.Gen M G)] [Countable M], Puente.Ic.omega M ≤ μ → (Puente.target G μ).exp = (Puente.target G μ).succ
+'Puente.Bounded.Collapse.sch' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Collapse.witness : ∀ {M : Type} [inst : Puente.SetModel M] {k μ : Puente.Ic M} [Countable M],
+  μ < k →
+    (Puente.Ic.omega M).exp < μ →
+      μ.cf = Puente.Ic.omega M →
+        Puente.Bounded.StrongLimit μ →
+          ∀ (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter (Puente.Bounded.Collapse.Matrix μ))
+            [inst_2 : Fact (Puente.Gen M G)], Puente.NoFold G k → Puente.Witness (Puente.target G k) (Puente.target G μ)
+'Puente.Bounded.Collapse.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Chain.cohen : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M} {X : Type}
+  [inst_1 : Puente.Cod M X] [inst_2 : Puente.Small M X], k.Inacc → Puente.Bounded.Chain k (Puente.Cohen k X)
+'Puente.Bounded.Chain.cohen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Chain.preserve : ∀ {M P : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M P]
+  [inst_2 : Puente.Small M P] [inst_3 : Preorder P] [inst_4 : Puente.DfOrder M P] {k r : Puente.Ic M} [Countable M],
+  Puente.Bounded.Chain k P →
+    Puente.Ic.omega M ≤ k →
+      k < r →
+        ∀ (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter P) [inst_6 : Fact (Puente.Gen M G)],
+          Puente.NoFold G r
+'Puente.Bounded.Chain.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Chain.power_le : ∀ {M P : Type} [inst : Puente.SetModel M] [Countable M] [inst_2 : Puente.Cod M P]
+  [inst_3 : Puente.Small M P] [inst_4 : Preorder P] [inst_5 : Puente.DfOrder M P] [Nonempty P] {k r : Puente.Ic M}
+  (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter P) [inst_7 : Fact (Puente.Gen M G)],
+  Puente.Bounded.Chain k P →
+    Puente.Ic.omega M ≤ r → k ≤ r → Puente.Ic.mk M P ≤ r.exp → (Puente.target G k).exp ≤ Puente.target G r.exp
+'Puente.Bounded.Chain.power_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.cohen_power : ∀ {M X : Type} [inst : Puente.SetModel M] [Countable M] [inst_2 : Puente.Cod M X]
+  [inst_3 : Puente.Small M X] {k r : Puente.Ic M},
+  k.Inacc →
+    k ≤ r →
+      Puente.Ic.mk M X = r.exp →
+        ∀ (H : OAI.PartitionConsistency.ForcingQuotient.GenericFilter (Puente.Cohen k X))
+          [inst_4 : Fact (Puente.Gen M H)], (Puente.target H k).exp = Puente.target H r.exp
+'Puente.Bounded.cohen_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.mag_power : ∀ {M : Type} [inst : Puente.SetModel M] [Countable M] {k χ : Puente.Ic M}
+  (c : Puente.Mag.Sequence k χ) (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter c.Forcing)
+  [inst_2 : Fact (Puente.Gen M G)], (Puente.target G k).exp = Puente.target G k.exp
+'Puente.Bounded.mag_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.interval : ∀ {M X : Type} [inst : Puente.SetModel M] [Countable M] [inst_2 : Puente.Cod M X]
+  [inst_3 : Puente.Small M X] {k : Puente.Ic M}
+  (H : OAI.PartitionConsistency.ForcingQuotient.GenericFilter (Puente.Cohen k X)) [inst_4 : Fact (Puente.Gen M H)]
+  [Countable (Puente.Ext M H)] {χ : Puente.Ic (Puente.Ext M H)} (c : Puente.Mag.Sequence (Puente.target H k) χ)
+  (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter c.Forcing)
+  [inst_6 : Fact (Puente.Gen (Puente.Ext M H) G)],
+  k.Inacc →
+    ∀ {d : ℕ},
+      1 ≤ d →
+        Puente.Ic.mk M X = k.tower d →
+          have l := Puente.target G (Puente.target H k);
+          Puente.Bounded.next l d ≤ l.exp ∧
+            l.exp =
+              Puente.Ic.mk (Puente.Ext (Puente.Ext M H) G)
+                (Puente.Ck (Puente.Ext M H) G (Puente.Ck M H (Puente.Cohen.SiteSet k d)))
+'Puente.Bounded.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.large_gap : ∀ {M : Type} [inst : Puente.SetModel M] (k : Puente.Ic M) {d : ℕ},
+  2 ≤ d → k.succ < Puente.Bounded.next k d
+'Puente.Bounded.large_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Retains.witness : ∀ {M P : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M P]
+  [inst_2 : Puente.Small M P] [inst_3 : Preorder P] [inst_4 : Puente.DfOrder M P] {k μ : Puente.Ic M}
+  {G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter P} [inst_5 : Fact (Puente.Gen M G)] [Countable M],
+  Puente.Bounded.Retains G μ →
+    Puente.NoFold G k → Puente.Witness k μ → Puente.Witness (Puente.target G k) (Puente.target G μ)
+'Puente.Bounded.Retains.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Slice.reflects : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M} (t : Puente.Sky k) {n : ℕ}
+  (φ : OAI.PartitionConsistency.Formula n) (v : Fin n → M),
+  (∀ (i : Fin n), v i ε t.Y) →
+    ∀ᶠ (s : Puente.El (Puente.pow t.Y)) in t.D,
+      Puente.Bounded.Slice.eval (fun x => x ε Puente.Trace.pi (↑s) t.Y) (Puente.Trace.pi ↑s ∘ v) φ ↔
+        Puente.Bounded.Slice.eval (fun x => x ε t.Y) v φ
+'Puente.Bounded.Slice.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Slice.unbounded : ∀ {M : Type} [inst : Puente.SetModel M] {k b : Puente.Ic M},
+  Puente.Bounded.Bound k b → ∀ (n : ℕ), ∀ j < k, ∃ i, j < i ∧ i < k ∧ Puente.PartialSC i (i.tower n)
+'Puente.Bounded.Slice.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Slice.smaller : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M} {n : ℕ},
+  Puente.PartialSC k (k.tower (n + 3)) → ∀ j < k, ∃ i, j < i ∧ i < k ∧ Puente.PartialSC i (i.tower n)
+'Puente.Bounded.Slice.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Slice.Segment.zfc : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M} {Y : M},
+  Puente.Bounded.Slice.Segment k Y → Erdos1167.Certificate.Internal.ZFC (Puente.Bounded.Slice.rel Y)
+'Puente.Bounded.Slice.Segment.zfc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Slice.truncate : ∀ {M : Type} [inst : Puente.SetModel M],
+  Erdos1167.Certificate.Local.Holds Puente.SetModel.E →
+    ∀ (n : ℕ),
+      ∃ Y,
+        Erdos1167.Certificate.Internal.ZFC (Puente.Bounded.Slice.rel Y) ∧
+          OAI.PartitionConsistency.Formula.Realize (Puente.Bounded.Slice.rel Y) Fin.elim0
+              (Erdos1167.Certificate.Finite.Degree n) ∧
+            OAI.PartitionConsistency.Formula.Realize (Puente.Bounded.Slice.rel Y) Fin.elim0
+              (OAI.PartitionConsistency.Formula.neg Erdos1167.Certificate.Local.Hyp)
+'Puente.Bounded.Slice.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Slice.cut_degree : ∀ {M : Type} [inst : Puente.SetModel M] {n : ℕ},
+  (∃ k, Puente.PartialSC k (k.tower (n + 3))) →
+    ∃ Y,
+      Erdos1167.Certificate.Internal.ZFC (Puente.Bounded.Slice.rel Y) ∧
+        OAI.PartitionConsistency.Formula.Realize (Puente.Bounded.Slice.rel Y) Fin.elim0
+            (Erdos1167.Certificate.Finite.Degree n) ∧
+          OAI.PartitionConsistency.Formula.Realize (Puente.Bounded.Slice.rel Y) Fin.elim0
+            (OAI.PartitionConsistency.Formula.neg (Erdos1167.Certificate.Finite.Degree (n + 3)))
+'Puente.Bounded.Slice.cut_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Finite.prepare : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M} {b : Prop} [Countable M]
+  {d : ℕ},
+  Puente.PartialSC k (k.tower (d + 1)) →
+    Puente.Bounded.Above b k → ∃ N x, ∃ (_ : Countable N), Puente.Bounded.Finite.Stock b d N
+'Puente.Bounded.Finite.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Finite.prepared : ∀ {M : Type} [inst : Puente.SetModel M] [Countable M] (c : Puente.Prepare.Schedule M),
+  1 ≤ c.depth →
+    Puente.PartialSC c.k (c.k.tower (c.depth + 1)) →
+      ∃ F,
+        ∃ (x : Fact (Puente.Gen M F)),
+          Puente.NoFold F c.k ∧
+            (Puente.target F c.k).Inacc ∧
+              ∃ H,
+                ∃ (x_1 : Fact (Puente.Gen (Puente.Ext M F) H)),
+                  Puente.NoFold H (Puente.target F c.k) ∧
+                    (Puente.Prepare.Schedule.Factor.finalK H).Inacc ∧
+                      Puente.PartialSC (Puente.Prepare.Schedule.Factor.finalK H)
+                        (Puente.Prepare.Schedule.Factor.finalK H).exp
+'Puente.Bounded.Finite.prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Finite.at_power : ∀ {M : Type} [inst : Puente.SetModel M] [Countable M] {c : Puente.Prepare.Schedule M}
+  {F : OAI.PartitionConsistency.ForcingQuotient.GenericFilter c.Low} [inst_2 : Fact (Puente.Gen M F)]
+  {U : OAI.PartitionConsistency.ForcingQuotient.GenericFilter c.Cond} [inst_3 : Fact (Puente.Gen M U)]
+  {H : OAI.PartitionConsistency.ForcingQuotient.GenericFilter (Puente.Prepare.Schedule.Upper F)}
+  [inst_4 : Fact (Puente.Gen (Puente.Ext M F) H)],
+  (Puente.target F c.k).Inacc →
+    1 ≤ c.depth →
+      Puente.Prepare.Schedule.Factor U F H →
+        Puente.Bounded.Carried U (Puente.Bounded.Finite.Size c) →
+          Puente.PartialSC (Puente.Prepare.Schedule.Factor.finalK H) (Puente.Prepare.Schedule.Factor.finalK H).exp
+'Puente.Bounded.Finite.at_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Finite.cohen : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M} {b : Prop} [Countable M]
+  {μ : Puente.Ic M} (n : ℕ),
+  1 ≤ n →
+    Puente.PartialSC k (k.tower (n + 1)) →
+      Puente.Witness k μ →
+        Puente.Bounded.Above b k →
+          ∃ N x,
+            ∃ (_ : Countable N),
+              ∃ j,
+                j.Inacc ∧
+                  Puente.Bounded.Above b j ∧
+                    ∃ X x_2,
+                      ∃ (x_3 : Puente.Small N X),
+                        Puente.Ic.mk N X = j.tower n ∧
+                          ∃ H,
+                            ∃ (x_4 : Fact (Puente.Gen N H)),
+                              Puente.NoFold H j ∧
+                                (Puente.target H j).Inacc ∧
+                                  Puente.PartialSC (Puente.target H j) (Puente.target H j).exp ∧
+                                    ∃ μ, Puente.Witness (Puente.target H j) μ
+'Puente.Bounded.Finite.cohen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Finite.keep : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M} {b : Prop} [Countable M]
+  {X : Type} [inst_2 : Puente.Cod M X] [inst_3 : Puente.Small M X]
+  (H : OAI.PartitionConsistency.ForcingQuotient.GenericFilter (Puente.Cohen k X)) [inst_4 : Fact (Puente.Gen M H)],
+  k.Inacc →
+    ∀ {d : ℕ},
+      1 ≤ d → Puente.Ic.mk M X = k.tower d → Puente.Bounded.Above b k → Puente.Bounded.Above b (Puente.target H k)
+'Puente.Bounded.Finite.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Finite.finish : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M} [Countable M]
+  {μ : Puente.Ic M} {c : Puente.Mag.Sequence k μ.succ}
+  (G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter c.Forcing) [inst_2 : Fact (Puente.Gen M G)],
+  Puente.Witness k μ →
+    Puente.Witness (Puente.target G k) (Puente.target G μ) ∧ (Puente.target G k).cf = (Puente.target G μ).succ
+'Puente.Bounded.Finite.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Finite.counter : ∀ {M : Type} [inst : Puente.SetModel M] {b : Prop} {d : ℕ} [Countable M],
+  Puente.Bounded.Finite.Stock b d M → 17 ≤ d → ∃ N x, ∃ (_ : Countable N), Puente.Bounded.Finite.Profile b d N
+'Puente.Bounded.Finite.counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Finite.Profile.gap : ∀ {M : Type} [inst : Puente.SetModel M] {b : Prop} {d : ℕ},
+  Puente.Bounded.Finite.Profile b d M → 2 ≤ d → ¬Puente.CHolds M
+'Puente.Bounded.Finite.Profile.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Finite.carry : ∀ {M : Type} [inst : Puente.SetModel M] {c : Puente.Prepare.Schedule M}
+  {U : OAI.PartitionConsistency.ForcingQuotient.GenericFilter c.Cond} [inst_1 : Fact (Puente.Gen M U)] [Countable M],
+  1 ≤ c.depth → Puente.PartialSC c.k (c.k.tower (c.depth + 1)) → Puente.Bounded.Carried U (Puente.Bounded.Finite.Size c)
+'Puente.Bounded.Finite.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Sky.Room.make : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M} {d : ℕ},
+  Puente.PartialSC k (k.tower (d + 1)) → ∃ t, t.Room d
+'Puente.Sky.Room.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Sky.Room.inacc : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M} {t : Puente.Sky k} {d : ℕ},
+  t.Room d → k.set ε t.Y → k.Inacc → ∀ᶠ (s : t.S) in t.D, (t.crit s).Inacc
+'Puente.Sky.Room.inacc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Sky.Room.segment : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M} {t : Puente.Sky k} {d : ℕ},
+  t.Room d →
+    k.set ε t.Y →
+      Puente.Ic.omega M ≤ k →
+        ∀ᶠ (s : t.S) in t.D,
+          t.crit s < k ∧
+            (t.crit s).set = Puente.Trace.pi (↑s) k.set ∧ ∀ (x : M), x ε k.set → (x ε ↑s ↔ x ε (t.crit s).set)
+'Puente.Sky.Room.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Prepare.Schedule.Short.projected : ∀ {M : Type} [inst : Puente.SetModel M] {c : Puente.Prepare.Schedule M}
+  {t : Puente.Sky c.k},
+  c.Short t →
+    ∀ᶠ (s : t.S) in t.D,
+      ∃ i < c.last,
+        ↑i = t.crit s ∧
+          (↑i).set = Puente.Trace.pi (↑s) c.k.set ∧
+            (∀ (p : M), p ε c.L.toFun i ↔ p ε c.L.toFun c.last ∧ p ε ↑s) ∧
+              (∀ (p : M), p ε c.L.toFun i → Puente.Trace.pi (↑s) p = p) ∧
+                Puente.Trace.pi (↑s) (c.L.toFun c.last) = c.L.toFun i ∧
+                  Puente.Trace.pi (↑s) (c.W c.last) = c.W i ∧
+                    Puente.Trace.pi (↑s) c.poset = Puente.Prepare.Schedule.group i
+'Puente.Prepare.Schedule.Short.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Prepare.Schedule.Short.master_exists : ∀ {M : Type} [inst : Puente.SetModel M] {c : Puente.Prepare.Schedule M}
+  {t : Puente.Sky c.k},
+  c.Short t →
+    ∀ᶠ (s : t.S) in t.D,
+      ∃ i,
+        Puente.Prepare.Schedule.Sync s i ∧
+          Puente.Prepare.Schedule.Above i (c.crown ↑s) ∧
+            ∀ (p : M), p ε ↑s → c.Valid p → c.Mimics (Puente.un (c.crown ↑s) (Puente.Trace.pi (↑s) p)) p
+'Puente.Prepare.Schedule.Short.master_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Prepare.Schedule.Short.forecastFinite : ∀ {M B : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M B]
+  [inst_2 : Puente.Small M B] {c : Puente.Prepare.Schedule M} {t : Puente.Sky c.k} {d : B → t.S → M → Prop},
+  c.Short t →
+    ∀ {n : ℕ},
+      n ≤ c.depth + 1 →
+        Puente.Ic.mk M B ≤ c.k.tower n →
+          (Puente.Df M fun z => d z.1 z.2.1 z.2.2) →
+            (∀ (b : B) (s : t.S) (p : M), c.Valid p → ∃ q, c.Valid q ∧ Puente.incl p q ∧ d b s q) →
+              ∃ f, Puente.Df M f ∧ ∀ᶠ (s : t.S) in t.D, Puente.Prepare.Schedule.Ready d s (f s)
+'Puente.Prepare.Schedule.Short.forecastFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Prepare.Schedule.Short.finiteAction : ∀ {M : Type} [inst : Puente.SetModel M] {c : Puente.Prepare.Schedule M}
+  {t : Puente.Sky c.k} {Z : Type} [inst_1 : Puente.Cod M Z] [inst_2 : Puente.Small M Z],
+  c.Short t →
+    Puente.incl (Puente.all M (c.Tests Z)) t.Y →
+      ∀ {n : ℕ},
+        n ≤ c.depth + 1 →
+          Puente.Ic.mk M (c.Tests Z) ≤ c.k.tower n →
+            ∀ {z : t.S → Z}, Puente.Df M z → Nonempty (Puente.Action M t.D z c.Cond)
+'Puente.Prepare.Schedule.Short.finiteAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Cohen.on_checked : ∀ {M X : Type} [inst : Puente.SetModel M] [Countable M] [inst_2 : Puente.Cod M X]
+  [inst_3 : Puente.Small M X] {k : Puente.Ic M}
+  {G : OAI.PartitionConsistency.ForcingQuotient.GenericFilter (Puente.Cohen k X)} [inst_4 : Fact (Puente.Gen M G)],
+  k.Inacc →
+    (Puente.target G k).Inacc →
+      Puente.NoFold G k →
+        ∀ {d : ℕ},
+          17 ≤ d →
+            k.tower d ≤ Puente.Ic.mk M X →
+              Puente.Points.Three (Puente.target G k) (Puente.Ck M G (Puente.Cohen.SiteSet k d)) ∧
+                Puente.Ic.mk (Puente.Ext M G) (Puente.Ck M G (Puente.Cohen.SiteSet k d)) ≤ (Puente.target G k).exp
+'Puente.Cohen.on_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Cohen.marks_size : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M},
+  k.Inacc → Puente.Ic.mk M (Puente.Cohen.Marks k) ≤ k
+'Puente.Cohen.marks_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Cohen.diagram_size : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M},
+  k.Inacc → Puente.Ic.mk M (Puente.Cohen.Diagram k) ≤ k.exp
+'Puente.Cohen.diagram_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Cohen.profile_size : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M},
+  k.Inacc → Puente.Ic.mk M (Puente.Cohen.Profile k) ≤ k.exp
+'Puente.Cohen.profile_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Prepare.Schedule.term_pool : ∀ {M B : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M B]
+  {c : Puente.Prepare.Schedule M} (t : Puente.Tables.Table M c.Low B (c.Points × Prop)) (i : B),
+  Puente.Prepare.Schedule.term t i ε Puente.Prepare.pool (c.L.toFun c.last) (c.W c.last)
+'Puente.Prepare.Schedule.term_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Prepare.guard_pool : ∀ {M : Type} [inst : Puente.SetModel M] {L W t u : M},
+  t ε Puente.Prepare.pool L W → Puente.Prepare.guard L W u t ε Puente.Prepare.pool L W
+'Puente.Prepare.guard_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos1167.Certificate.Transfer.shared_theory : Erdos1176.Sent.ZFC =
+  OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC}
+'Erdos1167.Certificate.Transfer.shared_theory' depends on axioms: [propext, Quot.sound]
+Erdos1167.Certificate.Transfer.constructible_interpretation : ∀ (M : Type) [inst : Puente.SetModel M],
+  OAI.PartitionConsistency.Models Puente.EE
+      (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {Puente.GCH}) ∧
+    Puente.Cst (Puente.Od M) ∧ Puente.Gch (Puente.Od M)
+'Erdos1167.Certificate.Transfer.constructible_interpretation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.rd_itp_sentence : ∀ {M : Type} [inst : Puente.SetModel M] (φ : OAI.PartitionConsistency.Sentence),
+  OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0 (Puente.itp φ) ↔
+    OAI.PartitionConsistency.Formula.Realize Puente.EE Fin.elim0 φ
+'Puente.rd_itp_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.models_L_GCH : ∀ {M : Type} [inst : Puente.SetModel M],
+  OAI.PartitionConsistency.Models Puente.EE (Erdos1176.Sent.ZFC ∪ {Puente.GCH})
+'Puente.models_L_GCH' depends on axioms: [propext, Classical.choice, Quot.sound]
+Puente.consistent_GCH : OAI.PartitionConsistency.Consistent Erdos1176.Sent.ZFC →
+  OAI.PartitionConsistency.Consistent (Erdos1176.Sent.ZFC ∪ {Puente.GCH})
+'Puente.consistent_GCH' depends on axioms: [propext, Classical.choice, Quot.sound]
+OAI.PartitionConsistency.Completeness.consistent_iff_has_countable_model : ∀ (T : OAI.PartitionConsistency.Theory),
+  OAI.PartitionConsistency.Consistent T ↔ ∃ M, Nonempty M ∧ Countable M ∧ ∃ E, OAI.PartitionConsistency.Models E T
+'OAI.PartitionConsistency.Completeness.consistent_iff_has_countable_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OAI.PartitionConsistency.consistent_of_model : ∀ {M : Type u_1} [Nonempty M] (E : M → M → Prop)
+  {T : OAI.PartitionConsistency.Theory}, OAI.PartitionConsistency.Models E T → OAI.PartitionConsistency.Consistent T
+'OAI.PartitionConsistency.consistent_of_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+OAI.PartitionConsistency.ZFUniverse.exists_countable_transitive_ZFC : ∃ M,
+  M.Nonempty ∧
+    M.Countable ∧
+      (∀ a ∈ M, ∀ b ∈ a, b ∈ M) ∧
+        OAI.PartitionConsistency.Models (fun a b => ↑a ∈ ↑b)
+          (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC})
+'OAI.PartitionConsistency.ZFUniverse.exists_countable_transitive_ZFC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Puente.Enlace.positive_of_wf : (∀ (M : Type) [m : Puente.SetModel M] [Countable M],
+    WellFounded Puente.SetModel.E →
+      OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0 Puente.Enlace.CHall →
+        OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0 Puente.Enlace.BoxAll →
+          Erdos1167.Certificate.Internal.Partition Puente.SetModel.E) →
+  OAI.PartitionConsistency.Consistent (Puente.Enlace.T ∪ {Erdos1167.FO.Q})
+'Puente.Enlace.positive_of_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Certificate.Squares.from_upper : ∀ {κ : Cardinal.{u_1}}, κ.HasSquare → Erdos1167.Square κ
+'Erdos1167.Certificate.Squares.from_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Certificate.Measure.kappa_iff : ∀ {κ : Cardinal.{u_1}} {A : Type u_1} {F : Filter A},
+  Filter.IsKappaComplete κ F ↔ CardinalInterFilter F κ
+'Erdos1167.Certificate.Measure.kappa_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Certificate.Measure.global_iff : ∀ {L : Type u_1},
+  (Cardinal.aleph0 < Cardinal.mk L ∧ ∀ (X : Type u_1), Erdos1167.Textbook.NormalFine L X) ↔
+    (Cardinal.mk L).IsSupercompact
+'Erdos1167.Certificate.Measure.global_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos1167.Certificate.Measure.one_support_suffices : ∀ {K L B : Type u_1} [inst : LinearOrder K]
+  [inst_1 : LinearOrder L] {D : Erdos1167.Systems K L B},
+  (Erdos1167.PhiV K L B D).Holds →
+    (Cardinal.mk L).IsLambdaSupercompact (Order.succ (Erdos1167.bethOmega (Cardinal.mk L))) →
+      OAI.PartitionConsistency.Consistent
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪
+          {OAI.PartitionConsistency.Formula.neg Erdos1167.FO.Q})
+'Erdos1167.Certificate.Measure.one_support_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Prepare.pool_tight : ∀ {M : Type} [inst : Puente.SetModel M] {k : Puente.Ic M} {L W : M} {m : ℕ},
+  Puente.Ic.omega M ≤ k →
+    1 ≤ m → Puente.Ic.card L ≤ k → Puente.Ic.card W ≤ k.tower m → Puente.Ic.card (Puente.Prepare.pool L W) ≤ k.tower m
+'Puente.Prepare.pool_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Finite.enlarge : ∀ {M A : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M A]
+  [inst_2 : Puente.Small M A] {c : Puente.Prepare.Schedule M} {t : Puente.Sky c.k} {z : t.S → Puente.Fn M A Prop}
+  {w : t.S → Puente.Bounded.Finite.Tiny c.k A},
+  (∀ (s : t.S), Puente.num M (z s).toFun < c.k → ↑(w s) = z s) →
+    (Puente.Normal c.k t.D fun s x => (z s).toFun x) →
+      ∀ (a : Puente.Action M t.D w c.Cond), Nonempty (Puente.Action M t.D z c.Cond)
+'Puente.Bounded.Finite.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Bounded.Finite.tinySize : ∀ {M A : Type} [inst : Puente.SetModel M] [inst_1 : Puente.Cod M A]
+  [inst_2 : Puente.Small M A] {k : Puente.Ic M},
+  Puente.Ic.omega M ≤ k →
+    ∀ {m : ℕ}, 1 ≤ m → Puente.Ic.mk M A ≤ k.tower m → Puente.Ic.mk M (Puente.Bounded.Finite.Tiny k A) ≤ k.tower m
+'Puente.Bounded.Finite.tinySize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Puente.Prepare.Schedule.Short.poset_size_tight : ∀ {M : Type} [inst : Puente.SetModel M]
+  (c : Puente.Prepare.Schedule M), 1 ≤ c.depth → Puente.Ic.card c.poset ≤ c.k.tower c.depth
+'Puente.Prepare.Schedule.Short.poset_size_tight' depends on axioms: [propext, Classical.choice, Quot.sound]

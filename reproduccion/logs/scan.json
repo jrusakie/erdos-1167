@@ -1,0 +1,18 @@
+{
+  "command": [
+    "$PYTHON3",
+    "checks/scan_sources.py"
+  ],
+  "cwd": "$ROOT",
+  "elapsed": 0.907,
+  "end": "2026-12-24T18:00:16+00:00",
+  "exit": 0,
+  "length": 504,
+  "maxrss_children_so_far": 56115200,
+  "name": "scan",
+  "paths_normalized": false,
+  "raw_sha256": "258080439b4f656d437348a857df9ab695ebe83a93d7046b7b44933d1cd36057",
+  "session": "2815238e404469c25c22a71b3929e620",
+  "sha256": "258080439b4f656d437348a857df9ab695ebe83a93d7046b7b44933d1cd36057",
+  "start": "2026-12-24T18:00:15+00:00"
+}

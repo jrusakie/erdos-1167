@@ -1,0 +1,20 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "Dependencies.lean"
+  ],
+  "cwd": "$ROOT/lean",
+  "elapsed": 30.403,
+  "end": "2026-12-24T18:57:03+00:00",
+  "exit": 0,
+  "length": 20243,
+  "maxrss_children_so_far": 6197542912,
+  "name": "dependencies",
+  "paths_normalized": false,
+  "raw_sha256": "f2438ad678bc7bd8c72c2b3dd7344f953a110f1f8e65c53482550736172547a8",
+  "session": "2815238e404469c25c22a71b3929e620",
+  "sha256": "f2438ad678bc7bd8c72c2b3dd7344f953a110f1f8e65c53482550736172547a8",
+  "start": "2026-12-24T18:56:33+00:00"
+}

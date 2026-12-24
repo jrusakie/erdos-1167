@@ -1,0 +1,248 @@
+>>> Fresh.lean
+97fb84432971562c7a4ea3e185c68ffdca433ff9708b4fc20590630dbb7b08ed  Fresh.lean
+BINDER Erdos1167.Certificate.independence_of_zfc levels=0 explicit=1 implicit=0 instances=0
+BINDER Erdos1167.Certificate.joint_relative_consistency levels=0 explicit=1 implicit=0 instances=0
+BINDER Erdos1167.Certificate.positive_relative_consistency levels=0 explicit=1 implicit=0 instances=0
+BINDER Erdos1167.Certificate.negative_relative_consistency levels=0 explicit=1 implicit=0 instances=0
+BINDER Erdos1167.Certificate.positive_nonrefutability levels=0 explicit=1 implicit=0 instances=0
+GRAPH roots=128 declarations=28167 references=871049 postulates=#[propext, Quot.sound, Classical.choice]
+Fresh.lean:152:0: error: while replaying declaration 'Puente.Cohen.continuous':
+(kernel) application type mismatch
+  Puente.Cohen.local_hit M X A inst✝⁴ inst✝³ inst✝² inst✝¹ inst✝
+argument has type
+  Puente.Small M inst✝⁴ A inst✝¹
+but function has type
+  {k : Puente.Ic M inst✝⁴} →
+    {G :
+        @OAI.PartitionConsistency.ForcingQuotient.GenericFilter (Puente.Cohen M inst✝⁴ k X inst✝³ inst✝²)
+          (@PartialOrder.toPreorder (Puente.Cohen M inst✝⁴ k X inst✝³ inst✝²)
+            (Puente.Cohen.instPartialOrder M X inst✝⁴ inst✝³ inst✝² k))} →
+      [g :
+          Fact
+            (Puente.Gen M inst✝⁴ (Puente.Cohen M inst✝⁴ k X inst✝³ inst✝²)
+              (Puente.instCodSub M inst✝⁴
+                (Puente.Fn M inst✝⁴ (@Prod X Prop) Prop
+                  (Puente.instCodProd M inst✝⁴ X Prop inst✝³ (Puente.instCodProp M inst✝⁴))
+                  (Puente.instCodProp M inst✝⁴))
+                (Puente.instCodFnOfSmall M inst✝⁴ (@Prod X Prop) Prop
+                  (Puente.instCodProd M inst✝⁴ X Prop inst✝³ (Puente.instCodProp M inst✝⁴))
+                  (Puente.instCodProp M inst✝⁴)
+                  (Puente.instSmallProd M inst✝⁴ X Prop inst✝³ (Puente.instCodProp M inst✝⁴) inst✝²
+                    (Puente.instSmallProp M inst✝⁴)))
+                (Puente.IsAssignment M X inst✝⁴ inst✝³ inst✝² k)
+                (Puente.instFactDfFnProdPropIsAssignment M X inst✝⁴ inst✝³ inst✝² k))
+              (Puente.instSmallSubtype M inst✝⁴
+                (Puente.Fn M inst✝⁴ (@Prod X Prop) Prop
+                  (Puente.instCodProd M inst✝⁴ X Prop inst✝³ (Puente.instCodProp M inst✝⁴))
+                  (Puente.instCodProp M inst✝⁴))
+                (Puente.instCodFnOfSmall M inst✝⁴ (@Prod X Prop) Prop
+                  (Puente.instCodProd M inst✝⁴ X Prop inst✝³ (Puente.instCodProp M inst✝⁴))
+                  (Puente.instCodProp M inst✝⁴)
+                  (Puente.instSmallProd M inst✝⁴ X Prop inst✝³ (Puente.instCodProp M inst✝⁴) inst✝²
+                    (Puente.instSmallProp M inst✝⁴)))
+                (Puente.IsAssignment M X inst✝⁴ inst✝³ inst✝² k)
+                (Puente.instFactDfFnProdPropIsAssignment M X inst✝⁴ inst✝³ inst✝² k)
+                (Puente.instSmallFn M inst✝⁴ (@Prod X Prop) Prop
+                  (Puente.instCodProd M inst✝⁴ X Prop inst✝³ (Puente.instCodProp M inst✝⁴))
+                  (Puente.instCodProp M inst✝⁴)
+                  (Puente.instSmallProd M inst✝⁴ X Prop inst✝³ (Puente.instCodProp M inst✝⁴) inst✝²
+                    (Puente.instSmallProp M inst✝⁴))
+                  (Puente.instSmallProp M inst✝⁴)))
+              (@PartialOrder.toPreorder (Puente.Cohen M inst✝⁴ k X inst✝³ inst✝²)
+                (Puente.Cohen.instPartialOrder M X inst✝⁴ inst✝³ inst✝² k))
+              (Puente.Cohen.instDfOrder M X inst✝⁴ inst✝³ inst✝² k) G)] →
+        Puente.Ic.Inacc M inst✝⁴ k →
+          (T :
+              Puente.Tables.Table M (Puente.Cohen M inst✝⁴ k X inst✝³ inst✝²) (@Prod A (Puente.Ic.V M inst✝⁴ k))
+                (Puente.Ic.V M inst✝⁴ k) inst✝⁴
+                (Puente.instCodSub M inst✝⁴
+                  (Puente.Fn M inst✝⁴ (@Prod X Prop) Prop
+                    (Puente.instCodProd M inst✝⁴ X Prop inst✝³ (Puente.instCodProp M inst✝⁴))
+                    (Puente.instCodProp M inst✝⁴))
+                  (Puente.instCodFnOfSmall M inst✝⁴ (@Prod X Prop) Prop
+                    (Puente.instCodProd M inst✝⁴ X Prop inst✝³ (Puente.instCodProp M inst✝⁴))
+                    (Puente.instCodProp M inst✝⁴)
+                    (Puente.instSmallProd M inst✝⁴ X Prop inst✝³ (Puente.instCodProp M inst✝⁴) inst✝²
+                      (Puente.instSmallProp M inst✝⁴)))
+                  (Puente.IsAssignment M X inst✝⁴ inst✝³ inst✝² k)
+                  (Puente.instFactDfFnProdPropIsAssignment M X inst✝⁴ inst✝³ inst✝² k))
+                (@PartialOrder.toPreorder (Puente.Cohen M inst✝⁴ k X inst✝³ inst✝²)
+                  (Puente.Cohen.instPartialOrder M X inst✝⁴ inst✝³ inst✝² k))
+                (Puente.instCodProd M inst✝⁴ A (Puente.Ic.V M inst✝⁴ k) inst✝¹
+                  (Puente.instCodSub M inst✝⁴ (Puente.Od M inst✝⁴)
+                    (Puente.instCodSub M inst✝⁴ M (Puente.instCod M inst✝⁴) (Puente.On M inst✝⁴)
+                      (Puente.instFactDfOn M inst✝⁴))
+                    (fun a =>
+                      @LT.lt (Puente.Od M inst✝⁴)
+                        (@Preorder.toLT (Puente.Od M inst✝⁴)
+                          (@PartialOrder.toPreorder (Puente.Od M inst✝⁴)
+                            (@SemilatticeInf.toPartialOrder (Puente.Od M inst✝⁴)
+                              (@Lattice.toSemilatticeInf (Puente.Od M inst✝⁴)
+                                (@DistribLattice.toLattice (Puente.Od M inst✝⁴)
+                                  (@instDistribLatticeOfLinearOrder (Puente.Od M inst✝⁴)
+                                    (Puente.instLinearOrderOd M inst✝⁴)))))))
+                        a (@Subtype.val (Puente.Od M inst✝⁴) (fun o => Puente.Initial M inst✝⁴ o) k))
+                    (Puente.Od.ltFact M inst✝⁴
+                      (@Subtype.val (Puente.Od M inst✝⁴) (fun o => Puente.Initial M inst✝⁴ o) k))))
+                (Puente.instCodSub M inst✝⁴ (Puente.Od M inst✝⁴)
+                  (Puente.instCodSub M inst✝⁴ M (Puente.instCod M inst✝⁴) (Puente.On M inst✝⁴)
+                    (Puente.instFactDfOn M inst✝⁴))
+                  (fun a =>
+                    @LT.lt (Puente.Od M inst✝⁴)
+                      (@Preorder.toLT (Puente.Od M inst✝⁴)
+                        (@PartialOrder.toPreorder (Puente.Od M inst✝⁴)
+                          (@SemilatticeInf.toPartialOrder (Puente.Od M inst✝⁴)
+                            (@Lattice.toSemilatticeInf (Puente.Od M inst✝⁴)
+                              (@DistribLattice.toLattice (Puente.Od M inst✝⁴)
+                                (@instDistribLatticeOfLinearOrder (Puente.Od M inst✝⁴)
+                                  (Puente.instLinearOrderOd M inst✝⁴)))))))
+                      a (@Subtype.val (Puente.Od M inst✝⁴) (fun o => Puente.Initial M inst✝⁴ o) k))
+                  (Puente.Od.ltFact M inst✝⁴
+                    (@Subtype.val (Puente.Od M inst✝⁴) (fun o => Puente.Initial M inst✝⁴ o) k)))) →
+            {b : A} →
+              {x :
+                  Puente.Fn M inst✝⁴ (Puente.Ic.V M inst✝⁴ k) X
+                    (Puente.instCodSub M inst✝⁴ (Puente.Od M inst✝⁴)
+                      (Puente.instCodSub M inst✝⁴ M (Puente.instCod M inst✝⁴) (Puente.On M inst✝⁴)
+                        (Puente.instFactDfOn M inst✝⁴))
+                      (fun a =>
+                        @LT.lt (Puente.Od M inst✝⁴)
+                          (@Preorder.toLT (Puente.Od M inst✝⁴)
+                            (@PartialOrder.toPreorder (Puente.Od M inst✝⁴)
+                              (@SemilatticeInf.toPartialOrder (Puente.Od M inst✝⁴)
+                                (@Lattice.toSemilatticeInf (Puente.Od M inst✝⁴)
+                                  (@DistribLattice.toLattice (Puente.Od M inst✝⁴)
+                                    (@instDistribLatticeOfLinearOrder (Puente.Od M inst✝⁴)
+                                      (Puente.instLinearOrderOd M inst✝⁴)))))))
+                          a (@Subtype.val (Puente.Od M inst✝⁴) (fun o => Puente.Initial M inst✝⁴ o) k))
+                      (Puente.Od.ltFact M inst✝⁴
+                        (@Subtype.val (Puente.Od M inst✝⁴) (fun o => Puente.Initial M inst✝⁴ o) k)))
+                    inst✝³} →
+                Puente.Cohen.Detects M X A inst✝⁴ inst✝³ inst✝² inst✝¹ k
+                    (Puente.Tables.Table.data M inst✝⁴ (Puente.Cohen M inst✝⁴ k X inst✝³ inst✝²)
+                      (Puente.instCodSub M inst✝⁴
+                        (Puente.Fn M inst✝⁴ (@Prod X Prop) Prop
+                          (Puente.instCodProd M inst✝⁴ X Prop inst✝³ (Puente.instCodProp M inst✝⁴))
+                          (Puente.instCodProp M inst✝⁴))
+                        (Puente.instCodFnOfSmall M inst✝⁴ (@Prod X Prop) Prop
+                          (Puente.instCodProd M inst✝⁴ X Prop inst✝³ (Puente.instCodProp M inst✝⁴))
+                          (Puente.instCodProp M inst✝⁴)
+                          (Puente.instSmallProd M inst✝⁴ X Prop inst✝³ (Puente.instCodProp M inst✝⁴) inst✝²
+                            (Puente.instSmallProp M inst✝⁴)))
+                        (Puente.IsAssignment M X inst✝⁴ inst✝³ inst✝² k)
+                        (Puente.instFactDfFnProdPropIsAssignment M X inst✝⁴ inst✝³ inst✝² k))
+                      (@PartialOrder.toPreorder (Puente.Cohen M inst✝⁴ k X inst✝³ inst✝²)
+                        (Puente.Cohen.instPartialOrder M X inst✝⁴ inst✝³ inst✝² k))
+                      (@Prod A (Puente.Ic.V M inst✝⁴ k)) (Puente.Ic.V M inst✝⁴ k)
+                      (Puente.instCodProd M inst✝⁴ A (Puente.Ic.V M inst✝⁴ k) inst✝¹
+                        (Puente.instCodSub M inst✝⁴ (Puente.Od M inst✝⁴)
+                          (Puente.instCodSub M inst✝⁴ M (Puente.instCod M inst✝⁴) (Puente.On M inst✝⁴)
+                            (Puente.instFactDfOn M inst✝⁴))
+                          (fun a =>
+                            @LT.lt (Puente.Od M inst✝⁴)
+                              (@Preorder.toLT (Puente.Od M inst✝⁴)
+                                (@PartialOrder.toPreorder (Puente.Od M inst✝⁴)
+                                  (@SemilatticeInf.toPartialOrder (Puente.Od M inst✝⁴)
+                                    (@Lattice.toSemilatticeInf (Puente.Od M inst✝⁴)
+                                      (@DistribLattice.toLattice (Puente.Od M inst✝⁴)
+                                        (@instDistribLatticeOfLinearOrder (Puente.Od M inst✝⁴)
+                                          (Puente.instLinearOrderOd M inst✝⁴)))))))
+                              a (@Subtype.val (Puente.Od M inst✝⁴) (fun o => Puente.Initial M inst✝⁴ o) k))
+                          (Puente.Od.ltFact M inst✝⁴
+                            (@Subtype.val (Puente.Od M inst✝⁴) (fun o => Puente.Initial M inst✝⁴ o) k))))
+                      (Puente.instCodSub M inst✝⁴ (Puente.Od M inst✝⁴)
+                        (Puente.instCodSub M inst✝⁴ M (Puente.instCod M inst✝⁴) (Puente.On M inst✝⁴)
+                          (Puente.instFactDfOn M inst✝⁴))
+                        (fun a =>
+                          @LT.lt (Puente.Od M inst✝⁴)
+                            (@Preorder.toLT (Puente.Od M inst✝⁴)
+                              (@PartialOrder.toPreorder (Puente.Od M inst✝⁴)
+                                (@SemilatticeInf.toPartialOrder (Puente.Od M inst✝⁴)
+                                  (@Lattice.toSemilatticeInf (Puente.Od M inst✝⁴)
+                                    (@DistribLattice.toLattice (Puente.Od M inst✝⁴)
+                                      (@instDistribLatticeOfLinearOrder (Puente.Od M inst✝⁴)
+                                        (Puente.instLinearOrderOd M inst✝⁴)))))))
+                            a (@Subtype.val (Puente.Od M inst✝⁴) (fun o => Puente.Initial M inst✝⁴ o) k))
+                        (Puente.Od.ltFact M inst✝⁴
+                          (@Subtype.val (Puente.Od M inst✝⁴) (fun o => Puente.Initial M inst✝⁴ o) k)))
+                      T)
+                    b x →
+                  (i : Puente.Ic.V M inst✝⁴ k) →
+                    @Exists (Puente.Cohen M inst✝⁴ k X inst✝³ inst✝²) fun p =>
+                      @Exists (Puente.Ic.V M inst✝⁴ k) fun j =>
+                        And
+                          (Puente.Gm (Puente.Cohen M inst✝⁴ k X inst✝³ inst✝²)
+                            (@PartialOrder.toPreorder (Puente.Cohen M inst✝⁴ k X inst✝³ inst✝²)
+                              (Puente.Cohen.instPartialOrder M X inst✝⁴ inst✝³ inst✝² k))
+                            G p)
+                          (And
+                            (@Erdos1167.PName.forces (Puente.Cohen M inst✝⁴ k X inst✝³ inst✝²)
+                              (@PartialOrder.toPreorder (Puente.Cohen M inst✝⁴ k X inst✝³ inst✝²)
+                                (Puente.Cohen.instPartialOrder M X inst✝⁴ inst✝³ inst✝² k))
+                              (Puente.Ic.V M inst✝⁴ k)
+                              (Puente.Tables.Table.row M (Puente.Cohen M inst✝⁴ k X inst✝³ inst✝²)
+                                (@Prod A (Puente.Ic.V M inst✝⁴ k)) (Puente.Ic.V M inst✝⁴ k) inst✝⁴
+                                (Puente.instCodSub M inst✝⁴
+                                  (Puente.Fn M inst✝⁴ (@Prod X Prop) Prop
+                                    (Puente.instCodProd M inst✝⁴ X Prop inst✝³ (Puente.instCodProp M inst✝⁴))
+                                    (Puente.instCodProp M inst✝⁴))
+                                  (Puente.instCodFnOfSmall M inst✝⁴ (@Prod X Prop) Prop
+                                    (Puente.instCodProd M inst✝⁴ X Prop inst✝³ (Puente.instCodProp M inst✝⁴))
+                                    (Puente.instCodProp M inst✝⁴)
+                                    (Puente.instSmallProd M inst✝⁴ X Prop inst✝³ (Puente.instCodProp M inst✝⁴) inst✝²
+                                      (Puente.instSmallProp M inst✝⁴)))
+                                  (Puente.IsAssignment M X inst✝⁴ inst✝³ inst✝² k)
+                                  (Puente.instFactDfFnProdPropIsAssignment M X inst✝⁴ inst✝³ inst✝² k))
+                                (@PartialOrder.toPreorder (Puente.Cohen M inst✝⁴ k X inst✝³ inst✝²)
+                                  (Puente.Cohen.instPartialOrder M X inst✝⁴ inst✝³ inst✝² k))
+                                (Puente.instCodProd M inst✝⁴ A (Puente.Ic.V M inst✝⁴ k) inst✝¹
+                                  (Puente.instCodSub M inst✝⁴ (Puente.Od M inst✝⁴)
+                                    (Puente.instCodSub M inst✝⁴ M (Puente.instCod M inst✝⁴) (Puente.On M inst✝⁴)
+                                      (Puente.instFactDfOn M inst✝⁴))
+                                    (fun a =>
+                                      @LT.lt (Puente.Od M inst✝⁴)
+                                        (@Preorder.toLT (Puente.Od M inst✝⁴)
+                                          (@PartialOrder.toPreorder (Puente.Od M inst✝⁴)
+                                            (@SemilatticeInf.toPartialOrder (Puente.Od M inst✝⁴)
+                                              (@Lattice.toSemilatticeInf (Puente.Od M inst✝⁴)
+                                                (@DistribLattice.toLattice (Puente.Od M inst✝⁴)
+                                                  (@instDistribLatticeOfLinearOrder (Puente.Od M inst✝⁴)
+                                                    (Puente.instLinearOrderOd M inst✝⁴)))))))
+                                        a (@Subtype.val (Puente.Od M inst✝⁴) (fun o => Puente.Initial M inst✝⁴ o) k))
+                                    (Puente.Od.ltFact M inst✝⁴
+                                      (@Subtype.val (Puente.Od M inst✝⁴) (fun o => Puente.Initial M inst✝⁴ o) k))))
+                                (Puente.instCodSub M inst✝⁴ (Puente.Od M inst✝⁴)
+                                  (Puente.instCodSub M inst✝⁴ M (Puente.instCod M inst✝⁴) (Puente.On M inst✝⁴)
+                                    (Puente.instFactDfOn M inst✝⁴))
+                                  (fun a =>
+                                    @LT.lt (Puente.Od M inst✝⁴)
+                                      (@Preorder.toLT (Puente.Od M inst✝⁴)
+                                        (@PartialOrder.toPreorder (Puente.Od M inst✝⁴)
+                                          (@SemilatticeInf.toPartialOrder (Puente.Od M inst✝⁴)
+                                            (@Lattice.toSemilatticeInf (Puente.Od M inst✝⁴)
+                                              (@DistribLattice.toLattice (Puente.Od M inst✝⁴)
+                                                (@instDistribLatticeOfLinearOrder (Puente.Od M inst✝⁴)
+                                                  (Puente.instLinearOrderOd M inst✝⁴)))))))
+                                      a (@Subtype.val (Puente.Od M inst✝⁴) (fun o => Puente.Initial M inst✝⁴ o) k))
+                                  (Puente.Od.ltFact M inst✝⁴
+                                    (@Subtype.val (Puente.Od M inst✝⁴) (fun o => Puente.Initial M inst✝⁴ o) k)))
+                                T (@Prod.mk A (Puente.Ic.V M inst✝⁴ k) b i))
+                              p j)
+                            (Puente.Cohen.On M X inst✝⁴ inst✝³ inst✝² k p
+                              (Puente.Fn.toFun M inst✝⁴ (Puente.Ic.V M inst✝⁴ k) X
+                                (Puente.instCodSub M inst✝⁴ (Puente.Od M inst✝⁴)
+                                  (Puente.instCodSub M inst✝⁴ M (Puente.instCod M inst✝⁴) (Puente.On M inst✝⁴)
+                                    (Puente.instFactDfOn M inst✝⁴))
+                                  (fun a =>
+                                    @LT.lt (Puente.Od M inst✝⁴)
+                                      (@Preorder.toLT (Puente.Od M inst✝⁴)
+                                        (@PartialOrder.toPreorder (Puente.Od M inst✝⁴)
+                                          (@SemilatticeInf.toPartialOrder (Puente.Od M inst✝⁴)
+                                            (@Lattice.toSemilatticeInf (Puente.Od M inst✝⁴)
+                                              (@DistribLattice.toLattice (Puente.Od M inst✝⁴)
+                                                (@instDistribLatticeOfLinearOrder (Puente.Od M inst✝⁴)
+                                                  (Puente.instLinearOrderOd M inst✝⁴)))))))
+                                      a (@Subtype.val (Puente.Od M inst✝⁴) (fun o => Puente.Initial M inst✝⁴ o) k))
+                                  (Puente.Od.ltFact M inst✝⁴
+                                    (@Subtype.val (Puente.Od M inst✝⁴) (fun o => Puente.Initial M inst✝⁴ o) k)))
+                                inst✝³ x)))

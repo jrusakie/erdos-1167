@@ -1,0 +1,20 @@
+{
+  "command": [
+    "$PYTHON3",
+    "checks/mutations.py",
+    "$REPORT/mutations",
+    "$WORK/mutations"
+  ],
+  "cwd": "$ROOT",
+  "elapsed": 20.528,
+  "end": "2026-12-24T17:11:48+00:00",
+  "exit": 0,
+  "length": 143,
+  "maxrss_children_so_far": 6225592320,
+  "name": "mutants",
+  "paths_normalized": false,
+  "raw_sha256": "67c856593d4ea5518f1d67ca1430857c640bdb9e04f76a5bee2f816b070e60bb",
+  "session": "f68bf003b965fa3570dff9e25b719592",
+  "sha256": "67c856593d4ea5518f1d67ca1430857c640bdb9e04f76a5bee2f816b070e60bb",
+  "start": "2026-12-24T17:11:27+00:00"
+}

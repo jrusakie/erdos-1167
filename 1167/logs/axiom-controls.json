@@ -1,0 +1,19 @@
+{
+  "command": [
+    "$PYTHON3",
+    "checks/axiom_lists.py",
+    "--self-test"
+  ],
+  "cwd": "$ROOT",
+  "elapsed": 0.016,
+  "end": "2026-12-24T16:27:38+00:00",
+  "exit": 0,
+  "length": 27,
+  "maxrss_children_so_far": 56115200,
+  "name": "axiom-controls",
+  "paths_normalized": false,
+  "raw_sha256": "037a7db28129dd3e83515e675e55389c87f3758e755591903c104fb6bff0f516",
+  "session": "f68bf003b965fa3570dff9e25b719592",
+  "sha256": "037a7db28129dd3e83515e675e55389c87f3758e755591903c104fb6bff0f516",
+  "start": "2026-12-24T16:27:38+00:00"
+}

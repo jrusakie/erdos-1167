@@ -1,0 +1,22 @@
+Root0 missing or duplicate required root Erdos1167.Certificate.independence_of_zfc missing or duplicate required root Erdos1167.Certificate.independence_of_zfc logs/mutations/evidence.jsonl
+Root1 missing or duplicate required root Erdos1167.Certificate.joint_relative_consistency missing or duplicate required root Erdos1167.Certificate.joint_relative_consistency logs/mutations/evidence.jsonl
+Root2 missing or duplicate required root Erdos1167.Certificate.positive_relative_consistency missing or duplicate required root Erdos1167.Certificate.positive_relative_consistency logs/mutations/evidence.jsonl
+Root3 missing or duplicate required root Erdos1167.Certificate.negative_relative_consistency missing or duplicate required root Erdos1167.Certificate.negative_relative_consistency logs/mutations/evidence.jsonl
+Root4 missing or duplicate required root Erdos1167.Certificate.positive_nonrefutability missing or duplicate required root Erdos1167.Certificate.positive_nonrefutability logs/mutations/evidence.jsonl
+ReportNewLog pass pass logs/mutations/evidence.jsonl
+ReportStale stale report stale report logs/mutations/evidence.jsonl
+ReportEmpty empty verifier output empty verifier output logs/mutations/evidence.jsonl
+ReportFailure failed stage diagnostic failed stage diagnostic logs/mutations/evidence.jsonl
+ReportMissing missing stage diagnostic missing stage diagnostic logs/mutations/evidence.jsonl
+ReportEdit altered log diagnostic altered log diagnostic logs/mutations/evidence.jsonl
+ReportHash hash mismatch source.txt hash mismatch source.txt logs/mutations/evidence.jsonl
+ReportExtra SHA256SUMS: missing SHA256SUMS: missing ['unlisted.txt'], unexpected [] logs/mutations/evidence.jsonl
+ReportNoList missing SHA256SUMS missing SHA256SUMS logs/mutations/evidence.jsonl
+ReportDouble pass pass logs/mutations/evidence.jsonl
+ReportSwap missing or repeated nanoda control runs missing or repeated nanoda control runs logs/mutations/evidence.jsonl
+ReportAccident unexpected nanoda diagnostic wrongarg unexpected nanoda diagnostic wrongarg out of memory logs/mutations/evidence.jsonl
+ReportExit abnormal exit for wrongarg abnormal exit for wrongarg logs/mutations/evidence.jsonl
+ReportInconsistent incomplete nanoda diagnostic wrongtype incomplete nanoda diagnostic wrongtype logs/mutations/evidence.jsonl
+ReportMembership incomplete inventory incomplete inventory logs/mutations/evidence.jsonl
+ReportSkipped performed stages: missing performed stages: missing ['run-nanoda'], unexpected [] logs/mutations/evidence.jsonl
+ReportIncomplete signatures: missing signatures: missing ['Erdos1167.Certificate.independence_of_zfc'], unexpected ['other'] logs/mutations/evidence.jsonl

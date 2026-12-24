@@ -1,0 +1,229 @@
+all Counter({'Mathlib': 1950, 'PaperLib': 102, 'TauCeti': 6}) 68 direct
+base Counter({'Mathlib': 1950, 'PaperLib': 97, 'TauCeti': 6}) 68 direct
+core Counter({'Mathlib': 1559, 'PaperLib': 61, 'TauCeti': 4}) 26 direct
+Thu Dec 24 12:52:39 UTC 2026
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Lake version 5.0.0-src+8ace68f (Lean version 4.37.0)
+[disk usage omitted]
+System-wide memory free percentage: 84%
+hasSquare_of_constructibleClass_eq_univ_aux.{u_1} : Eq.{u_1 + 2} constructibleClass.{u_1} Set.univ.{u_1 + 1} →
+  ∀ {κ : Cardinal.{u_1}}, LE.le.{u_1 + 1} aleph0.{u_1} κ → HasSquare.{u_1} κ
+'ZFSet.hasSquare_of_constructibleClass_eq_univ_aux' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+satisfiesGCH_constructibleClass_aux.{u_1} : ZFClass.SatisfiesGCH.{u_1} constructibleClass.{u_1}
+'ZFSet.satisfiesGCH_constructibleClass_aux' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@ZFClass.satisfiesGCH_iff.{u_1} : ∀ {M : ZFClass.{u_1}},
+  ZFClass.SatisfiesGCH.{u_1} M ↔
+    ∀ (α : Ordinal.{u_1}),
+      LE.le.{u_1 + 1} Ordinal.omega0.{u_1} α →
+        ZFClass.IsInnerModelCardinal.{u_1} M α →
+          ∃ f,
+            Membership.mem.{u_1 + 1, u_1 + 1} M f ∧
+              IsZFBijection.{u_1}
+                (ZFSet.sep.{u_1} (fun x => Membership.mem.{u_1 + 1, u_1 + 1} M x)
+                  (powerset.{u_1} (Ordinal.toZFSet.{u_1} α)))
+                (Ordinal.toZFSet.{u_1} (ZFClass.innerModelOrdSucc.{u_1} M α)) f
+'ZFClass.satisfiesGCH_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@isLambdaSupercompact_iff.{u_1} : ∀ {κ lam : Cardinal.{u_1}},
+  IsLambdaSupercompact.{u_1} κ lam ↔
+    LT.lt.{u_1 + 1} aleph0.{u_1} κ ∧ LE.le.{u_1 + 1} κ lam ∧ ∃ U, Ultrafilter.IsFineNormalOnSmallSubsets.{u_1} U
+'Cardinal.isLambdaSupercompact_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@isSupercompact_iff.{u_1} : ∀ {κ : Cardinal.{u_1}},
+  IsSupercompact.{u_1} κ ↔
+    LT.lt.{u_1 + 1} aleph0.{u_1} κ ∧ ∀ (lam : Cardinal.{u_1}), LE.le.{u_1 + 1} κ lam → IsLambdaSupercompact.{u_1} κ lam
+'Cardinal.isSupercompact_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@IsSupercompact.isInaccessible.{u_1} : ∀ {κ : Cardinal.{u_1}}, IsSupercompact.{u_1} κ → IsInaccessible.{u_1} κ
+'Cardinal.IsSupercompact.isInaccessible' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@ZFClass.isLambdaSupercompactEmbedding_iff.{u_1} : ∀ {κ lam : Cardinal.{u_1}} {M : ZFClass.{u_1}}
+  {j : ZFSet.{u_1} → ZFSet.{u_1}},
+  ZFClass.IsLambdaSupercompactEmbedding.{u_1} κ lam M j ↔
+    ZFClass.IsInnerModelZFC.{u_1} M ∧
+      ZFClass.HasCriticalPoint.{u_1} M j (ord.{u_1} κ) ∧
+        Membership.mem.{u_1 + 1, u_1 + 1} (j (Ordinal.toZFSet.{u_1} (ord.{u_1} κ)))
+            (Ordinal.toZFSet.{u_1} (ord.{u_1} lam)) ∧
+          ∀ (f : Ordinal.ToType.{u_1} (ord.{u_1} lam) → ZFSet.{u_1}),
+            (∀ (i : Ordinal.ToType.{u_1} (ord.{u_1} lam)), Membership.mem.{u_1 + 1, u_1 + 1} M (f i)) →
+              Membership.mem.{u_1 + 1, u_1 + 1} M
+                (⋃ (i : Ordinal.ToType.{u_1} (ord.{u_1} lam)),
+                  singleton.{u_1 + 1, u_1 + 1}
+                    (pair.{u_1} (Ordinal.toZFSet.{u_1} ↑((OrderIso.symm.{u_1 + 1, u_1} Ordinal.ToType.mk.{u_1}) i))
+                      (f i)))
+'ZFClass.isLambdaSupercompactEmbedding_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@ZFClass.isModelSupercompact_univ_iff.{u_1} : ∀ {κ : Cardinal.{u_1}},
+  ZFClass.IsModelSupercompact.{u_1} Set.univ.{u_1 + 1} (ord.{u_1} κ) ↔ IsSupercompact.{u_1} κ
+'ZFClass.isModelSupercompact_univ_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@ZFClass.IsZFModel.isInnerModelRegularCardinal_of_isModelSupercompact.{u_1} : ∀ {M : ZFClass.{u_1}},
+  ZFClass.IsZFModel.{u_1} M →
+    ∀ {κ : Ordinal.{u_1}}, ZFClass.IsModelSupercompact.{u_1} M κ → ZFClass.IsInnerModelRegularCardinal.{u_1} M κ
+'ZFClass.IsZFModel.isInnerModelRegularCardinal_of_isModelSupercompact' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ZFClass.IsZFCModel.modelCard_powersetM_lt_of_isModelSupercompact.{u_1} : ∀ {M : ZFClass.{u_1}},
+  ZFClass.IsZFCModel.{u_1} M →
+    ∀ {κ : Ordinal.{u_1}},
+      ZFClass.IsModelSupercompact.{u_1} M κ →
+        ∀ {α : Ordinal.{u_1}},
+          LT.lt.{u_1 + 1} α κ →
+            LT.lt.{u_1 + 1} (ZFClass.modelCard.{u_1} M (ZFClass.powersetM.{u_1} M (Ordinal.toZFSet.{u_1} α))) κ
+'ZFClass.IsZFCModel.modelCard_powersetM_lt_of_isModelSupercompact' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@ZFClass.IsZFCModel.exists_laver_function.{u_1} : ∀ {M : ZFClass.{u_1}},
+  ZFClass.IsZFCModel.{u_1} M →
+    ∀ {κ : Ordinal.{u_1}},
+      ZFClass.IsModelSupercompact.{u_1} M κ →
+        ∃ ℓ,
+          Membership.mem.{u_1 + 1, u_1 + 1} M ℓ ∧
+            IsFunc.{u_1} (Ordinal.toZFSet.{u_1} κ) (ZFClass.rankSlice.{u_1} M κ) ℓ ∧
+              ∀ (lam : Ordinal.{u_1}),
+                LE.le.{u_1 + 1} κ lam →
+                  ZFClass.IsInnerModelCardinal.{u_1} M lam →
+                    ∀ (x : ZFSet.{u_1}),
+                      Membership.mem.{u_1 + 1, u_1 + 1} M x →
+                        LE.le.{u_1 + 1} (ZFClass.modelCard.{u_1} M (trcl.{u_1} (singleton.{u_1 + 1, u_1 + 1} x))) lam →
+                          ∃ Psub U,
+                            ZFClass.IsSupercompactMeasure.{u_1} M κ lam Psub U ∧
+                              ∀ (V : ZFSet.{u_1}),
+                                Membership.mem.{u_1 + 1, u_1 + 1} M V →
+                                  IsTransitive.{u_1} V →
+                                    Membership.mem.{u_1 + 1, u_1 + 1} V ℓ →
+                                      Membership.mem.{u_1 + 1, u_1 + 1} V (Ordinal.toZFSet.{u_1} κ) →
+                                        Membership.mem.{u_1 + 1, u_1 + 1} V x →
+                                          Membership.mem.{u_1 + 1, u_1 + 1} V
+                                              EmptyCollection.emptyCollection.{u_1 + 1} →
+                                            ∀ (uc : PaperLib.SetTheory.UltCollapse.{u_1} M Psub U V),
+                                              Membership.mem.{u_1 + 1, u_1 + 1}
+                                                (PaperLib.SetTheory.UltCollapse.jApp.{u_1} uc ℓ)
+                                                (pair.{u_1} (Ordinal.toZFSet.{u_1} κ) x)
+'ZFClass.IsZFCModel.exists_laver_function' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@ZFClass.IsSupercompactMeasure.project.{u_1} : ∀ {M : ZFClass.{u_1}},
+  ZFClass.IsZFModel.{u_1} M →
+    ∀ {κ lam μ : Ordinal.{u_1}} {Psub_μ U Psub_lam : ZFSet.{u_1}},
+      ZFClass.IsSupercompactMeasure.{u_1} M κ μ Psub_μ U →
+        LE.le.{u_1 + 1} κ lam →
+          LE.le.{u_1 + 1} lam μ →
+            ZFClass.IsInnerModelCardinal.{u_1} M lam →
+              Membership.mem.{u_1 + 1, u_1 + 1} M Psub_lam →
+                (∀ (x : ZFSet.{u_1}),
+                    Membership.mem.{u_1 + 1, u_1 + 1} Psub_lam x ↔
+                      Membership.mem.{u_1 + 1, u_1 + 1} M x ∧
+                        x ⊆ Ordinal.toZFSet.{u_1} lam ∧
+                          ∃ α,
+                            LT.lt.{u_1 + 1} α κ ∧
+                              ∃ f,
+                                Membership.mem.{u_1 + 1, u_1 + 1} M f ∧
+                                  IsZFInjection.{u_1} x (Ordinal.toZFSet.{u_1} α) f) →
+                  ZFClass.IsSupercompactMeasure.{u_1} M κ lam Psub_lam
+                    (ZFClass.projectMeasure.{u_1} M lam Psub_μ U Psub_lam)
+'ZFClass.IsSupercompactMeasure.project' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@PaperLib.SetTheory.exists_ultCollapse.{u_1} : ∀ {M : ZFClass.{u_1}},
+  ZFClass.IsZFCModel.{u_1} M →
+    ∀ {I U V : ZFSet.{u_1}},
+      PaperLib.SetTheory.IsModelCountablyCompleteUltrafilterOn.{u_1} M U I →
+        Membership.mem.{u_1 + 1, u_1 + 1} M V →
+          IsTransitive.{u_1} V →
+            Membership.mem.{u_1 + 1, u_1 + 1} V EmptyCollection.emptyCollection.{u_1 + 1} →
+              Nonempty.{u_1 + 2} (PaperLib.SetTheory.UltCollapse.{u_1} M I U V)
+'PaperLib.SetTheory.exists_ultCollapse' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@PaperLib.SetTheory.UltCollapse.mem_N_of_trcl_card_le.{u_1} : ∀ {M : ZFClass.{u_1}},
+  ZFClass.IsZFCModel.{u_1} M →
+    ∀ {κ lam θ : Ordinal.{u_1}} {Psub U : ZFSet.{u_1}},
+      ZFClass.IsSupercompactMeasure.{u_1} M κ lam Psub U →
+        Membership.mem.{u_1 + 1, u_1 + 1} M (Ordinal.toZFSet.{u_1} θ) →
+          LT.lt.{u_1 + 1} 0 θ →
+            ∀ (uc : PaperLib.SetTheory.UltCollapse.{u_1} M Psub U (ZFClass.rankSlice.{u_1} M θ)) {x : ZFSet.{u_1}},
+              Membership.mem.{u_1 + 1, u_1 + 1} (ZFClass.rankSlice.{u_1} M θ) x →
+                LE.le.{u_1 + 1} (ZFClass.modelCard.{u_1} M (trcl.{u_1} (singleton.{u_1 + 1, u_1 + 1} x))) lam →
+                  Membership.mem.{u_1 + 1, u_1 + 1} (PaperLib.SetTheory.UltCollapse.N.{u_1} uc) x
+'PaperLib.SetTheory.UltCollapse.mem_N_of_trcl_card_le' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@PaperLib.SetTheory.UltCollapse.factorMap_jApp.{u_1} : ∀ {M : ZFClass.{u_1}},
+  ZFClass.IsZFModel.{u_1} M →
+    ∀ {κ lam μ : Ordinal.{u_1}} {Psub_μ U Psub_lam V a : ZFSet.{u_1}},
+      ZFClass.IsSupercompactMeasure.{u_1} M κ μ Psub_μ U →
+        ZFClass.IsSupercompactMeasure.{u_1} M κ lam Psub_lam (ZFClass.projectMeasure.{u_1} M lam Psub_μ U Psub_lam) →
+          Membership.mem.{u_1 + 1, u_1 + 1} M V →
+            ∀
+              (ucW :
+                PaperLib.SetTheory.UltCollapse.{u_1} M Psub_lam (ZFClass.projectMeasure.{u_1} M lam Psub_μ U Psub_lam)
+                  V)
+              (ucU : PaperLib.SetTheory.UltCollapse.{u_1} M Psub_μ U V),
+              Membership.mem.{u_1 + 1, u_1 + 1} V a →
+                Eq.{u_1 + 2}
+                  (PaperLib.SetTheory.UltCollapse.factorMap.{u_1} ucW ucU
+                    (PaperLib.SetTheory.UltCollapse.jApp.{u_1} ucW a))
+                  (PaperLib.SetTheory.UltCollapse.jApp.{u_1} ucU a)
+'PaperLib.SetTheory.UltCollapse.factorMap_jApp' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@ZFClass.IsZFModel.zfImage_mem.{u_1} : ∀ {M : ZFClass.{u_1}},
+  ZFClass.IsZFModel.{u_1} M →
+    ∀ {f A : ZFSet.{u_1}},
+      Membership.mem.{u_1 + 1, u_1 + 1} M f →
+        Membership.mem.{u_1 + 1, u_1 + 1} M A → Membership.mem.{u_1 + 1, u_1 + 1} M (zfImage.{u_1} f A)
+'ZFClass.IsZFModel.zfImage_mem' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@ZFClass.forces_formula_truth_iff.{u_1,
+    u_2} : ∀ {M : ZFClass.{u_1}},
+  ZFClass.IsZFModel.{u_1} M →
+    ∀ {pSet leSet one : ZFSet.{u_1}},
+      IsZFForcingPoset.{u_1} pSet leSet one →
+        Membership.mem.{u_1 + 1, u_1 + 1} M pSet →
+          Membership.mem.{u_1 + 1, u_1 + 1} M leSet →
+            ∀ {G : Set.{u_1 + 1} ZFSet.{u_1}},
+              ZFClass.IsGenericFilter.{u_1} M pSet leSet one G →
+                ∀ {α : Type u_2} (v : α → ↑M) (φ : FirstOrder.Language.Formula.{0, 0, u_2} FirstOrder.Language.set α),
+                  (FirstOrder.Language.Formula.Realize.{0, 0, u_1 + 1, u_2} φ fun a =>
+                      Subtype.mk.{u_1 + 2} (nameVal.{u_1} G ↑(v a)) ⋯) ↔
+                    ∃ p,
+                      Membership.mem.{u_1 + 1, u_1 + 1} G p ∧
+                        ZFClass.PfaForces.{u_1, u_2} M pSet leSet p φ (fun a => ↑(v a)) default.{u_1 + 2}
+'ZFClass.forces_formula_truth_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@square.{u_1} : ∀ {κ : Cardinal.{u_1}},
+  LE.le.{u_1 + 1} aleph0.{u_1} κ → Eq.{u_1 + 2} constructibleClass.{u_1} Set.univ.{u_1 + 1} → HasSquare.{u_1} κ
+'Compare437.square' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@powers.{u_1} : ∀ {α : Ordinal.{u_1}},
+  LE.le.{u_1 + 1} Ordinal.omega0.{u_1} α →
+    ZFClass.IsInnerModelCardinal.{u_1} constructibleClass.{u_1} α →
+      ∃ f,
+        Membership.mem.{u_1 + 1, u_1 + 1} constructibleClass.{u_1} f ∧
+          IsZFBijection.{u_1}
+            (ZFSet.sep.{u_1} (fun x => Membership.mem.{u_1 + 1, u_1 + 1} constructibleClass.{u_1} x)
+              (powerset.{u_1} (Ordinal.toZFSet.{u_1} α)))
+            (Ordinal.toZFSet.{u_1} (ZFClass.innerModelOrdSucc.{u_1} constructibleClass.{u_1} α)) f
+'Compare437.powers' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@measure.{u_1} : ∀ {κ lam : Cardinal.{u_1}},
+  ZFClass.IsModelSupercompact.{u_1} Set.univ.{u_1 + 1} (ord.{u_1} κ) →
+    LE.le.{u_1 + 1} κ lam → IsInaccessible.{u_1} κ ∧ ∃ U, Ultrafilter.IsFineNormalOnSmallSubsets.{u_1} U
+'Compare437.measure' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@laverAndBounds.{u_1} : ∀ {M : ZFClass.{u_1}},
+  ZFClass.IsZFCModel.{u_1} M →
+    ∀ {κ : Ordinal.{u_1}},
+      ZFClass.IsModelSupercompact.{u_1} M κ →
+        ZFClass.IsInnerModelRegularCardinal.{u_1} M κ ∧
+          LT.lt.{u_1 + 1} (ZFClass.modelOmegaOne.{u_1} M) κ ∧
+            (∀ (α : Ordinal.{u_1}),
+                LT.lt.{u_1 + 1} α κ →
+                  LT.lt.{u_1 + 1} (ZFClass.modelCard.{u_1} M (ZFClass.powersetM.{u_1} M (Ordinal.toZFSet.{u_1} α))) κ) ∧
+              ∃ ℓ,
+                Membership.mem.{u_1 + 1, u_1 + 1} M ℓ ∧
+                  IsFunc.{u_1} (Ordinal.toZFSet.{u_1} κ) (ZFClass.rankSlice.{u_1} M κ) ℓ
+'Compare437.laverAndBounds' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+        6.78 real         1.03 user         3.47 sys
+          1776386048  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              163655  page reclaims
+               28866  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               18812  voluntary context switches
+               51673  involuntary context switches
+          3741365995  instructions retired
+          1314014270  cycles elapsed
+            99793408  peak memory footprint
+Thu Dec 24 12:52:46 UTC 2026
+[disk usage omitted]
+System-wide memory free percentage: 84%

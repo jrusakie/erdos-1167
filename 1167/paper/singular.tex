@@ -1,0 +1,252 @@
+\section{Changing cofinality and colouring the pairs}\label{sec:singular}
+
+Work in \(M_3\) and again use \(k\) for the inaccessible cardinal.
+Put \(\chi=\mu^+\). We have
+\[
+  2^{\aleph_0}<\mu<\chi<k,\quad \cf\mu=\omega,\quad
+  \mu\text{ strong limit},\quad 2^\mu=\chi,\quad 2^\chi<k .
+\]
+We have a normal fine measure up to \(2^k\). The construction here
+is an internal version of the method of Magidor~\cite{Mag}. In
+particular its cardinal calculations refer to the quotient of
+\S\ref{sec:forcing}.
+
+\subsection{The coherent sequence from one support}
+
+Points are ordinals \(x\le k\). Assign each point below \(k\) a
+rank \(o(x)<\chi\). At \(x<k\) the active indices are \(i<o(x)\).
+All \(i<\chi\) are active at \(k\). At each active index we require
+a normal measure \(U(x,i)\) concentrated below \(x\), containing
+all tails there, with \(|x|>2^\chi\) and \(2^{|b|}<|x|\) for
+\(b<x\). Its domain can be written uniformly as subsets of the
+point set. It concentrates on points of rank \(i\). For \(j<i\)
+we require
+\begin{equation}\label{eq:coh}
+     A\in U(x,j)\quad\Longleftrightarrow\quad
+     \{y:A\in U(y,j)\}\in U(x,i).
+\end{equation}
+Only active lower measures matter on the right.
+
+The following description specifies where the degree \(2^k\) enters.
+At points below the top, recursively choose a sequence of measures
+of length \(i<\chi\) satisfying the conditions up to \(i\).
+If any such sequence cannot be extended at its next index, choose
+one of those and take its length as the rank. Otherwise choose a
+valid sequence, for instance the empty one. All assertions in this
+rule concern a set of earlier data. To justify the top row it
+suffices to obtain arbitrarily high points with complete sequences
+of length \(\chi\) in a measure-one family, relative to these same
+earlier choices.
+
+Use the large cardinal at the set of predicates on points, of size
+\(2^k\). Write \(D\) for the resulting measure on small collections
+\(s\) of predicates. It gives a point \(z_s<k\) above each fixed
+bound below \(k\) almost everywhere, with diagonal intersection for all indices
+below \(z_s\). At \(z_s\) define the trace measure by
+\[
+  A\in V_s\quad\Longleftrightarrow\quad
+  \exists B\in s\
+     \bigl(\{u:z_u\in B\}\in D
+         \ \land\ A\cap z_s=B\cap z_s\bigr).
+\]
+Here and below concentration on small sets permits the equivalent
+presentation on all subsets. This definition uses just the predicates
+present in the small collection. For a varying predicate \(A_s\)
+one forms \(B=\{x:\{s:x\in A_s\}\in D\}\). Fineness puts \(B\)
+in almost every collection and diagonal intersection gives agreement
+below \(z_s\). If a second representative is chosen from \(s\),
+normality makes that representative constant almost everywhere.
+This proves the transfer of the measure test. Applying the same
+argument to indexed predicates yields normality of \(V_s\) almost
+everywhere. Tails and the size bounds follow by diagonal intersection
+and \(2^\chi<k\).
+
+The chosen ranks at \(z_s\) have a constant value \(i\) almost
+everywhere, by completeness. The trace measure then concentrates on
+rank \(i\), and the reflected tests \eqref{eq:coh} for \(j<i\)
+show that it extends the chosen sequence at \(z_s\). By the choice
+rule, almost everywhere there was no unextendible sequence of
+length below \(\chi\) at that point. Internal recursion now gives a
+full sequence \(V_{s,j}\), \(j<\chi\). Put \(A\in U(k,j)\)
+if \(\{s:A\in V_{s,j}\}\in D\). The diagonal property up to \(z_s\)
+gives normality at the top, and testing \eqref{eq:coh} at almost
+every \(s\) proves coherence. No convention on ranks below \(k\)
+has been changed in this last step.
+
+\trace{See \node{Mag.layers}, \node{Mag.space}, \node{Space.trace},
+\node{transfer}, \node{nm}, \node{level}, \node{many} and
+\node{terminal} in \node{Estratos}, \node{Soportes},
+\node{ReflejoMedida}, \node{ReflejoNormal}, \node{ReflejoNivel}
+and \node{LimiteMedida}. The output is \node{Mag.coherent_sequence}.}
+
+\subsection{Conditions and the decision lemma}
+
+At endpoint \(e\le k\) a condition is a pair \((s,A)\), where
+\(s\subseteq A\subseteq e\) and \(s\) is internally finite.
+The set \(A\) belongs to every active measure at \(e\) and at
+each member of \(s\). If \(x\in A\setminus s\), its rank must be
+active at the next member of \(s\cup\{e\}\) above \(x\).
+Strengthening enlarges \(s\) and shrinks \(A\). Use endpoint \(k\)
+for the forcing. Cutting at a stem point gives a condition below
+that point. Conversely a lower condition at \(a<e\) can be followed
+by \(a\) and the permitted part of a large upper set \(B\). Denote
+this last operation by \(p\ast a\ast B\) at endpoint \(e\).
+
+For the chain condition first extend to a nonempty stem and group
+the conditions by their last stem point \(a\). There are fewer than
+\(k\) possible lower conditions at a fixed \(a\) by inaccessibility.
+Two with the same cut are compatible by intersecting the two upper
+sets. Thus an antichain has size at most \(k\). A condition is coded
+by two subsets of the point set, giving size at most \(2^k\).
+
+\begin{lemma}[Deciding with a lower part]\label{le:pure}
+Let \(t\) be a regular decision name for values in \(S\) at endpoint
+\(e\). If \(e\) has any active index assume \(|S|<|e|\). There is
+a single \(B\) large at \(e\) such that for every \(a<e\) and every
+condition \(w\) at \(a\), some \(p\le w\) has \(p\ast a\ast B\)
+deciding \(t\).
+\end{lemma}
+
+A regular decision name is monotone, functional, dense in decisions,
+and records a value whenever that value is decided densely below
+the given condition. A table row is first regularized using the test
+of \S\ref{sec:forcing}. The conclusion permits strengthening \(w\).
+
+\begin{proof}[Decision argument]
+Use diagonal intersection to choose a common large upper set for
+decisions obtainable with a specified lower part and last point.
+The lower data below any fixed bound have size smaller than the
+width of the endpoint. For an active \(i\), consider a fixed \(a,w\)
+and a possible extra point \(b>a\) of rank \(i\). Suppose on a
+\(U(e,i)\)-large set one can decide by appending \(a\), then
+\(b\), with suitable large sets in between and above. Completeness
+selects a common value \(v\). Take the pointwise measure limit \(L\)
+of the intermediate sets. For each fixed earlier coordinate,
+membership in the intermediate set agrees with membership in \(L\)
+almost everywhere. Diagonal intersection gives agreement below \(b\)
+on a large set \(H\) of such \(b\). Thus \(L\) is large at each of
+these \(b\), and the decision \(v\) works there with the common
+upper set already chosen.
+
+In the tail above \(a\), further require a point \(y\) to satisfy
+\[
+  \begin{cases}
+     y\in L & o(y)<i,\\
+     y\in H & o(y)=i,\\
+     H\in U(y,i) & o(y)>i .
+  \end{cases}
+\]
+This restriction is large at the endpoint by rank concentration
+and \eqref{eq:coh}, using largeness of \(L\) at members of \(H\)
+for ranks below \(i\). In any extension take the first stem point
+above \(a\) of rank at least \(i\), allowing the endpoint. If
+necessary insert a point of \(H\) immediately before it. This gives
+a refinement with the required decision through a member of \(H\),
+since the intervening lower ranks obey the restriction to \(L\).
+Thus the decision is dense below the restricted condition, and
+regularity records it without the extra point. The implication from
+the availability of a decision through \(b\) to the availability of
+one at \(a,w\) now holds almost everywhere at that rank. Indeed, if
+the former event is small, discard it. Diagonalize over the possible
+lower parts to obtain a second large set with this implication
+wherever it is needed.
+
+For clarity, the minimization using these two assertions is as follows.
+Fix \(a,w\), append \(a\) with the second large set and extend to a
+decision. Among stem points at or above \(a\) whose cut admits a
+decision with some large tail, take the least. This set is nonempty
+by cutting at the maximum. If the least point were above \(a\), its
+predecessor in this finite stem would contradict minimality by
+contraction. Thus the cut at \(a\) works, and the first common large
+set serves as \(B\). The detailed uniformity and contraction lemmas
+are part of the certificate.
+\end{proof}
+
+\trace{The order is \node{Sequence.Adm} with \node{Mag.Refines}.
+See \node{Remate}, \node{Decisiones}, \node{Name.uniform},
+\node{Name.barrier}, \node{Name.contract} and \node{Name.pure}.
+The chain and size proofs are in \node{Fragmento/CadenaMag}
+and \node{Tamanos}.}
+
+\subsection{Three preservation statements}
+
+\begin{enumerate}
+\item If \(I,S\) have sizes at most \(2^\chi\) in \(M_3\), every
+map \(I^G\to S^G\) in \(M_4=M_3[G]\) is old. To see this, take
+the regular names for the rows of a table and prove simultaneous
+decidability by internal induction on the endpoint. Refine to a
+nonempty stem if possible. With last point \(a\), intersect the
+large sets of Lemma~\ref{le:pure} for the given names. This is
+allowed by \(2^\chi<|e|\) whenever measures are active. Restriction
+to lower parts at \(a\) gives regular decision names there. Apply
+the induction hypothesis and reassemble. In the fixed case, when
+there is no genuine extension to consider, density suffices.
+Applying genericity gives an old decision graph. In particular
+the checked \(\chi\) is still regular and the checked \(\mu\)
+still satisfies the stated arithmetic.
+\item The checked \(k\) has larger size than every checked size
+below it, and its size is a strong limit. The stronger point needed
+here is that for \(|I|,|S|<k\), a new table on \(k\times I\)
+with values in \(S\) has two identical rows after evaluation.
+Below any condition first fix a maximum stem point \(a\). There
+are fewer than \(k\) possible patterns of decisions on lower
+conditions at \(a\), indices in \(I\) and values in \(S\).
+Take more candidate rows than patterns but fewer than \(k\).
+Intersect the corresponding pure upper sets. Two rows have
+identical patterns for this common tail. For each index their
+coincident decision is dense under the resulting condition by
+Lemma~\ref{le:pure} and replacement of the lower part. Genericity
+gives equality at every index. Single values rule out a collapsing
+injection. Taking truth values rules out \(k\) different subsets
+of a checked smaller set. Covering by checked proper segments
+extends the latter conclusion to every smaller size.
+\item A point \(a\) is marked at \(i\) when it is on the stem, has
+rank \(i\), and all allowed points below it have smaller rank.
+Marks persist under extension. Conditions with a mark at any
+fixed \(i\) are dense. One can insert such a mark at the first
+appropriate gap, using the active measure, and restrict lower
+ranks there. The marks are unique at each index and strictly
+increasing with the index by directedness. They are cofinal in
+\(k\), since a sufficiently high rank can be inserted beyond any
+given bound and above the ranks of a given finite stem. The first
+item bounds every shorter attempt to be cofinal in their index
+set. Thus in \(M_4\),
+\[
+     \lambda=|k^G|,\qquad
+     \cf\lambda=|\chi^G|=\mu^+<\lambda,\qquad
+     2^{\aleph_0}<\cf\lambda .
+\]
+For the middle equality, strict comparison at \(\chi\) gives the
+lower bound and the old initial segments give the upper bound.
+\end{enumerate}
+
+\trace{See \node{Sequence.no_sequences}, \node{Sequence.old},
+\node{no_fold}, \node{same_pattern}, \node{simultaneous},
+\node{limit}, \node{climbs} and \node{cof}. The final comparison
+with the successor of \(\mu\) is in \node{Fragmento/Reserva.lean},
+theorem \node{finish}.}
+
+\subsection{A colouring which survives the last forcing}
+
+Use the first paragraph of the proof of Lemma~\ref{le:exception}
+at \(t=\mu\), in \(M_3\). Only the strong limit property,
+\(2^\mu=\mu^+\) and \(\cf\mu=\omega\) are needed. Choose a nonzero
+index on each pair in one of the resulting graphs, zero otherwise.
+On \(\chi\) this gives a colouring \(c\) with no nonzero monochromatic
+triangle, and with a nonzero edge in every cofinal set.
+
+In \(M_4\) use the marked points to define a nondecreasing function
+\(\pi:k^G\to\chi^G\) taking a point to the first mark above it.
+Inverse images of bounded initial segments are bounded. Colour
+a pair \(x<y\) zero when \(\pi(x)=\pi(y)\), and otherwise use
+\(c(\pi(x),\pi(y))\) under the checked identifications.
+A nonzero triangle would project to three distinct indices of
+the same colour. A set of size \(\lambda\) projects to a cofinal set.
+Its characteristic function is old by the first preservation
+statement, so that set has a nonzero edge even if the original set
+of vertices is new. This proves the first half of \eqref{eq:witness}.
+
+\trace{\node{Witness.obstacle} uses \node{Transversal.net_local}
+without a well-foundedness assumption. See \node{Sequence.bins}
+and \node{Sequence.obstruction} in \node{ParesMag.lean}.
+The natural numbers here are the internal ones.}

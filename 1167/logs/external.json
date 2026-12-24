@@ -1,0 +1,18 @@
+{
+  "command": [
+    "$PYTHON3",
+    "checks/external.py"
+  ],
+  "cwd": "$ROOT",
+  "elapsed": 0.244,
+  "end": "2026-12-24T16:27:38+00:00",
+  "exit": 0,
+  "length": 315,
+  "maxrss_children_so_far": 56115200,
+  "name": "external",
+  "paths_normalized": false,
+  "raw_sha256": "52e616a7e22c9d92eed690a5e6469d4fa1813ef4aefa488aa6f965667a423d56",
+  "session": "f68bf003b965fa3570dff9e25b719592",
+  "sha256": "52e616a7e22c9d92eed690a5e6469d4fa1813ef4aefa488aa6f965667a423d56",
+  "start": "2026-12-24T16:27:38+00:00"
+}

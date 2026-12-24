@@ -1,0 +1,10 @@
+exception: lean/AxiomAudit.lean:111: sorryAx
+exception: lean/AxiomAudit.lean:117: unsafe
+exception: lean/AxiomAudit.lean:120: ofReduceBool
+exception: lean/AxiomAudit.lean:120: ofReduceNat
+exception: lean/Dependencies.lean:192: reduceBool
+exception: lean/Dependencies.lean:192: reduceNat
+exception: lean/Dependencies.lean:196: reduceBool
+exception: lean/Dependencies.lean:196: reduceNat
+exception: lean/Dependencies.lean:234: sorryAx
+457 files, 61520 lines: no forbidden word outside the exceptions above

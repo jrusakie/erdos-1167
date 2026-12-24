@@ -1,0 +1,20 @@
+{
+  "command": [
+    "bash",
+    "checker/lean4lean.sh",
+    "$WORK/build-lean4lean",
+    "$REPORT"
+  ],
+  "cwd": "$ROOT",
+  "elapsed": 361.008,
+  "end": "2026-12-24T19:03:39+00:00",
+  "exit": 0,
+  "length": 640,
+  "maxrss_children_so_far": 6197542912,
+  "name": "run-lean4lean",
+  "paths_normalized": false,
+  "raw_sha256": "cbe0feadc4d3e601234a95c5d6188d7a4faf00f6569eef94ffbc163a450fd1d0",
+  "session": "2815238e404469c25c22a71b3929e620",
+  "sha256": "cbe0feadc4d3e601234a95c5d6188d7a4faf00f6569eef94ffbc163a450fd1d0",
+  "start": "2026-12-24T18:57:38+00:00"
+}

@@ -1,0 +1,8 @@
+Erdos1167.Certificate.independence_of_zfc	22240	14669	554	2	Classical.choice,Quot.sound,propext
+Erdos1167.Certificate.joint_relative_consistency	22233	14662	554	2	Classical.choice,Quot.sound,propext
+Erdos1167.Certificate.positive_relative_consistency	19646	12749	496	2	Classical.choice,Quot.sound,propext
+Erdos1167.Certificate.negative_relative_consistency	11425	6983	400	2	Classical.choice,Quot.sound,propext
+Erdos1167.Certificate.positive_nonrefutability	19653	12756	496	2	Classical.choice,Quot.sound,propext
+Erdos1167.Certificate.SC	1618	685	75	1	Quot.sound,propext
+Erdos1167.FO.Q	1624	692	75	1	Quot.sound,propext
+GRAPH OK 245 roots, 29041 nodes, 893432 arcs

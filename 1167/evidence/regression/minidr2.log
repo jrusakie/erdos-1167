@@ -1,0 +1,12 @@
+Partial test, two declarations of Certificado.Logica
+roots [Erdos1167.Certificate.zero_variables_insufficient, Erdos1167.Certificate.weaken_consistency]
+constants 1749: theorems 785, definitions 684, inductive types 79, constructors 114, recursors 79
+axioms #[propext, Quot.sound, Classical.choice]; unsafe or partial #[]; nested or mutual inductive types #[]; autoParam present false; Lean.Syntax present false
+type annotations that occur [outParam]; all are the identity: true
+REPLAYED Erdos1167.Certificate.zero_variables_insufficient
+REPLAYED Erdos1167.Certificate.weaken_consistency
+VALID Erdos1167.Certificate.zero_variables_insufficient
+REJECTED Erdos1167.Certificate.zero_variables_insufficient declTypeMismatch
+VALID Erdos1167.Certificate.weaken_consistency
+REJECTED Erdos1167.Certificate.weaken_consistency appTypeMismatch
+checked 1556 declarations in 232 ms

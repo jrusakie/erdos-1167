@@ -1,0 +1,169 @@
+\section{Forcing over an arbitrary model}\label{sec:forcing}
+
+\subsection{The quotient and the truth lemma}
+
+From now on all models used as grounds are countable externally.
+Their membership relations need not be well-founded. We prove the
+negative result by working successively in several such models. We
+recall the forcing interpretation of \cite{OAI,E1176} since it is
+important for deciding what a proof about a new colouring has to show.
+
+Let \(P\) be an internal nonempty preorder, stronger conditions being
+smaller. A filter \(G\) is upward closed and downward directed. It
+meets every dense set coded in the ground. There is such a filter
+through any prescribed condition, by countability. The construction
+uses an external countable enumeration of internal requirements.
+Dense sets below \(p\in G\) are met by adjoining conditions
+incompatible with \(p\) before applying genericity.
+
+Each element of \(M\) can be used as a name. Read an internal ordered
+pair \((\pi,r)\in\sigma\), \(r\in P\), as a child \(\pi\) of
+\(\sigma\) with condition \(r\). Other elements do not contribute
+children. To force equality of \(\sigma,\tau\) at \(p\), use an
+internal bisimulation. Its requirement in one direction is that for
+each child \((\pi,r)\) of \(\sigma\) and each \(q\le p,r\), some
+\(u\le q\) activates a child \((\rho,s)\) of \(\tau\), meaning
+\(u\le s\), with \((u,\pi,\rho)\) again in the relation. Impose also
+the reverse requirement. The internal greatest fixed point of this
+operation defines forced equality. Forced membership asks densely
+for an active child forced equal to the proposed member.
+This avoids recursion down the external membership relation.
+
+Quotient the names by equality forced at some member of \(G\). Defining
+membership in the same way gives \(M[G]\), with valuation
+\(\sigma\mapsto\sigma_G\) onto the quotient. For every formula
+\(\varphi\) and tuple \(v\) of names,
+\begin{equation}\label{eq:truth}
+    M[G]\models\varphi(v_G)
+       \quad\Longleftrightarrow\quad
+    \exists p\in G\ (p\forces\varphi(v)).
+\end{equation}
+The equality and membership lemmas justify the atomic cases. In the
+induction, monotonicity and directedness permit simultaneous witnesses,
+density handles local decisions and surjectivity supplies names for
+quantified objects. Definability is proved for each fixed formula.
+The quotient satisfies \(\T\), including the two schemes for arbitrary
+formulas of the calculus. It remains countable as a quotient. We use
+this fact again at the next forcing. For a coded type \(X\) we write
+\(X^G\) for the corresponding checked type. Each of its elements is a
+checked element of \(X\). A graph between two such types need not
+be a checked graph.
+
+\trace{See \node{vendor/Puente/Nombres.lean} for \node{PhiEq},
+\node{EqF} and \node{MemF}, \node{Extension.lean} for
+\node{exists_gen}, \node{tr} and \node{models_N}, and \node{Suelo.lean}
+for \node{Ck}. The quotient and formula induction come from
+\node{OAI.PartitionConsistency.ForcingQuotient}.}
+
+\subsection{One ground table for all arguments}
+
+\begin{lemma}\label{le:table}
+Let \(p\) force that \(\tau\) maps \(\check X\) to \(\check S\).
+There is a single relation \(D\subseteq X\times S\times P\) in \(M\)
+such that at each \(x\) decisions are monotone, functional and dense,
+and the graph name defined by the table is forced equal to \(\tau\)
+at \(p\). Every function \(X^G\to S^G\) of \(M[G]\) is read from
+such a ground table.
+\end{lemma}
+
+\begin{proof}
+For \(q\le p\) let \(D(x,s,q)\) mean
+\(q\forces(\check x,\check s)\in\tau\). For any refinement, take a
+generic through it. The realized function has some value at the
+checked argument, and this value is checked. Equation~\eqref{eq:truth}
+and directedness give a further refinement deciding it. Two different
+values cannot be decided at compatible conditions below \(p\), by
+taking a generic through a common refinement.
+
+If \(X\) is empty take the empty relation. Otherwise the preceding
+argument supplies a default \(s_0\in S\). Add \(D(x,s_0,q)\) exactly
+where \(q\perp p\). Conditions compatible with \(p\) can still be
+refined below \(p\). This gives density everywhere, preserves
+functionality and is definable uniformly in \(x,s,q\). The graph name
+has children the names for \((\check x,\check s)\) at the recorded
+conditions. Below \(p\) the decisions agree. Forced extensionality
+for the two function graphs gives equality there.
+
+For a new function, choose a name by surjectivity and localize its
+typing to some \(p\in G\) by \eqref{eq:truth}. Apply the first part.
+The table is allowed to depend on that name and condition. All rows
+belong to one coded relation, even when \(X\) is large in \(M\).
+\end{proof}
+
+\trace{See \node{Tables.simultaneous}, \node{Table.df},
+\node{Tables.local_graph} and \node{Tables.onto} in
+\node{Certificado/Tablas}, \node{Grafos} and \node{Valores}.
+The separate ambient comparison is \node{Names.local_graph}.}
+
+\subsection{At every condition}
+
+The simple forcing fragment of \cite{Base} has fixed tests, function
+application, conjunction, disjunction, implication and both quantifiers
+over elements and over functions. In its internal version the fixed
+tests and argument maps are coded. In a row the assertion that the
+value is \(s\) at \(p\) means
+\[
+        \forall q\le p\ \forall s'\,
+               (D(x,s',q)\ \Longrightarrow\ s'=s).
+\]
+There need not be a recorded decision at \(p\). For implication one
+checks every stronger condition. For disjunction and existential
+quantifiers one asks densely for one of the alternatives or a witness.
+Conjunction and universal element quantification can be tested
+component by component. The simple universal function clause tests
+every ground table at \(p\).
+
+To compare with names, maintain agreement at all refinements on the
+decisions of each row. When a universal function clause is tested at
+\(q\le p\) on a name typed only at \(q\), apply Lemma~\ref{le:table}
+at \(q\) and use monotonicity of the induction hypothesis. Conversely
+a table has a graph name typed everywhere. For an existential witness
+apply the same argument at its witnessing refinement. This proves
+agreement with the name recursion. The truth lemma for that recursion
+uses the definability of its dense sets and gives function quantifiers
+over all internal graphs of \(M[G]\).
+
+Finally compile the fragment to a membership formula, adding slots
+for the old parameters and the coding of the checked domains. The
+evaluation lemma commutes with the addition of each fresh variable.
+The two forcing relations give the same truth in every generic and
+are closed under local density. To get pointwise agreement, assume one
+holds at \(p\), take a generic through an arbitrary \(q\le p\) and
+find a member forcing the other assertion. A common refinement shows
+density below \(p\), which suffices. Thus the comparison is at the
+original condition.
+
+\trace{The main declarations in \node{Puente.Fragment.Form} are
+\node{agreement}, \node{truth}, \node{realize_compile},
+\node{simple_ordinary} and \node{closed_ordinary}. See also
+\node{Fragment.from_generics} and the ambient \node{Names.cohen_ordinary}.}
+
+This comparison resolves a question about the earlier transfer
+method. The negative construction below uses the table lemma directly,
+including for new colourings. It has no premise asserting that a
+particular historical closed formula is forced at every condition.
+
+\subsection{The Cohen order}
+
+For inaccessible \(k\) and a coded set \(X\), use partial maps from
+\(X\) to two truth values with graph of size \(<k\), ordered by
+reverse inclusion of the graphs. A marked domain and a total value
+function give the same preorder up to mutual extension off the
+marked domain. Restricting to the domain preserves and reflects order.
+Each partial map has a representative by extending arbitrarily.
+
+Any internally given compatible family of size \(<k\) has a common
+extension by union. In particular closure decides a table
+simultaneously on a ground domain of size \(<k\), on a dense set.
+This proves that short maps with checked range are old. Separately,
+every internal antichain has size at most \(k\). The argument bounds
+the sizes of the domains uniformly on a subfamily of size \(k^+\)
+of a hypothetical counterexample, and finds two compatible partial
+maps there. We use both properties. Neither one by itself supplies
+the measure needed after adding the bits.
+
+\trace{See \node{FirstOrder/Textbook.lean} for \node{denseIn_toAdd}.
+In \node{Certificado} see \node{Cohen}, \node{UnirCohen},
+\node{CerradoCohen}, \node{Anticadenas} and \node{CadenaCohen}.
+The statements are \node{Cohen.union}, \node{Cohen.old}
+and \node{Cohen.cc}.}

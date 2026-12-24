@@ -1,0 +1,72 @@
+checked 9 pins
+Thu Dec 24 12:53:23 UTC 2026
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+[disk usage omitted]
+System-wide memory free percentage: 84%
+@exists_countable_model_of_consistent : ∀ {T : Theory.{0, 0} L_ZFC},
+  ZFC ⊆ T → Consistent T → ∃ M x, Nonempty.{1} M ∧ Countable.{1} M ∧ Theory.Model.{0, 0, 0} M T
+'Erdos623.L_ZFC.exists_countable_model_of_consistent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+consistent_of_model.{u_1} : ∀ (T : Theory.{0, 0} L_ZFC) (M : Type u_1) [Nonempty.{u_1 + 1} M]
+  [inst : Structure.{0, 0, u_1} L_ZFC M] [Theory.Model.{0, 0, u_1} M T], Consistent T
+'Erdos623.L_ZFC.consistent_of_model' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+models_iff_not_consistent : ∀ (T : Theory.{0, 0} L_ZFC) (φ : Sentence.{0, 0} L_ZFC),
+  Theory.ModelsBoundedFormula.{0, 0, 0} T φ ↔ ¬Consistent (insert.{0, 0} (Formula.not.{0, 0, 0} φ) T)
+'Erdos623.L_ZFC.models_iff_not_consistent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@Constructible.LModel_models_ZFC.{u_1} : ∀ {M : Type u_1} [inst : Structure.{0, 0, u_1} L_ZFC M]
+  [hM : Theory.Model.{0, 0, u_1} M ZFC], Theory.Model.{0, 0, u_1} (Constructible.LModel.{u_1} M) ZFC
+'Erdos623.Constructible.LModel_models_ZFC' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@Constructible.condensation_L.{u_1} : ∀ {M : Type u_1} [inst : Structure.{0, 0, u_1} L_ZFC M]
+  [hM : Theory.Model.{0, 0, u_1} M ZFC] {T : M},
+  Model.IsTransitiveM.{u_1} T →
+    Constructible.realizeInM.{u_1} T Constructible.σ_L_ex Fin.elim0.{u_1 + 1} →
+      Constructible.realizeInM.{u_1} T Constructible.σ_VeqL Fin.elim0.{u_1 + 1} →
+        Constructible.realizeInM.{u_1} T Constructible.σ_succ Fin.elim0.{u_1 + 1} →
+          have γ := Model.sepM.{u_1} T ⋯;
+          Model.IsOrdinalM.{u_1} γ ∧
+            ((∃ x, Mem.{u_1} x T) → Model.IsLimitOrdM.{u_1} γ) ∧
+              Eq.{u_1 + 1} T (Constructible.L_M.{u_1} γ) ∧
+                ∀ (a b : M),
+                  Mem.{u_1} a T →
+                    Mem.{u_1} b T →
+                      (Constructible.realizeInM.{u_1} T Constructible.ltLF
+                          (Matrix.vecCons.{u_1} a (Matrix.vecCons.{u_1} b Matrix.vecEmpty.{u_1})) ↔
+                        Constructible.LtL.{u_1} a b)
+'Erdos623.Constructible.condensation_L' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@Forcing.forcingExt_models_ZFC.{u_1} : ∀ {M : Type u_1} [inst : Structure.{0, 0, u_1} L_ZFC M]
+  [hM : Theory.Model.{0, 0, u_1} M ZFC] (ℙ : Forcing.ForcingPoset.{u_1} M) {G : Set.{u_1} M}
+  (hG : Forcing.IsGenericFilter.{u_1} ℙ G), Theory.Model.{0, 0, u_1} (Forcing.ForcingExt.{u_1} ℙ hG) ZFC
+'Erdos623.Forcing.forcingExt_models_ZFC' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@Prikry.measurable_isStronglyInaccessible.{u_1} : ∀ {M : Type u_1} [inst : Structure.{0, 0, u_1} L_ZFC M]
+  [hM : Theory.Model.{0, 0, u_1} M ZFC] {κ : M}, Model.IsMeasurableM.{u_1} κ → Prikry.IsStronglyInaccessibleM.{u_1} κ
+'Erdos623.Prikry.measurable_isStronglyInaccessible' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@Prikry.exists_normal_ultrafilter.{u_1} : ∀ {M : Type u_1} [inst : Structure.{0, 0, u_1} L_ZFC M]
+  [hM : Theory.Model.{0, 0, u_1} M ZFC] {κ : M},
+  Model.IsMeasurableM.{u_1} κ → ∃ U, Prikry.IsNormalUltrafilterM.{u_1} κ U
+'Erdos623.Prikry.exists_normal_ultrafilter' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@smallModels : ∀ {T : Theory.{0, 0} L_ZFC},
+  ZFC ⊆ T → (Consistent T ↔ ∃ M x, Nonempty.{1} M ∧ Countable.{1} M ∧ Theory.Model.{0, 0, 0} M T)
+'Compare436.smallModels' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@measureFragment.{u_1} : ∀ {M : Type u_1} [inst : Structure.{0, 0, u_1} L_ZFC M]
+  [inst_1 : Theory.Model.{0, 0, u_1} M ZFC] {κ : M},
+  Model.IsMeasurableM.{u_1} κ → Prikry.IsStronglyInaccessibleM.{u_1} κ ∧ ∃ U, Prikry.IsNormalUltrafilterM.{u_1} κ U
+'Compare436.measureFragment' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+        2.10 real         0.88 user         1.15 sys
+          1664647168  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              228501  page reclaims
+                1889  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 390  voluntary context switches
+               18462  involuntary context switches
+          3928970358  instructions retired
+          1681549342  cycles elapsed
+           127939608  peak memory footprint
+Thu Dec 24 12:53:25 UTC 2026

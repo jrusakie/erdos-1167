@@ -1,0 +1,236 @@
+\section{Closing the argument and comparing hypotheses}\label{sec:close}
+
+\subsection{The last inference}
+
+The object sentence \(\Q\) is universal. In \(M_4\) use the internal
+\(\omega\) for the set of indices, the numeral two for \(r\), and
+the graph taking zero to the set \(L\) of pair vertices and every
+other index to the numeral three. Each target admits an injection
+from three, and \(L\) is infinite. On the power set of \(L\) the
+positive triple relation follows by transporting any proposed
+colouring along an injection from the triple vertices. The exact
+equality of sizes in \eqref{eq:power} is stronger than needed.
+A set of size \(\lambda\) admits an injection of the disjoint sum
+of \(L\) and a singleton. For the other colours use four. This
+satisfies the antecedent in the internal realization of \(\Q\).
+Its conclusion applied to our pair colouring contradicts the two
+properties of that colouring. This checks the implication direction,
+the target graph and both increments inside the same structure.
+
+By \eqref{eq:truth} and the preservation of the axioms, the final
+structure satisfies \(\T+\negq\). Soundness proves \eqref{eq:neg}
+at \(d=17\). The power gap contradicts the internal continuum
+sentence, proving \eqref{eq:nogch}. The base theory is contained in
+the stronger premise theory, so \eqref{eq:pos} gives the other
+conjunct of \eqref{eq:both}. A proof of \(\Q\) from \(\T\) would
+give a contradiction in \(\T+\negq\). A proof of \(\negq\) from
+\(\T\) would give one in \(\T+\Q\). Applying these two derivation
+lemmas gives \eqref{eq:ind}, the second alone giving
+\eqref{eq:nonref} from \eqref{eq:pos}.
+
+\trace{See \node{Reading.fails}, \node{Reading.failure},
+\node{Internal.negative_world}, \node{Finite.negative},
+\node{Finite.joint}, \node{Finite.independence} and
+\node{assemble}. The five original targets are closed in
+\node{Enlace/Positiva}, \node{Certificado/Negativa} and
+\node{Enlace/Conclusion}.}
+
+\subsection{Three certified routes}
+
+The finite degree route is the one above. The other two negative
+proofs share the quotient, the internal form of Magidor forcing
+and the argument for the colourings. Their methods for obtaining
+the measures and the small singular have separate hypotheses.
+
+\paragraph{One strong limit support.}
+If \(\LimH\) holds at \(k,\delta\), then
+\(\delta\ge\beth_\omega(k)\). Conversely a measure at
+\(\beth_\omega(k)\) suffices since this cardinal is itself a
+strong limit. Here \(\beth_\omega(k)\) is computed by the model's
+\(\omega\)-iteration. Restriction therefore gives each fixed
+finite degree. There is also a direct proof from \(\LimH\) avoiding
+the small preliminary collapse.
+
+For this proof let \(b=\beth_\omega(k)\). A measure at \(X\)
+gives one at \({}^I X\) for \(|I|<k\). Replace a small subset
+\(s\) by \({}^I s\), which is still small by inaccessibility.
+Fineness follows by completeness. A regressive choice of functions
+can be made constant in each coordinate by normality, then constant
+simultaneously by completeness. Thus \(2^b\le b^\omega\), by coding
+a subset with its restrictions to the successive stages, gives a
+measure up to \(2^b\). The local singular cardinal argument of
+Solovay yields \(2^b=b^+\). Reflect the calculation on a transitive
+set containing the relevant powers of subsets and the successor
+ordinal. The trace gives a singular strong limit \(\mu<k\)
+of countable cofinality above \(2^{\aleph_0}\) with
+\(2^\mu=\mu^+\). The preparation starts above this \(\mu\).
+It uses a transitive set closed under its finite power-set operations
+and a bound on the tests for one required support. The resulting
+measure after Cohen covers \(2^k\). This direct route uses depth
+\(18\) for the site.
+
+\paragraph{A supercompact input.}
+The original five targets have their own route. At any fixed
+preparation depth the construction from \(\SC\) provides, for one
+pair of filters, measures up to every standard finite power over
+the \emph{resulting} \(\beth_\omega(k)\). One chooses the ground
+support bounds before taking the generic and applies the lifting
+argument for each required bound to the same full generic. The
+calculation of the small singular can now be performed \emph{after}
+the Cohen step. Three further powers over \(\beth_\omega(k)\)
+are sufficient in this proof. The final choice of site depth is
+again \(18\). This result does not assert preservation of the full
+supercompactness of the working cardinal.
+
+\trace{For the direct limit proof see \node{Bound.least},
+\node{amplify}, \node{localSch}, \node{Reflection.witness},
+\node{Bounded.cohen} and \node{Bounded.counter} in \node{Fragmento}.
+For the original premise use \node{Control1167.prepared_cohen},
+\node{PartialSC.witness}, \node{Control1167.after_magidor} and
+\node{Puente.counterexample}. The two applications of singular
+cardinal arithmetic have formal proofs. For classical background
+see \cite{Sol,Gold}.}
+
+\paragraph{Keeping a higher cardinal.}
+Suppose instead that the final model must still have a supercompact.
+Starting at a supercompact \(\Omega\), reflect the required finite
+degree to \(k<\Omega\) as explained below. Carry out the finite proof
+at \(k\). At each step the forcing has size less than the current
+\(\Omega\), by its strong limit property and the bounds already
+proved. Small forcing preserves its full supercompactness. For
+each new support, cover it by a checked ground set using names, lift
+the old measure by the identity action and restrict to the new
+support. The strict comparison with \(k\) is preserved. This proves
+\eqref{eq:retain} and the last part of Theorem~\ref{th:quant}.
+It completes the proof of Theorem~\ref{th:main}.
+
+\trace{See \node{Bounded.small_super}, \node{Above.lift},
+\node{Finite.profile_high}, \node{Finite.retained} and
+\node{Finite.not_forced}. The conversion back to the exact sentence
+is \node{Bounded.super_realized} followed by \node{Internal.sc_iff}.}
+
+\subsection{Separation in the object calculus}\label{sub:separation}
+
+\begin{proof}[Proof of Theorem~\ref{th:sep}]
+We use two reflection statements. For each fixed \(n\), a witness
+\(k\) of \(\LimH\) or of \(\Dg_{n+3}\) has unboundedly many
+witnesses of the degree \(n\) below it. We explain the finite case.
+Let \(X=\Pow^n(k)\), with \(\Pow^0(k)=k\). Use \(Y=H_{\theta_{n+2}(k)^+}\)
+as in \S\ref{sec:degree}. Its size is at most \(\theta_{n+3}(k)\).
+It contains \(k,X,\Pow(X),\Pow(\Pow(X))\) and the desired measure
+on \(\Pow(X)\) by restriction. The formula saying there is one
+such measure is absolute here. In particular every graph between
+the specified sets is present since products and individual subsets
+are present. The same closure suffices in almost every projected
+structure. The formula restricted to \(Y\) transfers by induction
+on the formula, using the preimage argument for quantifiers.
+Its projected parameters are \(i=\pi_s(k)\) and \(\Pow^n(i)\).
+Almost everywhere \(i\) is inaccessible, below \(k\) and above a
+prescribed smaller bound. Reading the measure formula back gives
+the required degree at \(i\). For the strong limit hypothesis the
+same conclusion follows using its restriction to degree \(n+3\).
+
+Start with a model of \(\T+\Dg_n\). For the first assertion, if it
+satisfies \(\LimH\), choose the internally least critical cardinal
+\(k\) witnessing \(\LimH\). Pass to \(H_k\). This is a set in the
+model since \(k\) is inaccessible. It satisfies \(\T\). For
+replacement, collect the unique images of members of a small set
+using the relativized formula and parameters, and bound the union of
+their hereditary sizes by regularity. Separation is by the same
+relativization and subset closure. Choice and the other axioms use
+the corresponding closures, with strong limit for power sets.
+A reflected degree \(n\) witness lies in this segment with all the
+needed powers and the measure. A witness to \(\LimH\) there would
+give a smaller one in the original model. Indeed the strong limit
+test can be made on smaller cardinals and the measure test is
+absolute by the same graph argument. Thus the segment has
+\(\Dg_n+\neg\LimH\), and also \(\neg\SC\) by restriction.
+If the original model already failed \(\LimH\), keep it.
+
+For the other assertion perform the cut at the first witness of
+\(\Dg_{n+3}\) if there is one. The same argument excludes
+\(\Dg_{n+3}\) in the segment. Every \(\Dg_e\) with \(e\ge n+3\)
+implies \(\Dg_{n+3}\) by restriction. Apply soundness in each case.
+All least choices here are for internally definable predicates.
+\end{proof}
+
+\trace{See \node{Fragmento/Espejo}, \node{Interior}, \node{Marco},
+\node{Escala}, \node{Segmento}, \node{Axiomas}, \node{Minimo}
+and \node{Distancia}. The conclusions are \node{Finite.separation},
+\node{nonimplication}, \node{separate_degrees} and \node{not_higher}.}
+
+\subsection{An additional comparison on paper}\label{sub:paperonly}
+
+The following is an ordinary metamathematical argument, separate
+from the Lean declarations just listed. It specifies a sense in
+which the finite hypothesis is strictly weaker in consistency strength
+than a supercompact. Fix standard \(n\), put \(B=\ZFC+\Dg_n\) and
+let \(A\) be \(\ZFC+\Dg_{n+3}\) or \(\ZFC+\SC\). Use ordinary
+effective axiomatizations, standard proof predicates and a fixed
+base such as primitive recursive arithmetic for comparing their
+arithmetized consistencies, as in the convention of \cite{Ham}.
+
+First \(A\) proves the arithmetized consistency of \(B\).
+For a classical verification let \(k\) witness the stronger
+hypothesis and \(h=\theta_{n+3}(k)\). Take the ultrapower by the
+normal fine measure at \(h\), with transitive target \(N\).
+The usual proof of closure under \(h\)-sequences uses the seed
+\(\ranj{j}{h}=[s\mapsto s]\), by fineness and normality.
+Represent the entries by functions \(f_\xi\), \(\xi<h\).
+The function returning \(\seq{f_\xi(s):\xi\in s}\), in increasing
+index order, represents the required sequence. These arguments
+with the definable ultrapower are formalizable in ZFC, with
+elementarity used for fixed formulas.
+
+At \(x=\theta_n(k)\), project the measure to
+\(\support{k}{x}\). This set has size at most \(\theta_{n+1}(k)\)
+and its power set size at most \(\theta_{n+2}(k)\). Closure puts
+the sets, the projected measure and all the graphs needed in its
+definition into \(N\), with agreement on the first \(n\) powers.
+Consequently \(N\) sees \(k\) witnessing degree \(n\) between
+\(j(\gamma)=\gamma\) and \(j(k)\) for every \(\gamma<k\).
+By elementarity there are witnesses below \(k\) in the ground.
+As \(k\) is inaccessible, \(V_k\) is a set model of \(B\).
+For the arithmetized assertion use the satisfaction relation for
+this \emph{set} structure. Separation for each coded predicate uses
+that relation on \(V_k\), and replacement uses the resulting range
+of fewer than \(k\) elements of \(V_k\), whose ranks are bounded
+in \(k\). This verifies both schemes uniformly for formula codes.
+Induction on derivations now proves the asserted consistency inside
+\(A\).
+
+The forward comparison also follows syntactically. From a proof of
+contradiction in \(B\) one can produce a proof in \(A\) verifying
+its code and contradicting the preceding fixed theorem of \(A\).
+With a primitive recursive proof check this is a primitive recursive
+operation verifiable in the comparison base. Conversely, if that
+base proved
+\(\Con_{\rm ar}(B)\to\Con_{\rm ar}(A)\), the arithmetic in \(A\)
+would give \(A\vdash\Con_{\rm ar}(A)\), impossible if \(A\) is
+consistent. Here one uses the second incompleteness theorem for the
+usual provability predicate, with the Hilbert--Bernays--L\"ob
+conditions \cite{Kur}. Proof verification, concatenation by modus
+ponens and verification of a witnessed proof supply those conditions
+for these effective theories extending ordinary arithmetic.
+
+This argument compares the two \emph{input theories}. The Lean
+result concerning \(\Q\) is an implication about derivations in the
+specified membership calculus in Lean's metatheory. We give no
+certified primitive recursive transformation of proofs for that
+implication. In particular there is no consistency lower bound here
+for \(\T+\negq\).
+
+\paragraph{Why preparation remains in the proof.}
+A direct lift of a fixed ground ultrapower through a bare Cohen step
+has an obstruction. In the usual transitive setting, fix a row on
+\(k\) and suppose a target generic for \(j(P)\) contains
+\(\ranj{j}{G}\). Conditions deciding the entire image row at the
+first \(k\) positions are dense in the target, since \(k<j(k)\).
+That initial row is definable there from the image of the row
+enumeration and \(k\). A condition from this dense set would code
+the ground generic's fresh row as a set in the ground ultrapower.
+The row is new since a fresh position can always be made different
+from any prescribed ground subset. This obstructs that particular
+lift. The bounded preparation avoids using it. We have no proof
+that all preparations are necessary or that \(\Con(\T)\) alone
+cannot suffice.

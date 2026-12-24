@@ -1,0 +1,14 @@
+Partial test, two declarations of Certificado.Logica
+valid rc=0
+axioms #[propext, Quot.sound, Classical.choice]; unsafe or partial #[]; nested or mutual inductive types #[]; autoParam present false; Lean.Syntax present false
+type annotations that occur [outParam]; all are the identity: true
+REPLAYED Erdos1167.Certificate.zero_variables_insufficient
+REPLAYED Erdos1167.Certificate.weaken_consistency
+checked 1556 declarations in 217 ms
+pruebas/mini-driver.sh: line 12: 25320 Abort trap: 6           L4L_INVENTORY="$w/$trial.names" LEAN_ABORT_ON_PANIC=1 "${args[@]}" > "$w/$trial.test" 2>&1
+corrupt rc=134
+23  closurecheck                        0x000000010281f838 ClosureCheck.run (lean4lean) + 7136
+24  closurecheck                        0x0000000109183314 _ZNSt3__110__function6__funcIZ13lean_run_mainE3$_0NS_9allocatorIS2_EEFvvEEclEv + 40
+25  closurecheck                        0x0000000109182e8c _ZN4lean7lthread3imp5_mainEPv + 52
+26  libsystem_pthread.dylib             0x00000001937b4ce4 _pthread_start + 136
+27  libsystem_pthread.dylib             0x00000001937afcd0 thread_start + 8

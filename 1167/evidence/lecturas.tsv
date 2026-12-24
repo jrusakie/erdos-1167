@@ -1,0 +1,86 @@
+referencia	url	consulta_utc	resultado	bytes	sha256
+1965-14.pdf	https://users.renyi.hu/~p_erdos/1965-14.pdf	2026-12-24T11:36:48+00:00	ok	12052939	87cc61e903dd895cddb98299a875ff41bcc3e3183799010d12450b2838412467
+1971-28.pdf	https://users.renyi.hu/~p_erdos/1971-28.pdf	2026-12-24T11:36:50+00:00	ok	5433586	8eb8b452dfd491666df77b3bdcb928e3a09dc5aae44d417bd8606007ff314bdd
+1974-36.pdf	https://users.renyi.hu/~p_erdos/1974-36.pdf	2026-12-24T11:36:51+00:00	ok	2768753	5fe543a67751902b388e352996b13e979199ab243bcd4f52409589da30c19778
+Komjath.pdf	https://kope.web.elte.hu/html/p78.pdf	2026-12-24T11:36:52+00:00	ok	407094	5261437d9b1d346270b84dc7d8da781f8fd2867c7b7ae1afa8e58efa078bfff7
+Favorites.pdf	https://web.math.pmf.unizg.hr/~vjekovac/EP/Some_of_Pauls_favorite_problems.pdf	2026-12-24T11:36:55+00:00	ok	1812865	31a119a87c1300b8acca67686dfd0a1623d0f7748214054b2b6823d4d581ddcd
+Xiang.pdf	https://hexagonmath.org/pdf/2612.00709v1	2026-12-24T11:36:55+00:00	ok	771120	7dd6c3b73cfca81987e9e8566f5f824ed242218329c6d01a55e3e10c4d3e3884
+FirstMeasurable.pdf	https://hexagonmath.org/pdf/2612.06315v1	2026-12-24T11:36:56+00:00	ok	241139	7f09ea85d4361bf283f45c549429687c184c5c194bfefcdfe4087fb4cfa2f7c3
+24715695.json	https://zenodo.org/api/records/24715695	2026-12-24T11:36:57+00:00	ok	6253	168daa2bc200aa0c7113c9aead5d040960bc3eedadf563f3640c6b438571bdcc
+24715695-0.pdf	https://zenodo.org/records/24715695/files/ext_erdosproblems_1167_erdos_1167_sc.pdf	2026-12-24T11:36:57+00:00	ok	77749	2407d28212d5f9d9c8e41f15cf58b3df7cd926ba3824419ac91e8a69c1365ecb
+24715695-versions.json	https://zenodo.org/api/records/24715695/versions	2026-12-24T11:36:57+00:00	ok	6388	1d35c413753bd0daf045ccdcd914d326e4cf08534020c38dadccd9c369a730a2
+24731188.json	https://zenodo.org/api/records/24731188	2026-12-24T11:36:58+00:00	ok	6367	2a9c59e0d117a29eb0717ac35781779aabee774c0b610555e3fb0515845417bf
+24731188-1.pdf	https://zenodo.org/records/24731188/files/ext_erdosproblems_1167_erdos_1167_sc_ext2.pdf	2026-12-24T11:36:58+00:00	ok	94338	7d1179e8f7d5f12bde0aaac06e10ac6200a7109a98a446f97fcf449dbc16bc40
+24731188-versions.json	https://zenodo.org/api/records/24731188/versions	2026-12-24T11:36:58+00:00	ok	6502	0f3ae72a390517c72b0a8aea917b437215c4e553b1f5b6d59e090c1609029e7d
+24731328.json	https://zenodo.org/api/records/24731328	2026-12-24T11:36:58+00:00	ok	6462	ed4fd82bd5c274a0b38a39762d28ecf3047597fdb0bf85a940e0cfb5b74fde29
+24731328-1.pdf	https://zenodo.org/records/24731328/files/ext_erdosproblems_1167_erdos_1167_sc_ext1.pdf	2026-12-24T11:36:59+00:00	ok	84602	f7253a6b98c864ffedb5c3a8e8197903dad1c5708a135e38ab2b27c387ba8537
+24731328-versions.json	https://zenodo.org/api/records/24731328/versions	2026-12-24T11:36:59+00:00	ok	6597	499dd9827dd1be45d25019b28bcbce304998b19bf7cb3dceabb554c88e2cf12a
+EHMR.pdf	https://real-eod.mtak.hu/15973/1/AkademiaiKiado_000083.pdf	2026-12-24T11:38:06+00:00	ok	128004015	48a263c0712bd563d7dd6ded5e524200fb82d49d58c53b45911d5c74e86cde13
+Dot-README.md	https://github.com/dotcsv/ErdosProblems/blob/efbf9a1aee8aa74fde1d88ffca8554f38b807448/problems/1218/README.md	2026-12-24T11:55:30+00:00	ok	4428	3b35a6a52906c43fe2bdf707fa4217491658f1824ff1e4631fef2b095c34048b
+Dot-paper.pdf	https://github.com/dotcsv/ErdosProblems/blob/efbf9a1aee8aa74fde1d88ffca8554f38b807448/problems/1218/paper.pdf	2026-12-24T11:56:00+00:00	ok	102739	c5e4f8763a7cc1c9dc1f40f3621622f2fdf0d658c09ba295ec05ca91189042a9
+Dot-paper.tex	https://github.com/dotcsv/ErdosProblems/blob/efbf9a1aee8aa74fde1d88ffca8554f38b807448/problems/1218/paper.tex	2026-12-24T11:56:00+00:00	ok	29579	6467b69100c87139ca457bf8e6b5b4522326e2788f21db2c59d07666f2ad8cfc
+Dot-Erdos1218.lean	https://github.com/dotcsv/ErdosProblems/blob/efbf9a1aee8aa74fde1d88ffca8554f38b807448/problems/1218/Erdos1218.lean	2026-12-24T11:56:01+00:00	ok	87757	9130a701d523ab25170dfd598eb1e8a69c8e03994bcf444ffcbf0ffaef949bf8
+current-1167.lean	https://github.com/google-deepmind/formal-conjectures/blob/5f2098d5aa4410777edbbc2d49b5b8671eec7835/FormalConjectures/ErdosProblems/1167.lean	2026-12-24T11:56:01+00:00	ok	9334	b88510cc60188431b906b87273f0a78fd316cbbdf38e57e66964287d0de4a113
+current-PartitionRelation.lean	https://github.com/google-deepmind/formal-conjectures/blob/5f2098d5aa4410777edbbc2d49b5b8671eec7835/FormalConjecturesForMathlib/Combinatorics/SetTheory/PartitionRelation.lean	2026-12-24T11:56:02+00:00	ok	2187	ea55d830b0411c4436ff4be4fe29e26e66a9bb14558593081887a1fc76c03337
+forum.html	https://www.erdosproblems.com/forum/thread/1167	2026-12-24T11:56:02+00:00	ok	38989	913f668f8abe2028beb9115b1916f327c8c4a999b3155648a0bd5a46ed6b69d3
+1167.html	https://www.erdosproblems.com/1167	2026-12-24T11:56:03+00:00	ok	29084	97ef5a3ef9dda22eea3259e715ced812d2fbe41dbd631b1aaf813da72c9bb6f3
+1218.html	https://www.erdosproblems.com/1218	2026-12-24T11:56:03+00:00	ok	29428	cee1d7dbe300aab26e8de249bfaf32cb3f265c47419900568049f7f2bad9c07c
+Zeraoulia.html	https://doi.org/10.13140/RG.2.2.22305.06242	2026-12-24T11:56:04+00:00	curl 56 curl: (56) The requested URL returned error: 403	0	-
+Hexagon.html	https://hexagonmath.org/	2026-12-24T11:56:04+00:00	ok	516068	10ee9c41be43848e4809e8e789bc6c266c420a73896a5f7d60297f661c85eae5
+Sh1249.html	https://shelah.logic.at/papers/1249/	2026-12-24T11:56:04+00:00	ok	8464	3704acba30a3f0367acdce0c25a05e64cc3d1ce1bfe85fc01bdb8b8756294f01
+arxiv-2502-16625v2.pdf	https://arxiv.org/pdf/2502.16625v2	2026-12-24T11:56:04+00:00	ok	524021	e35c2c3a871551b80481acaa8c1fbc8226692d1b9ef340933f9053f1c9f00f9e
+arxiv-2611-35292.pdf	https://arxiv.org/pdf/2611.35292	2026-12-24T11:56:05+00:00	ok	635009	c6774bb0c66d3f3fcc243d24e3410db15378da56a2a6581a4361dee536265d38
+arxiv-0912-5366.pdf	https://arxiv.org/pdf/0912.5366	2026-12-24T11:56:05+00:00	ok	202586	f413dc0f71a4f07eba19595cf6e58d201e1b424999379f3ba1f5007c1490207e
+Hexagon-api.html	https://hexagonmath.org/api/v1	2026-12-24T11:56:20+00:00	ok	776	07fa29346270949c3367bca3a0f447a18ae5ecfd5de6e1112fa9c9cffbdd4c35
+Hexagon-api.json	https://hexagonmath.org/api/v1/openapi.json	2026-12-24T11:56:28+00:00	ok	37527	452b9db1ef02a07b88f6f15d7cce437cd45e8389dc8213be58c75abe40b265e8
+Hex-1167.json	https://hexagonmath.org/api/v1/works?q=1167&limit=35	2026-12-24T11:56:43+00:00	ok	16766	d49cc1dd3dc736f36dccc7a5b30cae1338f06e4c5f7e9b031bfdf59b73575cbb
+Hex-1218.json	https://hexagonmath.org/api/v1/works?q=1218&limit=35	2026-12-24T11:57:08+00:00	ok	10343	d7d3585884b613b3ccaf7296fc8538df504c5c80045516c31f83885d6f1c848b
+Hex-singular.json	https://hexagonmath.org/api/v1/works?q=singular+cardinal&limit=35	2026-12-24T11:57:09+00:00	ok	4056	5d58160b03871145b0bdd915617792425de3781370f21f908118af0613f56b15
+Hex-partial.json	https://hexagonmath.org/api/v1/works?q=partition+relation&limit=35	2026-12-24T11:57:09+00:00	ok	14319	4e383410b66ce8f412dd8388929e9990364cfb404aa0001aab05b13d328626ad
+Hex-step.json	https://hexagonmath.org/api/v1/works?q=stepping-up&limit=35	2026-12-24T11:57:09+00:00	ok	4826	e9750930a873600865de1aa7d55a1b78b5a565180fcd01804988778979677d65
+Hex-cofinality.json	https://hexagonmath.org/api/v1/works?q=Magidor&limit=35	2026-12-24T11:57:09+00:00	ok	78	77511bd1a1813fa6a337d07ba6ed85d6f6851beaececfac523c7531796a26866
+Hex-square.json	https://hexagonmath.org/api/v1/works?q=Jensen+square&limit=35	2026-12-24T11:57:10+00:00	ok	78	77511bd1a1813fa6a337d07ba6ed85d6f6851beaececfac523c7531796a26866
+Hex-super.json	https://hexagonmath.org/api/v1/works?q=supercompact&limit=35	2026-12-24T11:57:10+00:00	ok	12792	23df7434f6dcae05dbf45319893b6357fdc7ec564b29eb451598b39c4cc5f4e0
+Hex-abstract.json	https://hexagonmath.org/api/v1/works?abstract=negative+stepping&limit=35	2026-12-24T11:57:10+00:00	ok	78	77511bd1a1813fa6a337d07ba6ed85d6f6851beaececfac523c7531796a26866
+doi-z.json	https://api.datacite.org/dois/10.13140/rg.2.2.22305.06242	2026-12-24T11:57:10+00:00	ok	2905	3f3ce5d2625c63440893de29c139217385f1a3009b3c9e4196c16e5a6b084f70
+doi-za.json	https://doi.org/api/handles/10.13140/RG.2.2.22305.06242	2026-12-24T11:57:11+00:00	ok	421	e5ff723a516ef907fb0559feef8ae6377faf357b2a0c172889daf8789351ae68
+doi-zc.json	https://api.crossref.org/works/10.13140/RG.2.2.22305.06242	2026-12-24T11:57:11+00:00	curl 56 curl: (56) The requested URL returned error: 404	0	-
+open-alex.json	https://api.openalex.org/works/https://doi.org/10.13140/RG.2.2.22305.06242	2026-12-24T11:57:11+00:00	ok	7712	e42b7969e96fc7cbda4d32dfc74fda532a8bd6621f7b086ca649f5915bfd6e97
+Zen-1167.json	https://zenodo.org/api/records?q=title%3A%221167%22+AND+%28title%3AErd%C5%91s+OR+title%3AErdos%29&size=25&sort=mostrecent	2026-12-24T11:57:12+00:00	ok	20051	40ce20ee6222b66450962cbb24c6bfd937fc3e3b85236d1f359c514623b1dd1a
+Zen-1218.json	https://zenodo.org/api/records?q=title%3A%221218%22+AND+%28title%3AErd%C5%91s+OR+title%3AErdos%29&size=25&sort=mostrecent	2026-12-24T11:57:13+00:00	ok	481	341494126c1799662454b4bf0abc46b065fb4d47af4fc509966808b47654bbcb
+StrongCompact.pdf	https://hexagonmath.org/pdf/2612.06155v1	2026-12-24T11:57:56+00:00	ok	221851	81eec552b9a432dc60602604d5957305b8f179dbf8e01357ef8ff9096dcf2c78
+Grenfell.pdf	https://hexagonmath.org/pdf/2612.06615v1	2026-12-24T11:57:57+00:00	ok	197094	bf63f4fa45618b14b244e88c7b9f77f714d49cdb4fe62c8d6ee3fc549b011317
+Alweiss.pdf	https://hexagonmath.org/pdf/2612.01340v2	2026-12-24T11:57:58+00:00	ok	264215	bc4c3f98924c7b80aa48b58ed6099bd71b339717be445964b9c74d930b9c2e93
+Svy-1218-gch-palomar-VARIANTS.md	https://github.com/Svyable/erdos-1218-gch-palomar/blob/c60f77d2520f93533d34c481d7b2612beea2d33e/VARIANTS.md	2026-12-24T11:58:24+00:00	ok	2769	980aec6b11b2be9e58c5b17fa3ae211f6467a57bcc838d5053ab3f92826a5840
+Svy-1218-gch-palomar-Challenge.lean	https://github.com/Svyable/erdos-1218-gch-palomar/blob/c60f77d2520f93533d34c481d7b2612beea2d33e/Challenge.lean	2026-12-24T11:58:25+00:00	ok	4851	3861d61652c04745300640cab7c68cf7fe8fe6835927304170db51a70e4f4609
+Svy-1218-palomar-README.md	https://github.com/Svyable/erdos-1218-palomar/blob/0e03db99fae26edbc1416eb0817199b9fd20e66f/README.md	2026-12-24T11:58:25+00:00	ok	2492	ad0a9b77fbfd505c0bbb814732a99b63b8747bc79b3ce8b0ae94eea2bbd96d6b
+Svy-1218-palomar-Challenge.lean	https://github.com/Svyable/erdos-1218-palomar/blob/0e03db99fae26edbc1416eb0817199b9fd20e66f/Challenge.lean	2026-12-24T11:58:26+00:00	ok	4203	8ca401c51edfc2b5eaf3d96799ef82804f14ed693a036d9d352bc59c9c5fd40e
+Svy-1168-README.md	https://github.com/Svyable/erdos-1168/blob/43b7da0a56570ae92765f30bf6a604394c465c62/README.md	2026-12-24T11:58:26+00:00	ok	5702	5908c5312d3a821c5509c653ccdbe8fbf28d2e814a4e80972ebe1917a7fd5eb9
+Svy-1168-Challenge.lean	https://github.com/Svyable/erdos-1168/blob/43b7da0a56570ae92765f30bf6a604394c465c62/Challenge.lean	2026-12-24T11:58:27+00:00	ok	17319	057e2008a23affdc9a574750fa48ec14762adb9bd246865226fef3af6b960d6b
+Hex-06315-tree.json	https://hexagonmath.org/api/v1/works/2612.06315v1/source	2026-12-24T11:59:17+00:00	ok	688	8bf8010dcc6006057286094f2ca483e2d372896908c312a19f174a788c6b7e1a
+Svy-1218-gch-palomar-Solution.lean	https://github.com/Svyable/erdos-1218-gch-palomar/blob/c60f77d2520f93533d34c481d7b2612beea2d33e/Solution.lean	2026-12-24T12:00:04+00:00	ok	1452	c03f9e8aadde5f84f07d601092c0a4d26867f2db8ab1493782547409785f613d
+Svy-1218-palomar-Solution.lean	https://github.com/Svyable/erdos-1218-palomar/blob/0e03db99fae26edbc1416eb0817199b9fd20e66f/Solution.lean	2026-12-24T12:00:05+00:00	ok	1337	fbc1d90899965f6ac2afbc064104aebc91ecae6257328414eef2c2427ce8a18e
+Svy-1168-Solution.lean	https://github.com/Svyable/erdos-1168/blob/43b7da0a56570ae92765f30bf6a604394c465c62/Solution.lean	2026-12-24T12:00:05+00:00	ok	5087	2969d0245eb72637959bf7cde42236258bdecdd4f4f38c5f8296a0b7f471ad94
+You.pdf	https://arxiv.org/pdf/2610.07537v2	2026-12-24T12:00:05+00:00	ok	253389	5dccf28ff458d673152e8a992b4d6a255afdc10a7189897da2eb45461bddafb3
+Lambie.pdf	https://arxiv.org/pdf/1605.05489v2	2026-12-24T12:00:06+00:00	ok	309802	9adb00d667495e6362d18fbd68eda2b1979b5843f0a049bc6b9c91739ab060e0
+Conlon.pdf	https://arxiv.org/pdf/0907.0283	2026-12-24T12:00:06+00:00	ok	137076	96cf655a9638f7bc441fbc18ef68030fec139bac003812a05f5a59579c45042e
+Laver78-metadata.json	https://api.crossref.org/works?query.title=Making+the+supercompactness+of+k+indestructible+under+k-directed+closed+forcing&query.author=Richard+Laver&rows=3	2026-12-24T12:07:49+00:00	ok	14647	b32af374b72abfc8b251d99719597355a32c058f5588fe58be7c6058dd089c2d
+Magidor78-metadata.json	https://api.crossref.org/works?query.title=Changing+cofinality+of+cardinals&query.author=Menachem+Magidor&rows=3	2026-12-24T12:07:53+00:00	ok	15599	e6ba5ba1b6d6a6bcbd9648d23f9fc8e5cd81e43137a2d823c62c6abaec1a0a22
+Solovay74-metadata.json	https://api.crossref.org/works?query.title=Strongly+compact+cardinals+and+the+GCH&query.author=Robert+Solovay&rows=3	2026-12-24T12:07:56+00:00	ok	9268	ba4120e866df1ce7ba7e9d787cee6c8c523ae4cabe12dc611936dfff6fb6e962
+Jensen72-metadata.json	https://api.crossref.org/works?query.title=The+fine+structure+of+the+constructible+hierarchy&query.author=Ronald+Jensen&rows=3	2026-12-24T12:08:00+00:00	ok	10206	6a43aafe6fcf6dca4277434b2ccf85ad4633486bd2592ac4f534aa3351b4cf2e
+ApterHamkins.pdf	https://arxiv.org/pdf/math/0102086	2026-12-24T12:08:01+00:00	ok	264656	af38ed6770a46c0d936ef04dfa56e40375b3d1f8fa3124c79218c849921301a2
+Superdestructible.pdf	https://arxiv.org/pdf/1607.00684	2026-12-24T12:08:01+00:00	ok	123970	1c16f872a53d1b76c69a3f704f3c78bc87ad873198248d2fe454a2fe2157c18c
+Preparation.pdf	https://arxiv.org/pdf/1607.00683	2026-12-24T12:08:01+00:00	ok	391333	aab80a24cfaf2674c9a128605471146136b820d71896899b2420fdd41649a16d
+Jensen.pdf	https://www.math.cmu.edu/users/laiken/papers/FineStructure.pdf	2026-12-24T12:08:10+00:00	curl 28 curl: (28) Failed to connect to www.math.cmu.edu port 443 after 9010 ms: Timeout was reached	0	-
+Jech20.pdf	https://fa.ewi.tudelft.nl/~hart/onderwijs/set_theory/Jech/20-very_large_cardinals.pdf	2026-12-24T12:08:19+00:00	curl 28 curl: (28) Failed to connect to fa.ewi.tudelft.nl port 443 after 9009 ms: Timeout was reached	0	-
+Easton.pdf	https://www.logic.univie.ac.at/~dsyfriedman/papers/joint.brent.radek.pdf	2026-12-24T12:08:20+00:00	ok	317404	b3037b50e565f41d10f7b08ee20a31aa425ca0895d1eb44ab4739401c3e56906
+Impan99.html	https://www.impan.pl/en/publishing-house/journals-and-series/fundamenta-mathematicae/all/99/1	2026-12-24T12:08:21+00:00	ok	59600	7453c69269bb44a4d9621b0d0bfc5b5690b2fb444baa70dfad167b419a013280
+ImpanMag.html	https://www.impan.pl/en/publishing-house/journals-and-series/fundamenta-mathematicae/all/99/1/102023/changing-cofinality-of-cardinals	2026-12-24T12:16:24+00:00	ok	40350	c7ff5db56f595e39f9b7c419fea9bed476a068a0c2f4b487659e270a1539180a
+Lean4Lean.pdf	https://arxiv.org/pdf/2403.14064v3	2026-12-24T12:16:24+00:00	ok	699173	6c252ceb01b82a5fa93b91a79ef3e48217afc948197a3da8ca9f1f121d73e2ed
+Laver78.pdf	https://link.springer.com/content/pdf/10.1007/BF02761175.pdf	2026-12-24T12:16:24+00:00	curl 56 curl: (56) The requested URL returned error: 503	0	-
+Jensen72.pdf	https://www.math.uni-bonn.de/people/koepke/Jensen/Handwritten_Notes_files/1972_The_Fine_Structure_of_the_Constructible_Hierarchy.pdf	2026-12-24T12:16:24+00:00	curl 56 curl: (56) The requested URL returned error: 404	0	-
+Magidor78.pdf	https://www.impan.pl/shop/en/publication/transaction/download/product/102023?download.pdf	2026-12-24T12:16:46+00:00	curl 1 curl: (1) Protocol "http" disabled (in redirect)	0	-
+Magidor78.pdf	https://matwbn.icm.edu.pl/ksiazki/fm/fm99/fm9918.pdf	2026-12-24T12:16:56+00:00	ok	1476399	a862b979f492117b1e82d177b387539a0f07d4c1481c95212324e28da4d1a8c1
+Goldberg.pdf	https://math.berkeley.edu/~goldberg/Papers/UAandGCH.pdf	2026-12-24T14:24:26+00:00	ok	304156	5e86e18509b4a6159cde8709dcbc520119f39bb1fa73f82d2de7078876fc6529
+IndicesBG.pdf	https://arxiv.org/pdf/2009.12774v3	2026-12-24T15:45:36+00:00	ok	447577	3ea7a7a3655688a7f19ebfc4ed28aca81108af5cfa09d198f0e57a7bccc52ed5
+ArbolesDS.pdf	https://arxiv.org/pdf/2209.11226v2	2026-12-24T15:45:37+00:00	ok	246395	8291dad4bed70f8aebbb1a5f879d3c755f69c5ff3db39211be59b805685bdbd3

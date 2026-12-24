@@ -1,0 +1,87 @@
+% Shared by 1167.tex and supplement.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=25mm,outer=25mm,top=25mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,lmodern,xcolor,fancyhdr,microtype,enumitem,booktabs,tabularx,array,longtable,listings}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172C3C}
+\definecolor{accent}{HTML}{04645D}
+\definecolor{dim}{HTML}{4B6070}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,pdfauthor={Private edition of work by Juan Rusakiewicz Serna},bookmarksnumbered=true,breaklinks=true}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\input{edition.tex}
+\fancyhead[L]{\small\sffamily\color{accent}\bfseries ERD\H OS \#1167}
+\fancyhead[R]{\small\sffamily\color{dim}\runningtitle}
+\fancyfoot[L]{\small\sffamily\color{dim}Private research edition\enspace/\enspace December 2026\enspace/\enspace\texttt{\programid}}
+\fancyfoot[R]{\sffamily\color{accent}\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\topmatter}[2]{%
+\thispagestyle{fancy}\par\noindent
+{\sffamily\bfseries\fontsize{21}{25}\selectfont\raggedright\color{ink}#1\par}
+\vspace{7pt}
+{\noindent\small\sffamily\color{accent}Based on work by Juan Rusakiewicz Serna\par}
+{\noindent\small\sffamily\color{dim}Private revision and new proofs prepared with OpenAI Codex\par}
+\vspace{11pt}\noindent{\bfseries\color{ink}Abstract.}\enskip #2\par\medskip}
+\newcommand{\leanname}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\trace}[1]{\par\smallskip\noindent{\small\sffamily\raggedright\color{accent}\textbf{Lean}\enspace\color{dim}#1\par}\smallskip}
+\newcommand{\node}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\notehead}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\T}{\mathsf T}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\SC}{\mathsf{SC}}
+\newcommand{\Dg}{\mathsf D}
+\newcommand{\LimH}{\mathsf B}
+\newcommand{\stat}{\mathsf S}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Nm}{\mathcal N}
+\newcommand{\crit}{\operatorname{crit}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Height}[2]{\theta_{#1}(#2)}
+\newcommand{\zero}{\mathsf{0}}
+\newcommand{\negq}{\neg\Q}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ranj}[2]{#1\mathbin{^{\prime\prime}}#2}
+\newcommand{\eval}[2]{\llbracket #1\rrbracket_{#2}}
+\newcommand{\support}[2]{\mathcal P_{#1}(#2)}
+
+% notation
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\Lean}[1]{\textsf{\small[Lean:} \code{#1}\textsf{\small]}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\Ult}{\operatorname{Ult}}
+\newcommand{\NSU}{\mathrm{(NSU)}}
+\newcommand{\arrows}{\longrightarrow}
+\newcommand{\narrows}{\mathrel{\kern.35em\not\kern-.35em\longrightarrow}}
+\newcommand{\forces}{\Vdash}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\sm}{\setminus}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\seq}[1]{\langle #1\rangle}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\MM}{\mathbb M}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\Sq}[1]{\square_{#1}}
+\newcommand{\tagged}[1]{\textsf{\small[#1]}}

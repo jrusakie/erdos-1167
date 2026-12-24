@@ -1,0 +1,20 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "Signatures.lean"
+  ],
+  "cwd": "$ROOT/lean",
+  "elapsed": 5.153,
+  "end": "2026-12-24T18:55:50+00:00",
+  "exit": 0,
+  "length": 172724,
+  "maxrss_children_so_far": 6197542912,
+  "name": "signatures",
+  "paths_normalized": false,
+  "raw_sha256": "0e7c5b172b0dcaf813fc4f751a10d4615c3ad24b8661728423a4134ff73d7c86",
+  "session": "2815238e404469c25c22a71b3929e620",
+  "sha256": "0e7c5b172b0dcaf813fc4f751a10d4615c3ad24b8661728423a4134ff73d7c86",
+  "start": "2026-12-24T18:55:45+00:00"
+}

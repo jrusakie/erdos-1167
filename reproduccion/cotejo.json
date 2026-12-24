@@ -1,0 +1,438 @@
+{
+  "archived": {
+    "finished": "2026-12-24T17:39:21+00:00",
+    "manifest_sha256": "94aca0a543f740b005c83eb0715d744ee2d3c8360e2d9831aaec284c80a50b8b",
+    "maxrss_children": 6225592320,
+    "rejecting_workers": {
+      "wrongarg": 1,
+      "wrongtype": 2
+    },
+    "reports_sha256": "e3e1d555cb1eabcc9a7349a82534718b3847906a34dccc8cd2824361d3c382e9",
+    "seconds": 4304.367,
+    "session": "f68bf003b965fa3570dff9e25b719592",
+    "started": "2026-12-24T16:27:36+00:00"
+  },
+  "changed_binaries": {},
+  "changed_lean_outputs": {
+    "olean_sha256": 21,
+    "private_sha256": 0,
+    "server_sha256": 0
+  },
+  "counts": {
+    "accepted": 38,
+    "harness_errors": 0,
+    "inconclusive": 0,
+    "omitted": 0,
+    "rejected_as_planned": 118,
+    "semantic_proofs": 12
+  },
+  "export_sha256": "8ecf48603ce2dc1f2cd4e5d6c19e02d9eb055eb11d2c2063166396e5f879ea3c",
+  "extraction": {
+    "finished": "2026-12-24T20:10:47+00:00",
+    "manifest_sha256": "d1235be309bbcded3d50ddd169c0732da359bbf33e993b2a436d53ca3ace5247",
+    "maxrss_children": 6197542912,
+    "rejecting_workers": {
+      "wrongarg": 1,
+      "wrongtype": 2
+    },
+    "reports_sha256": "ac47430e99058319c53ffdf71a00ac0a85af24c9c86746cdd6e0a011b157e91d",
+    "seconds": 7832.159,
+    "session": "2815238e404469c25c22a71b3929e620",
+    "started": "2026-12-24T18:00:14+00:00"
+  },
+  "graph": 893432,
+  "program": "4461620d79bfc90090b451cfedb45fe6fd33d13ee790eb2ab6d5784e09d92e19",
+  "raw_files_different": [
+    "agreement.json",
+    "attacks.json",
+    "audit.json",
+    "axiom-controls.json",
+    "bridge-after.json",
+    "bridge-packages.json",
+    "bridge.json",
+    "build.json",
+    "build.log",
+    "check.json",
+    "controls.json",
+    "coverage.json",
+    "dependencies.json",
+    "external-after.json",
+    "external.json",
+    "fresh.json",
+    "graph-check.json",
+    "graph/modules.tsv",
+    "lean4lean-original.log",
+    "lean4lean-strict.log",
+    "leanchecker.json",
+    "leanchecker.log",
+    "module-map.json",
+    "mutants.json",
+    "nanoda.log",
+    "packages-after.json",
+    "packages.json",
+    "pinned-comparison.json",
+    "root-lock.json",
+    "run-lean4lean.json",
+    "run-nanoda.json",
+    "run.json",
+    "scan-controls.json",
+    "scan.json",
+    "sharp.json",
+    "signatures.json",
+    "statement.json"
+  ],
+  "raw_files_equal": 47,
+  "roots": 245,
+  "roots_sha256": "aa554a914b99301b60072b9ab4b383b18f83adb7a7b44af8d74c57a697cd17c1",
+  "signature_log_sha256": "0e7c5b172b0dcaf813fc4f751a10d4615c3ad24b8661728423a4134ff73d7c86",
+  "stages": [
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        0.018,
+        0.018
+      ],
+      "stage": "root-lock"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        0.024,
+        0.025
+      ],
+      "stage": "statement"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        0.019,
+        0.019
+      ],
+      "stage": "scan-controls"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        0.916,
+        0.907
+      ],
+      "stage": "scan"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        0.016,
+        0.015
+      ],
+      "stage": "axiom-controls"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        0.244,
+        0.248
+      ],
+      "stage": "external"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        0.583,
+        0.545
+      ],
+      "stage": "packages"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": false,
+      "seconds": [
+        2154.451,
+        3327.745
+      ],
+      "stage": "build"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        0.127,
+        0.151
+      ],
+      "stage": "external-after"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        0.542,
+        0.573
+      ],
+      "stage": "packages-after"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        5.706,
+        5.153
+      ],
+      "stage": "signatures"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        4.058,
+        4.652
+      ],
+      "stage": "sharp"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        4.06,
+        12.289
+      ],
+      "stage": "attacks"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        4.163,
+        6.425
+      ],
+      "stage": "check"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        4.076,
+        5.491
+      ],
+      "stage": "controls"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        7.744,
+        13.835
+      ],
+      "stage": "audit"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        29.318,
+        30.403
+      ],
+      "stage": "dependencies"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        27.34,
+        32.322
+      ],
+      "stage": "fresh"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        1.603,
+        1.628
+      ],
+      "stage": "graph-check"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        0.865,
+        0.938
+      ],
+      "stage": "module-map"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        311.927,
+        361.008
+      ],
+      "stage": "run-lean4lean"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        72.492,
+        243.626
+      ],
+      "stage": "run-nanoda"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        0.084,
+        0.111
+      ],
+      "stage": "agreement"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        20.528,
+        106.403
+      ],
+      "stage": "mutants"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": false,
+      "seconds": [
+        1597.862,
+        3590.317
+      ],
+      "stage": "leanchecker"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        0.947,
+        1.252
+      ],
+      "stage": "bridge-packages"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        0.027,
+        0.038
+      ],
+      "stage": "pinned-comparison"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        53.78,
+        85.096
+      ],
+      "stage": "bridge"
+    },
+    {
+      "exits": [
+        0,
+        0
+      ],
+      "identical_output": true,
+      "seconds": [
+        0.814,
+        0.891
+      ],
+      "stage": "bridge-after"
+    }
+  ]
+}

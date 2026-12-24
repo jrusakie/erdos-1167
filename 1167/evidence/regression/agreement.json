@@ -1,0 +1,19 @@
+{
+  "command": [
+    "$PYTHON3",
+    "checks/judge.py",
+    "$REPORT"
+  ],
+  "cwd": "$ROOT",
+  "elapsed": 0.046,
+  "end": "2026-12-24T16:25:51+00:00",
+  "exit": 1,
+  "length": 121,
+  "maxrss_children_so_far": 6227984384,
+  "name": "agreement",
+  "paths_normalized": false,
+  "raw_sha256": "82177c66142922c578fa94a8450a88e4b7eec939a1ed045046cb2d4dd8c63b30",
+  "session": "3dee4dfaccd58fde7042b741385022dc",
+  "sha256": "82177c66142922c578fa94a8450a88e4b7eec939a1ed045046cb2d4dd8c63b30",
+  "start": "2026-12-24T16:25:51+00:00"
+}

@@ -1,0 +1,539 @@
+# 2026-12-24 05:13 UTC  lake env lean CheckControls.lean
+self test: 10 cases passed
+@Fm.truth : ∀ {P : Type u_1} [inst : Preorder P] {G : Set P} {𝒩 : (X S : Type u_1) → Set (X → PName P S)},
+  G.Nonempty →
+    (∀ p ∈ G, ∀ q ∈ G, ∃ r ∈ G, r ≤ p ∧ r ≤ q) →
+      Fm.Evaluates G 𝒩 →
+        ∀ {φ : Fm (Fm.Sub 𝒩)} {φ' : Fm Fm.Fn},
+          Fm.Rel (fun X S c f => ∀ (x : X), ∃ q ∈ G, (↑c x).forces q (f x)) φ φ' →
+            (∀ D ∈ Fm.sets (Fm.subNm 𝒩) φ, ∃ p ∈ G, p ∈ D) → (φ'.holds ↔ ∃ p ∈ G, Fm.forced (Fm.subNm 𝒩) φ p)
+'Erdos1167.Fm.truth' does not depend on any axioms
+@Fm.dense_sets : ∀ {V : Type u_1 → Type u_1 → Type u_1} {P : Type u_1} [inst : Preorder P]
+  {nm : (X S : Type u_1) → V X S → X → PName P S} {φ : Fm V}, ∀ D ∈ Fm.sets nm φ, ∀ (p : P), ∃ q ≤ p, q ∈ D
+'Erdos1167.Fm.dense_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Fm.forced_of_dense : ∀ {V : Type u_1 → Type u_1 → Type u_1} {P : Type u_1} [inst : Preorder P]
+  {nm : (X S : Type u_1) → V X S → X → PName P S} {φ : Fm V} {p : P},
+  (∀ q ≤ p, ∃ r ≤ q, Fm.forced nm φ r) → Fm.forced nm φ p
+'Erdos1167.Fm.forced_of_dense' depends on axioms: [Classical.choice]
+@Fm.exists_filter : ∀ {P : Type u_1} [inst : Preorder P] (𝒟 : ℕ → Set P),
+  (∀ (n : ℕ) (p : P), ∃ q ≤ p, q ∈ 𝒟 n) →
+    ∀ (p : P), ∃ G, p ∈ G ∧ (∀ p ∈ G, ∀ q ∈ G, ∃ r ∈ G, r ≤ p ∧ r ≤ q) ∧ ∀ (n : ℕ), ∃ q ∈ G, q ∈ 𝒟 n
+'Erdos1167.Fm.exists_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_name_of_table : ∀ {P X S : Type u_1} [inst : Preorder P] (p₀ : P) (s₀ : S) (D : X → P → S → Prop),
+  (∀ (x : X) (q : P) (s : S), D x q s → q ≤ p₀) →
+    (∀ (x : X) (q r : P) (s : S), r ≤ q → D x q s → D x r s) →
+      (∀ (x : X) (q : P) (s t : S), D x q s → D x q t → s = t) →
+        (∀ (x : X), ∀ q ≤ p₀, ∃ r ≤ q, ∃ s, D x r s) →
+          ∃ c,
+            (∀ (x : X) (q : P) (s : S), (c x).forces q s ↔ D x q s ∨ (¬∃ r ≤ q, r ≤ p₀) ∧ s = s₀) ∧
+              ∀ (G : Set P) (f : X → S), (∀ (x : X), ∃ q ∈ G, D x q (f x)) → ∀ (x : X), ∃ q ∈ G, (c x).forces q (f x)
+'Erdos1167.exists_name_of_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+default_needed : ¬∃ c, ∀ (q : TwoConditions) (s : PUnit.{u_1 + 1}), c.forces q s ↔ q ≤ { b := true }
+'Erdos1167.default_needed' depends on axioms: [propext]
+@closed_decide : ∀ {L B : Type u_1},
+  (Cardinal.mk L).IsRegular →
+    ∀ {J S : Type u_1},
+      Cardinal.mk J < Cardinal.mk L →
+        ∀ (τ : J → PName (Cond B (Cardinal.mk L)) S) (p : Cond B (Cardinal.mk L)),
+          ∃ q ≤ p, ∃ f, ∀ (j : J), (τ j).forces q (f j)
+'Erdos1167.closed_decide' depends on axioms: [propext, Classical.choice, Quot.sound]
+@frc_genF : ∀ {K L B : Type u_1} [inst : LinearOrder K] [inst_1 : LinearOrder L] {W : Type u_1} [inst_2 : LinearOrder W]
+  [WellFoundedLT L] (hL : (Cardinal.mk L).IsRegular),
+  (∀ (a : L), Cardinal.mk ↑(Set.Iio a) < Cardinal.mk L) →
+    ∀ (f : W ↪o K) (pt : Finset W → L → B),
+      IsFrame pt → ∀ (p : Cond B (Cardinal.mk L)), Frc p (genF (bitName ⋯) (Set.range ⇑f) fun v x => pt (pull f v) x)
+'Erdos1167.frc_genF' depends on axioms: [propext, Classical.choice, Quot.sound]
+@frc_stepF : ∀ {K L B : Type u_1} [inst : LinearOrder K] [inst_1 : LinearOrder L] [WellFoundedLT L]
+  (hL : (Cardinal.mk L).IsRegular),
+  Cardinal.aleph0 < Cardinal.mk L →
+    (∀ (a : L), Cardinal.mk ↑(Set.Iio a) < Cardinal.mk L) →
+      (∀ c < Cardinal.mk L, 2 ^ c < Cardinal.mk L) →
+        ∀ {W : ℕ → Type u_1} [inst_3 : (n : ℕ) → LinearOrder (W n)] [∀ (n : ℕ), WellFoundedLT (W n)]
+          {ν : ℕ → Cardinal.{u_1}},
+          (∀ (n : ℕ), 2 ^ 2 ^ Cardinal.mk L ≤ ν n) →
+            (∀ (n : ℕ), expn (ν n) 5 ≤ ν (n + 1)) →
+              (∀ (n : ℕ), Cardinal.mk (W n) = Order.succ (ν n)) →
+                (∀ (n : ℕ) (a : W n), Cardinal.mk ↑(Set.Iio a) < Cardinal.mk (W n)) →
+                  ∀ (n : ℕ) (σ : (frameSystems K L B W).Fr (n + 1)) (p : Cond B (Cardinal.mk L)),
+                    Frc p (stepF (frameSystems K L B W) (bitName ⋯) n σ)
+'Erdos1167.frc_stepF' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cohenClass_of_holds : {K L B : Type u_1} →
+  [inst : LinearOrder K] →
+    [inst_1 : LinearOrder L] →
+      [WellFoundedLT L] →
+        (∀ (a : L), Cardinal.mk ↑(Set.Iio a) < Cardinal.mk L) →
+          {D : Systems K L B} →
+            {g : B → PName.Bit} →
+              Nonempty (D.Fr 3) →
+                (∀ (n : ℕ) (σ : D.Fr n), (genF g (D.X n σ) (D.pt n σ)).holds) →
+                  (∀ (n : ℕ) (σ : D.Fr n), ∃ y ∈ D.X n σ, (limF Fm.Fn L (D.X n σ) y).holds) →
+                    (∀ (n : ℕ) (σ : D.Fr (n + 1)), (stepF D g n σ).holds) → CohenClass K L
+'Erdos1167.cohenClass_of_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@frc_smallF : ∀ {L I : Type u_1} [inst : LinearOrder L] [WellFoundedLT L] [inst_2 : LinearOrder I] {C : CoherentSeq L I}
+  [Nonempty I], Cardinal.aleph0 < Cardinal.mk L → ∀ (p : C.Cnd ⊤), Frc p (smallF (Fm.Nm (C.Cnd ⊤)) L)
+'Erdos1167.frc_smallF' depends on axioms: [propext, Classical.choice, Quot.sound]
+@frc_negF : ∀ {L I : Type u_1} [inst : LinearOrder L] [WellFoundedLT L] [inst_2 : LinearOrder I] [WellFoundedLT I]
+  {C : CoherentSeq L I} {μ : Cardinal.{u_1}},
+  Cardinal.aleph0 < μ →
+    μ.ord.cof = Cardinal.aleph0 →
+      2 ^ μ = Order.succ μ →
+        Cardinal.mk I = Order.succ μ →
+          (∀ (i : I), Cardinal.mk ↑(Set.Iio i) < Cardinal.mk I) → ∀ (p : C.Cnd ⊤), Frc p (negF (Fm.Nm (C.Cnd ⊤)) L)
+'Erdos1167.frc_negF' depends on axioms: [propext, Classical.choice, Quot.sound]
+@frc_posF : ∀ {K L I : Type u_1} [inst : LinearOrder K] [inst_1 : LinearOrder L] [WellFoundedLT L]
+  [inst_3 : LinearOrder I] {C : CoherentSeq L I} [Nonempty I],
+  Cardinal.aleph0 < Cardinal.mk L →
+    (∀ (c : Finset K → PName (C.Cnd ⊤) Colour) (p₀ : C.Cnd ⊤), ∃ p ≤ p₀, Forces c none p) →
+      ∀ (p : C.Cnd ⊤), Frc p (posF (Fm.Nm (C.Cnd ⊤)) K L)
+'Erdos1167.frc_posF' depends on axioms: [propext, Classical.choice, Quot.sound]
+@forced_PhiW : ∀ {K L I : Type u_1} [inst : LinearOrder K] [inst_1 : LinearOrder L] [WellFoundedLT L]
+  [inst_3 : LinearOrder I] [WellFoundedLT I] {C : CoherentSeq L I},
+  Cardinal.aleph0 < Cardinal.mk L →
+    ∀ {μ : Cardinal.{u_1}},
+      Cardinal.aleph0 < μ →
+        μ.ord.cof = Cardinal.aleph0 →
+          2 ^ μ = Order.succ μ →
+            Cardinal.mk I = Order.succ μ →
+              (∀ (i : I), Cardinal.mk ↑(Set.Iio i) < Cardinal.mk I) →
+                Cardinal.mk K ≤ 2 ^ Cardinal.mk L →
+                  (∀ (c : Finset K → PName (C.Cnd ⊤) Colour) (p₀ : C.Cnd ⊤), ∃ p ≤ p₀, Forces c none p) →
+                    (PhiW K L).Forced (C.Cnd ⊤)
+'Erdos1167.forced_PhiW' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_forced_PhiW : ∀ {K L B : Type u_1} [inst : LinearOrder K] [inst_1 : LinearOrder L] {D : Systems K L B},
+  (PhiV K L B D).Holds →
+    SupercompactUpTo (Order.succ (bethOmega (Cardinal.mk L))) L →
+      ∃ I x C, Nonempty (C.Cnd ⊤) ∧ Cardinal.mk (C.Cnd ⊤) ≤ 2 ^ Cardinal.mk L ∧ (PhiW K L).Forced (C.Cnd ⊤)
+'Erdos1167.exists_forced_PhiW' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_forced_PhiW_full : ∀ {K L B : Type u_1} [inst : LinearOrder K] [inst_1 : LinearOrder L] {D : Systems K L B},
+  (PhiV K L B D).Holds →
+    SupercompactUpTo (Order.succ (bethOmega (Cardinal.mk L))) L →
+      (Cardinal.mk L).IsRegular ∧
+        Cardinal.aleph0 < Cardinal.mk L ∧
+          (∀ c < Cardinal.mk L, 2 ^ c < Cardinal.mk L) ∧
+            Cardinal.mk K ≤ 2 ^ Cardinal.mk L ∧
+              Nonempty (CohenClass K L) ∧
+                ∃ μ,
+                  2 ^ Cardinal.aleph0 < μ ∧
+                    μ < Cardinal.mk L ∧
+                      μ.ord.cof = Cardinal.aleph0 ∧
+                        2 ^ μ = Order.succ μ ∧
+                          ∃ C,
+                            Nonempty (C.Cnd ⊤) ∧ Cardinal.mk (C.Cnd ⊤) ≤ 2 ^ Cardinal.mk L ∧ (PhiW K L).Forced (C.Cnd ⊤)
+'Erdos1167.exists_forced_PhiW_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CoherentSeq.dense_decide : ∀ {L I : Type u_1} [inst : LinearOrder L] [inst_1 : LinearOrder I] {C : CoherentSeq L I}
+  [WellFoundedLT L] {S : Type u_1},
+  Cardinal.mk S ≤ 2 ^ Cardinal.mk I →
+    ∀ (α : WithTop L) (τ : I → PName (C.Cnd α) S) (p : C.Cnd α), ∃ p' ≤ p, ∀ (i : I), ∃ s, (τ i).Val p' s
+'Erdos1167.CoherentSeq.dense_decide' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CoherentSeq.exists_club : ∀ {L I : Type u_1} [inst : LinearOrder L] [inst_1 : LinearOrder I] {C : CoherentSeq L I}
+  [WellFoundedLT L] [WellFoundedLT I] [Nonempty I],
+  Cardinal.aleph0 < Cardinal.mk I →
+    (∀ (i : I), Cardinal.mk ↑(Set.Iio i) < Cardinal.mk I) →
+      ∃ pt,
+        (∀ (p p' : C.Cnd ⊤) (a : L) (i : I), p' ≤ p → pt p a i → pt p' a i) ∧
+          (∀ (p : C.Cnd ⊤) (a a' : L) (i i' : I), pt p a i → pt p a' i' → (a < a' ↔ i < i')) ∧
+            (∀ (p : C.Cnd ⊤) (i : I), ∃ p' ≤ p, ∃ a, pt p' a i) ∧
+              ∀ (p : C.Cnd ⊤) (b : L), ∃ p' ≤ p, ∃ a i, pt p' a i ∧ b < a
+'Erdos1167.CoherentSeq.exists_club' depends on axioms: [propext, Classical.choice, Quot.sound]
+@positive_relation_magidor : ∀ {K L I Γ : Type u_1} [inst : LinearOrder K] [WellFoundedLT K] [inst_2 : LinearOrder L]
+  [WellFoundedLT L] [inst_4 : LinearOrder I] [WellFoundedLT I],
+  (Cardinal.mk L).IsRegular →
+    (∀ (a : L), Cardinal.mk ↑(Set.Iio a) < Cardinal.mk L) →
+      (∀ c < Cardinal.mk L, 2 ^ c < Cardinal.mk L) →
+        (Cardinal.mk I).IsRegular →
+          (∀ (i : I), Cardinal.mk ↑(Set.Iio i) < Cardinal.mk I) →
+            Cardinal.mk I < Cardinal.mk L →
+              2 ^ Cardinal.mk Γ < Cardinal.mk I →
+                Cardinal.aleph0 ≤ Cardinal.mk Γ →
+                  ∀ (C : CoherentSeq L I),
+                    TypicalPoints K L →
+                      ∀ (o : Γ) (c : Finset K → PName (C.Cnd ⊤) Γ) (p₀ : C.Cnd ⊤), ∃ p ≤ p₀, Forces c o p
+'Erdos1167.positive_relation_magidor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SupercompactUpTo.exists_mu : ∀ {L : Type u_1} [inst : LinearOrder L] [WellFoundedLT L],
+  SupercompactUpTo (Order.succ (bethOmega (Cardinal.mk L))) L →
+    (Cardinal.mk L).IsRegular →
+      Cardinal.aleph0 < Cardinal.mk L →
+        (∀ (a : L), Cardinal.mk ↑(Set.Iio a) < Cardinal.mk L) →
+          (∀ c < Cardinal.mk L, 2 ^ c < Cardinal.mk L) →
+            ∃ μ, 2 ^ Cardinal.aleph0 < μ ∧ μ < Cardinal.mk L ∧ μ.ord.cof = Cardinal.aleph0 ∧ 2 ^ μ = Order.succ μ
+'Erdos1167.SupercompactUpTo.exists_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+@not_statement_of_holds : ∀ {K L : Type u_1} [inst : LinearOrder L], (PhiW K L).Holds → ¬Statement
+'Erdos1167.not_statement_of_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@not_statement_of_generic : ∀ {K L P : Type u_1} [inst : LinearOrder L] [inst_1 : Preorder P] {G : Set P}
+  {𝒩 : (X S : Type u_1) → Set (X → PName P S)},
+  G.Nonempty →
+    (∀ p ∈ G, ∀ q ∈ G, ∃ r ∈ G, r ≤ p ∧ r ≤ q) →
+      (∀ (X S : Type u_1), ∀ c ∈ 𝒩 X S, ∃ f, ∀ (x : X), ∃ q ∈ G, (c x).forces q (f x)) →
+        (∀ (X S : Type u_1) (f : X → S), ∃ c ∈ 𝒩 X S, ∀ (x : X), ∃ q ∈ G, (c x).forces q (f x)) →
+          (∀ D ∈ Fm.sets (Fm.subNm 𝒩) ((PhiW K L).fm (Fm.Sub 𝒩)), (∀ (p : P), ∃ q ≤ p, q ∈ D) → ∃ p ∈ G, p ∈ D) →
+            (∀ (p : P), Fm.forced (Fm.subNm 𝒩) ((PhiW K L).fm (Fm.Sub 𝒩)) p) → ¬Statement
+'Erdos1167.not_statement_of_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ground_theorems : ∀ (L : Type u_1) [inst : LinearOrder L] [WellFoundedLT L],
+  (Cardinal.mk L).IsRegular →
+    Cardinal.aleph0 < Cardinal.mk L →
+      (∀ (a : L), Cardinal.mk ↑(Set.Iio a) < Cardinal.mk L) →
+        (∀ c < Cardinal.mk L, 2 ^ c < Cardinal.mk L) →
+          (PhiV (cohenW (Cardinal.mk L) 3) L (cohenW (Cardinal.mk L) 3)
+                  (frameSystems (cohenW (Cardinal.mk L) 3) L (cohenW (Cardinal.mk L) 3)
+                    (cohenW (Cardinal.mk L)))).Forced
+              (Cond (cohenW (Cardinal.mk L) 3) (Cardinal.mk L)) ∧
+            ∀ (K B : Type u_1) (x : LinearOrder K) (D : Systems K L B),
+              (PhiV K L B D).Holds →
+                SupercompactUpTo (Order.succ (bethOmega (Cardinal.mk L))) L →
+                  ∃ I x C, Nonempty (C.Cnd ⊤) ∧ Cardinal.mk (C.Cnd ⊤) ≤ 2 ^ Cardinal.mk L ∧ (PhiW K L).Forced (C.Cnd ⊤)
+'Erdos1167.ground_theorems' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.forced_topped : ∀ {P : Type u_1} [inst : Preorder P] [Nonempty P] {Φ : Fm.Closed},
+  Φ.Forced P → Φ.Forced (FO.Topped P)
+'Erdos1167.FO.forced_topped' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.forces_neg_Q : ∀ {P : Type u_1} [inst : PartialOrder P] [inst_1 : OrderTop P] {p : P}
+  {r r' L Γ T Pw : (Erdos1176.Force.sys P).Name},
+  (Erdos1176.Force.sys P).atomic.MemF p r Erdos1176.Force.Fn.omegaN →
+    FO.TwoF p r →
+      Erdos1176.Force.Fn.SuccF p r' r →
+        FO.InjsF p Erdos1176.Force.Fn.omegaN L →
+          FO.TwoF p Γ →
+            Erdos1176.Force.Fn.FunF p T Γ →
+              (∀ (i t : (Erdos1176.Force.sys P).Name), ∀ q ≤ p, Erdos1176.Force.Tk.App q T i t → FO.InjsF q r' t) →
+                FO.PowF p Pw L →
+                  FO.ArrF FO.Injs1F p Pw r' Γ T →
+                    (∀ q ≤ p, ¬FO.ArrF FO.InjsF q L r Γ T) →
+                      (Erdos1176.Force.sys P).Forces Fin.elim0 p (OAI.PartitionConsistency.Formula.neg FO.Q)
+'Erdos1167.FO.forces_neg_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.not_arrow : ∀ {P : Type u_1} [inst : PartialOrder P] [inst_1 : OrderTop P] {L : Type u_1} {cL : L → ZFSet.{u_1}}
+  {cG : Colour → ZFSet.{u_1}} [inst_2 : LinearOrder L] [Infinite L],
+  Function.Injective cL →
+    Function.Injective cG →
+      ∀ {p : P},
+        Frc p (smallF (Fm.Nm P) L) →
+          Frc p (negF (Fm.Nm P) L) →
+            ¬FO.ArrF FO.InjsF p (Erdos1176.Force.chk (FO.img cL Set.univ)) (Erdos1176.Force.Fn.natN 2)
+                (Erdos1176.Force.chk (FO.img cG Set.univ)) (FO.targetsN cG cL)
+'Erdos1167.FO.not_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.arrow_power : ∀ {P : Type u_1} [inst : PartialOrder P] [inst_1 : OrderTop P] {K L : Type u_1} {cL : L → ZFSet.{u_1}}
+  {cK : K → ZFSet.{u_1}} {cG : Colour → ZFSet.{u_1}} [inst_2 : LinearOrder L] [WellFoundedLT L] [Infinite L],
+  Function.Injective cL →
+    Function.Injective cK →
+      Function.Injective cG →
+        (∀ (y : K), cK y ⊆ FO.img cL Set.univ) →
+          ∀ {p : P},
+            Frc p (smallF (Fm.Nm P) L) →
+              Frc p (posF (Fm.Nm P) K L) →
+                FO.ArrF FO.Injs1F p ((Erdos1176.Force.sys P).power (Erdos1176.Force.chk (FO.img cL Set.univ)))
+                  (Erdos1176.Force.Fn.natN 3) (Erdos1176.Force.chk (FO.img cG Set.univ)) (FO.targetsN cG cL)
+'Erdos1167.FO.arrow_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.forces_not_Q : ∀ {P : Type u_1} [inst : PartialOrder P] [OrderTop P] {K L : Type u_1} [inst_2 : LinearOrder L]
+  [WellFoundedLT L],
+  Cardinal.mk K ≤ 2 ^ Cardinal.mk L →
+    (PhiW K L).Forced P →
+      ∀ (p : P), (Erdos1176.Force.sys P).Forces Fin.elim0 p (OAI.PartitionConsistency.Formula.neg FO.Q)
+'Erdos1167.FO.forces_not_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.consistent_of_forced : ∀ {P K L : Type u_1} [inst : Preorder P] [Nonempty P] [inst_2 : LinearOrder L]
+  [WellFoundedLT L],
+  Cardinal.mk K ≤ 2 ^ Cardinal.mk L →
+    (PhiW K L).Forced P →
+      OAI.PartitionConsistency.Consistent (Erdos1176.Sent.ZFC ∪ {OAI.PartitionConsistency.Formula.neg FO.Q})
+'Erdos1167.FO.consistent_of_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PhiV_holds_iff : ∀ {K L B : Type u_1} [inst : LinearOrder K] [inst_1 : LinearOrder L] {D : Systems K L B},
+  (PhiV K L B D).Holds ↔
+    (∀ (H : K → PName.Bit), (∃ x, H x = PName.tt) → ∃ x, H x = PName.tt ∧ ∀ y < x, ¬H y = PName.tt) ∧
+      (∀ (H : L → PName.Bit), (∃ x, H x = PName.tt) → ∃ x, H x = PName.tt ∧ ∀ y < x, ¬H y = PName.tt) ∧
+        (∀ (b : L) (g : { x // x < b } → L), ∃ d, ∀ (j : { x // x < b }) (y : L), g j = y → y < d) ∧
+          (∃ b, ∀ (s : Finset L), ∃ x < b, x ∉ s) ∧
+            (∀ (b : L),
+                ∃ d E,
+                  ∀ (H : { x // x < b } → PName.Bit),
+                    ∃ j, ∀ (x : { x // x < b }) (s : PName.Bit), H x = s → E (j, x) = s) ∧
+              (∃ R, ∀ (y y' : K), y ≠ y' → ∃ x b, R (y, x) = b ∧ ¬R (y', x) = b) ∧
+                ∃ g,
+                  (∃ x, True) ∧
+                    (∀ (n : ULift.{u_1, 0} ℕ) (σ : D.Fr n.down),
+                        (∀ y ∈ D.X n.down σ,
+                            LimW L (D.X n.down σ) y →
+                              ∀ (b : L) (z : { x // x < b } → K),
+                                (∀ (j : { x // x < b }) (u : K), z j = u → u ∈ D.X n.down σ ∧ u ≠ y) →
+                                  ∀ (d : L) (r : Finset K × L → PName.Bit),
+                                    ∃ w,
+                                      (w ∈ D.X n.down σ ∧ w < y) ∧
+                                        (∀ (j : { x // x < b }) (u : K), z j = u → u ≠ w ∧ (u < w ↔ u < y)) ∧
+                                          ∀ (v : Finset K),
+                                            v.card ≤ 2 →
+                                              (∀ (u : K), u ∈ v ∧ u ≠ y → ∃ j, z j = u) →
+                                                ∀ x < d, ∃ s, g (D.pt n.down σ (insert w v) x) = s ∧ r (v, x) = s) ∧
+                          ∃ y ∈ D.X n.down σ, LimW L (D.X n.down σ) y) ∧
+                      ∀ (n : ULift.{u_1, 0} ℕ) (σ : D.Fr (n.down + 1)), (stepF D g n.down σ).holds
+'Erdos1167.PhiV_holds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@stepF_holds_iff : ∀ {K L B : Type u_1} [inst : LinearOrder K] [inst_1 : LinearOrder L] {D : Systems K L B}
+  {g : B → PName.Bit} {n : ℕ} {σ : D.Fr (n + 1)},
+  (stepF D g n σ).holds ↔
+    ∀ (F : Finset K × L → L),
+      ∃ σ',
+        (∀ x ∈ D.X n σ',
+            x ∈ D.X (n + 1) σ ∧
+              ∀ (b : L) (z : { x // x < b } → K),
+                (∀ (j : { x // x < b }) (u : K), z j = u → u ∈ D.X (n + 1) σ ∧ u < x) →
+                  ∃ w, (w ∈ D.X (n + 1) σ ∧ w < x) ∧ ∀ (j : { x // x < b }) (u : K), z j = u → u < w) ∧
+          (∃ i,
+              (∀ (m : ULift.{u_1, 0} ℕ) (x x' z : L), i (m, x) = z → i (m, x') = z → x = x') ∧
+                ∀ (v : Finset K),
+                  ↑v ⊆ D.X n σ' ∧ v.card ≤ 3 →
+                    ∀ (x z : L), i ({ down := v.card }, x) = z → D.pt (n + 1) σ v x = D.pt n σ' v z) ∧
+            ∀ (y : K) (t : Finset K),
+              y ∈ D.X n σ' ∧ ↑t ⊆ D.X n σ' ∧ y ∉ t ∧ t.card ≤ 2 →
+                ∀ (a : L),
+                  ∃ d,
+                    ∀ (w : K),
+                      w ∈ D.X n σ' ∧ SamePos (↑t) w y →
+                        (∀ v ⊆ t, ∀ x < d, ∃ s, g (D.pt n σ' (insert w v) x) = s ∧ g (D.pt n σ' (insert y v) x) = s) →
+                          ∃ s, F (insert w t, a) = s ∧ F (insert y t, a) = s
+'Erdos1167.stepF_holds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PhiW_holds_iff : ∀ {K L : Type u_1} [inst : LinearOrder L],
+  (PhiW K L).Holds ↔
+    (∀ (s : Finset L), ∃ x, x ∉ s) ∧
+      (∀ (H : L → PName.Bit), (∃ x, H x = PName.tt) → ∃ x, H x = PName.tt ∧ ∀ y < x, ¬H y = PName.tt) ∧
+        (∀ (b : L) (g : { x // x < b } → L), ∃ y, ∀ (j : { x // x < b }), ¬g j = y) ∧
+          (∃ f,
+              (∀ (n : Colour),
+                  n ≠ none → ∀ (x y z : L), x < y ∧ y < z → ¬(f {x, y} = n ∧ f {x, z} = n ∧ f {y, z} = n)) ∧
+                ∀ (H : L → PName.Bit),
+                  (∀ (x y : L), x < y → H x = PName.tt → H y = PName.tt → f {x, y} = none) →
+                    ∃ b g, ∀ (x : L), H x = PName.tt → ∃ j, g j = x) ∧
+            (∀ (F : Finset K → Colour),
+                (∃ n, n ≠ none ∧ ∃ s, s.card = 4 ∧ ∀ (t : Finset K), t ⊆ s ∧ t.card = 3 → F t = n) ∨
+                  ∃ H,
+                    (∀ (t : Finset K), t.card = 3 → (∀ x ∈ t, H x = PName.tt) → F t = none) ∧
+                      ∀ (b : L) (g : { x // x < b } → K), ∃ x, H x = PName.tt ∧ ∀ (j : { x // x < b }), ¬g j = x) ∧
+              ∃ R, ∀ (y y' : K), y ≠ y' → ∃ x b, R (y, x) = b ∧ ¬R (y', x) = b
+'Erdos1167.PhiW_holds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.Controls.realize_Q : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 FO.Q ↔
+    ∀ (ω : M),
+      FO.Controls.IsOmega E ω →
+        ∀ (r : M),
+          E r ω →
+            FO.Controls.Two E r →
+              ∀ (r' : M),
+                FO.Controls.IsSucc E r' r →
+                  ∀ (L : M),
+                    FO.Controls.Le E ω L →
+                      ∀ (Γ : M),
+                        FO.Controls.Two E Γ →
+                          ∀ (T : M),
+                            FO.Controls.FunOn E T Γ →
+                              (∀ (i t : M), FO.Controls.Edge E T i t → FO.Controls.Le E r' t) →
+                                ∀ (Pw : M),
+                                  FO.Controls.IsPow E Pw L →
+                                    FO.Controls.Arrow E (FO.Controls.Le1 E) Pw r' Γ T →
+                                      FO.Controls.Arrow E (FO.Controls.Le E) L r Γ T
+'Erdos1167.FO.Controls.realize_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.Controls.realize_extensionality : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 OAI.PartitionConsistency.SetLanguage.extensionality ↔
+    ∀ (a b : M), (∀ (x : M), E x a ↔ E x b) → a = b
+'Erdos1167.FO.Controls.realize_extensionality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.Controls.realize_emptySet : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 OAI.PartitionConsistency.SetLanguage.emptySet ↔
+    ∃ a, ∀ (x : M), ¬E x a
+'Erdos1167.FO.Controls.realize_emptySet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.Controls.realize_pairing : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 OAI.PartitionConsistency.SetLanguage.pairing ↔
+    ∀ (a b : M), ∃ p, ∀ (z : M), E z p ↔ z = a ∨ z = b
+'Erdos1167.FO.Controls.realize_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.Controls.realize_union : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 OAI.PartitionConsistency.SetLanguage.union ↔
+    ∀ (A : M), ∃ U, ∀ (x : M), E x U ↔ ∃ y, E y A ∧ E x y
+'Erdos1167.FO.Controls.realize_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.Controls.realize_powerSet : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 OAI.PartitionConsistency.SetLanguage.powerSet ↔
+    ∀ (A : M), ∃ P, ∀ (x : M), E x P ↔ ∀ (z : M), E z x → E z A
+'Erdos1167.FO.Controls.realize_powerSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.Controls.realize_infinity : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 OAI.PartitionConsistency.SetLanguage.infinity ↔
+    ∃ I, (∃ e, E e I ∧ ∀ (x : M), ¬E x e) ∧ ∀ (x : M), E x I → ∃ s, E s I ∧ ∀ (z : M), E z s ↔ E z x ∨ z = x
+'Erdos1167.FO.Controls.realize_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.Controls.realize_foundation : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 OAI.PartitionConsistency.SetLanguage.foundation ↔
+    ∀ (a : M), (∃ x, E x a) → ∃ y, E y a ∧ ∀ (z : M), E z y → ¬E z a
+'Erdos1167.FO.Controls.realize_foundation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.Controls.realize_separation : ∀ {M : Type u_1} (E : M → M → Prop) {n : ℕ}
+  (φ : OAI.PartitionConsistency.Formula (n + 1)),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 (OAI.PartitionConsistency.SetLanguage.separation φ) ↔
+    ∀ (v : Fin n → M) (a : M),
+      ∃ b, ∀ (x : M), E x b ↔ E x a ∧ OAI.PartitionConsistency.Formula.Realize E (Fin.snoc v x) φ
+'Erdos1167.FO.Controls.realize_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.Controls.realize_replacement : ∀ {M : Type u_1} (E : M → M → Prop) {n : ℕ}
+  (φ : OAI.PartitionConsistency.Formula (n + 2)),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 (OAI.PartitionConsistency.SetLanguage.replacement φ) ↔
+    ∀ (v : Fin n → M) (a : M),
+      (∀ (x : M),
+          E x a →
+            ∃ y,
+              OAI.PartitionConsistency.Formula.Realize E (Fin.snoc (Fin.snoc v x) y) φ ∧
+                ∀ (z : M), OAI.PartitionConsistency.Formula.Realize E (Fin.snoc (Fin.snoc v x) z) φ → z = y) →
+        ∃ b, ∀ (y : M), E y b ↔ ∃ x, E x a ∧ OAI.PartitionConsistency.Formula.Realize E (Fin.snoc (Fin.snoc v x) y) φ
+'Erdos1167.FO.Controls.realize_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.Controls.realize_AC : ∀ {M : Type u_1} (E : M → M → Prop),
+  OAI.PartitionConsistency.Formula.Realize E Fin.elim0 OAI.PartitionConsistency.SetLanguage.AC ↔
+    ∀ (A : M),
+      (∀ (a : M), E a A → ∃ x, E x a) →
+        ∃ c, FO.Controls.FunOn E c A ∧ ∀ (a : M), E a A → ∃ y, FO.Controls.Edge E c a y ∧ E y a
+'Erdos1167.FO.Controls.realize_AC' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.Controls.derives_iff : ∀ {T : OAI.PartitionConsistency.Theory},
+  OAI.PartitionConsistency.SetLanguage.ZF ⊆ T →
+    ∀ (φ : OAI.PartitionConsistency.Sentence),
+      OAI.PartitionConsistency.Derives T φ ↔
+        ∀ (M : Type),
+          Countable M →
+            ∀ (E : M → M → Prop),
+              (∀ ψ ∈ T, OAI.PartitionConsistency.Formula.Realize E Fin.elim0 ψ) →
+                OAI.PartitionConsistency.Formula.Realize E Fin.elim0 φ
+'Erdos1167.FO.Controls.derives_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FO.Controls.forced_in_V₀ : ∀ {lam : Cardinal.{0}},
+  lam.IsRegular →
+    Cardinal.aleph0 < lam →
+      (∀ c < lam, 2 ^ c < lam) → ∃ K L B x x_1 D P x_2, Nonempty P ∧ Cardinal.mk L = lam ∧ (PhiV K L B D).Forced P
+'Erdos1167.FO.Controls.forced_in_V₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+forced_unit_iff : ∀ (Φ : Fm.Closed), Φ.Forced PUnit.{u_1 + 1} ↔ Φ.Holds
+'Erdos1167.forced_unit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@not_forced_both : ∀ {V : Type u_1 → Type u_1 → Type u_1} {P : Type u_1} [inst : Preorder P]
+  {nm : (X S : Type u_1) → V X S → X → PName P S} {φ : Fm V} {p : P}, Fm.forced nm φ p → Fm.forced nm φ.neg p → False
+'Erdos1167.not_forced_both' does not depend on any axioms
+newF_not_holds : ¬newF.Holds
+'Erdos1167.newF_not_holds' does not depend on any axioms
+newF_forced : newF.Forced (Cond (ULift.{u_1, 0} ℕ) (Cardinal.mk (ULift.{u_1, 0} ℕ)))
+'Erdos1167.newF_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fr_four_empty : ∀ {c : Cardinal.{u_1}} (L : Type u_1) (n : ℕ),
+  4 ≤ n → IsEmpty ((frameSystems (cohenW c 3) L (cohenW c 3) (cohenW c)).Fr n)
+'Erdos1167.fr_four_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+not_statement_without_two_colours : ¬∀ (r : ℕ),
+    2 ≤ r →
+      ∀ (lam : Cardinal.{u_1}),
+        Cardinal.aleph0 ≤ lam →
+          ∀ (γ : Ordinal.{u_1}) (κ : γ.ToType → Cardinal.{u_1}),
+            (∀ (α : γ.ToType), ↑r < κ α) →
+              (Combinatorics.cardinalPartitionRel (2 ^ lam) (r + 1) γ fun α => κ α + 1) →
+                Combinatorics.cardinalPartitionRel lam r γ κ
+'Erdos1167.not_statement_without_two_colours' depends on axioms: [propext, Classical.choice, Quot.sound]
+not_statement_with_small_target : ¬∀ (r : ℕ),
+    2 ≤ r →
+      ∀ (lam : Cardinal.{u_1}),
+        Cardinal.aleph0 ≤ lam →
+          ∀ (γ : Ordinal.{u_1}),
+            2 ≤ γ →
+              ∀ (κ : γ.ToType → Cardinal.{u_1}),
+                (∀ (α : γ.ToType), ↑r ≤ κ α) →
+                  (Combinatorics.cardinalPartitionRel (2 ^ lam) (r + 1) γ fun α => κ α + 1) →
+                    Combinatorics.cardinalPartitionRel lam r γ κ
+'Erdos1167.not_statement_with_small_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KnownCases.large_exponent : ∀ {r : ℕ},
+  4 ≤ r →
+    ∀ {lam : Cardinal.{u_1}},
+      Cardinal.aleph0 ≤ lam →
+        ∀ {Γ : Type u_1},
+          2 ≤ Cardinal.mk Γ →
+            ∀ {κ : Γ → Cardinal.{u_1}},
+              (∀ (a : Γ), ↑r < κ a) → (Arrow (2 ^ lam) (r + 1) fun a => κ a + 1) → Arrow lam r κ
+'Erdos1167.KnownCases.large_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KnownCases.palette_or_quartet : ∀ {r : ℕ},
+  3 ≤ r →
+    ∀ (lam : Cardinal.{u_1}) {Γ : Type u_1} {κ : Γ → Cardinal.{u_1}},
+      (∀ (a : Γ), ↑r < κ a) →
+        (Cardinal.aleph0 ≤ Cardinal.mk Γ ∨ ∃ b, Cardinal.aleph0 ≤ κ b ∧ Arrow (κ b) 4 (tg (κ b) 5)) →
+          (Arrow (2 ^ lam) (r + 1) fun a => κ a + 1) → Arrow lam r κ
+'Erdos1167.KnownCases.palette_or_quartet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KnownCases.countable_target : ∀ {r : ℕ},
+  3 ≤ r →
+    ∀ (lam : Cardinal.{u_1}) {Γ : Type u_1} {κ : Γ → Cardinal.{u_1}},
+      (∀ (a : Γ), ↑r < κ a) →
+        ∀ {b : Γ}, κ b = Cardinal.aleph0 → (Arrow (2 ^ lam) (r + 1) fun a => κ a + 1) → Arrow lam r κ
+'Erdos1167.KnownCases.countable_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KnownCases.pairs_three_cases : ∀ {lam : Cardinal.{u_1}} {Γ : Type u_1} {κ : Γ → Cardinal.{u_1}},
+  (∀ (a : Γ), 2 < κ a) →
+    ∀ {a₁ : Γ},
+      Cardinal.aleph0 ≤ Cardinal.mk { a // a ≠ a₁ } →
+        Cardinal.aleph0 ≤ κ a₁ →
+          (κ a₁).IsRegular ∨ lam < κ a₁ ∨ lam = κ a₁ ∧ (κ a₁).ord.cof ≤ 2 ^ Cardinal.mk { a // a ≠ a₁ } →
+            (Arrow (2 ^ lam) 3 fun a => κ a + 1) → Arrow lam 2 κ
+'Erdos1167.KnownCases.pairs_three_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KnownCases.two_infinite_or_large : ∀ {r : ℕ} {lam : Cardinal.{u_1}},
+  Cardinal.aleph0 ≤ lam →
+    ∀ {Γ : Type u_1},
+      2 ≤ Cardinal.mk Γ →
+        ∀ {κ : Γ → Cardinal.{u_1}},
+          (∀ (a : Γ), ↑r < κ a) →
+            (r = 3 ∧ ∃ a b, a ≠ b ∧ Cardinal.aleph0 ≤ κ a ∧ Cardinal.aleph0 ≤ κ b) ∨ 4 ≤ r →
+              (Arrow (2 ^ lam) (r + 1) fun a => κ a + 1) → Arrow lam r κ
+'Erdos1167.KnownCases.two_infinite_or_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KnownCases.remaining_cases : ∀ {r : ℕ},
+  2 ≤ r →
+    ∀ {lam : Cardinal.{u_1}},
+      Cardinal.aleph0 ≤ lam →
+        ∀ {Γ : Type u_1},
+          2 ≤ Cardinal.mk Γ →
+            ∀ {κ : Γ → Cardinal.{u_1}},
+              (∀ (a : Γ), ↑r < κ a) →
+                (Arrow (2 ^ lam) (r + 1) fun a => κ a + 1) →
+                  ¬Arrow lam r κ →
+                    (∀ (a : Γ), κ a ≤ lam) ∧
+                      ∃ a₁,
+                        Cardinal.aleph0 ≤ κ a₁ ∧
+                          (∀ (a : Γ), Cardinal.aleph0 ≤ κ a → Singular (κ a)) ∧
+                            ((r = 3 ∧ Cardinal.mk Γ < Cardinal.aleph0 ∧ ∀ (a : Γ), a ≠ a₁ → κ a < Cardinal.aleph0) ∨
+                              r = 2 ∧ (Cardinal.aleph0 ≤ Cardinal.mk Γ ∨ ∃ a, a ≠ a₁ ∧ Cardinal.aleph0 ≤ κ a))
+'Erdos1167.KnownCases.remaining_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KnownCases.two_pow_lt_of_arrow : ∀ {lam : Cardinal.{u_1}},
+  Cardinal.aleph0 ≤ lam →
+    ∀ {J : Type u_1} (j : J), Arrow (2 ^ lam) 3 (tg lam 4) → ∀ {ρ : Cardinal.{u_1}}, ρ < lam → 2 ^ ρ < 2 ^ lam
+'Erdos1167.KnownCases.two_pow_lt_of_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KnownCases.cof_gt_of_arrow : ∀ {lam : Cardinal.{u_1}},
+  Cardinal.aleph0 ≤ lam → ∀ {J : Type u_1}, Arrow (2 ^ lam) 3 (tg lam 4) → 2 ^ Cardinal.mk J < lam.ord.cof
+'Erdos1167.KnownCases.cof_gt_of_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KnownCases.counterexample_shape : ∀ {lam : Cardinal.{u_1}},
+  Cardinal.aleph0 ≤ lam →
+    ∀ {J : Type u_1},
+      Cardinal.aleph0 ≤ Cardinal.mk J →
+        Arrow (2 ^ lam) 3 (tg lam 4) →
+          ¬Arrow lam 2 (tg lam 3) → Singular lam ∧ 2 ^ Cardinal.mk J < lam.ord.cof ∧ ∀ ρ < lam, 2 ^ ρ < 2 ^ lam
+'Erdos1167.KnownCases.counterexample_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KnownCases.shape_of_holds : ∀ {K L : Type u_1} [inst : LinearOrder L],
+  (PhiW K L).Holds →
+    Singular (Cardinal.mk L) ∧
+      2 ^ Cardinal.aleph0 < (Cardinal.mk L).ord.cof ∧ ∀ ρ < Cardinal.mk L, 2 ^ ρ < 2 ^ Cardinal.mk L
+'Erdos1167.KnownCases.shape_of_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+KnownCases.statement_of_gch_of_weak_square : GCH →
+  (∀ (κ τ : Cardinal.{u_1}), Singular κ → Singular τ → κ.ord.cof = Order.succ τ → Square κ) → Statement
+'Erdos1167.KnownCases.statement_of_gch_of_weak_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Textbook.denseIn_toAdd : ∀ {B : Type u_1} {c : Cardinal.{u_1}}, FO.DenseIn Textbook.toAdd
+'Erdos1167.Textbook.denseIn_toAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Textbook.forced_PhiV_add : ∀ {L : Type u_1} [inst : LinearOrder L] [WellFoundedLT L],
+  (Cardinal.mk L).IsRegular →
+    Cardinal.aleph0 < Cardinal.mk L →
+      (∀ (a : L), Cardinal.mk ↑(Set.Iio a) < Cardinal.mk L) →
+        (∀ c < Cardinal.mk L, 2 ^ c < Cardinal.mk L) →
+          (PhiV (cohenW (Cardinal.mk L) 3) L (cohenW (Cardinal.mk L) 3)
+                (frameSystems (cohenW (Cardinal.mk L) 3) L (cohenW (Cardinal.mk L) 3) (cohenW (Cardinal.mk L)))).Forced
+            (Textbook.Add (cohenW (Cardinal.mk L) 3) (Cardinal.mk L))
+'Erdos1167.Textbook.forced_PhiV_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Textbook.NormalFine.of_embedding : ∀ {L X Y : Type u_1},
+  Textbook.NormalFine L X → ∀ (e : Y ↪ X), Textbook.NormalFine L Y
+'Erdos1167.Textbook.NormalFine.of_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Textbook.supercompactUpTo_of_one : ∀ {ρ : Cardinal.{u_1}} {L X : Type u_1},
+  ρ ≤ Cardinal.mk X → Textbook.NormalFine L X → SupercompactUpTo ρ L
+'Erdos1167.Textbook.supercompactUpTo_of_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+statement_of_gch_of_square : GCH → (∀ (κ : Cardinal.{u_1}), Singular κ → Square κ) → Statement
+'Erdos1167.statement_of_gch_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+FO.not_refutable : GCH →
+  (∀ (κ : Cardinal.{u_1}), Singular κ → Square κ) →
+    ¬OAI.PartitionConsistency.Derives
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC})
+        (OAI.PartitionConsistency.Formula.neg FO.Q)
+'Erdos1167.FO.not_refutable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Textbook.square_of_jensen : ∀ {κ : Cardinal.{u_1}}, Singular κ → Textbook.JensenSquare κ → Square κ
+'Erdos1167.Textbook.square_of_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Textbook.statement_of_gch_of_jensen : GCH → (∀ (κ : Cardinal.{u_1}), Singular κ → Textbook.JensenSquare κ) → Statement
+'Erdos1167.Textbook.statement_of_gch_of_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Textbook.not_refutable_of_jensen : GCH →
+  (∀ (κ : Cardinal.{u_1}), Singular κ → Textbook.JensenSquare κ) →
+    ¬OAI.PartitionConsistency.Derives
+        (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC})
+        (OAI.PartitionConsistency.Formula.neg FO.Q)
+'Erdos1167.Textbook.not_refutable_of_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+72 lists of axioms, one for each theorem; no axiom except propext, Classical.choice, Quot.sound

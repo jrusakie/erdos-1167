@@ -1,0 +1,5 @@
+roots [Erdos1167.Certificate.zero_variables_insufficient, Erdos1167.Certificate.weaken_consistency]
+constants 1749: theorems 785, definitions 684, inductive types 79, constructors 114, recursors 79
+axioms #[propext, Quot.sound, Classical.choice]; unsafe or partial #[]; nested or mutual inductive types #[]; autoParam present false; Lean.Syntax present false
+type annotations that occur [outParam]; all are the identity: true
+PANIC at _private.Lean.Environment.0.Lean.EnvExtension.getStateImpl Lean.Environment:1375:4: invalid environment extension has been accessed

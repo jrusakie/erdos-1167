@@ -1,0 +1,102 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+[disk usage omitted]
+System-wide memory free percentage: 84%
+Thu Dec 24 12:57:38 UTC 2026
+@Jensen.Square.square_models.{u_1} : ∀ {M : YesMetaZFC.SetTheory.Structure.{u_1}},
+  YesMetaZFC.SetTheory.Structure.Models.{u_1} M YesMetaZFC.SetTheory.ZFL →
+    YesMetaZFC.SetTheory.Structure.SatisfiesSentence.{u_1} M Jensen.Square.statement
+'InfinitaryCombinatorics.Jensen.Square.square_models' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+Jensen.Square.square_in_L_derives : YesMetaZFC.SetTheory.Definitional.Project.Derives YesMetaZFC.SetTheory.ZF
+  (Jensen.Thinning.inL Jensen.Square.statement)
+'InfinitaryCombinatorics.Jensen.Square.square_in_L_derives' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@square_in_L.{u_1} : ∀ {θ α : Ordinal.{u_1}}, InfiniteCardinalInL.{u_1} α → SuccessorInL.{u_1} α θ → SquareInL.{u_1} α θ
+'InfinitaryCombinatorics.Constructible.Universe.square_in_L' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@square_at_cardinal.{u_1} : ∀ {κ : Cardinal.{u_1}},
+  LE.le.{u_1 + 1} aleph0.{u_1} κ →
+    ∃ θ,
+      LE.le.{u_1 + 1} θ (ord.{u_1} (Order.succ.{u_1 + 1} κ)) ∧
+        SuccessorInL.{u_1} (ord.{u_1} κ) θ ∧ SquareInL.{u_1} (ord.{u_1} κ) θ
+'InfinitaryCombinatorics.Constructible.Universe.square_at_cardinal' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@jensenSquare_of_successor.{u_1} : ∀ {κ : Cardinal.{u_1}},
+  LE.le.{u_1 + 1} aleph0.{u_1} κ →
+    SuccessorInL.{u_1} (ord.{u_1} κ) (ord.{u_1} (Order.succ.{u_1 + 1} κ)) → JensenSquare.{u_1} κ
+'InfinitaryCombinatorics.Constructible.Universe.jensenSquare_of_successor' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+statement_iff.{u_1} : YesMetaZFC.SetTheory.Structure.SatisfiesSentence.{u_1 + 1} V.{u_1} Jensen.Square.statement ↔
+  ∀ (κ : Cardinal.{u_1}), LE.le.{u_1 + 1} aleph0.{u_1} κ → JensenSquare.{u_1} κ
+'InfinitaryCombinatorics.Constructible.Universe.statement_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@jensenSquare_of_all.{u_1} : ∀ {κ : Cardinal.{u_1}},
+  AllConstructible.{u_1} → LE.le.{u_1 + 1} aleph0.{u_1} κ → JensenSquare.{u_1} κ
+'InfinitaryCombinatorics.Constructible.Universe.jensenSquare_of_all' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@drop_of_not_square.{u_1} : ∀ {κ : Cardinal.{u_1}},
+  LE.le.{u_1 + 1} aleph0.{u_1} κ →
+    ¬JensenSquare.{u_1} κ →
+      ∃ θ,
+        LT.lt.{u_1 + 1} (ord.{u_1} κ) θ ∧
+          LT.lt.{u_1 + 1} θ (ord.{u_1} (Order.succ.{u_1 + 1} κ)) ∧
+            SuccessorInL.{u_1} (ord.{u_1} κ) θ ∧
+              SquareInL.{u_1} (ord.{u_1} κ) θ ∧
+                ∃ e,
+                  ¬YesMetaZFC.SetTheory.InnerModel.L_d.{u_1 + 1}
+                      (injection.{u_1} (Equiv.toEmbedding.{u_1 + 1, u_1 + 1} e))
+'InfinitaryCombinatorics.Constructible.Universe.drop_of_not_square' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@JensenSquare.squareOn.{u_1} : ∀ {κ : Cardinal.{u_1}},
+  JensenSquare.{u_1} κ →
+    LE.le.{u_1 + 1} aleph0.{u_1} κ → SquareOn.{u_1} (Ordinal.ToType.{u_1} (ord.{u_1} (Order.succ.{u_1 + 1} κ)))
+'InfinitaryCombinatorics.JensenSquare.squareOn' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@InfinitaryCombinatorics.jensenSquare_iff.{u_1} : ∀ {κ : Cardinal.{u_1}}, JensenSquare.{u_1} κ ↔ SquareAtMost.{u_1} κ 1
+'InfinitaryCombinatorics.jensenSquare_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@atSuccessor.{u_1} : ∀ {κ : Cardinal.{u_1}},
+  LE.le.{u_1 + 1} aleph0.{u_1} κ →
+    SuccessorInL.{u_1} (ord.{u_1} κ) (ord.{u_1} (Order.succ.{u_1 + 1} κ)) →
+      SquareAtMost.{u_1} κ 1 ∧ SquareOn.{u_1} (Ordinal.ToType.{u_1} (ord.{u_1} (Order.succ.{u_1 + 1} κ)))
+'TestIC.atSuccessor' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+allCase.{u_1} : AllConstructible.{u_1} →
+  ∀ {κ : Cardinal.{u_1}},
+    LE.le.{u_1 + 1} aleph0.{u_1} κ →
+      SquareAtMost.{u_1} κ 1 ∧ SquareOn.{u_1} (Ordinal.ToType.{u_1} (ord.{u_1} (Order.succ.{u_1 + 1} κ)))
+'TestIC.allCase' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@gap.{u_1} : ∀ {κ : Cardinal.{u_1}},
+  LE.le.{u_1 + 1} aleph0.{u_1} κ →
+    ¬JensenSquare.{u_1} κ →
+      ¬SuccessorInL.{u_1} (ord.{u_1} κ) (ord.{u_1} (Order.succ.{u_1 + 1} κ)) ∧
+        ∃ θ,
+          LT.lt.{u_1 + 1} (ord.{u_1} κ) θ ∧
+            LT.lt.{u_1 + 1} θ (ord.{u_1} (Order.succ.{u_1 + 1} κ)) ∧
+              SuccessorInL.{u_1} (ord.{u_1} κ) θ ∧ SquareInL.{u_1} (ord.{u_1} κ) θ
+'TestIC.gap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+        2.08 real         0.91 user         1.34 sys
+          1739128832  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              240931  page reclaims
+                 217  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1421  voluntary context switches
+               17733  involuntary context switches
+          4478332465  instructions retired
+          1828580208  cycles elapsed
+           128087112  peak memory footprint
+Thu Dec 24 12:57:40 UTC 2026
+[disk usage omitted]
+System-wide memory free percentage: 84%

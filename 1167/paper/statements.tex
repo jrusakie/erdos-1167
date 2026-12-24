@@ -1,0 +1,137 @@
+\section{Statements and scope}\label{sec:statements}
+
+\subsection{The quantified implication}
+
+Fix a universe \(u\). For a cardinal \(\nu\), a natural number \(s\) and a
+family of cardinals \(\vec a=(a_i)_{i\in I}\) in that universe, write
+\(\nu\to(\vec a)^s\) when the following condition holds.
+\begin{align*}
+ &\forall A:\mathsf{Type}\ u,\quad |A|=\nu\ \Longrightarrow\
+   \forall f:[A]^s\longrightarrow I,\quad
+   \exists i\in I\ \exists H\subseteq A,\\[-2pt]
+ &\hspace{35mm}
+   |H|=a_i\quad\land\quad
+   \forall b\in[A]^s\ (b\subseteq H\ \Longrightarrow\ f(b)=i).
+\end{align*}
+Here \([A]^s\) consists of the finite subsets of size exactly \(s\).
+The index in the equality of cardinals is the very index in the equality
+of colours. If a proof first gives a larger homogeneous set, restricting
+to the image of an injection gives the equality. The same restriction
+argument shows monotonicity in the size of the base.
+
+The assertion \(\stat\) is the universal closure of
+\begin{equation}\label{eq:Q}
+ 2^\lambda\longrightarrow(\kappa_i+1)_{i<\gamma}^{r+1}
+ \quad\Longrightarrow\quad
+ \lambda\longrightarrow(\kappa_i)_{i<\gamma}^{r}
+\end{equation}
+in the order \(r,\lambda,\gamma,\vec\kappa\), under
+\(2\le r<\omega,\ \aleph_0\le\lambda,\ 2\le\gamma\) and
+\(\forall i<\gamma\ (r<\kappa_i)\). The third variable is an
+ordinal. The index type is its canonical well-order. The plus sign in
+\(\kappa_i+1\) denotes cardinal addition and the superscript \(r+1\)
+uses successor on natural numbers. The contrapositive is the general
+negative stepping-up assertion. This is precisely the reading of
+Formal Conjectures~\cite{FC}. A separate comparison checks both
+the proposition and the imported definition of the partition relation.
+The membership sentence \(\Q\) is fixed once and for all. Its
+realization in \node{ZFSet.{u}} is equivalent to \(\stat\) in
+the same universe.
+
+\trace{The two \node{rfl} comparisons are in the separate \node{bridge} project.
+See \node{Erdos1167.Statement}, \node{Erdos1167.FO.Q},
+\node{Erdos1167.FO.faithful} and the expanded consumer in \node{Check.lean}.}
+
+\subsection{The hypotheses}
+
+Write \(\T\) for ZF with choice in the language of membership with equality.
+An expression \(\T+\varphi\) means union with the singleton sentence
+\(\{\varphi\}\). For uncountable \(\kappa\) put
+\[
+  \support{\kappa}{X}=\{a\subseteq X: |a|<\kappa\}.
+\]
+A measure here is a proper \(\kappa\)-complete ultrafilter on this set.
+It is fine if it contains \(\{a:x\in a\}\) for each \(x\in X\).
+It is normal if, for \(U_x\) in the filter for every \(x\in X\),
+it contains \(\{a:\forall x\in a,\ a\in U_x\}\).
+The following are sentences of the same language as \(\Q\).
+\begin{description}[leftmargin=3.1em,style=nextline]
+\item[\(\SC\)] Some uncountable \(\kappa\) admits a normal fine measure
+for every set \(X\).
+\item[\(\Dg_n\)] Some uncountable \(\kappa\) admits such a measure for
+one set \(X\) of size \(\Height{n}{\kappa}\).
+\item[\(\LimH\)] Some uncountable \(\kappa\) admits such a measure for
+one set of strong limit size \(\delta>\kappa\).
+\end{description}
+For each ordinary natural number \(n\), \(\Dg_n\) is a fixed finite
+formula. Its syntax takes the \(n\)-fold power set of a representative
+of \(\kappa\). The formula for \(\SC\) quantifies over sets, with the
+same representative of \(\kappa\) throughout. The three sentences make
+no reference to forcing, consistency, partition relations or preservation.
+
+\begin{theorem}[Relative consistency]\label{th:main}
+In the metatheory of Lean, with \(\Con\) as in
+\S\ref{sec:logic}, we have
+\begin{align}
+  \Con(\T)&\ \Longrightarrow\ \Con(\T+\Q), \label{eq:pos}\\
+  \Con(\T+\Dg_{18})&\ \Longrightarrow\ \Con(\T+\negq),\label{eq:neg}\\
+  \Con(\T+\Dg_{18})&\ \Longrightarrow\
+    \Con(\T+\Q)\ \land\ \Con(\T+\negq),\label{eq:both}\\
+  \Con(\T+\Dg_{18})&\ \Longrightarrow\
+    (\T\nvdash\Q)\ \land\ (\T\nvdash\negq),\label{eq:ind}\\
+  \Con(\T)&\ \Longrightarrow\ \T\nvdash\negq .\label{eq:nonref}
+\end{align}
+In each of \eqref{eq:neg}--\eqref{eq:ind} one may replace \(\Dg_{18}\)
+by \(\LimH\) or by \(\SC\). Moreover,
+\begin{align}
+  \Con(\T+\Dg_{18})&\ \Longrightarrow\
+          \Con(\T+\negq+\neg\GCH),\label{eq:nogch}\\
+  \Con(\T+\SC)&\ \Longrightarrow\
+          \Con(\T+\SC+\negq+\neg\GCH). \label{eq:retain}
+\end{align}
+\end{theorem}
+
+The negative model in \eqref{eq:retain} has a supercompact cardinal
+strictly above the singular witness. In particular, conditional on its
+consistency, \(\T+\SC\) cannot prove \(\Q\). We do not obtain both
+consistency statements over that stronger base.
+
+\begin{theorem}[One model, with the size of its power set controlled]\label{th:quant}
+For each standard \(d\ge17\), \(\Con(\T+\Dg_{d+1})\) gives a countable
+model of \(\T\) satisfying \eqref{eq:witness}. In that model there are
+singular strong limits \(\mu<\lambda\) with
+\[
+  2^{\aleph_0}<\mu,\qquad
+  \cf\mu=\omega,\qquad 2^\mu=\mu^+,\qquad
+  \cf\lambda=\mu^+,\qquad
+  \lambda^{+d}\le 2^\lambda .
+\]
+Here \(\lambda^{+d}\) means \(d\) successive cardinal successors.
+Under \(\Con(\T+\SC)\), the model can also satisfy the last assertion
+of \eqref{eq:retain} with a supercompact above \(\lambda\).
+\end{theorem}
+
+The quantifier over \(d\) is external. The proof does not choose one
+model working simultaneously for every \(d\). Countability refers to
+the domain viewed from outside. All displayed cardinal arithmetic,
+including the size of the set of vertices in the triple relation, is
+computed within the model.
+
+\trace{In \node{Erdos1167.Certificate.Finite} use \node{profile},
+\node{profile_high}, \node{no_gch}, \node{retained} and \node{not_forced}.
+The conjunction in one model is \node{Puente.Bounded.Finite.Profile}.
+See \node{Fragmento/Control.lean} for independent type checks.}
+
+\subsection{How far the bound separates}
+
+\begin{theorem}\label{th:sep}
+For every standard \(n\), consistency of \(\T+\Dg_n\) implies
+consistency of \(\T+\Dg_n+\neg\LimH+\neg\SC\). For \(n+3\le e\),
+it also implies consistency of \(\T+\Dg_n+\neg\Dg_e\).
+\end{theorem}
+
+This comparison concerns sentences and derivations in the object
+calculus. It is separate from the comparison of arithmetized consistency
+strengths discussed in \S\ref{sec:close}. We have no optimality result
+for \(18\), and no lower bound for consistency of the failure of
+\eqref{eq:Q}.

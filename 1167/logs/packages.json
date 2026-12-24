@@ -1,0 +1,19 @@
+{
+  "command": [
+    "$PYTHON3",
+    "checks/sources.py",
+    "lean"
+  ],
+  "cwd": "$ROOT",
+  "elapsed": 0.583,
+  "end": "2026-12-24T16:27:39+00:00",
+  "exit": 0,
+  "length": 1303,
+  "maxrss_children_so_far": 56115200,
+  "name": "packages",
+  "paths_normalized": false,
+  "raw_sha256": "0ea180f1718ca02660a8f74cbcfd455d6d7a51daac7b71e116d1109cd16d357a",
+  "session": "f68bf003b965fa3570dff9e25b719592",
+  "sha256": "0ea180f1718ca02660a8f74cbcfd455d6d7a51daac7b71e116d1109cd16d357a",
+  "start": "2026-12-24T16:27:38+00:00"
+}

@@ -1,0 +1,25 @@
+import Enlace.Todos
+import Transfer.Sanity
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option linter.unusedVariables false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 800000
+noncomputable section
+universe u
+namespace ProbeFinNBefore
+open OAI.PartitionConsistency OAI.PartitionConsistency.Formula
+abbrev claim  : Prop :=
+  Consistent ((SetLanguage.ZF ∪ {SetLanguage.AC} : Theory) ∪ {Erdos1167.Certificate.Finite.Degree 17}) → Consistent ((SetLanguage.ZF ∪ {SetLanguage.AC} : Theory) ∪ {Erdos1167.FO.Q.neg})
+
+example  : claim  := by with_reducible exact @Erdos1167.Certificate.Finite.negative
+end ProbeFinNBefore
+#check @ProbeFinNBefore.claim
+namespace ProbeFinNAfter
+open OAI.PartitionConsistency OAI.PartitionConsistency.Formula
+abbrev claim  : Prop :=
+  Consistent ((SetLanguage.ZF ∪ {SetLanguage.AC} : Theory) ∪ {Erdos1167.Certificate.Finite.Degree 19}) → Consistent ((SetLanguage.ZF ∪ {SetLanguage.AC} : Theory) ∪ {Erdos1167.FO.Q.neg})
+
+example  : claim  := by with_reducible exact @Erdos1167.Certificate.Finite.negative
+end ProbeFinNAfter
+#check @ProbeFinNAfter.claim

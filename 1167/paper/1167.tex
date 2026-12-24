@@ -1,0 +1,75 @@
+\input{preamble.tex}
+\newcommand{\runningtitle}{Relative independence in a membership calculus}
+\hypersetup{pdftitle={Erdos 1167. A finite supercompactness bound for negative stepping-up}}
+\begin{document}
+\topmatter{A finite supercompactness bound\\for negative stepping-up}{%
+Let \(\T\) be ZFC and \(\Q\) the membership sentence for Erd\H os problem \#1167.
+Write \(\theta_0(\kappa)=\kappa\) and \(\theta_{i+1}(\kappa)=2^{\theta_i(\kappa)}\).
+Let \(\Dg_{18}\) assert that some uncountable \(\kappa\) is
+\(\theta_{18}(\kappa)\)-supercompact.
+In Lean's metatheory we prove that syntactic consistency of \(\T+\Dg_{18}\)
+implies consistency of each of \(\T+\Q\) and \(\T+\negq\), and hence that
+neither sentence is derivable in \(\T\). Consistency of \(\T\) alone suffices
+for the positive implication. We also obtain all these conclusions with the original
+hypothesis of consistency with a supercompact cardinal. In that case the negative
+model can retain a supercompact cardinal. The proof uses a preparation tailored
+to one support, an internal Cohen extension and a Magidor sequence.}
+
+\section{A colouring of pairs and a theorem about triples}\label{sec:question}
+
+Here is the obstruction to the general stepping-up assertion. In a single
+model of \(\T\) there is a singular strong limit \(\lambda\) for which
+\begin{equation}\label{eq:witness}
+  \lambda\narrows(\lambda,(3)_\omega)^2
+  \qquad\text{and}\qquad
+  2^\lambda\arrows(\lambda,(4)_\omega)^3 .
+\end{equation}
+The existence claim is relative to the consistency assumption in the abstract.
+Use the natural numbers as colours. Zero is distinguished. The first
+relation has a particularly concrete witness. One can colour the edges
+of a complete graph on \(\lambda\) vertices so that every set of size
+\(\lambda\) contains a nonzero edge, yet no triangle is monochromatic in
+a nonzero colour. The second relation quantifies over \emph{every} colouring
+of the triples of a set of size \(2^\lambda\). Each has a zero-homogeneous
+set of size \(\lambda\), or four points all of whose triples have the same
+nonzero colour.
+
+This gives the lower arity \(r=2\), the ordinal of colours \(\gamma=\omega\),
+and targets \(\kappa_0=\lambda,\ \kappa_i=3\) for \(0<i<\omega\).
+The indexing uses a countably infinite set of nonzero colours alongside zero.
+Since addition is cardinal, \(\lambda+1=\lambda\) and \(3+1=4\).
+The two signs in \eqref{eq:witness} therefore falsify the proposed implication.
+The cofinality in this construction is strictly greater than \(2^{\aleph_0}\).
+This matters even for the possibility of the second sign.
+
+\medskip
+\noindent\textbf{Reading the result.}
+The next section specifies the theories, including what consistency means.
+The main proof separates the model constructions from the final
+deduction. The companion supplement gives the classical proofs behind
+the construction and identifies their different hypotheses.
+
+\medskip
+{\small\sffamily\color{dim}
+\noindent\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+The precise assertions and the model of the positive answer & \S\S\ref{sec:statements}--\ref{sec:positive}\\
+The preparation, the two colourings and the lower bound on the power & \S\S\ref{sec:forcing}--\ref{sec:triples}\\
+The last inference, the comparison of hypotheses and the audit & \S\S\ref{sec:close}--\ref{sec:audit}\\
+\bottomrule
+\end{tabularx}}
+
+\clearpage
+\input{statements.tex}
+\input{logic.tex}
+\input{positive.tex}
+\input{forcing.tex}
+\input{preparation.tex}
+\input{degree.tex}
+\input{singular.tex}
+\input{triples.tex}
+\input{conclusions.tex}
+\input{history.tex}
+\input{verification.tex}
+\input{references.tex}
+\end{document}

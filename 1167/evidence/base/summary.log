@@ -1,0 +1,33 @@
+Thu Dec 24 05:08:32 UTC 2026
+logs in $ROOT/logs/base
+ok      statement of Formal Conjectures (0 s)
+ok      search of the sources (0 s)
+ok      build (285 s)
+ok      theorems and their axioms (4 s)
+ok      controls and their axioms (4 s)
+ok      axioms of all declarations (6 s)
+ok      dependencies of the theorems (14 s)
+ok      replay of every module (513 s)
+lean4lean, original: 15866 declarations checked; controls passed
+lean4lean, strict: 15866 declarations checked; controls passed
+nanoda: 17004 declarations checked; control passed
+All steps passed.
+     1013.12 real       530.55 user       549.95 sys
+          6137643008  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            65215716  page reclaims
+              118470  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                 177  messages sent
+               63611  messages received
+                  47  signals received
+              105408  voluntary context switches
+             2489008  involuntary context switches
+            93248037  instructions retired
+            62151868  cycles elapsed
+             1802624  peak memory footprint
+Thu Dec 24 05:25:25 UTC 2026

@@ -1,0 +1,279 @@
+FO.faithful.{u_1} : Formula.Realize.{u_1 + 1} ZFUniverse.E.{u_1} Fin.elim0.{u_1 + 2} FO.Q ↔ Statement.{u_1}
+@forced_PhiV.{u_1} : ∀ {L : Type u_1} [inst : LinearOrder.{u_1} L] [WellFoundedLT.{u_1} L],
+  Cardinal.IsRegular.{u_1} (Cardinal.mk.{u_1} L) →
+    LT.lt.{u_1 + 1} Cardinal.aleph0.{u_1} (Cardinal.mk.{u_1} L) →
+      (∀ (a : L), LT.lt.{u_1 + 1} (Cardinal.mk.{u_1} ↑(Set.Iio.{u_1} a)) (Cardinal.mk.{u_1} L)) →
+        (∀ (c : Cardinal.{u_1}),
+            LT.lt.{u_1 + 1} c (Cardinal.mk.{u_1} L) →
+              LT.lt.{u_1 + 1} (HPow.hPow.{u_1 + 1, u_1 + 1, u_1 + 1} 2 c) (Cardinal.mk.{u_1} L)) →
+          Fm.Closed.Forced.{u_1}
+            (PhiV.{u_1} (cohenW.{u_1} (Cardinal.mk.{u_1} L) 3) L (cohenW.{u_1} (Cardinal.mk.{u_1} L) 3)
+              (frameSystems.{u_1} (cohenW.{u_1} (Cardinal.mk.{u_1} L) 3) L (cohenW.{u_1} (Cardinal.mk.{u_1} L) 3)
+                (cohenW.{u_1} (Cardinal.mk.{u_1} L))))
+            (Cond.{u_1} (cohenW.{u_1} (Cardinal.mk.{u_1} L) 3) (Cardinal.mk.{u_1} L))
+FO.exists_model.{u_1} : FO.CohenSupercompact.{u_1} →
+  ∃ M,
+    ∃ (_ : Countable.{1} M),
+      ∃ E,
+        (∀ (φ : Sentence),
+            Membership.mem.{0, 0} (Union.union.{0} SetLanguage.ZF (singleton.{0, 0} SetLanguage.AC)) φ →
+              Formula.Realize.{0} E Fin.elim0.{1} φ) ∧
+          ¬Formula.Realize.{0} E Fin.elim0.{1} FO.Q
+FO.not_provable.{u_1} : FO.CohenSupercompact.{u_1} →
+  ¬Derives (Union.union.{0} SetLanguage.ZF (singleton.{0, 0} SetLanguage.AC)) FO.Q
+FO.consistent_not_Q.{u_1} : FO.CohenSupercompact.{u_1} →
+  Consistent
+    (Union.union.{0} (Union.union.{0} SetLanguage.ZF (singleton.{0, 0} SetLanguage.AC))
+      (singleton.{0, 0} (Formula.neg FO.Q)))
+holds_of_generic.{u_1} : ∀ (Φ : Fm.Closed.{u_1}) {P : Type u_1} [inst : Preorder.{u_1} P] {G : Set.{u_1} P}
+  {𝒩 : (X S : Type u_1) → Set.{u_1} (X → PName.{u_1} P S)},
+  Set.Nonempty.{u_1} G →
+    (∀ (p : P),
+        Membership.mem.{u_1, u_1} G p →
+          ∀ (q : P),
+            Membership.mem.{u_1, u_1} G q → ∃ r, Membership.mem.{u_1, u_1} G r ∧ LE.le.{u_1} r p ∧ LE.le.{u_1} r q) →
+      (∀ (X S : Type u_1) (c : X → PName.{u_1} P S),
+          Membership.mem.{u_1, u_1} (𝒩 X S) c →
+            ∃ f, ∀ (x : X), ∃ q, Membership.mem.{u_1, u_1} G q ∧ PName.forces.{u_1} (c x) q (f x)) →
+        (∀ (X S : Type u_1) (f : X → S),
+            ∃ c,
+              Membership.mem.{u_1, u_1} (𝒩 X S) c ∧
+                ∀ (x : X), ∃ q, Membership.mem.{u_1, u_1} G q ∧ PName.forces.{u_1} (c x) q (f x)) →
+          (∀ (D : Set.{u_1} P),
+              Membership.mem.{u_1, u_1} (Fm.sets.{u_1} (Fm.subNm.{u_1} 𝒩) (Fm.Closed.fm.{u_1} Φ (Fm.Sub.{u_1} 𝒩))) D →
+                (∀ (p : P), ∃ q, LE.le.{u_1} q p ∧ Membership.mem.{u_1, u_1} D q) →
+                  ∃ p, Membership.mem.{u_1, u_1} G p ∧ Membership.mem.{u_1, u_1} D p) →
+            (∀ (p : P), Fm.forced.{u_1} (Fm.subNm.{u_1} 𝒩) (Fm.Closed.fm.{u_1} Φ (Fm.Sub.{u_1} 𝒩)) p) →
+              Fm.Closed.Holds.{u_1} Φ
+Textbook.statement_of_gch_of_jensen.{u_1} : GCH.{u_1} →
+  (∀ (κ : Cardinal.{u_1}), Singular.{u_1} κ → Textbook.JensenSquare.{u_1} κ) → Statement.{u_1}
+Textbook.not_refutable_of_jensen.{u_1} : GCH.{u_1} →
+  (∀ (κ : Cardinal.{u_1}), Singular.{u_1} κ → Textbook.JensenSquare.{u_1} κ) →
+    ¬Derives (Union.union.{0} SetLanguage.ZF (singleton.{0, 0} SetLanguage.AC)) (Formula.neg FO.Q)
+@FO.Controls.derives_iff : ∀ {T : Theory},
+  SetLanguage.ZF ⊆ T →
+    ∀ (φ : Sentence),
+      Derives T φ ↔
+        ∀ (M : Type),
+          Countable.{1} M →
+            ∀ (E : M → M → Prop),
+              (∀ (ψ : Sentence), Membership.mem.{0, 0} T ψ → Formula.Realize.{0} E Fin.elim0.{1} ψ) →
+                Formula.Realize.{0} E Fin.elim0.{1} φ
+def Erdos1167.FO.CohenSupercompact.{u} : Prop :=
+∃ K L B x x_1 D,
+  Fm.Closed.Holds.{u} (PhiV.{u} K L B D) ∧
+    SupercompactUpTo.{u} (Order.succ.{u + 1} (bethOmega.{u} (Cardinal.mk.{u} L))) L
+def Erdos1167.PhiV.{u} : (K L B : Type u) →
+  [LinearOrder.{u} K] → [LinearOrder.{u} L] → Systems.{u} K L B → Fm.Closed.{u} :=
+fun K L B [LinearOrder.{u} K] [LinearOrder.{u} L] D => Fm.Closed.mk.{u} (fun V => phiV.{u} V K L B D) ⋯
+def Erdos1167.Fm.Closed.Forced.{u} : Fm.Closed.{u} → (P : Type u) → [Preorder.{u} P] → Prop :=
+fun Φ P [Preorder.{u} P] => ∀ (p : P), Fm.forced.{u} (fun x x_1 c => c) (Fm.Closed.fm.{u} Φ (Fm.Nm.{u} P)) p
+def Erdos1167.Fm.Closed.Holds.{u} : Fm.Closed.{u} → Prop :=
+fun Φ => Fm.holds.{u} (Fm.Closed.fm.{u} Φ Fm.Fn.{u})
+def Erdos1167.SupercompactUpTo.{u} : Cardinal.{u} → Type u → Prop :=
+fun ρ L =>
+  ∀ (X : Type u),
+    LE.le.{u + 1} (Cardinal.mk.{u} X) ρ →
+      ∃ D,
+        CardinalInterFilter.{u} (↑D) (Cardinal.mk.{u} L) ∧
+          (∀ᶠ (x : Set.{u} X) in ↑D, LT.lt.{u + 1} (Cardinal.mk.{u} ↑x) (Cardinal.mk.{u} L)) ∧
+            (∀ (a : X), ∀ᶠ (x : Set.{u} X) in ↑D, Membership.mem.{u, u} x a) ∧
+              ∀ (B : X → Set.{u} (Set.{u} X)),
+                (∀ (a : X), Membership.mem.{u, u} D (B a)) →
+                  ∀ᶠ (x : Set.{u} X) in ↑D, ∀ (a : X), Membership.mem.{u, u} x a → Membership.mem.{u, u} (B a) x
+def Erdos1167.bethOmega.{u} : Cardinal.{u} → Cardinal.{u} :=
+fun c => ⨆ n, Nat.iterate.{u + 2} (fun c => HPow.hPow.{u + 1, u + 1, u + 1} 2 c) n c
+@[reducible] def Erdos1167.cohenW.{u} : Cardinal.{u} → ℕ → Type u :=
+fun c n => Ordinal.ToType.{u} (Cardinal.ord.{u} (Order.succ.{u + 1} (nu.{u} c n)))
+inductive OAI.PartitionConsistency.Derives : {n : ℕ} → Set.{0} (Formula n) → Formula n → Prop
+number of parameters: 0
+constructors:
+OAI.PartitionConsistency.Derives.hyp : ∀ {n : ℕ} {Γ : Set.{0} (Formula n)} {p : Formula n},
+  Membership.mem.{0, 0} Γ p → Derives Γ p
+OAI.PartitionConsistency.Derives.weaken : ∀ {n : ℕ} {Γ Δ : Set.{0} (Formula n)} {p : Formula n},
+  Γ ⊆ Δ → Derives Γ p → Derives Δ p
+OAI.PartitionConsistency.Derives.impI : ∀ {n : ℕ} {Γ : Set.{0} (Formula n)} {p q : Formula n},
+  Derives (insert.{0, 0} p Γ) q → Derives Γ (p.imp q)
+OAI.PartitionConsistency.Derives.impE : ∀ {n : ℕ} {Γ : Set.{0} (Formula n)} {p q : Formula n},
+  Derives Γ (p.imp q) → Derives Γ p → Derives Γ q
+OAI.PartitionConsistency.Derives.botE : ∀ {n : ℕ} {Γ : Set.{0} (Formula n)} {p : Formula n},
+  Derives Γ Formula.bot → Derives Γ p
+OAI.PartitionConsistency.Derives.classical : ∀ {n : ℕ} {Γ : Set.{0} (Formula n)} {p : Formula n},
+  Derives (insert.{0, 0} p.neg Γ) Formula.bot → Derives Γ p
+OAI.PartitionConsistency.Derives.conjI : ∀ {n : ℕ} {Γ : Set.{0} (Formula n)} {p q : Formula n},
+  Derives Γ p → Derives Γ q → Derives Γ (p.conj q)
+OAI.PartitionConsistency.Derives.conjL : ∀ {n : ℕ} {Γ : Set.{0} (Formula n)} {p q : Formula n},
+  Derives Γ (p.conj q) → Derives Γ p
+OAI.PartitionConsistency.Derives.conjR : ∀ {n : ℕ} {Γ : Set.{0} (Formula n)} {p q : Formula n},
+  Derives Γ (p.conj q) → Derives Γ q
+OAI.PartitionConsistency.Derives.disjL : ∀ {n : ℕ} {Γ : Set.{0} (Formula n)} {p q : Formula n},
+  Derives Γ p → Derives Γ (p.disj q)
+OAI.PartitionConsistency.Derives.disjR : ∀ {n : ℕ} {Γ : Set.{0} (Formula n)} {p q : Formula n},
+  Derives Γ q → Derives Γ (p.disj q)
+OAI.PartitionConsistency.Derives.disjE : ∀ {n : ℕ} {Γ : Set.{0} (Formula n)} {p q r : Formula n},
+  Derives Γ (p.disj q) → Derives (insert.{0, 0} p Γ) r → Derives (insert.{0, 0} q Γ) r → Derives Γ r
+OAI.PartitionConsistency.Derives.allI : ∀ {n : ℕ} {Γ : Set.{0} (Formula n)} {p : Formula (HAdd.hAdd.{0, 0, 0} n 1)},
+  Derives (Set.image.{0, 0} Formula.raise Γ) p → Derives Γ p.all
+OAI.PartitionConsistency.Derives.allE : ∀ {n : ℕ} {Γ : Set.{0} (Formula n)} {p : Formula (HAdd.hAdd.{0, 0, 0} n 1)}
+  (t : Fin n), Derives Γ p.all → Derives Γ (p.instantiate t)
+OAI.PartitionConsistency.Derives.exI : ∀ {n : ℕ} {Γ : Set.{0} (Formula n)} {p : Formula (HAdd.hAdd.{0, 0, 0} n 1)}
+  (t : Fin n), Derives Γ (p.instantiate t) → Derives Γ p.ex
+OAI.PartitionConsistency.Derives.exE : ∀ {n : ℕ} {Γ : Set.{0} (Formula n)} {p : Formula (HAdd.hAdd.{0, 0, 0} n 1)}
+  {q : Formula n}, Derives Γ p.ex → Derives (insert.{0, 0} p (Set.image.{0, 0} Formula.raise Γ)) q.raise → Derives Γ q
+OAI.PartitionConsistency.Derives.eqRefl : ∀ {n : ℕ} {Γ : Set.{0} (Formula n)} (t : Fin n), Derives Γ (Formula.equal t t)
+OAI.PartitionConsistency.Derives.eqSubst : ∀ {n : ℕ} {Γ : Set.{0} (Formula n)} {s t : Fin n}
+  (p : Formula (HAdd.hAdd.{0, 0, 0} n 1)),
+  Derives Γ (Formula.equal s t) → Derives Γ (p.instantiate s) → Derives Γ (p.instantiate t)
+OAI.PartitionConsistency.Derives.rename : ∀ {n m : ℕ} {Γ : Set.{0} (Formula n)} {p : Formula n} (r : Fin n → Fin m),
+  Derives Γ p → Derives (Set.image.{0, 0} (Formula.rename r) Γ) (Formula.rename r p)
+def OAI.PartitionConsistency.Consistent : Theory → Prop :=
+fun T => ∀ (n : ℕ), ¬Derives (T.at n) Formula.bot
+def OAI.PartitionConsistency.Theory.at : Theory → (n : ℕ) → Set.{0} (Formula n) :=
+fun T n => Set.image.{0, 0} (Formula.rename Fin.elim0.{1}) T
+def OAI.PartitionConsistency.SetLanguage.ZF : Theory :=
+Set.ofPred.{0} fun p => SetLanguage.IsZFAxiom p
+inductive OAI.PartitionConsistency.SetLanguage.IsZFAxiom : Sentence → Prop
+number of parameters: 0
+constructors:
+OAI.PartitionConsistency.SetLanguage.IsZFAxiom.extensionality : SetLanguage.IsZFAxiom SetLanguage.extensionality
+OAI.PartitionConsistency.SetLanguage.IsZFAxiom.emptySet : SetLanguage.IsZFAxiom SetLanguage.emptySet
+OAI.PartitionConsistency.SetLanguage.IsZFAxiom.pairing : SetLanguage.IsZFAxiom SetLanguage.pairing
+OAI.PartitionConsistency.SetLanguage.IsZFAxiom.union : SetLanguage.IsZFAxiom SetLanguage.union
+OAI.PartitionConsistency.SetLanguage.IsZFAxiom.powerSet : SetLanguage.IsZFAxiom SetLanguage.powerSet
+OAI.PartitionConsistency.SetLanguage.IsZFAxiom.infinity : SetLanguage.IsZFAxiom SetLanguage.infinity
+OAI.PartitionConsistency.SetLanguage.IsZFAxiom.foundation : SetLanguage.IsZFAxiom SetLanguage.foundation
+OAI.PartitionConsistency.SetLanguage.IsZFAxiom.separation : ∀ {n : ℕ} (p : Formula (HAdd.hAdd.{0, 0, 0} n 1)),
+  SetLanguage.IsZFAxiom (SetLanguage.separation p)
+OAI.PartitionConsistency.SetLanguage.IsZFAxiom.replacement : ∀ {n : ℕ} (p : Formula (HAdd.hAdd.{0, 0, 0} n 2)),
+  SetLanguage.IsZFAxiom (SetLanguage.replacement p)
+def OAI.PartitionConsistency.SetLanguage.AC : Sentence :=
+(((Formula.mem 1 0).imp (SetLanguage.nonempty 1)).all.imp (SetLanguage.choiceOn 1 0).ex).all
+def OAI.PartitionConsistency.SetLanguage.separation : {n : ℕ} → Formula (HAdd.hAdd.{0, 0, 0} n 1) → Sentence :=
+fun {n} p =>
+  have A := (Fin.last n).castSucc.castSucc;
+  have B := (Fin.last (HAdd.hAdd.{0, 0, 0} n 1)).castSucc;
+  have x := Fin.last (HAdd.hAdd.{0, 0, 0} n 2);
+  have r := fun i => Fin.lastCases.{1} x (fun i => i.castSucc.castSucc.castSucc) i;
+  ((Formula.mem x B).iff ((Formula.mem x A).conj (Formula.rename r p))).all.ex.all.close
+def OAI.PartitionConsistency.SetLanguage.replacement : {n : ℕ} → Formula (HAdd.hAdd.{0, 0, 0} n 2) → Sentence :=
+fun {n} p =>
+  have unique :=
+    ((SetLanguage.relation p (fun i => i.castSucc.castSucc.castSucc.castSucc)
+            (Fin.last (HAdd.hAdd.{0, 0, 0} n 1)).castSucc.castSucc (Fin.last (HAdd.hAdd.{0, 0, 0} n 3))).imp
+        (Formula.equal (Fin.last (HAdd.hAdd.{0, 0, 0} n 3)) (Fin.last (HAdd.hAdd.{0, 0, 0} n 2)).castSucc)).all;
+  have totalFunctional :=
+    ((Formula.mem (Fin.last (HAdd.hAdd.{0, 0, 0} n 1)) (Fin.last n).castSucc).imp
+        ((SetLanguage.relation p (fun i => i.castSucc.castSucc.castSucc) (Fin.last (HAdd.hAdd.{0, 0, 0} n 1)).castSucc
+                (Fin.last (HAdd.hAdd.{0, 0, 0} n 2))).conj
+            unique).ex).all;
+  have image :=
+    ((Formula.mem (Fin.last (HAdd.hAdd.{0, 0, 0} n 2)) (Fin.last (HAdd.hAdd.{0, 0, 0} n 1)).castSucc).iff
+          ((Formula.mem (Fin.last (HAdd.hAdd.{0, 0, 0} n 3)) (Fin.last n).castSucc.castSucc.castSucc).conj
+              (SetLanguage.relation p (fun i => i.castSucc.castSucc.castSucc.castSucc)
+                (Fin.last (HAdd.hAdd.{0, 0, 0} n 3)) (Fin.last (HAdd.hAdd.{0, 0, 0} n 2)).castSucc)).ex).all.ex;
+  (totalFunctional.imp image).all.close
+def Erdos1167.FO.Q : Sentence :=
+((Erdos1176.Sent.isOmega 0).imp
+    (Erdos1176.Sent.bAll 0
+      ((FO.two 1).imp
+        ((SetLanguage.successor 2 1).imp
+            ((Erdos1176.Sent.injects 0 3).imp
+                ((FO.two 4).imp
+                    ((SetLanguage.functionOn 5 4).imp
+                        (((SetLanguage.edge 5 6 7).imp (Erdos1176.Sent.injects 2 7)).all.all.imp
+                          ((FO.isPow 6 3).imp
+                              ((FO.arrow1 6 2 4 5).imp (FO.arrow 3 1 4 5))).all)).all).all).all).all))).all
+def Erdos1167.FO.arrow : {n : ℕ} → Fin n → Fin n → Fin n → Fin n → Formula n :=
+fun {n} X k Γ T =>
+  Formula.rename
+    (Matrix.vecCons.{0} X (Matrix.vecCons.{0} k (Matrix.vecCons.{0} Γ (Matrix.vecCons.{0} T Matrix.vecEmpty.{0}))))
+    ((FO.colouring 4 0 1 2).imp
+        (Erdos1176.Sent.bEx 2
+          ((SetLanguage.edge 3 5 6).conj
+              ((SetLanguage.subset 7 0).conj ((Erdos1176.Sent.injects 6 7).conj (FO.homog 4 7 1 5))).ex).ex)).all
+def Erdos1167.FO.arrow1 : {n : ℕ} → Fin n → Fin n → Fin n → Fin n → Formula n :=
+fun {n} X k Γ T =>
+  Formula.rename
+    (Matrix.vecCons.{0} X (Matrix.vecCons.{0} k (Matrix.vecCons.{0} Γ (Matrix.vecCons.{0} T Matrix.vecEmpty.{0}))))
+    ((FO.colouring 4 0 1 2).imp
+        (Erdos1176.Sent.bEx 2
+          ((SetLanguage.edge 3 5 6).conj
+              ((SetLanguage.subset 7 0).conj ((FO.injects1 6 7).conj (FO.homog 4 7 1 5))).ex).ex)).all
+def Erdos1167.FO.homog : {n : ℕ} → Fin n → Fin n → Fin n → Fin n → Formula n :=
+fun {n} F Y k i =>
+  Formula.rename
+    (Matrix.vecCons.{0} F (Matrix.vecCons.{0} Y (Matrix.vecCons.{0} k (Matrix.vecCons.{0} i Matrix.vecEmpty.{0}))))
+    (((SetLanguage.subset 4 1).conj (FO.size 2 4)).imp (SetLanguage.edge 0 4 3)).all
+def Erdos1167.FO.colouring : {n : ℕ} → Fin n → Fin n → Fin n → Fin n → Formula n :=
+fun {n} F X k Γ =>
+  Formula.rename
+    (Matrix.vecCons.{0} F (Matrix.vecCons.{0} X (Matrix.vecCons.{0} k (Matrix.vecCons.{0} Γ Matrix.vecEmpty.{0}))))
+    (((SetLanguage.subset 4 1).conj (FO.size 2 4)).imp
+        (Erdos1176.Sent.bEx 3 ((SetLanguage.edge 0 4 6).iff (Formula.equal 6 5)).all)).all
+def Erdos1167.FO.size : {n : ℕ} → Fin n → Fin n → Formula n :=
+fun {n} k s =>
+  Formula.rename (Matrix.vecCons.{0} k (Matrix.vecCons.{0} s Matrix.vecEmpty.{0}))
+    ((SetLanguage.injection 2 0 1).conj (Erdos1176.Sent.bAll 1 (Erdos1176.Sent.bEx 0 (SetLanguage.edge 2 4 3)))).ex
+def Erdos1167.FO.injects1 : {n : ℕ} → Fin n → Fin n → Formula n :=
+fun {n} T Y =>
+  Formula.rename (Matrix.vecCons.{0} T (Matrix.vecCons.{0} Y Matrix.vecEmpty.{0}))
+    ((SetLanguage.injection 2 0 1).conj (Erdos1176.Sent.bEx 1 (Erdos1176.Sent.bAll 0 (SetLanguage.edge 2 4 3).neg))).ex
+def Erdos1167.Statement.{u} : Prop :=
+∀ (r : ℕ),
+  LE.le.{0} 2 r →
+    ∀ (lam : Cardinal.{u}),
+      LE.le.{u + 1} Cardinal.aleph0.{u} lam →
+        ∀ (γ : Ordinal.{u}),
+          LE.le.{u + 1} 2 γ →
+            ∀ (κ : Ordinal.ToType.{u} γ → Cardinal.{u}),
+              (∀ (α : Ordinal.ToType.{u} γ), LT.lt.{u + 1} (↑r) (κ α)) →
+                (Combinatorics.cardinalPartitionRel.{u} (HPow.hPow.{u + 1, u + 1, u + 1} 2 lam)
+                    (HAdd.hAdd.{0, 0, 0} r 1) γ fun α => HAdd.hAdd.{u + 1, u + 1, u + 1} (κ α) 1) →
+                  Combinatorics.cardinalPartitionRel.{u} lam r γ κ
+def Combinatorics.cardinalPartitionRel.{u} : Cardinal.{u} →
+  ℕ → (γ : Ordinal.{u}) → (Ordinal.ToType.{u} γ → Cardinal.{u}) → Prop :=
+fun μ r γ ν =>
+  ∀ (A : Type u),
+    Eq.{u + 2} (Cardinal.mk.{u} A) μ →
+      ∀ (col : (Subtype.{u + 1} fun s => Eq.{1} (Finset.card.{u} s) r) → Ordinal.ToType.{u} γ),
+        ∃ i H,
+          Eq.{u + 2} (Cardinal.mk.{u} ↑H) (ν i) ∧
+            ∀ (s : Finset.{u} A) (hs : Eq.{1} (Finset.card.{u} s) r),
+              ↑s ⊆ H → Eq.{u + 1} (col (Subtype.mk.{u + 1} s hs)) i
+def Erdos1167.Textbook.JensenSquare.{u} : Cardinal.{u} → Prop :=
+fun κ =>
+  ∃ C,
+    ∀ (α : Ordinal.{u}),
+      LT.lt.{u + 1} α (Cardinal.ord.{u} (Order.succ.{u + 1} κ)) →
+        Order.IsSuccLimit.{u + 1} α →
+          (C α ⊆ Set.Iio.{u + 1} α ∧
+              (∀ (β : Ordinal.{u}),
+                  LT.lt.{u + 1} β α → ∃ γ, Membership.mem.{u + 1, u + 1} (C α) γ ∧ LT.lt.{u + 1} β γ) ∧
+                ∀ (β : Ordinal.{u}),
+                  LT.lt.{u + 1} β α → Textbook.LimOf.{u} β (C α) → Membership.mem.{u + 1, u + 1} (C α) β) ∧
+            (LT.lt.{u + 1} (Ordinal.cof.{u} α) κ →
+                LT.lt.{u + 2} (Ordinal.type.{u + 1} fun x1 x2 => LT.lt.{u + 1} x1 x2)
+                  (Ordinal.lift.{u + 1, u} (Cardinal.ord.{u} κ))) ∧
+              ∀ (β : Ordinal.{u}),
+                LT.lt.{u + 1} β α →
+                  Textbook.LimOf.{u} β (C α) → Eq.{u + 2} (C β) (Inter.inter.{u + 1} (C α) (Set.Iio.{u + 1} β))
+def Erdos1167.Square.{u} : Cardinal.{u} → Prop :=
+fun κ =>
+  ∃ C,
+    ∀ (t : Ordinal.ToType.{u} (Cardinal.ord.{u} (Order.succ.{u + 1} κ))),
+      IsLimPt.{u} t Set.univ.{u} →
+        C t ⊆ Set.Iio.{u} t ∧
+          IsLimPt.{u} t (C t) ∧
+            LE.le.{u + 1} (Ordinal.type.{u} fun x1 x2 => LT.lt.{u} x1 x2) (Cardinal.ord.{u} κ) ∧
+              ∀ (s : Ordinal.ToType.{u} (Cardinal.ord.{u} (Order.succ.{u + 1} κ))),
+                LT.lt.{u} s t →
+                  IsLimPt.{u} s (C t) →
+                    Membership.mem.{u, u} (C t) s ∧ Eq.{u + 1} (C s) (Inter.inter.{u} (C t) (Set.Iio.{u} s))
+'Erdos1167.FO.faithful' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Erdos1167.forced_PhiV' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Erdos1167.FO.exists_model' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Erdos1167.FO.not_provable' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Erdos1167.FO.consistent_not_Q' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Erdos1167.holds_of_generic' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Erdos1167.Textbook.statement_of_gch_of_jensen' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Erdos1167.Textbook.not_refutable_of_jensen' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

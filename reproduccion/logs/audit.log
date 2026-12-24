@@ -1,0 +1,12 @@
+native controls: [ControlBool depends on the axiom Lean.trustCompiler,
+ ControlBool depends on the axiom Lean.ofReduceBool]
+native controls: [ControlNat depends on the axiom Lean.trustCompiler, ControlNat depends on the axiom Lean.ofReduceNat]
+controls, must be rejected: [Control1 depends on the axiom sorryAx], [Control2 depends on the axiom sorryAx], [Control3 is an axiom,
+ Control3 depends on the axiom Control3], [Control4 depends on the axiom Control3], [Control5 is unsafe]
+control, must be accepted: []
+AxiomAudit.lean:108:0: warning: declaration uses `sorry`
+AxiomAudit.lean:108:0: warning: declaration uses `sorry`
+copies `f._unsafe_rec` made by the compiler, not used by any other constant: 39
+modules 449, constants 10249, theorems 7136; constants visited, with those of Lean and Mathlib: 31292
+constants that depend on [propext: 9052, Classical.choice: 7605, Quot.sound: 8485], on no axiom: 1167
+result: nothing was rejected

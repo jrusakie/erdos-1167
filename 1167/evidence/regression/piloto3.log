@@ -1,0 +1,49 @@
+SESSION c4d0df421231cba6c257421ef1a622f2 pilot 2026-12-24T11:31:51+00:00
+BEGIN 2026-12-24T11:31:51+00:00 root-lock
+PASS root-lock 0.018 s
+BEGIN 2026-12-24T11:31:51+00:00 statement
+PASS statement 0.024 s
+BEGIN 2026-12-24T11:31:51+00:00 scan-controls
+PASS scan-controls 0.018 s
+BEGIN 2026-12-24T11:31:51+00:00 scan
+PASS scan 1.21 s
+BEGIN 2026-12-24T11:31:52+00:00 axiom-controls
+PASS axiom-controls 0.014 s
+BEGIN 2026-12-24T11:31:52+00:00 external
+PASS external 0.178 s
+BEGIN 2026-12-24T11:31:52+00:00 packages
+PASS packages 0.452 s
+BEGIN 2026-12-24T11:31:53+00:00 external-after
+PASS external-after 0.062 s
+BEGIN 2026-12-24T11:31:53+00:00 packages-after
+PASS packages-after 0.446 s
+BEGIN 2026-12-24T11:31:53+00:00 signatures
+PASS signatures 3.938 s
+BEGIN 2026-12-24T11:31:57+00:00 sharp
+PASS sharp 3.514 s
+BEGIN 2026-12-24T11:32:01+00:00 attacks
+PASS attacks 3.526 s
+BEGIN 2026-12-24T11:32:04+00:00 check
+PASS check 3.619 s
+BEGIN 2026-12-24T11:32:08+00:00 controls
+PASS controls 3.58 s
+BEGIN 2026-12-24T11:32:12+00:00 audit
+PASS audit 6.272 s
+BEGIN 2026-12-24T11:32:18+00:00 dependencies
+PASS dependencies 28.019 s
+BEGIN 2026-12-24T11:32:46+00:00 fresh
+PASS fresh 23.199 s
+BEGIN 2026-12-24T11:33:09+00:00 graph-check
+PASS graph-check 1.247 s
+BEGIN 2026-12-24T11:33:10+00:00 module-map
+PASS module-map 0.63 s
+BEGIN 2026-12-24T11:33:11+00:00 run-lean4lean
+PASS run-lean4lean 287.14 s
+BEGIN 2026-12-24T11:37:58+00:00 run-nanoda
+PASS run-nanoda 57.036 s
+BEGIN 2026-12-24T11:38:55+00:00 agreement
+VERIFIED INVENTORY 28072 fa63514cedbac22b5dd63b298323abe0eba6c3687226af6494f7e440e195978d
+VERIFIED INVENTORY 28072 fa63514cedbac22b5dd63b298323abe0eba6c3687226af6494f7e440e195978d
+REJECTED: nanoda controls
+
+REJECTED: nonzero exit 1 from agreement

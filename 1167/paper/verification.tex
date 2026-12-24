@@ -1,0 +1,88 @@
+\section{How to inspect the formal claim}\label{sec:audit}
+
+Start with the names below in \node{Erdos1167.Certificate}. The right
+column uses the original hypothesis with \(\SC\) wherever a large
+cardinal is needed. The equation numbers refer to Theorem~\ref{th:main}.
+
+\medskip
+\noindent\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+ & \(\Dg_{18}\) where needed & Original hypotheses \\
+\midrule
+\eqref{eq:pos} & \multicolumn{2}{l}{\node{positive_relative_consistency}}\\
+\eqref{eq:neg} & \node{Finite.negative} & \node{negative_relative_consistency}\\
+\eqref{eq:both} & \node{Finite.joint} & \node{joint_relative_consistency}\\
+\eqref{eq:ind} & \node{Finite.independence} & \node{independence_of_zfc}\\
+\eqref{eq:nonref} & \multicolumn{2}{l}{\node{positive_nonrefutability}}\\
+\bottomrule
+\end{tabularx}
+\medskip
+
+The short references in the text often omit an outer namespace.
+The table in \node{COBERTURA.tsv} locates the audited statements.
+For a lookup by section, \node{evidence/manuscrito.tsv} gives
+the source file and line of each short reference to a declaration,
+namespace or module and the corresponding full name or path.
+In particular, \node{Enlace/ControlFinal.lean} and
+\node{Fragmento/Control.lean} write the end theories independently
+of the final proof abbreviations. Each of the above statements has
+one explicit proof argument and no implicit parameters at the top
+level. Inspect \node{lean/Check.lean}, the type prints in
+\node{logs/signatures.log}, and the bodies in the indicated modules.
+A new premise could leave an axiom inventory unchanged.
+
+\paragraph{What the certificate checks.}
+The program identifier in the footer is the initial part of the
+SHA-256 digest of \node{CODE.sha256}, the list of program inputs.
+Run \node{bash verify.sh} at the distribution root. The command
+checks the inventory and constructs a new source tree. It builds
+the project with Lean 4.34.1, checks the statements, and recovers
+the transitive closure of the audited declarations, including
+types, opaque proofs, generated declarations and dependencies in
+libraries. The allowed Lean axioms are propositional extensionality,
+classical choice and soundness of the quotient construction.
+The axioms of the object theory are data. The graph and individual
+inventories can be inspected in \node{logs/graph}.
+
+The module replay by \node{leanchecker} uses imports. A separate
+run of \node{Lean.replay} in \node{Fresh.lean} starts with an empty
+kernel environment. Two builds of Lean4Lean~\cite{L4L} replay the
+closure after reducing the annotations \node{autoParam} and
+\node{optParam} to their type arguments. This removes dependencies
+on elaboration syntax. The reference checking algorithm and the
+variant with stricter conversion checks share code and have a
+common ancestry with Lean's kernel. The Rust kernel
+nanoda~\cite{Nanoda} reads an export of the original closure,
+including the unreduced annotations. The inventories reconcile
+declarations that a checker regenerates on adding an inductive
+type. Each replay from an empty environment is also tested with a
+changed theorem type and a changed bound argument in a proof.
+
+The separate comparison with \cite{FC} runs under Lean 4.36.0.
+The external file contains an unproved theorem. It is the
+\emph{statement} that is compared, by textual extraction and
+definitional equality, along with the partition relation.
+Its proof is never an input to the mathematical development.
+The distinction is essential since the two code bases use different
+versions of Lean.
+
+\paragraph{What remains a matter for a reader.}
+A checker validates terms against types. It cannot certify that a
+formula is the intended reading of an informal question. Useful
+points of attack are the target at the chosen colour, the internal
+meaning of finiteness, the range of the test names in the lifted
+measure and the location of the last power-set computation. The
+files \node{ESPECIFICACION.md}, \node{REVISION.md} and
+\node{MUTACIONES.tsv} give checks for these and related issues.
+The infrastructure, export, implementations of conversion and
+treatment of primitives still require trust. The runs do not
+provide a verified bootstrap of the proof assistants.
+
+The set-theoretic interpretation of type universes discussed in
+Appendix A of \cite{Base} is unnecessary here. In particular we
+never reinterpret an ambient theorem about all types in a newly
+forced universe and infer that it holds there. The change of model
+uses an explicit object language, with a proof for each change of
+interpretation. The historical comparison and the independent
+paper argument in \S\ref{sub:paperonly} should be assessed
+separately from these terms.

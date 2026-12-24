@@ -1,0 +1,162 @@
+\section{Counting the supports and the power set}\label{sec:degree}
+
+\subsection{Why one further power suffices}
+
+We give the size estimates postponed in \S\ref{sec:prepare}.
+All arithmetic until the next subsection is in \(M_1\). Put
+\(r=\theta_{d-1}(k)\) and \(h=\theta_d(k)=2^r\). Thus
+\(k\le r\) and
+\begin{equation}\label{eq:encode}
+      h^k=(2^r)^k=h .
+\end{equation}
+This bounds the number of subsets of size at most \(k\) of any set
+of size at most \(h\), by enumerating the nonempty ones and treating
+the empty one separately.
+
+\paragraph{The transitive set.}
+A transitive set of size at most \(h\), if nonempty, has a surjective
+enumeration with domain \(h\). Pull membership back to this domain.
+Two enumerations giving the same binary relation have the same
+values, by membership induction and extensionality, even if the
+enumerations have repetitions. Thus there are at most \(2^h\)
+possibilities. Their union \(Y=H_{h^+}\) has size at most \(2^h\),
+the degree available in the hypothesis. If \(A\subseteq Y\) and
+\(|A|\le h\), choose a witnessing transitive set for each element
+and take their union, adjoining \(A\) as an element. It follows
+that \(A\in Y\).
+
+In particular, for \(x\in Y\) every individual subset of \(x\)
+belongs to \(Y\). It would be unjustified to infer
+\(\Pow(x)\in Y\) in general. The comparisons of powers and graphs
+use the individual subsets. For a fixed \(x\), every subset of
+\(\pi_s(x)\) is represented in the projected power set almost
+everywhere. One useful way of seeing the reverse inclusion issue
+is to suppose that a subset is missing on a large set of traces and
+choose it there. Define a subset of \(x\) by the measure-one decision
+on membership of each fixed projected element. Diagonal intersection
+identifies its projection with the chosen set almost everywhere.
+This contradicts the omission. With products and the injection
+predicate this argument supplies the bounded comparisons used in
+\eqref{eq:synch}.
+
+\paragraph{Terms.}
+For each \(i\), earlier stages \(j<i\) have \(|W_j|<i\). By induction
+and inaccessibility, the set of possible earlier tagged terms has
+size at most \(i\), and its subsets of size \(<i\) number at most
+\(i^{<i}=i\). Hence \(|L_i|\le i\). At the final row we use the
+specific term bound. The set \(L_k\times W_k\times 2\) has size
+at most \(h\). By \eqref{eq:encode} the pool of admissible terms
+has size at most \(h\). Each entire condition has size \(<k\), so
+another use of \eqref{eq:encode} gives
+\[
+                    |P|\le h .
+\]
+These objects belong to \(Y\) by the closure just proved and the
+construction by stages. The predicate defining the pool is itself
+preserved in the projection. It uses inclusion and comparison with
+\(\max(\aleph_0,|L_i|)\).
+
+Two checks prevent the bound from discarding needed terms. A row of
+a decision table, at a fixed argument, has at most one value per
+lower condition. Its graph injects into \(L_i\). Also, in guarding
+a term \(t\), a new report \((r,x,b)\) uses some old triple
+\((q,x,b)\) in \(t\). Recording \(r\) and a chosen such triple
+is injective. The resulting size is at most \(|L_i|\cdot|t|\),
+which still fits the bound. This applies even when the original
+term was only locally functional.
+
+\paragraph{The seed and all tests.}
+Use \(X\) the initial ordinal of \(h\). The trace on \(X\)
+has size \(<k\) almost everywhere. Replace it on the exceptional
+set by the empty trace. Now the seed takes values in
+\(Z=\support{k}{X}\), with \(|Z|\le h\) by \eqref{eq:encode}.
+An action for this seed also works for the original seed in
+\(\Pow(X)\), by restricting every dense requirement and using
+almost-everywhere agreement.
+
+All tests on \(Z\times P\) number at most \(2^h\).
+Each individual code is in \(Y\), since the graph uses at most
+\(h\) entries from \(Y\). We do not need the set of all test codes
+to be an element of \(Y\). Inject the tests into the \((d+1)\)-fold
+power set of \(k\). For almost all \(s\) the injection maps test
+codes in \(s\) to codes in \(s\), by diagonal intersection. Collapsing
+the target gives at most \(\theta_{d+1}(i)\) positions for the
+trace at \(i=\pi_s(k)\). This argument uses individual members of
+the outer power set. The order through \(i\) has size at most
+\(\theta_d(i)\) by the same term count. Their product is smaller
+than every inaccessible stage above \(i\). This is the bound needed
+for the simultaneous refinements in \S\ref{sub:master}.
+
+\trace{The relevant files in \node{Fragmento} are \node{Herencia},
+\node{Sala}, \node{Listas}, \node{Guardia}, \node{Partitura},
+\node{Trazas}, \node{Alfabeto} and \node{Cabida}. In particular
+\node{Hereditary.exists_model}, \node{Prepare.pool_tight},
+\node{poset_size_tight}, \node{Sky.Room.count}, \node{tinySize}
+and \node{Finite.carry} give the bounds and the carried measure.}
+
+\subsection{Counting in the extensions}
+
+Here is the arithmetic required to use that measure at the new
+power of \(k\). All checks at the two subsequent steps use the
+current model's internal chain condition.
+
+\begin{lemma}\label{le:nice}
+Suppose every antichain of \(P\) has size at most \(k\) and
+\(|P|\le 2^r\), where \(r\ge k\) is infinite. In the extension
+the power of the checked size of \(k\) is at most the checked
+size of \(2^r\). Moreover the chain condition preserves the
+successor operation on checked sizes at and above \(k\).
+\end{lemma}
+
+\begin{proof}
+For each index below \(k\), take a maximal antichain among conditions
+putting it into the named subset. A generic hits this antichain
+whenever the index belongs to the subset. The \(k\) rows together
+use at most \(k\) pairs. Apply \eqref{eq:encode} with \(2^r\) in
+place of \(h\) to count the resulting names. For the second assertion
+a name for a function to checked ordinals has at most \(k\) possible
+values at each argument, using pairwise incompatibility of different
+decisions. Fewer than \(\xi\) ground arguments cannot cover
+\(\xi>k\) ground values. Thus the relevant strict inequalities
+survive. The reverse bound on the new successor follows by comparing
+proper initial segments with the old predecessor.
+\end{proof}
+
+Since \(|L_k|\le k\), the tower in \(M_2\) at each finite height
+has the size of the checked ground tower. For the upper bound iterate
+the relation-name count in \S\ref{sub:small}. For the lower bound
+send each old subset to its checked elements and iterate the
+injections. Consequently the last site has the size
+\(h_2=\theta_d(k)\) calculated in \(M_2\).
+
+In \(M_2\) write \(h_2=2^{r_2}\) with \(r_2\ge k\). The Cohen
+order has size at most \(h_2\). Its antichains have size at most
+\(k\), so Lemma~\ref{le:nice} gives the upper bound for \(2^{\bar k}\).
+For the lower bound identify \(h_2\times k\) with a subset of the
+site. Any two distinct rows can be made different at a fresh position
+and each entry can be decided. Hence \(M_3\) satisfies
+\[
+                   2^{\bar k}=|\check h_2|.
+\]
+It follows from \S\ref{sub:factor} that there is a normal fine
+measure at \(\bar k\) up to this very power. This establishes the
+needed preservation without a claim of indestructibility.
+
+The Magidor order used next has size at most \(2^k\) in \(M_3\)
+and antichains of size at most \(k\). Lemma~\ref{le:nice} with
+\(r=k\) and the old subsets give the exact power after that forcing.
+Iterating the successor comparison at both steps yields in \(M_4\)
+\begin{equation}\label{eq:power}
+      2^\lambda=|(\theta_d(k)^{M_2})^{H,G}|
+        \ \ge\ \lambda^{+d},
+\end{equation}
+where \(G\) denotes the last generic and the superscript \(H,G\)
+means two successive checks. The integer \(17\) in the choice of
+\(d\) comes from the separate partition calculation in
+\S\ref{sec:triples}.
+
+\trace{Use \node{site_size} in \node{Altura} and
+\node{Chain.power_le}, \node{Chain.successors}, \node{cohen_power},
+\node{mag_power}, \node{Finite.at_power}, \node{Finite.prepared}
+and \node{interval} in \node{Fragmento}. The proofs of the chain
+conditions are \node{Chain.cohen} and \node{Mag.Sequence.chain}.}

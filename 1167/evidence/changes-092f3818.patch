@@ -1,0 +1,752 @@
+--- a/bridge/run.sh
++++ b/bridge/run.sh
+@@ -8,12 +8,17 @@
+ 
+ python3 make_bridge.py --check
+ lean --version
+-lake exe cache get | tr '\r' '\n' | tail -n 1   # the compiled Mathlib
++if [ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]; then
++  lake exe cache get
++else
++  echo "Using pinned compiled Mathlib cache"
++fi
+ lake build Bridge | grep -v '^✔'                 # compiles the needed files of formal-conjectures
+ 
+ # `erdos_1167` itself is included as a control: its proof is `sorry`, which must be visible here.
+ cat > "$tmp/Axioms.lean" <<'EOF'
+ import Bridge
++/-! Check the two identities and an external negative control. -/
+ #check statement_eq
+ #print axioms relation_eq
+ #print axioms statement_eq
+--- a/checker/lean4lean.sh
++++ b/checker/lean4lean.sh
+@@ -6,6 +6,7 @@
+ # the terms in a reduction step are well typed. All constants on which the theorems in roots.txt
+ # depend are checked, beginning with the empty environment.
+ #
++# Local changes: lock the roots, emit a full inventory and add an argument control.
+ # The project must have been built (lake build in lean/). WORKDIR is created if necessary; Lean4Lean
+ # is fetched into it at a fixed commit. The two logs are written to LOGDIR (default: WORKDIR).
+ # The exit code is not 0 if a check fails, if the number of declarations is 0, if an axiom other than
+@@ -21,17 +22,17 @@
+ logs=$(cd "${2:-$1}" && pwd)
+ src=$work/lean4lean
+ bin=$src/.lake/build/bin
+-unset LEAN_ABORT_ON_PANIC
++export LEAN_ABORT_ON_PANIC=1
+ 
+ die() { echo "lean4lean.sh: $*" >&2; exit 1; }
+ 
+-[ -f "$project/.lake/build/lib/lean/FirstOrder/Final.olean" ] || die "build the project first: lake build in lean/"
+-
+-[ -d "$src/.git" ] || { git init -q "$src"; git -C "$src" remote add origin https://github.com/digama0/lean4lean; }
+-git -C "$src" cat-file -e "$commit^{commit}" 2>/dev/null || git -C "$src" fetch -q --depth 1 origin "$commit"
+-git -C "$src" checkout -q -f --detach "$commit"
+-git -C "$src" clean -fdq
++[ -f "$project/.lake/build/lib/lean/Enlace/Todos.olean" ] || die "build all modules first"
++python3 "$here/../checks/protocol.py"
++python3 "$here/../checks/sources.py" lean4lean "$work"
+ [ "$(git -C "$src" rev-parse HEAD)" = "$commit" ] || die "wrong commit of Lean4Lean"
++for variant in original strict; do
++  [ ! -e "$logs/lean4lean-$variant.log" ] || die "log already exists for $variant"
++done
+ 
+ # A line "checked N declarations" with N > 0, only the three axioms, nothing unsafe, partial, nested or mutual.
+ judge() { # FILE
+@@ -58,7 +59,7 @@
+   (cd "$project" && lake env "$bin/closurecheck" "$modules" "${roots[@]}" ${2+"$2"}) >"$1" 2>&1
+ }
+ 
+-modules=Transfer.Main,Transfer.Literal,Transfer.Sanity,Transfer.KnownCases,Erdos1167,FirstOrder.Final,FirstOrder.Controls,FirstOrder.Textbook
++modules=Enlace.Todos
+ 
+ check() { # VARIANT; prints the log
+   local out=$work/output.txt code
+@@ -69,18 +70,15 @@
+   echo "== the theorems in roots.txt"
+   code=0
+   # A compiled Lean program continues with a default value after a panic, unless this variable is set.
+-  LEAN_ABORT_ON_PANIC=1 closure "$out" || code=$?
++  echo "binary sha256 $(python3 -c 'from pathlib import Path; import hashlib,sys; print(hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest())' "$bin/closurecheck")" || return 1
++  LEAN_ABORT_ON_PANIC=1 L4L_INVENTORY="$logs/lean4lean-$1.names" closure "$out" || code=$?
+   cat "$out"
+   echo "exit $code"
+   [ "$code" -eq 0 ] || return 1
+   judge "$out" || return 1
+-  echo "== control: the first theorem of roots.txt gets the type False (must be rejected)"
+-  code=0
+-  closure "$out" --corrupt || code=$?
+-  grep -o 'uncaught exception.*' "$out" | cut -c1-200 || true
+-  echo "exit $code"
+-  if [ "$code" -eq 0 ]; then echo "the control was accepted"; return 1; fi
+-  if ! grep -q 'declaration type mismatch' "$out"; then echo "the control failed for another reason"; tail -n 5 "$out"; return 1; fi
++  python3 "$here/../checks/checked_names.py" "$out" "$logs/lean4lean-$1.names" || return 1
++  grep -Fxq 'REJECTED Erdos1167.Certificate.independence_of_zfc declTypeMismatch' "$out" || return 1
++  grep -Fxq 'REJECTED Erdos1167.Certificate.weaken_consistency appTypeMismatch' "$out" || return 1
+   echo "== controls for the conversion steps"
+   (cd "$project" && lake env "$bin/stricttests") >"$out" 2>&1 || { cat "$out"; return 1; }
+   cat "$out"
+@@ -101,6 +99,7 @@
+ }
+ 
+ git -C "$src" apply "$here/driver.patch"
++git -C "$src" apply "$here/inventory.patch"
+ run original
+ git -C "$src" apply "$here/strict.patch"
+ run strict
+--- a/checker/nanoda-main.json
++++ b/checker/nanoda-main.json
+@@ -1,7 +1,7 @@
+ {
+   "export_file_path": "main.ndjson",
+   "use_stdin": false,
+-  "num_threads": 5,
++  "num_threads": 2,
+   "stack_size_bytes": 1073741824,
+   "permitted_axioms": [
+     "propext",
+@@ -12,6 +12,13 @@
+   "nat_extension": true,
+   "string_extension": true,
+   "pp_declars": [
++    "Erdos1167.Certificate.independence_of_zfc",
++    "Erdos1167.Certificate.joint_relative_consistency",
++    "Erdos1167.Certificate.positive_relative_consistency",
++    "Erdos1167.Certificate.negative_relative_consistency",
++    "Erdos1167.Certificate.positive_nonrefutability",
++    "Erdos1167.Certificate.SC",
++    "Erdos1167.FO.Q",
+     "Erdos1167.Statement",
+     "Erdos1167.FO.faithful",
+     "Erdos1167.forced_PhiV",
+--- a/checker/nanoda.sh
++++ b/checker/nanoda.sh
+@@ -4,6 +4,7 @@
+ # Checks the theorems with nanoda, a type checker for Lean written in Rust. lean4export writes all
+ # constants on which the theorems in roots.txt depend to a file, and nanoda checks this file.
+ #
++# Local changes: pinned isolated builds, full inventory, type and argument controls.
+ # Needed: git, cargo, python3. The project must have been built (lake build in lean/). WORKDIR is
+ # created if necessary; nanoda_lib and lean4export are fetched into it at fixed commits. The log is
+ # written to LOGDIR/nanoda.log (default: WORKDIR). The axioms propext, Classical.choice, Quot.sound are
+@@ -22,18 +23,14 @@
+ 
+ die() { echo "nanoda.sh: $*" >&2; exit 1; }
+ 
+-[ -f "$project/.lake/build/lib/lean/FirstOrder/Final.olean" ] || die "build the project first: lake build in lean/"
++[ -f "$project/.lake/build/lib/lean/Enlace/Todos.olean" ] || die "build all modules first"
+ command -v cargo >/dev/null || die "cargo was not found"
+-
+-fetch() { # URL COMMIT FOLDER
+-  [ -d "$3/.git" ] || { git init -q "$3"; git -C "$3" remote add origin "$1"; }
+-  git -C "$3" cat-file -e "$2^{commit}" 2>/dev/null || git -C "$3" fetch -q --depth 1 origin "$2"
+-  git -C "$3" checkout -q -f --detach "$2"
+-  git -C "$3" clean -fdq
+-  [ "$(git -C "$3" rev-parse HEAD)" = "$2" ] || die "wrong commit in $3"
+-}
+-fetch https://github.com/ammkrn/nanoda_lib "$nanoda_commit" "$work/nanoda_lib"
+-fetch https://github.com/leanprover/lean4export "$export_commit" "$work/lean4export"
++[ ! -e "$logs/nanoda.log" ] || die "log already exists"
++python3 "$here/../checks/protocol.py"
++python3 "$here/../checks/sources.py" nanoda_lib "$work"
++python3 "$here/../checks/sources.py" lean4export "$work"
++[ "$(git -C "$work/nanoda_lib" rev-parse HEAD)" = "$nanoda_commit" ] || die "nanoda revision"
++[ "$(git -C "$work/lean4export" rev-parse HEAD)" = "$export_commit" ] || die "exporter revision"
+ # The exporter reads the compiled files of the project, so it must be built with the same version of Lean.
+ cp "$project/lean-toolchain" "$work/lean4export/lean-toolchain"
+ 
+@@ -49,7 +46,7 @@
+ }
+ 
+ nanoda() { # CONFIG; the exit code is that of nanoda
+-  (cd "$work" && nanoda_lib/target/release/nanoda_bin "$1") >"$work/output.txt" 2>&1
++  (cd "$work" && RUST_BACKTRACE=0 nanoda_lib/target/release/nanoda_bin "$1") >"$work/output.txt" 2>&1
+ }
+ 
+ config() { # NAME [statements]: nanoda-main.json with another input file, with or without printed statements
+@@ -74,12 +71,16 @@
+   echo "nanoda_lib commit $nanoda_commit, lean4export commit $export_commit, $(cat "$project/lean-toolchain")"
+   (cd "$work/nanoda_lib" && cargo build --release --locked) >"$work/build-nanoda.txt" 2>&1 || { tail -n 40 "$work/build-nanoda.txt"; return 1; }
+   (cd "$work/lean4export" && lake build lean4export) >"$work/build-export.txt" 2>&1 || { tail -n 40 "$work/build-export.txt"; return 1; }
+-  modules='Transfer.Main Transfer.Literal Transfer.Sanity Transfer.KnownCases Erdos1167 FirstOrder.Final FirstOrder.Controls FirstOrder.Textbook'
++  modules='Enlace.Todos'
++  echo "binary sha256 $(sha256 "$work/nanoda_lib/target/release/nanoda_bin")"
++  echo "exporter sha256 $(sha256 "$work/lean4export/.lake/build/bin/lean4export")"
++  echo "configuration sha256 $(sha256 "$here/nanoda-main.json")"
+   # lean4export panics if a name in roots.txt does not exist; without the variable it would continue.
+   # shellcheck disable=SC2046,SC2086 # lists of names without spaces or special characters
+   (cd "$project" && LEAN_ABORT_ON_PANIC=1 lake env "$work/lean4export/.lake/build/bin/lean4export" $modules -- $(cat "$here/roots.txt")) \
+     >"$work/main.ndjson" 2>"$work/export-errors.txt" || { tail -n 20 "$work/export-errors.txt"; return 1; }
+   echo "== the theorems in roots.txt: export with sha256 $(sha256 "$work/main.ndjson")"
++  python3 "$here/../checks/export.py" "$work/main.ndjson" "$logs" || return 1
+   : >"$work/main.pp"
+   config main statements || return 1
+   code=0
+@@ -89,15 +90,22 @@
+   [ "$code" -eq 0 ] || return 1
+   n=$(sed -n 's/^Checked \([0-9][0-9]*\) declarations with no errors$/\1/p' "$work/output.txt")
+   if [ -z "$n" ] || [ "$n" -eq 0 ]; then echo "no declarations were checked"; return 1; fi
+-  echo "== control: the theorem FO.not_provable gets the type False, everything else is unchanged (must be rejected)"
+-  python3 "$here/corrupt_export.py" "$work/main.ndjson" "$work/control.ndjson" Erdos1167.FO.not_provable || return 1
+-  config control || return 1
+-  code=0
+-  nanoda control.json || code=$?
+-  head -n 5 "$work/output.txt"
+-  echo "exit $code"
+-  if [ "$code" -eq 0 ]; then echo "the control was accepted"; return 1; fi
+-  if ! grep -q 'assertion failed' "$work/output.txt"; then echo "the control failed for another reason"; return 1; fi
++  [ "$n" -eq "$(wc -l <"$logs/nanoda.names")" ] || { echo "wrong inventory count"; return 1; }
++  for root in $(head -5 "$here/roots.txt"); do
++    grep -Fq "theorem $root " "$work/main.pp" || { echo "no printed type for $root"; return 1; }
++  done
++  local what
++  for what in wrongtype wrongarg; do
++    echo "== rejection control $what"
++    config "$what" || return 1
++    code=0
++    nanoda "$what.json" || code=$?
++    cat "$work/output.txt"
++    echo "exit $code"
++    if [ "$code" -eq 0 ]; then echo "the control was accepted"; return 1; fi
++    grep -Fq 'assertion failed: self.def_eq(u, v)' "$work/output.txt" ||
++      { echo "the control failed for another reason"; return 1; }
++  done
+   echo "== statements as printed by nanoda"
+   cat "$work/main.pp"
+   echo
+--- a/checker/roots.txt
++++ b/checker/roots.txt
+@@ -1,3 +1,74 @@
++Erdos1167.Certificate.independence_of_zfc
++Erdos1167.Certificate.joint_relative_consistency
++Erdos1167.Certificate.positive_relative_consistency
++Erdos1167.Certificate.negative_relative_consistency
++Erdos1167.Certificate.positive_nonrefutability
++Erdos1167.Certificate.positive_consistency
++Control1167.positive
++Control1167.negative
++Control1167.joint
++Control1167.independence
++Control1167.nonrefutation
++Erdos1167.Certificate.assemble
++Erdos1167.Certificate.consistent_iff_closed_of_ZF
++Erdos1167.Certificate.zero_variables_insufficient
++Erdos1167.Certificate.Internal.sc_iff
++Erdos1167.Certificate.Internal.zfc_iff
++Erdos1167.Certificate.Internal.q_iff
++Erdos1167.Certificate.Internal.supercompact_world
++Erdos1167.Certificate.Measure.faithful_SC
++Erdos1167.Certificate.Measure.supercompact_iff
++Erdos1167.Certificate.Measure.local_iff
++Erdos1167.Certificate.Names.local_graph
++Erdos1167.Certificate.Names.cohen_ordinary
++Erdos1167.Certificate.Squares.jensen_of_hasSquare
++Erdos1167.Certificate.Transfer.positive_interface
++Erdos1167.Certificate.Transfer.negative_interface
++Puente.Tables.local_graph
++Puente.Tables.onto
++Puente.Fragment.Form.truth
++Puente.Fragment.Form.simple_ordinary
++Puente.Fragment.Form.closed_ordinary
++Puente.Enlace.input
++Puente.Enlace.output
++Puente.Enlace.internalize_iff
++InfinitaryCombinatorics.Jensen.Square.constructible
++YesMetaZFC.SetTheory.InnerModel.js_gch_l
++Puente.Enlace.jensen_consistency
++Puente.Enlace.unconditional_jensen
++Puente.Enlace.continuum
++Puente.Enlace.walks
++Puente.Enlace.positive_of_nsu
++Puente.Walk.nsu
++Puente.Reading.faithful
++Puente.internal_super
++Puente.Prepare.Schedule.Base.master_exists
++Puente.Prepare.Schedule.Base.action
++Puente.Action.normal
++Puente.Prepare.Schedule.Factor.normal
++Puente.Prepare.Schedule.Projects.upper_gen
++Puente.Solovay.sch
++Puente.PartialSC.witness
++Puente.Mag.coherent_sequence
++Puente.Mag.Sequence.Name.pure
++Puente.Mag.Sequence.old
++Puente.Mag.Sequence.no_fold
++Puente.Mag.Sequence.limit
++Puente.Mag.Sequence.cof
++Puente.Mag.Sequence.obstruction
++Puente.Cohen.three
++Puente.Cohen.Layer.transfer
++Puente.Points.Window.Ready.extend
++Puente.Mag.Levels.triples_magidor
++Puente.counterexample
++Puente.Reading.reject_pairs
++Puente.Reading.accept_triples
++Puente.Reading.failure
++Control1167.internal_preparation
++Control1167.prepared_cohen
++Control1167.after_cohen
++Control1167.after_magidor
++Control1167.same_world
+ Erdos1167.FO.faithful
+ Erdos1167.forced_PhiV
+ Erdos1167.FO.exists_model
+@@ -55,3 +126,120 @@
+ Erdos1167.KnownCases.statement_of_gch_of_weak_square
+ Erdos1167.CoherentSeq.dense_decide
+ Erdos1167.CoherentSeq.exists_club
++Erdos1167.Certificate.Finite.independence
++Erdos1167.Certificate.Finite.joint
++Erdos1167.Certificate.Finite.negative
++Erdos1167.Certificate.Finite.no_gch
++Erdos1167.Certificate.Finite.retained
++Erdos1167.Certificate.Finite.not_forced
++Erdos1167.Certificate.Finite.profile
++Erdos1167.Certificate.Finite.profile_high
++Erdos1167.Certificate.Finite.from_supercompact
++Erdos1167.Certificate.Finite.from_limit
++Erdos1167.Certificate.Finite.layers_iff
++Erdos1167.Certificate.Finite.read
++Erdos1167.Certificate.Finite.faithful
++Erdos1167.Certificate.Finite.models
++Erdos1167.Certificate.Finite.down
++Erdos1167.Certificate.Finite.separate_degrees
++Erdos1167.Certificate.Finite.not_higher
++Erdos1167.Certificate.Finite.separation
++Erdos1167.Certificate.Finite.nonimplication
++Erdos1167.Certificate.Local.negative
++Erdos1167.Certificate.Local.joint
++Erdos1167.Certificate.Local.independence
++Erdos1167.Certificate.Local.from_supercompact
++Erdos1167.Certificate.Local.read
++Erdos1167.Certificate.Local.models
++Erdos1167.Certificate.Local.faithful
++Control1167.degreeReading
++Control1167.degreeModel
++Control1167.limitReading
++Control1167.finiteNegative
++Control1167.finiteJoint
++Control1167.finiteIndependent
++Control1167.finiteGap
++Control1167.keepSuper
++Control1167.finiteWeaker
++Control1167.noHigher
++Puente.Enlace.project_df
++Puente.Enlace.translate_iff
++Puente.Enlace.separation_out
++Puente.Enlace.replacement_out
++Puente.Enlace.inner_models
++Puente.Enlace.of_vl
++Puente.tr
++Puente.models_N
++Puente.Mag.Sequence.chain
++Puente.Bounded.toBound
++Puente.Bounded.least_iff
++Puente.Bounded.Bound.enclose
++Puente.Bounded.amplify
++Puente.Bounded.expandBeth
++Puente.Bounded.localSch
++Puente.Bounded.Reflection.witness
++Puente.Bounded.lowOld
++Puente.Bounded.cohenOld
++Puente.Bounded.cohen
++Puente.Bounded.counter
++Puente.Bounded.realize_support
++Puente.Bounded.Hereditary.exists_model
++Puente.Bounded.small_preserves
++Puente.Bounded.small_super
++Puente.Bounded.Collapse.closure
++Puente.Bounded.Collapse.enumerate
++Puente.Bounded.Collapse.sch
++Puente.Bounded.Collapse.witness
++Puente.Bounded.Chain.cohen
++Puente.Bounded.Chain.preserve
++Puente.Bounded.Chain.power_le
++Puente.Bounded.cohen_power
++Puente.Bounded.mag_power
++Puente.Bounded.interval
++Puente.Bounded.large_gap
++Puente.Bounded.Retains.witness
++Puente.Bounded.Slice.reflects
++Puente.Bounded.Slice.unbounded
++Puente.Bounded.Slice.smaller
++Puente.Bounded.Slice.Segment.zfc
++Puente.Bounded.Slice.truncate
++Puente.Bounded.Slice.cut_degree
++Puente.Bounded.Finite.prepare
++Puente.Bounded.Finite.prepared
++Puente.Bounded.Finite.at_power
++Puente.Bounded.Finite.cohen
++Puente.Bounded.Finite.keep
++Puente.Bounded.Finite.finish
++Puente.Bounded.Finite.counter
++Puente.Bounded.Finite.Profile.gap
++Puente.Bounded.Finite.carry
++Puente.Sky.Room.make
++Puente.Sky.Room.inacc
++Puente.Sky.Room.segment
++Puente.Prepare.Schedule.Short.projected
++Puente.Prepare.Schedule.Short.master_exists
++Puente.Prepare.Schedule.Short.forecastFinite
++Puente.Prepare.Schedule.Short.finiteAction
++Puente.Cohen.on_checked
++Puente.Cohen.marks_size
++Puente.Cohen.diagram_size
++Puente.Cohen.profile_size
++Puente.Prepare.Schedule.term_pool
++Puente.Prepare.guard_pool
++Erdos1167.Certificate.Transfer.shared_theory
++Erdos1167.Certificate.Transfer.constructible_interpretation
++Puente.rd_itp_sentence
++Puente.models_L_GCH
++Puente.consistent_GCH
++OAI.PartitionConsistency.Completeness.consistent_iff_has_countable_model
++OAI.PartitionConsistency.consistent_of_model
++OAI.PartitionConsistency.ZFUniverse.exists_countable_transitive_ZFC
++Puente.Enlace.positive_of_wf
++Erdos1167.Certificate.Squares.from_upper
++Erdos1167.Certificate.Measure.kappa_iff
++Erdos1167.Certificate.Measure.global_iff
++Erdos1167.Certificate.Measure.one_support_suffices
++Puente.Prepare.pool_tight
++Puente.Bounded.Finite.enlarge
++Puente.Bounded.Finite.tinySize
++Puente.Prepare.Schedule.Short.poset_size_tight
+--- a/checks/scan_sources.py
++++ b/checks/scan_sources.py
+@@ -4,11 +4,12 @@
+ 
+ All .lean files under lean/ are read, except lean/.lake. Comments and strings are removed first; the
+ terms inside {...} of an interpolated string (s!"...", m!"...", f!"...") are kept. The scan fails if a
+-word of FORBIDDEN occurs in the rest. The exceptions are listed in EXCEPTIONS by file name and word,
++word of FORBIDDEN occurs in the rest. The exceptions are listed in EXCEPTIONS by digest, relative file name, line and word,
+ and every use of an exception is printed. This is a check of the text; lean/AxiomAudit.lean checks the
+ compiled declarations.
+ """
+ from pathlib import Path
++import hashlib
+ import re
+ import sys
+ 
+@@ -25,8 +26,13 @@
+ 
+ # The programs that inspect the compiled declarations name some of these words. They are not imported by the library.
+ EXCEPTIONS = {
+-    'AxiomAudit.lean': {'sorryAx', 'unsafe'},
+-    'Dependencies.lean': {'sorryAx', 'reduceBool', 'reduceNat'},
++    'AxiomAudit.lean': {(111,'sorryAx'), (117,'unsafe'), (120,'ofReduceBool'), (120,'ofReduceNat')},
++    'Dependencies.lean': {(234,'sorryAx'), (192,'reduceBool'), (192,'reduceNat'), (196,'reduceBool'), (196,'reduceNat')},
++}
++# Pin the complete standalone programs, not just the names or line numbers of controls.
++INSPECTORS = {
++    'AxiomAudit.lean': '504706250514a91682c483cf0681cf8437cafccddcaf65d4e330f4f3f03e0e1b',
++    'Dependencies.lean': 'fcb9f3141f8926c839088e5bfaac971c7a8bf624b931e3dff39e275c73a62b17',
+ }
+ 
+ CHAR = re.compile(r"'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|.)|[^\\'])'", re.S)
+@@ -172,8 +178,10 @@
+             found = scan(text)
+         except ValueError as e:
+             raise SystemExit(f'lean/{name}: {e}')
++        if name in INSPECTORS and hashlib.sha256(p.read_bytes()).hexdigest()!=INSPECTORS[name]:
++            raise SystemExit('changed audit program '+name)
+         for line, word in found:
+-            if word in EXCEPTIONS.get(name, ()):
++            if (line,word) in EXCEPTIONS.get(name, ()):
+                 print(f'exception: lean/{name}:{line}: {word}')
+             else:
+                 bad.append(f'lean/{name}:{line}: {word}')
+--- a/lean/AxiomAudit.lean
++++ b/lean/AxiomAudit.lean
+@@ -1,11 +1,4 @@
+-import Erdos1167
+-import Transfer.Main
+-import Transfer.Literal
+-import Transfer.Sanity
+-import Transfer.KnownCases
+-import FirstOrder.Final
+-import FirstOrder.Controls
+-import FirstOrder.Textbook
++import Enlace.Todos
+ 
+ /-!
+ # The axioms of all declarations
+@@ -32,7 +25,8 @@
+ 
+ /-- The libraries of `lakefile.toml`, with their source folders. -/
+ def libraries : Array (Name × System.FilePath) :=
+-  #[(`Erdos1167, "."), (`Transfer, "."), (`FirstOrder, "."), (`OAI, "vendor"), (`ForcingToolkit, "vendor")]
++  #[(`Erdos1167, "."), (`Transfer, "."), (`FirstOrder, "."), (`OAI, "vendor"), (`ForcingToolkit, "vendor"),
++    (`Puente, "vendor"), (`Certificado, "."), (`Enlace, "."), (`Fragmento, ".")]
+ 
+ /-- The constants on which `c` depends directly. The type of an inductive type is taken together with the types of its constructors, and its own names are left out;
+ so the relation has no cycles. -/
+@@ -121,6 +115,14 @@
+   let c ← rejected `Control3 [.axiomDecl { name := `Control3, levelParams := [], type := false_, isUnsafe := false }]
+   let d ← rejected `Control4 [.axiomDecl { name := `Control3, levelParams := [], type := false_, isUnsafe := false }, thm `Control4 (.const `Control3 [])]
+   let e ← rejected `Control5 [.defnDecl { name := `Control5, levelParams := [], type := .const ``Nat [], value := mkNatLit 0, hints := .opaque, safety := .unsafe }]
++  -- The installed version contains two evaluation postulates. Add a typed alias for
++  -- each in a temporary environment. No native computation is invoked.
++  for (n, original) in [(`ControlBool, ``Lean.ofReduceBool), (`ControlNat, ``Lean.ofReduceNat)] do
++    let i ← getConstInfo original
++    let damage ← rejected n [.thmDecl { name := n, levelParams := [], type := i.type, value := .const original [] }]
++    logInfo m!"native controls: {damage}"
++    unless damage.any (fun s => s.contains original.toString) do
++      throwError "native evaluation dependency not rejected"
+   -- a theorem of Mathlib that uses all three allowed axioms must be accepted
+   let f ← rejected ``Cardinal.mul_eq_self []
+   logInfo m!"controls, must be rejected: {a}, {b}, {c}, {d}, {e}\ncontrol, must be accepted: {f}"
+--- a/lean/Check.lean
++++ b/lean/Check.lean
+@@ -1,3 +1,5 @@
++import Enlace.ControlFinal
++import Fragmento.Control
+ import Erdos1167
+ import FirstOrder.Final
+ import FirstOrder.Textbook
+@@ -9,8 +11,21 @@
+ if it only unfolds a definition. So this file compiles only if the theorems say what is written here. At the end the axioms are printed.
+ 
+ The hypotheses are visible: there is no axiom for a large cardinal, for GCH or for a square principle, and no axiom that says something about forcing or about generic filters.
+-What is proved on paper and not in Lean is listed in `README.md`.
++The original conditional statements follow the five new conclusions. See also Enlace.ControlFinal.
+ -/
++
++open Erdos1167
++
++#check @Erdos1167.Certificate.independence_of_zfc
++#check @Erdos1167.Certificate.joint_relative_consistency
++#check @Erdos1167.Certificate.positive_relative_consistency
++#check @Erdos1167.Certificate.negative_relative_consistency
++#check @Erdos1167.Certificate.positive_nonrefutability
++#print axioms Certificate.independence_of_zfc
++#print axioms Certificate.joint_relative_consistency
++#print axioms Certificate.positive_relative_consistency
++#print axioms Certificate.negative_relative_consistency
++#print axioms Certificate.positive_nonrefutability
+ 
+ open Cardinal Set Filter Erdos1167
+ open OAI.PartitionConsistency OAI.PartitionConsistency.Formula
+@@ -138,3 +153,23 @@
+ #print axioms holds_of_generic
+ #print axioms Textbook.statement_of_gch_of_jensen
+ #print axioms Textbook.not_refutable_of_jensen
++
++/-! Additional finite and limit degree results -/
++#check @Erdos1167.Certificate.Finite.independence
++#print axioms Certificate.Finite.independence
++#check @Erdos1167.Certificate.Finite.joint
++#print axioms Certificate.Finite.joint
++#check @Erdos1167.Certificate.Finite.negative
++#print axioms Certificate.Finite.negative
++#check @Erdos1167.Certificate.Finite.no_gch
++#print axioms Certificate.Finite.no_gch
++#check @Erdos1167.Certificate.Finite.retained
++#print axioms Certificate.Finite.retained
++#check @Erdos1167.Certificate.Finite.not_forced
++#print axioms Certificate.Finite.not_forced
++#check @Erdos1167.Certificate.Local.negative
++#print axioms Certificate.Local.negative
++#check @Erdos1167.Certificate.Local.joint
++#print axioms Certificate.Local.joint
++#check @Erdos1167.Certificate.Local.independence
++#print axioms Certificate.Local.independence
+--- a/lean/Dependencies.lean
++++ b/lean/Dependencies.lean
+@@ -1,11 +1,4 @@
+-import Transfer.Main
+-import Transfer.Literal
+-import Transfer.Sanity
+-import Transfer.KnownCases
+-import Erdos1167
+-import FirstOrder.Final
+-import FirstOrder.Controls
+-import FirstOrder.Textbook
++import Enlace.Todos
+ 
+ /-!
+ # What the theorems depend on
+--- a/lean/lake-manifest.json
++++ b/lean/lake-manifest.json
+@@ -1,7 +1,14 @@
+ {"version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages":
+- [{"url": "https://github.com/leanprover-community/mathlib4",
++ [{"type": "path",
++   "scope": "",
++   "name": "CheckInternal",
++   "manifestFile": "lake-manifest.json",
++   "inherited": false,
++   "dir": "../external/checkinternal",
++   "configFile": "lakefile.toml"},
++  {"url": "https://github.com/leanprover-community/mathlib4",
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+--- a/lean/lakefile.toml
++++ b/lean/lakefile.toml
+@@ -1,6 +1,6 @@
+ name = "erdos1167"
+ version = "0.1.0"
+-defaultTargets = ["Erdos1167", "Transfer", "FirstOrder"]
++defaultTargets = ["Erdos1167", "Transfer", "FirstOrder", "Puente", "Certificado", "Enlace", "Fragmento"]
+ 
+ [leanOptions]
+ autoImplicit = false
+@@ -10,6 +10,10 @@
+ name = "mathlib"
+ scope = "leanprover-community"
+ rev = "v4.34.1"
++
++[[require]]
++name = "CheckInternal"
++path = "../external/checkinternal"
+ 
+ [[lean_lib]]
+ name = "Erdos1167"
+@@ -31,3 +35,21 @@
+ [[lean_lib]]
+ name = "FirstOrder"
+ globs = ["FirstOrder.+"]
++
++[[lean_lib]]
++name = "Certificado"
++globs = ["Certificado.+"]
++
++[[lean_lib]]
++name = "Puente"
++srcDir = "vendor"
++globs = ["Puente.+"]
++
++
++[[lean_lib]]
++name = "Enlace"
++globs = ["Enlace.+"]
++
++[[lean_lib]]
++name = "Fragmento"
++globs = ["Fragmento.+"]
+--- a/verify.sh
++++ b/verify.sh
+@@ -1,110 +1,12 @@
+ #!/usr/bin/env bash
+-# usage: verify.sh [--quick | --checkers]
+-#
+-# Builds the Lean project and checks it. Needed: elan, git, python3. Before the first run download the
+-# compiled Mathlib with (cd lean && lake exe cache get). The script runs from any directory.
+-#
+-#   (no option)  compare the statement with the pinned text of Formal Conjectures; search the sources;
+-#                build; check the theorems and their axioms, the controls, the axioms of all
+-#                declarations and the dependencies of the theorems; replay every module with the kernel
+-#                of Lean (leanchecker), one module per process
+-#   --quick      the same without leanchecker
+-#   --checkers   in addition check the theorems with Lean4Lean and nanoda, which are fetched and built
+-#                in a temporary directory (see checker/); this needs cargo and a network connection
+-#
+-# The output of each step is written to a file in the directory $LOG_DIR, by default a new temporary
+-# directory. The script stops at the first step that fails, with an exit code other than 0.
++# Full acceptance is the default. --quick is explicitly partial.
+ set -euo pipefail
+-usage() { awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0" >&2; exit 2; }
+-
+-replay=1 checkers=0
+-if [ $# -gt 1 ]; then usage; fi
+-case ${1:-} in
+-  '') ;;
+-  --quick) replay=0 ;;
+-  --checkers) checkers=1 ;;
+-  *) usage ;;
++umask 077
++here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
++if [ "$#" -gt 1 ]; then echo "usage: verify.sh [--accept|--quick]" >&2; exit 2; fi
++case "${1:---accept}" in
++  --accept|--checkers) mode=accept ;;
++  --quick) mode=quick ;;
++  *) echo "usage: verify.sh [--accept|--quick]" >&2; exit 2 ;;
+ esac
+-
+-if [ -n "${LOG_DIR:-}" ]; then mkdir -p "$LOG_DIR"; else LOG_DIR=$(mktemp -d); fi
+-logs=$(cd "$LOG_DIR" && pwd)
+-cd "$(dirname "$0")"
+-work=$(mktemp -d)
+-trap 'rm -rf "${work:?}"' EXIT
+-echo "logs in $logs"
+-
+-# Run a command, write its output to a file, and print one line.
+-step() { # NAME LOG_FILE TEXT COMMAND [ARGUMENT...]; TEXT describes the command in the first line of the log
+-  local name=$1 log=$logs/$2 text=$3 start=$SECONDS
+-  shift 3
+-  echo "# $(date -u '+%Y-%m-%d %H:%M UTC')  $text" >"$log"
+-  if "$@" >>"$log" 2>&1; then
+-    echo "ok      $name ($((SECONDS - start)) s)"
+-  else
+-    echo "FAILED  $name; the end of $log:" >&2
+-    tail -n 40 "$log" >&2
+-    exit 1
+-  fi
+-}
+-
+-# `set -e` has no effect in the functions that `step` calls, so each command is followed by `|| return 1`.
+-statement() {
+-  python3 checks/compare.py --controls || return 1
+-}
+-
+-sources() {
+-  python3 checks/scan_sources.py --self-test || return 1
+-  python3 checks/scan_sources.py || return 1
+-}
+-
+-lean_file() { # FILE
+-  (cd lean && lake env lean "$1") || return 1
+-}
+-
+-lean_file_with_axioms() { # FILE [THEOREM...]
+-  local file=$1 output=$work/output.txt code=0
+-  shift
+-  python3 checks/axiom_lists.py --self-test || return 1
+-  lean_file "$file" >"$output" 2>&1 || code=$?
+-  cat "$output"
+-  [ "$code" -eq 0 ] || return 1
+-  python3 checks/axiom_lists.py "lean/$file" "$output" "$@" || return 1
+-}
+-
+-build() {
+-  (cd lean && lake build) || return 1
+-}
+-
+-leanchecker_all() ( # a subshell
+-  cd lean || return 1
+-  # leanchecker takes a name as a prefix, so the name of the module Erdos1167 would select all modules
+-  # Erdos1167.*, in one process. That module declares nothing: it contains only imports.
+-  if grep -vE '^(import [A-Za-z0-9_.]+)?$' Erdos1167.lean; then echo "Erdos1167.lean must contain only imports"; return 1; fi
+-  modules=$({ find Erdos1167 Transfer FirstOrder -name '*.lean' && cd vendor && find OAI ForcingToolkit -name '*.lean'; } |
+-    sed 's/\.lean$//; s,/,.,g' | LC_ALL=C sort) || return 1
+-  n=0
+-  for module in $modules; do
+-    LEAN_NUM_THREADS=1 lake env leanchecker -v "$module" || return 1
+-    n=$((n + 1))
+-  done
+-  echo "$n modules replayed"
+-  [ "$n" -gt 0 ] || return 1
+-)
+-
+-step "statement of Formal Conjectures" statement.log "python3 checks/compare.py --controls" statement
+-step "search of the sources" sources.log "python3 checks/scan_sources.py" sources
+-step "build" build.log "lake build" build
+-step "theorems and their axioms" check.log "lake env lean Check.lean" lean_file_with_axioms Check.lean \
+-  FO.faithful forced_PhiV FO.exists_model FO.not_provable FO.consistent_not_Q holds_of_generic \
+-  Textbook.statement_of_gch_of_jensen Textbook.not_refutable_of_jensen
+-step "controls and their axioms" controls.log "lake env lean CheckControls.lean" lean_file_with_axioms CheckControls.lean
+-step "axioms of all declarations" audit.log "lake env lean AxiomAudit.lean" lean_file AxiomAudit.lean
+-step "dependencies of the theorems" dependencies.log "lake env lean Dependencies.lean" lean_file Dependencies.lean
+-if [ "$replay" -eq 1 ]; then
+-  step "replay of every module" leanchecker.log "leanchecker, one process per module" leanchecker_all
+-fi
+-if [ "$checkers" -eq 1 ]; then
+-  bash checker/lean4lean.sh "$work/lean4lean" "$logs"
+-  bash checker/nanoda.sh "$work/nanoda" "$logs"
+-fi
+-echo "All steps passed."
++exec python3 -B "$here/checks/verify.py" "$mode"

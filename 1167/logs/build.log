@@ -1,0 +1,1464 @@
+⚠ [8923/8956] Built Erdos1167.Partition (27s)
+warning: Erdos1167/Partition.lean:56:9: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+✔ [8924/8956] Built Erdos1167.Coherent (3.5s)
+✔ [8925/8956] Built Erdos1167.Basic (3.5s)
+✔ [8926/8956] Built Erdos1167.Pairs (4.3s)
+✔ [8927/8956] Built Erdos1167.Stepping (3.4s)
+✔ [8928/8964] Built Erdos1167.Typical (4.8s)
+✔ [8929/8964] Built Erdos1167.Supercompact (3.9s)
+✔ [8930/8964] Built Erdos1167.Names (3.7s)
+✔ [8931/8964] Built Erdos1167.ErdosRado (3.8s)
+✔ [8932/8964] Built Erdos1167.HighCof (3.5s)
+✔ [8933/8964] Built Erdos1167.Delta (4.0s)
+✔ [8934/8964] Built Erdos1167.SquareCase (4.6s)
+✔ [8935/8964] Built Erdos1167.PairTools1 (4.3s)
+✔ [8936/8964] Built Transfer.Literal (3.6s)
+✔ [8937/8964] Built Erdos1167.Solovay (4.4s)
+✔ [8938/8964] Built Transfer.Forcing (3.9s)
+⚠ [8939/8964] Built Erdos1167.Magidor (3.8s)
+warning: Erdos1167/Magidor.lean:289:9: Variable name `γ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _γ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8940/8964] Built Erdos1167.Levels (5.5s)
+✔ [8941/8964] Built Erdos1167.PairTools2 (5.6s)
+✔ [8942/8964] Built Erdos1167.Frames (4.3s)
+✔ [8943/8964] Built Erdos1167.StepUpA (3.6s)
+✔ [8944/8964] Built Erdos1167.MagidorIndex (3.6s)
+✔ [8945/8964] Built Erdos1167.MagidorPure (3.9s)
+✔ [8946/8964] Built Erdos1167.Clusters (3.8s)
+✔ [8947/8964] Built Erdos1167.Cases (5.7s)
+✔ [8948/8964] Built Erdos1167.StepSimple (4.6s)
+✔ [8949/8964] Built Erdos1167.Ground (4.6s)
+✔ [8950/8964] Built Erdos1167.Positive (5.7s)
+✔ [8951/8964] Built Erdos1167.StepUpB (3.7s)
+✔ [8952/8964] Built Erdos1167.MagidorInstance (3.6s)
+✔ [8953/8965] Built Erdos1167.MainB (3.3s)
+✔ [8954/8965] Built Erdos1167.LastModel (4.1s)
+✔ [8955/8965] Built Erdos1167.MainV (3.7s)
+✔ [8956/8966] Built Erdos1167 (3.2s)
+✔ [8958/8967] Built Transfer.Magidor (4.6s)
+✔ [8959/8967] Built OAI.SetTheory.PartitionConsistency.Logic.Proofs (3.7s)
+✔ [8960/8967] Built Transfer.KnownCases (3.6s)
+✔ [8961/8969] Built Transfer.Cohen (5.4s)
+✔ [8962/8973] Built OAI.SetTheory.PartitionConsistency.Logic.SetLanguage (3.8s)
+✔ [8963/8973] Built Transfer.Main (4.2s)
+✔ [8964/8973] Built OAI.SetTheory.PartitionConsistency.Forcing.ForcingQuotient (3.8s)
+✔ [8965/8973] Built FirstOrder.Pull (3.4s)
+✔ [8966/8973] Built Transfer.Sanity (3.4s)
+✔ [8968/8973] Built OAI.SetTheory.PartitionConsistency.Logic.CountableModels (3.3s)
+✔ [8969/8973] Built OAI.SetTheory.PartitionConsistency.Logic.Completeness (3.8s)
+✔ [8970/8973] Built OAI.SetTheory.PartitionConsistency.Logic.GroundModels (3.7s)
+✔ [8971/8973] Built ForcingToolkit.Sentence (3.5s)
+✔ [8972/8985] Built FirstOrder.Sentence (3.2s)
+✔ [8973/8994] Built OAI.SetTheory.PartitionConsistency.Forcing.SupportFilter (3.4s)
+✔ [8974/8994] Built OAI.SetTheory.PartitionConsistency.Forcing.ForcingNames (3.7s)
+✔ [8975/8994] Built ForcingToolkit.Reading (4.0s)
+✔ [8976/8994] Built OAI.SetTheory.PartitionConsistency.Forcing.NameActions (3.9s)
+✔ [8977/8994] Built FirstOrder.Reading (6.9s)
+✔ [8978/8994] Built OAI.SetTheory.PartitionConsistency.Forcing.AtomicForcing (3.9s)
+✔ [8979/8994] Built OAI.SetTheory.PartitionConsistency.Forcing.ForcingTruth (3.5s)
+✔ [8980/8994] Built OAI.SetTheory.PartitionConsistency.Forcing.SymmetricNames (3.9s)
+✔ [8981/8994] Built OAI.SetTheory.PartitionConsistency.Forcing.SymmetricSets (3.7s)
+✔ [8982/8994] Built OAI.SetTheory.PartitionConsistency.Forcing.SymmetricChoice (3.6s)
+✔ [8983/8994] Built OAI.SetTheory.PartitionConsistency.Forcing.EquivariantMixing (3.6s)
+✔ [8984/8994] Built ForcingToolkit.Names (3.9s)
+✔ [8985/8994] Built ForcingToolkit.Choice (3.6s)
+✔ [8986/8994] Built ForcingToolkit.Basics (4.2s)
+✔ [8987/8994] Built FirstOrder.Forced (3.8s)
+✔ [8988/8994] Built FirstOrder.Tools (4.1s)
+✔ [8989/8994] Built FirstOrder.NotQ (4.9s)
+✔ [8990/8994] Built FirstOrder.Final (3.7s)
+✔ [8991/8994] Built FirstOrder.Controls (5.7s)
+✔ [8992/9023] Built FirstOrder.Textbook (3.6s)
+✔ [8994/9023] Built Puente.Crudo (3.6s)
+⚠ [8995/9023] Built Puente.Logica (3.3s)
+warning: vendor/Puente/Logica.lean:19:8: This simp argument is unused:
+  Set.mem_image
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8996/9023] Built Puente.Lectura (4.4s)
+warning: vendor/Puente/Lectura.lean:26:34: This simp argument is unused:
+  Fin.castPred
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [empty, Realize, Fin.snoc, Fin.castLT]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: vendor/Puente/Lectura.lean:29:49: This simp argument is unused:
+  Fin.castPred
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [SetLanguage.nonempty, Realize, Fin.snoc, Fin.castLT]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8997/9023] Built Puente.Tipos (3.0s)
+warning: vendor/Puente/Tipos.lean:27:9: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: vendor/Puente/Tipos.lean:286:43: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8998/9023] Built Puente.Conjuntos (5.7s)
+warning: vendor/Puente/Conjuntos.lean:66:9: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: vendor/Puente/Conjuntos.lean:136:29: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8999/9023] Built Puente.Funciones (5.2s)
+warning: vendor/Puente/Funciones.lean:267:40: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9000/9023] Built Puente.Orden (3.9s)
+warning: vendor/Puente/Orden.lean:177:19: Variable name `hf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9001/9023] Built Puente.Nombres (4.0s)
+warning: vendor/Puente/Nombres.lean:26:12: automatically included section variable(s) unused in theorem `Puente.Df.ple`:
+  [Small M P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Small M P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: vendor/Puente/Nombres.lean:77:0: automatically included section variable(s) unused in theorem `Puente.half_mono`:
+  [Small M P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Small M P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: vendor/Puente/Nombres.lean:104:0: automatically included section variable(s) unused in theorem `Puente.eqF_coind`:
+  hP
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hP in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: vendor/Puente/Nombres.lean:123:0: automatically included section variable(s) unused in theorem `Puente.half_le`:
+  [Small M P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Small M P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: vendor/Puente/Nombres.lean:161:0: automatically included section variable(s) unused in theorem `Puente.MemF.mono`:
+  [Small M P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Small M P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: vendor/Puente/Nombres.lean:165:0: automatically included section variable(s) unused in theorem `Puente.MemF.dense`:
+  [Small M P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Small M P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9002/9023] Built Puente.Numeros (3.8s)
+⚠ [9003/9023] Built Puente.Extension (4.3s)
+warning: vendor/Puente/Extension.lean:106:0: automatically included section variable(s) unused in theorem `Puente.ch_ind`:
+  [Small M P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Small M P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: vendor/Puente/Extension.lean:414:0: automatically included section variable(s) unused in theorem `Puente.sucN_bd`:
+  [Small M P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Small M P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9004/9023] Built Puente.Hartogs (3.8s)
+⚠ [9005/9023] Built Puente.Traduccion (4.4s)
+warning: vendor/Puente/Traduccion.lean:110:0: automatically included section variable(s) unused in theorem `Puente.env0`:
+  [SetModel M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SetModel M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: vendor/Puente/Traduccion.lean:111:0: automatically included section variable(s) unused in theorem `Puente.env1`:
+  [SetModel M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SetModel M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: vendor/Puente/Traduccion.lean:112:0: automatically included section variable(s) unused in theorem `Puente.env2`:
+  [SetModel M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SetModel M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: vendor/Puente/Traduccion.lean:113:0: automatically included section variable(s) unused in theorem `Puente.envv`:
+  [SetModel M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SetModel M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: vendor/Puente/Traduccion.lean:115:0: automatically included section variable(s) unused in theorem `Puente.env_r1`:
+  [SetModel M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SetModel M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: vendor/Puente/Traduccion.lean:130:0: automatically included section variable(s) unused in theorem `Puente.env_r2`:
+  [SetModel M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SetModel M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: vendor/Puente/Traduccion.lean:324:0: automatically included section variable(s) unused in theorem `Puente.snoc2`:
+  [SetModel M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SetModel M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: vendor/Puente/Traduccion.lean:394:0: 'Puente.models_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: vendor/Puente/Traduccion.lean:395:0: 'Puente.derives_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: vendor/Puente/Traduccion.lean:396:0: 'Puente.consistent_of_forceable' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9006/9023] Built Puente.Comparacion (4.4s)
+⚠ [9007/9023] Built Puente.LecturaBase (7.3s)
+warning: vendor/Puente/LecturaBase.lean:45:23: This simp argument is unused:
+  Fin.castPred
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.snoc, Fin.castLT, Function.comp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: vendor/Puente/LecturaBase.lean:46:93: This simp argument is unused:
+  dite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.cons_val_zero, Fin.val_zero, Fin.val_one, lt_self_iff_false, dite_false, zero_lt_one,
+    Fin.zero_eta, cast_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: vendor/Puente/LecturaBase.lean:46:104: This simp argument is unused:
+  zero_lt_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.cons_val_zero, Fin.val_zero, Fin.val_one, lt_self_iff_false, dite_false, dite_true,
+    Fin.zero_eta, cast_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9008/9023] Built Puente.Clausula (7.6s)
+warning: vendor/Puente/Clausula.lean:210:40: Variable name `A` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _A
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: vendor/Puente/Clausula.lean:210:42: Variable name `U` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _U
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: vendor/Puente/Clausula.lean:210:44: Variable name `lt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _lt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: vendor/Puente/Clausula.lean:210:47: Variable name `E` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _E
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: vendor/Puente/Clausula.lean:210:49: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9009/9023] Built Puente.Chequeados (3.6s)
+✔ [9010/9023] Built Puente.Ordinales (3.6s)
+⚠ [9011/9023] Built Puente.Suelo (3.7s)
+warning: vendor/Puente/Suelo.lean:83:6: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: vendor/Puente/Suelo.lean:83:8: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9012/9023] Built Puente.Jerarquia (3.9s)
+⚠ [9013/9023] Built Puente.Conservacion (3.7s)
+warning: vendor/Puente/Conservacion.lean:132:0: automatically included section variable(s) unused in theorem `Puente.table_le`:
+  hP
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hP in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9014/9023] Built Puente.Operaciones (3.6s)
+⚠ [9015/9023] Built Puente.Envolvente (3.7s)
+warning: vendor/Puente/Envolvente.lean:46:4: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: vendor/Puente/Envolvente.lean:46:11: Variable name `S` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _S
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9016/9023] Built Puente.GCH (3.5s)
+warning: vendor/Puente/GCH.lean:28:23: This simp argument is unused:
+  Fin.castPred
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.snoc, Fin.castLT, Function.comp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9017/9023] Built Puente.ModeloL (5.4s)
+✔ [9018/9023] Built Puente.Condensacion (3.9s)
+✔ [9019/9023] Built Puente.Constructible (3.9s)
+✔ [9020/9023] Built Puente.EtapaL (7.3s)
+⚠ [9021/9300] Built Puente.Godel (3.9s)
+warning: vendor/Puente/Godel.lean:69:0: automatically included section variable(s) unused in theorem `Puente.ev_fv`:
+  [SetModel M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SetModel M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: vendor/Puente/Godel.lean:73:0: automatically included section variable(s) unused in theorem `Puente.ev_zero`:
+  [SetModel M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SetModel M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9023/9300] Built Certificado.Sentencia (4.3s)
+✔ [9024/9300] Built Certificado.Logica (3.3s)
+✔ [9025/9300] Built Certificado.Naturales (3.5s)
+✔ [9026/9300] Built Certificado.Ordenes (3.4s)
+✔ [9027/9300] Built Certificado.Tablas (3.6s)
+✔ [9028/9300] Built Certificado.Nombres (3.6s)
+✔ [9029/9300] Built Certificado.Interfaz (3.2s)
+✔ [9030/9300] Built Certificado.MedidaInterfaz (3.2s)
+✔ [9031/9300] Built Certificado.Medidas (3.6s)
+✔ [9032/9300] Built Certificado.Interna (4.1s)
+✔ [9033/9300] Built Certificado.Finitos (3.4s)
+✔ [9034/9300] Built Certificado.Cardinales (3.4s)
+✔ [9035/9300] Built Certificado.Valores (3.5s)
+✔ [9036/9300] Built Certificado.Forcing (3.6s)
+✔ [9037/9300] Built Certificado.Cuadrado (3.5s)
+✔ [9038/9300] Built Certificado.Soporte (3.5s)
+✔ [9039/9300] Built Certificado.Transferencia (3.7s)
+✔ [9040/9300] Built Certificado.Objetos (3.6s)
+✔ [9041/9300] Built Certificado.Sucesor (3.7s)
+✔ [9042/9300] Built Certificado.Grafos (3.4s)
+✔ [9043/9300] Built Certificado.Rangos (3.5s)
+✔ [9044/9300] Built Certificado.Tamanos (3.6s)
+✔ [9045/9300] Built Certificado.Cantidades (3.4s)
+✔ [9046/9300] Built Certificado.Fragmento (3.7s)
+✔ [9047/9300] Built Certificado.Adelgazamiento (3.6s)
+✔ [9048/9300] Built Certificado.Coloraciones (3.5s)
+✔ [9049/9300] Built Certificado.Clubes (3.4s)
+✔ [9050/9300] Built Certificado.Acuerdo (4.1s)
+✔ [9051/9300] Built Certificado.Definibilidad (3.6s)
+✔ [9052/9300] Built Certificado.Particion (3.4s)
+✔ [9053/9300] Built Certificado.Densos (3.4s)
+✔ [9054/9300] Built Certificado.Fundacion (3.4s)
+✔ [9055/9300] Built Certificado.Verdad (3.5s)
+✔ [9056/9300] Built Certificado.Frontera (3.6s)
+✔ [9057/9300] Built Certificado.Diferencias (4.7s)
+✔ [9058/9301] Built Certificado.Compilador (3.3s)
+✔ [9059/9301] Built Certificado.Aumento (3.4s)
+✔ [9060/9301] Built Certificado.Registros (3.4s)
+✔ [9062/9301] Built Certificado.Flechas (3.4s)
+✔ [9063/9301] Built Certificado.Ordenar (3.5s)
+✔ [9064/9301] Built Certificado.Compilacion (4.4s)
+✔ [9065/9301] Built Certificado.Paso (3.4s)
+✔ [9066/9301] Built Certificado.Ordinario (3.4s)
+✔ [9067/9301] Built Certificado.Indices (3.6s)
+✔ [9068/9301] Built Certificado.Subconjuntos (3.7s)
+✔ [9069/9301] Built Certificado.Patrones (3.9s)
+✔ [9070/9301] Built Certificado.Tuplas (3.6s)
+✔ [9071/9301] Built Certificado.Huecos (3.7s)
+✔ [9072/9301] Built Certificado.Uniones (3.6s)
+✔ [9073/9301] Built Certificado.Estrella (3.0s)
+✔ [9074/9301] Built Certificado.Etiquetas (3.9s)
+✔ [9075/9301] Built Certificado.Iniciales (3.6s)
+✔ [9076/9301] Built Certificado.Zigzag (3.6s)
+✔ [9077/9301] Built Certificado.Cofinal (3.4s)
+✔ [9078/9301] Built Certificado.Altos (3.5s)
+✔ [9079/9301] Built Certificado.Separacion (4.4s)
+✔ [9080/9303] Built Certificado.Paleta (3.7s)
+✔ [9081/9305] Built Certificado.Aritmetica (3.4s)
+✔ [9082/9305] Built Certificado.Regulares (3.3s)
+✔ [9083/9305] Built YesMetaZFC.Tactic.Flow.Index (834ms)
+✔ [9084/9306] Built Certificado.Filtros (3.5s)
+✔ [9085/9306] Built Certificado.Canonica (3.5s)
+✔ [9086/9307] Built YesMetaZFC.Tactic.ObtainDep (1.8s)
+✔ [9087/9307] Built Certificado.Pivote (3.5s)
+✔ [9088/9307] Built YesMetaZFC.Tactic.Flow (1.2s)
+✔ [9089/9307] Built Certificado.Extraccion (3.4s)
+✔ [9090/9314] Built YesMetaZFC.Tactic.Forward (1.5s)
+✔ [9091/9314] Built Certificado.Ramificacion (3.4s)
+✔ [9092/9316] Built YesMetaZFC.Tactic.Slots (2.8s)
+✔ [9093/9316] Built YesMetaZFC.Tactic.Balance (2.3s)
+✔ [9094/9316] Built Certificado.Semillas (3.4s)
+✔ [9095/9318] Built YesMetaZFC.Tactic.LocalAlias (394ms)
+✔ [9096/9320] Built Certificado.Ramas (3.4s)
+✔ [9097/9320] Built Certificado.Inaccesible (3.4s)
+✔ [9098/9320] Built YesMetaZFC.Tactic.Core (332ms)
+✔ [9099/9320] Built Certificado.Independencia (3.4s)
+✔ [9100/9320] Built Certificado.Recursion (3.3s)
+✔ [9101/9320] Built Certificado.Colapso (3.3s)
+✔ [9102/9320] Built YesMetaZFC.Logic.Signature (332ms)
+✔ [9103/9320] Built Certificado.Bloques (3.5s)
+✔ [9104/9320] Built Certificado.Cielo (3.4s)
+✔ [9105/9320] Built YesMetaZFC.Logic.Syntax.Core (601ms)
+✔ [9106/9320] Built Certificado.Series (3.5s)
+✔ [9107/9320] Built Certificado.Potencia (3.5s)
+✔ [9108/9320] Built YesMetaZFC.Logic.Syntax (1.0s)
+✔ [9109/9320] Built Certificado.Reduccion (3.5s)
+✔ [9110/9320] Built Certificado.Recinto (3.5s)
+✔ [9111/9320] Built YesMetaZFC.SetTheory.Binding (417ms)
+✔ [9112/9320] Built Certificado.Ascenso (3.5s)
+✔ [9113/9322] Built Certificado.Reflejo (3.5s)
+✔ [9114/9322] Built YesMetaZFC.Model.SetTheory.Structure (357ms)
+✔ [9115/9322] Built YesMetaZFC.SetTheory.Definitional.Language (1.6s)
+✔ [9116/9322] Built Certificado.Segmentos (3.7s)
+✔ [9117/9322] Built Certificado.Regla (3.7s)
+✔ [9118/9327] Built YesMetaZFC.SetTheory.Definitional.Audit.Pure (805ms)
+✔ [9119/9327] Built YesMetaZFC.Tactic.DeriveFreeClosed (646ms)
+✔ [9120/9327] Built YesMetaZFC.SetTheory.Definitional.Theory.Basic (345ms)
+✔ [9121/9327] Built YesMetaZFC.Model.SetTheory.DefinitionalSemantics (890ms)
+✔ [9122/9327] Built Certificado.Cuadruplas (4.3s)
+✔ [9123/9327] Built Certificado.Critico (3.9s)
+✔ [9124/9327] Built YesMetaZFC.SetTheory.Definitional.ClosedFormula (1.2s)
+✔ [9125/9327] Built YesMetaZFC.SetTheory.Definitional.Project.Syntax (443ms)
+✔ [9126/9327] Built YesMetaZFC.Model.SetTheory.DefinitionalTheory (386ms)
+✔ [9127/9327] Built Certificado.Ternas (3.5s)
+✔ [9128/9328] Built Certificado.Familias (3.8s)
+✔ [9129/9328] Built YesMetaZFC.Tactic.DSL.Closed (424ms)
+✔ [9130/9328] Built YesMetaZFC.SetTheory.Definitional.Audit (1.2s)
+✔ [9131/9328] Built Certificado.Bits (3.5s)
+✔ [9132/9328] Built YesMetaZFC.Tactic.DSL.SetTheory.Syntax (413ms)
+✔ [9133/9331] Built Certificado.Rectangulos (3.4s)
+✔ [9134/9331] Built YesMetaZFC.SetTheory.Definitional.Project.Hierarchy.Syntax (384ms)
+✔ [9135/9334] Built Certificado.Potencias (3.6s)
+✔ [9136/9337] Built Certificado.Tarjetas (3.6s)
+✔ [9137/9337] Built YesMetaZFC.SetTheory.Definitional.Project.Definitions (507ms)
+✔ [9138/9337] Built YesMetaZFC.SetTheory.Definitional.Project.Class.Syntax (344ms)
+✔ [9139/9337] Built Certificado.Codigos (3.4s)
+✔ [9140/9337] Built Certificado.Terminos (3.6s)
+✔ [9141/9337] Built YesMetaZFC.SetTheory.Theory.Basic (343ms)
+✔ [9142/9337] Built YesMetaZFC.SetTheory.Definitional.Project.Order (466ms)
+✔ [9143/9337] Built YesMetaZFC.SetTheory.Definitional.Project.FlatPairing (372ms)
+✔ [9144/9337] Built Certificado.Cierre (3.4s)
+✔ [9145/9337] Built Certificado.Filas (3.4s)
+✔ [9146/9341] Built YesMetaZFC.SetTheory.Definitional.Project.Ord.Syntax (578ms)
+✔ [9147/9341] Built Certificado.Codificacion (3.5s)
+✔ [9148/9341] Built Certificado.Iteracion (3.5s)
+✔ [9149/9341] Built YesMetaZFC.Tactic.DSL.SetTheory.Ordinal (373ms)
+✔ [9150/9341] Built YesMetaZFC.Tactic.DeepRflAttr (327ms)
+✔ [9151/9341] Built Certificado.Obstruccion (3.6s)
+✔ [9152/9345] Built Certificado.Plano (3.5s)
+✔ [9153/9345] Built YesMetaZFC.Tactic.DSL.SetTheory.Surface (903ms)
+✔ [9154/9345] Built YesMetaZFC.Tactic.DeepRfl (377ms)
+✔ [9155/9346] Built Certificado.Excepcion (3.4s)
+✔ [9156/9346] Built Certificado.Amalgama (3.4s)
+✔ [9157/9346] Built YesMetaZFC.SetTheory.Axioms.Common (444ms)
+✔ [9158/9346] Built YesMetaZFC.SetTheory.Definitional.Project (441ms)
+✔ [9159/9346] Built Certificado.Estable (3.3s)
+⚠ [9160/9346] Built Certificado.Guardas (3.4s)
+warning: Certificado/Guardas.lean:106:46: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Certificado/Guardas.lean:108:6: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9161/9346] Built YesMetaZFC.SetTheory.Axioms.KP (374ms)
+✔ [9162/9346] Built YesMetaZFC.Model.SetTheory.ClosedFormula (375ms)
+✔ [9163/9346] Built YesMetaZFC.Model.SetTheory.Theory (357ms)
+✔ [9164/9346] Built Certificado.Lexico (3.6s)
+✔ [9165/9348] Built Certificado.Copia (3.4s)
+✔ [9166/9348] Built YesMetaZFC.SetTheory.Axioms.ZF (361ms)
+✔ [9167/9348] Built YesMetaZFC.SetTheory.Definitional.Project.Hierarchy (409ms)
+✔ [9168/9348] Built Certificado.Abundancia (3.4s)
+✔ [9169/9352] Built Certificado.Mezcla (3.4s)
+✔ [9170/9352] Built YesMetaZFC.SetTheory.Axioms.ZFC (355ms)
+✔ [9171/9352] Built YesMetaZFC.Tactic.DSL.Schema (353ms)
+✔ [9172/9352] Built Certificado.Division (3.5s)
+✔ [9173/9352] Built Certificado.Hilo (3.4s)
+✔ [9174/9352] Built YesMetaZFC.Model.SetTheory.OrderSemantics (446ms)
+✔ [9175/9352] Built YesMetaZFC.SetTheory.Extension (361ms)
+✔ [9176/9352] Built YesMetaZFC.SetTheory.Collection (372ms)
+✔ [9177/9352] Built YesMetaZFC.SetTheory.Separation (381ms)
+✔ [9178/9352] Built Certificado.Minimo (3.4s)
+✔ [9179/9353] Built Certificado.Fusion (3.3s)
+✔ [9180/9353] Built YesMetaZFC.Model.SetTheory.FunctionSemantics (448ms)
+✔ [9181/9353] Built Certificado.Pares (3.4s)
+✔ [9182/9356] Built Certificado.Predensos (3.4s)
+✔ [9183/9356] Built YesMetaZFC.SetTheory.SetConstruction (434ms)
+✔ [9184/9356] Built Certificado.Ventanas (3.5s)
+✔ [9185/9356] Built YesMetaZFC.Tactic.DSL.SetTheory.PredicateSound (433ms)
+✔ [9186/9356] Built YesMetaZFC.SetTheory.Ord.Basic (490ms)
+✔ [9187/9356] Built YesMetaZFC.SetTheory.Foundation (347ms)
+✔ [9188/9357] Built Certificado.Inmoviles (3.4s)
+✔ [9189/9357] Built YesMetaZFC.Tactic.DSL.SetTheory.Predicate (1.7s)
+✔ [9190/9357] Built YesMetaZFC.SetTheory.Ord.Arithmetic.Syntax (411ms)
+✔ [9191/9357] Built Certificado.Inferior (3.5s)
+✔ [9192/9357] Built YesMetaZFC.SetTheory.KP.OrdinalCore (386ms)
+✔ [9193/9358] Built Certificado.Superior (3.5s)
+✔ [9194/9360] Built Certificado.Proyeccion (3.6s)
+✔ [9195/9360] Built YesMetaZFC.SetTheory.Replacement (390ms)
+✔ [9196/9365] Built Certificado.Sincronia (3.5s)
+✔ [9197/9365] Built YesMetaZFC.SetTheory.ProductConstruction (416ms)
+✔ [9198/9365] Built YesMetaZFC.SetTheory.Ord.Induction (482ms)
+✔ [9199/9365] Built Certificado.Maestra (3.6s)
+✔ [9200/9365] Built YesMetaZFC.SetTheory.FunctionConstruction (555ms)
+✔ [9201/9365] Built Certificado.Torre (3.8s)
+✔ [9202/9365] Built YesMetaZFC.SetTheory.Ord.Recursion (594ms)
+✔ [9203/9365] Built Certificado.Beth (3.5s)
+✔ [9204/9365] Built YesMetaZFC.SetTheory.Ord.Normal (513ms)
+✔ [9205/9367] Built Certificado.Pronostico (3.6s)
+✔ [9206/9367] Built YesMetaZFC.SetTheory.Ord.Arithmetic.Semantics (480ms)
+✔ [9207/9367] Built YesMetaZFC.Tactic.ProofNodes (441ms)
+✔ [9208/9367] Built Certificado.Compresion (3.4s)
+✔ [9209/9367] Built YesMetaZFC.SetTheory.FunctionSpaceConstruction (531ms)
+✔ [9210/9367] Built YesMetaZFC.SetTheory.Ord.Arithmetic.Recursion (481ms)
+✔ [9211/9368] Built Certificado.Elevador (3.7s)
+✔ [9212/9368] Built Certificado.Accion (3.5s)
+✔ [9213/9368] Built YesMetaZFC.SetTheory.Definitional.Project.Hierarchy.Substitution (532ms)
+⚠ [9214/9368] Built Certificado.Actividad (4.2s)
+warning: Certificado/Actividad.lean:72:0: automatically included section variable(s) unused in theorem `Puente.Action.derived_iff`:
+  [Small M A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Small M A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Certificado/Actividad.lean:75:0: automatically included section variable(s) unused in theorem `Puente.Action.old`:
+  [Small M A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Small M A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Certificado/Actividad.lean:84:0: automatically included section variable(s) unused in theorem `Puente.Action.proper`:
+  [Small M A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Small M A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9215/9372] Built Certificado.Respuesta (3.8s)
+warning: Certificado/Respuesta.lean:14:0: automatically included section variable(s) unused in theorem `Puente.Action.response`:
+  [Small M Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Small M Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Certificado/Respuesta.lean:22:0: automatically included section variable(s) unused in theorem `Puente.Action.wins`:
+  [Small M A]
+  hG
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Small M A] hG in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Certificado/Respuesta.lean:60:0: automatically included section variable(s) unused in theorem `Puente.Action.table`:
+  [Small M B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Small M B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Certificado/Respuesta.lean:69:0: automatically included section variable(s) unused in theorem `Puente.Action.decides`:
+  [Small M B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Small M B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9216/9374] Built Certificado.Nuevas (3.5s)
+✔ [9217/9374] Built YesMetaZFC.Model.SetTheory.FormulaLocality (433ms)
+✔ [9218/9374] Built Certificado.Kappa (3.7s)
+✔ [9219/9374] Built YesMetaZFC.SetTheory.Kuratowski (488ms)
+✔ [9220/9374] Built YesMetaZFC.SetTheory.Definitional.Project.ClosedEnv (436ms)
+⚠ [9221/9377] Built Certificado.Diagonal (3.7s)
+warning: Certificado/Diagonal.lean:12:0: automatically included section variable(s) unused in theorem `Puente.diagonal`:
+  [Small M B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Small M B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9222/9377] Built YesMetaZFC.SetTheory.Definitional.Project.Predicate (392ms)
+✔ [9223/9377] Built Certificado.Conserva (3.6s)
+✔ [9224/9377] Built YesMetaZFC.SetTheory.KP.Sigma1 (502ms)
+✔ [9225/9377] Built Certificado.Parcial (3.9s)
+✔ [9226/9377] Built YesMetaZFC.SetTheory.KP.Kuratowski (540ms)
+✔ [9227/9377] Built Certificado.Preservacion (3.5s)
+✔ [9228/9377] Built YesMetaZFC.SetTheory.InnerModel.Rudimentary.Construction (641ms)
+ℹ [9229/9379] Built Certificado.ControlLocal (3.6s)
+info: Certificado/ControlLocal.lean:20:0: @internal_preparation : ∀ {M : Type} [inst : SetModel M] [Countable M],
+  Formula.Realize SetModel.E Fin.elim0 SC →
+    ∃ k,
+      Ic.omega M < k ∧
+        ∀ l < k,
+          ∀ (n : ℕ),
+            ∃ c,
+              c.k = k ∧
+                c.low = l ∧
+                  c.depth = n ∧
+                    ∀ (G : GenericFilter c.Cond) [inst_2 : Fact (Gen M G)],
+                      (target G k).Inacc ∧ ∀ (j : ℕ), PartialSC (target G k) ((target G k).tower j)
+info: Certificado/ControlLocal.lean:21:0: 'Control1167.internal_preparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlLocal.lean:22:0: 'Puente.Prepare.Schedule.local_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlLocal.lean:23:0: 'Puente.Prepare.Schedule.two_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlLocal.lean:24:0: 'Puente.Action.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlLocal.lean:25:0: 'Puente.Prepare.Schedule.Base.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlLocal.lean:26:0: 'Puente.Prepare.Schedule.Base.master_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlLocal.lean:27:0: 'Puente.Sky.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9230/9381] Built Certificado.Cociente (3.7s)
+✔ [9231/9381] Built YesMetaZFC.SetTheory.InnerModel.Recursion.Graph (503ms)
+✔ [9232/9381] Built YesMetaZFC.SetTheory.Card.Syntax (411ms)
+✔ [9233/9383] Built Certificado.Intermedio (4.3s)
+✔ [9234/9398] Built YesMetaZFC.SetTheory.FunctionSeparation (534ms)
+✔ [9235/9398] Built YesMetaZFC.SetTheory.Card.Basic (455ms)
+✔ [9236/9398] Built YesMetaZFC.SetTheory.Card.Aleph.Syntax (501ms)
+✔ [9237/9398] Built Certificado.Proteccion (3.9s)
+✔ [9238/9398] Built YesMetaZFC.SetTheory.Card.CantorBernstein (625ms)
+✔ [9239/9398] Built YesMetaZFC.SetTheory.Card.Aleph.Basic (500ms)
+✔ [9240/9398] Built Certificado.Descenso (4.2s)
+✔ [9241/9398] Built YesMetaZFC.SetTheory.Ord.OrderType (701ms)
+✔ [9242/9398] Built YesMetaZFC.SetTheory.Card.Aleph.Existence (401ms)
+✔ [9243/9398] Built Certificado.Cohen (3.0s)
+✔ [9244/9398] Built YesMetaZFC.SetTheory.Card.Aleph.Hartogs (486ms)
+✔ [9245/9398] Built Certificado.Despliegue (3.0s)
+✔ [9246/9398] Built YesMetaZFC.SetTheory.Choice (468ms)
+✔ [9247/9398] Built Certificado.Evaluacion (3.6s)
+✔ [9248/9398] Built YesMetaZFC.Tactic.Witness.View (745ms)
+✔ [9249/9398] Built Certificado.Renglon (3.7s)
+✔ [9250/9398] Built YesMetaZFC.Tactic.Witness.Construction (2.8s)
+✔ [9251/9398] Built Certificado.Representacion (3.6s)
+✔ [9252/9398] Built YesMetaZFC.Tactic.Witness.Function (624ms)
+✔ [9253/9398] Built Certificado.Realizacion (3.7s)
+✔ [9254/9398] Built YesMetaZFC.Tactic.Witness.Composition (642ms)
+✔ [9255/9398] Built Certificado.Factor (3.7s)
+✔ [9256/9398] Built YesMetaZFC.Tactic.Witness.Let (1.9s)
+✔ [9257/9398] Built Certificado.Doble (3.8s)
+✔ [9258/9398] Built YesMetaZFC.Tactic.Witness (974ms)
+✔ [9259/9398] Built Certificado.Equivalencia (3.7s)
+✔ [9260/9398] Built YesMetaZFC.SetTheory.Ord.Natural (522ms)
+✔ [9261/9398] Built Certificado.Reenvio (3.6s)
+✔ [9262/9398] Built Enlace.Entrada (3.7s)
+✔ [9263/9398] Built Certificado.Normalidad (3.9s)
+✔ [9264/9398] Built Enlace.EntradaZF (3.7s)
+✔ [9265/9398] Built Certificado.Altura (3.7s)
+✔ [9266/9398] Built Enlace.Salida (3.7s)
+✔ [9267/9398] Built Certificado.Limite (3.8s)
+✔ [9268/9398] Built Enlace.SalidaZF (4.1s)
+✔ [9269/9398] Built Certificado.Preparada (3.7s)
+✔ [9270/9398] Built Enlace.Relectura (3.9s)
+ℹ [9271/9398] Built Certificado.ControlCohen (3.8s)
+info: Certificado/ControlCohen.lean:24:0: @prepared_cohen : ∀ {M : Type} [inst : SetModel M] [Countable M],
+  Formula.Realize SetModel.E Fin.elim0 SC →
+    ∃ k,
+      Ic.omega M < k ∧
+        ∀ l < k,
+          ∀ (n : ℕ),
+            ∃ c,
+              c.k = k ∧
+                c.low = l ∧
+                  c.depth = n ∧
+                    ∃ F,
+                      ∃ (x : Fact (Gen M F)),
+                        NoFold F k ∧
+                          (target F k).Inacc ∧
+                            Ic.mk (Puente.Ext M F) (Prepare.Schedule.Site F) = (target F k).tower n ∧
+                              ∃ H,
+                                ∃ (x_1 : Fact (Gen (Puente.Ext M F) H)),
+                                  NoFold H (target F k) ∧
+                                    (target H (target F k)).Inacc ∧
+                                      ∀ (j : ℕ),
+                                        PartialSC (target H (target F k)) ((target H (target F k)).beth.tower j)
+info: Certificado/ControlCohen.lean:25:0: 'Control1167.prepared_cohen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlCohen.lean:26:0: 'Puente.Prepare.Schedule.prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlCohen.lean:27:0: 'Puente.Prepare.Schedule.Factor.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlCohen.lean:28:0: 'Puente.Prepare.Schedule.Factor.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlCohen.lean:29:0: 'Puente.Prepare.Schedule.Projects.upper_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlCohen.lean:30:0: 'Puente.Prepare.Schedule.Projects.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlCohen.lean:31:0: 'Puente.Prepare.Schedule.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlCohen.lean:32:0: 'Puente.Prepare.Schedule.complete_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9272/9398] Built Certificado.Cofinterna (3.0s)
+✔ [9273/9398] Built Certificado.Intervalos (3.6s)
+✔ [9274/9398] Built Certificado.Cobertura (3.4s)
+✔ [9275/9398] Built Certificado.AritmeticaSCH (3.9s)
+✔ [9276/9398] Built Certificado.TrazaLocal (3.9s)
+✔ [9277/9398] Built Certificado.ReflejoSCH (3.6s)
+✔ [9278/9398] Built Certificado.Solovay (4.1s)
+ℹ [9279/9398] Built Certificado.ControlSingular (3.7s)
+info: Certificado/ControlSingular.lean:21:0: @after_cohen : ∀ {M : Type} [inst : SetModel M] [Countable M],
+  Formula.Realize SetModel.E Fin.elim0 SC →
+    ∀ (n : ℕ),
+      ∃ N x,
+        ∃ (_ : Countable N),
+          ∃ k,
+            k.Inacc ∧
+              ∃ X x_2,
+                ∃ (x_3 : Puente.Small N X),
+                  Ic.mk N X = k.tower n ∧
+                    ∃ H,
+                      ∃ (x_4 : Fact (Gen N H)),
+                        NoFold H k ∧
+                          (target H k).Inacc ∧
+                            (∀ (j : ℕ), PartialSC (target H k) ((target H k).beth.tower j)) ∧
+                              ∃ μ, Witness (target H k) μ
+info: Certificado/ControlSingular.lean:22:0: 'Control1167.after_cohen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlSingular.lean:23:0: 'Puente.PartialSC.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlSingular.lean:24:0: 'Puente.Solovay.sch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlSingular.lean:25:0: 'Puente.Solovay.seq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlSingular.lean:26:0: 'Puente.Sky.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9280/9398] Built Certificado.Vectores (3.0s)
+✔ [9281/9398] Built Certificado.Pesos (3.7s)
+✔ [9282/9398] Built Certificado.Rado (3.0s)
+✔ [9283/9398] Built Certificado.Puntos (4.1s)
+✔ [9284/9398] Built Certificado.RadoTipos (3.7s)
+✔ [9285/9398] Built Certificado.Estratos (3.8s)
+✔ [9286/9398] Built Certificado.RadoGeneral (4.0s)
+✔ [9287/9398] Built Certificado.Soportes (3.0s)
+✔ [9288/9398] Built Certificado.Matrices (4.3s)
+✔ [9289/9398] Built Certificado.Relleno (3.7s)
+✔ [9290/9398] Built Certificado.ReflejoMedida (3.7s)
+✔ [9291/9398] Built Certificado.Columnas (3.6s)
+✔ [9292/9398] Built Certificado.ReflejoNormal (3.5s)
+✔ [9293/9398] Built Certificado.Transversales (3.6s)
+✔ [9294/9398] Built Certificado.ReflejoNivel (3.4s)
+✔ [9295/9398] Built Certificado.Malla (4.4s)
+✔ [9296/9398] Built Certificado.LimiteMedida (3.0s)
+✔ [9297/9398] Built Certificado.Marcha (3.9s)
+✔ [9298/9398] Built Certificado.Obstaculo (3.9s)
+✔ [9299/9398] Built Certificado.Coherente (4.1s)
+✔ [9300/9398] Built Certificado.Saltos (3.8s)
+✔ [9301/9398] Built Certificado.Grandes (3.6s)
+✔ [9302/9398] Built Certificado.Traza (3.5s)
+✔ [9303/9398] Built Certificado.Tallos (3.3s)
+✔ [9304/9399] Built Certificado.Pruebas (3.7s)
+✔ [9305/9399] Built Certificado.Admisible (4.3s)
+✔ [9306/9399] Built Certificado.Seleccion (4.1s)
+✔ [9307/9399] Built YesMetaZFC.SetTheory.Axioms.KPInduction (525ms)
+✔ [9308/9402] Built Certificado.Cortes (3.8s)
+✔ [9309/9402] Built Certificado.Alineacion (3.4s)
+✔ [9310/9402] Built Certificado.Remate (3.7s)
+✔ [9311/9402] Built YesMetaZFC.Tactic.Witness.Maps (747ms)
+✔ [9312/9403] Built Certificado.Caminatas (3.9s)
+✔ [9313/9403] Built Certificado.Insertar (3.7s)
+✔ [9314/9403] Built YesMetaZFC.Tactic.Witness.Standard (504ms)
+✔ [9315/9403] Built YesMetaZFC.SetTheory.Language (359ms)
+✔ [9316/9403] Built Certificado.CotaInferior (3.7s)
+✔ [9317/9403] Built YesMetaZFC.SetTheory.MembershipInduction (551ms)
+✔ [9318/9403] Built Certificado.Decisiones (3.9s)
+✔ [9319/9403] Built Certificado.Adelanto (3.6s)
+✔ [9320/9405] Built Certificado.Guia (3.6s)
+✔ [9321/9405] Built Certificado.Contraccion (3.6s)
+✔ [9322/9416] Built YesMetaZFC.Logic.Theory.Basic (419ms)
+✔ [9323/9416] Built Certificado.Pura (3.9s)
+✔ [9324/9416] Built YesMetaZFC.Logic.FirstOrder.Context.Basic (344ms)
+✔ [9325/9416] Built Certificado.Inferiores (3.4s)
+✔ [9326/9419] Built YesMetaZFC.Logic.FirstOrder.Derivation.Substitution.Basic (845ms)
+✔ [9327/9423] Built Certificado.SinSucesiones (3.3s)
+✔ [9328/9423] Built YesMetaZFC.Logic.FirstOrder.Derivation.Core (774ms)
+✔ [9329/9423] Built YesMetaZFC.SetTheory.InnerModel.Rudimentary.Bounded (680ms)
+✔ [9330/9423] Built Certificado.NombresMag (3.7s)
+✔ [9331/9423] Built YesMetaZFC.Logic.FirstOrder.Derivation.Structural (489ms)
+✔ [9332/9423] Built YesMetaZFC.SetTheory.InnerModel.Rudimentary.Graph (602ms)
+✔ [9333/9423] Built Certificado.Marcas (4.0s)
+✔ [9334/9423] Built YesMetaZFC.Logic.FirstOrder.Derivation.Propositional (414ms)
+✔ [9335/9423] Built YesMetaZFC.SetTheory.InnerModel.Rudimentary.Step (510ms)
+✔ [9336/9423] Built Certificado.Repeticion (3.8s)
+✔ [9337/9423] Built YesMetaZFC.Logic.FirstOrder.Derivation.Classical (386ms)
+✔ [9338/9423] Built Certificado.ConservaMag (3.7s)
+✔ [9339/9423] Built YesMetaZFC.Logic.FirstOrder.Derivation.Consistency (364ms)
+✔ [9340/9423] Built Certificado.Coincidencia (3.8s)
+✔ [9341/9423] Built YesMetaZFC.SetTheory.Definitional.Project.Derivation (455ms)
+✔ [9342/9429] Built Certificado.LimiteMag (3.7s)
+✔ [9343/9431] Built YesMetaZFC.Model.SetTheory.KPInduction (495ms)
+✔ [9344/9431] Built Certificado.OrdenSubido (4.3s)
+✔ [9345/9431] Built YesMetaZFC.SetTheory.KP.Finite (408ms)
+✔ [9346/9432] Built YesMetaZFC.SetTheory.KP.Transitive (426ms)
+✔ [9347/9432] Built Certificado.UnirCohen (3.5s)
+✔ [9348/9432] Built Certificado.RangosGenericos (3.8s)
+✔ [9349/9432] Built YesMetaZFC.SetTheory.KP.Sigma1Operations (533ms)
+✔ [9350/9432] Built YesMetaZFC.SetTheory.KP.Natural (504ms)
+✔ [9351/9432] Built YesMetaZFC.SetTheory.InnerModel.Recursion.Cover (598ms)
+✔ [9352/9432] Built Certificado.CerradoCohen (3.5s)
+✔ [9353/9432] Built Certificado.CofMag (3.8s)
+✔ [9354/9432] Built YesMetaZFC.SetTheory.KP.Sigma1Graph (430ms)
+✔ [9355/9432] Built YesMetaZFC.Model.SetTheory.Nonstandard.StandardCut.Numeral (466ms)
+✔ [9356/9435] Built YesMetaZFC.SetTheory.InnerModel.Recursion.Existence (552ms)
+✔ [9357/9435] Built Certificado.PequenosCohen (3.4s)
+✔ [9358/9435] Built Certificado.ContinuoMag (3.6s)
+✔ [9359/9435] Built YesMetaZFC.SetTheory.InnerModel.Recursion.FunctionGraph (418ms)
+✔ [9360/9435] Built YesMetaZFC.SetTheory.InnerModel.Rudimentary.Closure (570ms)
+✔ [9361/9435] Built YesMetaZFC.Tactic.DSL.FirstOrder.SurfaceSyntax (363ms)
+✔ [9362/9435] Built Certificado.Anticadenas (3.8s)
+✔ [9363/9435] Built Certificado.ParesMag (26s)
+✔ [9364/9435] Built YesMetaZFC.SetTheory.InnerModel.Recursion.Composition (677ms)
+✔ [9365/9435] Built YesMetaZFC.SetTheory.InnerModel.Rudimentary.Hull (459ms)
+✔ [9366/9435] Built YesMetaZFC.Tactic.DSL.FirstOrder.Relation (340ms)
+✔ [9367/9435] Built Certificado.CadenaCohen (17s)
+✔ [9368/9435] Built Certificado.GrafoPares (4.1s)
+✔ [9369/9435] Built Certificado.Magidor (3.6s)
+✔ [9370/9435] Built YesMetaZFC.Model.SetTheory.Internal.Quotient (697ms)
+✔ [9371/9435] Built YesMetaZFC.SetTheory.InnerModel.Separation.Tuple (498ms)
+✔ [9372/9435] Built YesMetaZFC.Tactic.DSL.SetTheory (604ms)
+✔ [9373/9435] Built Certificado.BitsCohen (3.7s)
+ℹ [9374/9435] Built Certificado.ControlMagidor (4.4s)
+info: Certificado/ControlMagidor.lean:30:0: @after_magidor : ∀ {M : Type} [inst : SetModel M] [Countable M],
+  Formula.Realize SetModel.E Fin.elim0 SC →
+    ∀ (n : ℕ),
+      ∃ N x,
+        ∃ (_ : Countable N),
+          ∃ k,
+            k.Inacc ∧
+              ∃ X x_2,
+                ∃ (x_3 : Puente.Small N X),
+                  Ic.mk N X = k.tower n ∧
+                    ∃ H,
+                      ∃ (x_4 : Fact (Gen N H)),
+                        NoFold H k ∧
+                          (target H k).Inacc ∧
+                            (∀ (j : ℕ), PartialSC (target H k) ((target H k).beth.tower j)) ∧
+                              ∃ μ,
+                                Witness (target H k) μ ∧
+                                  ∃ c G,
+                                    ∃ (x_5 : Fact (Gen (Puente.Ext N H) G)),
+                                      NoFold G μ.succ ∧
+                                        NoFold G (target H k) ∧
+                                          (target G (target H k)).cf = target G μ.succ ∧
+                                            (target G (target H k)).Singular ∧
+                                              (Ic.omega (Puente.Ext (Puente.Ext N H) G)).exp <
+                                                  (target G (target H k)).cf ∧
+                                                (∀ i < target G (target H k), i.exp < target G (target H k)) ∧
+                                                  NoPairs (Puente.Ext (Puente.Ext N H) G)
+                                                    (Ck (Puente.Ext N H) G (target H k).V) { dn := Om.zero }
+info: Certificado/ControlMagidor.lean:31:0: 'Control1167.after_magidor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlMagidor.lean:32:0: 'Puente.Mag.coherent_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlMagidor.lean:33:0: 'Puente.Mag.Sequence.Name.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlMagidor.lean:34:0: 'Puente.Mag.Sequence.old' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlMagidor.lean:35:0: 'Puente.Mag.Sequence.no_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlMagidor.lean:36:0: 'Puente.Mag.Sequence.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlMagidor.lean:37:0: 'Puente.Mag.Sequence.cof' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlMagidor.lean:38:0: 'Puente.Mag.Sequence.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9375/9435] Built Certificado.Componente (4.3s)
+✔ [9376/9437] Built YesMetaZFC.Model.SetTheory.Internal.Theory (1.0s)
+✔ [9377/9437] Built Certificado.SepararCohen (12s)
+✔ [9378/9437] Built Certificado.Cilindros (14s)
+✔ [9379/9437] Built Certificado.SoporteCohen (7.3s)
+✔ [9380/9437] Built Certificado.Agrupar (20s)
+✔ [9381/9437] Built YesMetaZFC.SetTheory.Ord.CanonicalPairing (868ms)
+✔ [9382/9438] Built YesMetaZFC.Model.SetTheory.Source.Basic (844ms)
+✔ [9383/9438] Built Certificado.Diagramas (4.6s)
+✔ [9384/9438] Built Certificado.Protegido (3.6s)
+✔ [9385/9438] Built YesMetaZFC.SetTheory.Ord.Code.Pair (545ms)
+✔ [9386/9438] Built YesMetaZFC.SetTheory.Card.Omega (419ms)
+✔ [9387/9438] Built Certificado.Perfiles (3.6s)
+✔ [9388/9440] Built Certificado.SistemasMag (3.4s)
+✔ [9389/9440] Built Certificado.VentanaCohen (3.4s)
+✔ [9390/9440] Built Certificado.LecturaMag (3.5s)
+✔ [9391/9440] Built YesMetaZFC.SetTheory.Ord.Closure (771ms)
+✔ [9392/9440] Built Certificado.Movimientos (10s)
+✔ [9393/9440] Built Certificado.DiagonalMag (3.6s)
+✔ [9394/9440] Built YesMetaZFC.SetTheory.Card.Aleph.Recursion (593ms)
+✔ [9395/9442] Built Certificado.ColumnasCohen (3.6s)
+✔ [9396/9442] Built Certificado.VectoresMag (6.1s)
+✔ [9397/9442] Built Certificado.Cruce (3.3s)
+✔ [9398/9442] Built YesMetaZFC.SetTheory.Card.Arithmetic.Syntax (451ms)
+✔ [9399/9442] Built Certificado.Demandas (3.5s)
+✔ [9400/9442] Built YesMetaZFC.SetTheory.Card.Arithmetic.Basic (404ms)
+✔ [9401/9447] Built Certificado.Representantes (3.2s)
+✔ [9402/9450] Built Certificado.DobleCohen (3.4s)
+✔ [9403/9454] Built YesMetaZFC.SetTheory.Ord.Arithmetic.Closure (472ms)
+✔ [9404/9454] Built Certificado.Compatibilidad (7.1s)
+✔ [9405/9454] Built YesMetaZFC.SetTheory.TaggedUnionConstruction (497ms)
+✔ [9406/9454] Built YesMetaZFC.SetTheory.Ord.Arithmetic.Identity (443ms)
+✔ [9407/9454] Built YesMetaZFC.SetTheory.Card.OrdinalCardinality (432ms)
+✔ [9408/9454] Built Certificado.TransferirCohen (3.9s)
+✔ [9409/9454] Built YesMetaZFC.SetTheory.Ord.Arithmetic.Normal (613ms)
+✔ [9410/9454] Built Certificado.PuntosTipicos (8.8s)
+✔ [9411/9456] Built YesMetaZFC.SetTheory.Ord.Arithmetic.Algebra (967ms)
+✔ [9412/9464] Built Certificado.UnirEjes (9.6s)
+✔ [9413/9464] Built YesMetaZFC.SetTheory.Ord.Arithmetic.Comparison (584ms)
+✔ [9414/9464] Built YesMetaZFC.SetTheory.Ord.FiniteSequenceParsing (434ms)
+✔ [9415/9464] Built Certificado.TuplasMarcadas (3.0s)
+✔ [9416/9464] Built YesMetaZFC.SetTheory.Card.Arithmetic.Equinumerosity (691ms)
+✔ [9417/9464] Built Certificado.Escenas (4.0s)
+✔ [9418/9465] Built YesMetaZFC.SetTheory.Card.Arithmetic.Multiplication (459ms)
+✔ [9419/9465] Built Certificado.Proximidad (4.4s)
+✔ [9420/9466] Built YesMetaZFC.SetTheory.Card.Aleph.Multiplication (541ms)
+✔ [9421/9466] Built YesMetaZFC.Model.SetTheory.Internal.Support (494ms)
+✔ [9422/9466] Built Certificado.MatrizNueva (3.6s)
+✔ [9423/9466] Built YesMetaZFC.SetTheory.Card.InfiniteBound (486ms)
+✔ [9424/9466] Built YesMetaZFC.SetTheory.Ord.Code.Natural (390ms)
+✔ [9425/9466] Built Certificado.AdelgazarCohen (3.9s)
+✔ [9426/9466] Built YesMetaZFC.SetTheory.Card.CountablePair (477ms)
+✔ [9427/9467] Built YesMetaZFC.SetTheory.Ord.Code.Prefix (486ms)
+✔ [9428/9467] Built Certificado.TresEtapas (3.4s)
+✔ [9429/9470] Built YesMetaZFC.SetTheory.Card.FiniteSequenceSyntax (470ms)
+✔ [9430/9470] Built YesMetaZFC.SetTheory.DependentChoice (462ms)
+✔ [9431/9471] Built Certificado.Objetivos (3.5s)
+✔ [9432/9471] Built YesMetaZFC.SetTheory.Card.FiniteSequenceRecursion (428ms)
+✔ [9433/9471] Built YesMetaZFC.SetTheory.Fiber (420ms)
+✔ [9434/9471] Built Certificado.SoportesTipicos (3.6s)
+✔ [9435/9471] Built YesMetaZFC.SetTheory.RelationChain (474ms)
+✔ [9436/9472] Built YesMetaZFC.SetTheory.Ord.Code.Sequence (477ms)
+✔ [9437/9472] Built YesMetaZFC.SetTheory.Card.CountableUnion (491ms)
+✔ [9438/9472] Built Certificado.LimitesTipicos (8.5s)
+✔ [9439/9472] Built YesMetaZFC.SetTheory.Card.FiniteSequenceNumbering (581ms)
+✔ [9440/9472] Built YesMetaZFC.Model.SetTheory.Types.CanonicalCode (530ms)
+✔ [9441/9472] Built YesMetaZFC.SetTheory.CountableClub (457ms)
+✔ [9442/9472] Built Certificado.PaletasTipicas (3.8s)
+✔ [9443/9472] Built YesMetaZFC.Model.SetTheory.Internal.Countable (424ms)
+✔ [9444/9472] Built Certificado.Rondas (4.4s)
+✔ [9445/9472] Built YesMetaZFC.Model.SetTheory.Reflection.SkolemSyntax (530ms)
+✔ [9446/9472] Built Certificado.RealizarPuntos (6.5s)
+✔ [9447/9477] Built YesMetaZFC.Model.SetTheory.Internal.TarskiVaughtSyntax (431ms)
+✔ [9448/9479] Built YesMetaZFC.Model.SetTheory.Internal.FiniteSource (646ms)
+✔ [9449/9479] Built Certificado.NivelesMag (3.9s)
+✔ [9450/9481] Built YesMetaZFC.SetTheory.Card.Cofinality.Syntax (412ms)
+✔ [9451/9484] Built Certificado.SeguridadMag (4.1s)
+✔ [9452/9484] Built YesMetaZFC.SetTheory.Card.Cofinality.Basic (510ms)
+✔ [9453/9488] Built YesMetaZFC.SetTheory.FunctionRetraction (421ms)
+✔ [9454/9488] Built Certificado.ColumnasNivel (4.9s)
+✔ [9455/9488] Built YesMetaZFC.SetTheory.KP.Ordinal (444ms)
+✔ [9456/9488] Built YesMetaZFC.SetTheory.Card.Cofinality.LimitLength (386ms)
+✔ [9457/9488] Built YesMetaZFC.SetTheory.Card.Cofinality.Composition (414ms)
+✔ [9458/9488] Built YesMetaZFC.Model.SetTheory.Embedding.ElementarySyntax (482ms)
+✔ [9459/9488] Built Certificado.Regiones (3.7s)
+✔ [9460/9488] Built YesMetaZFC.SetTheory.Card.Cofinality.OrderType (436ms)
+✔ [9461/9490] Built Certificado.ColumnasMag (4.0s)
+✔ [9462/9490] Built YesMetaZFC.SetTheory.Card.Cofinality.Comparison (509ms)
+✔ [9463/9490] Built Certificado.EventosMag (4.1s)
+✔ [9464/9490] Built YesMetaZFC.SetTheory.Collapse.Congruence (659ms)
+✔ [9465/9491] Built YesMetaZFC.SetTheory.Card.Cofinality.Boundedness (570ms)
+✔ [9466/9491] Built Certificado.ColumnasVivas (9.1s)
+✔ [9467/9491] Built YesMetaZFC.SetTheory.Collapse.Mostowski (660ms)
+✔ [9468/9491] Built YesMetaZFC.SetTheory.InnerModel.Separation.Atomic (489ms)
+✔ [9469/9491] Built YesMetaZFC.SetTheory.Card.SmallBound (422ms)
+✔ [9470/9491] Built Certificado.RangosCero (8.4s)
+✔ [9471/9491] Built YesMetaZFC.SetTheory.Card.FiniteSequenceCountable (494ms)
+✔ [9472/9491] Built Certificado.TrianguloIzquierdo (3.3s)
+✔ [9473/9491] Built YesMetaZFC.SetTheory.CountableChain (449ms)
+✔ [9474/9500] Built Certificado.TrianguloDerecho (3.3s)
+✔ [9475/9500] Built YesMetaZFC.Model.SetTheory.Internal.TarskiVaught (520ms)
+✔ [9476/9500] Built Certificado.RamasMag (3.8s)
+✔ [9477/9500] Built YesMetaZFC.Tactic.Transfer.Base (596ms)
+✔ [9478/9500] Built YesMetaZFC.Model.SetTheory.Embedding.Elementary (418ms)
+✔ [9479/9500] Built Certificado.Centros (3.7s)
+✔ [9480/9500] Built YesMetaZFC.Tactic.Transfer.Reading (693ms)
+✔ [9481/9503] Built YesMetaZFC.Model.SetTheory.Source.Elementary (429ms)
+✔ [9482/9503] Built Certificado.Grupos (5.2s)
+✔ [9483/9503] Built YesMetaZFC.Tactic.Transfer.Link (674ms)
+✔ [9484/9503] Built YesMetaZFC.SetTheory.Cumulative (503ms)
+✔ [9485/9503] Built Certificado.Homogeneidad (4.2s)
+✔ [9486/9505] Built YesMetaZFC.Tactic.Transfer.Syntax (479ms)
+✔ [9487/9507] Built YesMetaZFC.SetTheory.CumulativeRank (457ms)
+✔ [9488/9507] Built Certificado.UnionMag (4.6s)
+✔ [9489/9507] Built YesMetaZFC.Tactic.Transfer (619ms)
+✔ [9490/9509] Built YesMetaZFC.SetTheory.CumulativeSelection (471ms)
+✔ [9491/9509] Built YesMetaZFC.SetTheory.TransitiveClosure (401ms)
+✔ [9492/9509] Built YesMetaZFC.SetTheory.Card.OrdinalImage (414ms)
+✔ [9493/9509] Built Certificado.TernasMag (5.1s)
+✔ [9494/9509] Built YesMetaZFC.Model.SetTheory.ProjectBounded (421ms)
+✔ [9495/9509] Built YesMetaZFC.SetTheory.Rank (422ms)
+✔ [9496/9512] Built YesMetaZFC.SetTheory.Card.Finite (523ms)
+✔ [9497/9512] Built Certificado.GrafoTernas (4.6s)
+✔ [9498/9512] Built Certificado.TransportarColores (3.9s)
+✔ [9499/9512] Built YesMetaZFC.SetTheory.InnerModel.Separation.Formula (634ms)
+✔ [9500/9512] Built YesMetaZFC.SetTheory.RankImage (446ms)
+✔ [9501/9512] Built YesMetaZFC.SetTheory.Card.Properties.Syntax (362ms)
+✔ [9502/9512] Built Certificado.FlechaTernas (3.8s)
+✔ [9503/9512] Built Certificado.Contraejemplo (5.5s)
+✔ [9504/9512] Built YesMetaZFC.SetTheory.Collapse.Transport (615ms)
+✔ [9505/9512] Built YesMetaZFC.SetTheory.Hereditary (440ms)
+✔ [9506/9512] Built YesMetaZFC.SetTheory.Card.Properties.Basic (382ms)
+ℹ [9507/9512] Built Certificado.ControlAmbas (3.4s)
+info: Certificado/ControlAmbas.lean:11:0: @same_world : ∀ {M : Type} [inst : SetModel M] [Countable M],
+  Formula.Realize SetModel.E Fin.elim0 SC → ∃ N x, ∃ (_ : Countable N), Counterexample N
+info: Certificado/ControlAmbas.lean:12:0: def Puente.Counterexample : (M : Type) → [SetModel M] → Prop :=
+fun M [SetModel M] =>
+  ∃ L x,
+    ∃ (x_1 : Puente.Small M L),
+      ∃ x_2,
+        ∃ (_ : IWO M L),
+          (Ic.mk M L).Singular ∧
+            (Ic.omega M).exp < (Ic.mk M L).cf ∧
+              (∀ i < Ic.mk M L, i.exp < Ic.mk M L) ∧
+                NoPairs M L Om.zero ∧
+                  ∃ X x_4,
+                    ∃ (x_5 : Puente.Small M X),
+                      ∃ x_6, ∃ (_ : IWO M X), Ic.mk M X ≤ (Ic.mk M L).exp ∧ Triples (Ic.mk M L) X Om.zero
+info: Certificado/ControlAmbas.lean:13:0: def Puente.NoPairs : (M A : Type) →
+  [inst : SetModel M] → [inst_1 : Cod M A] → [Puente.Small M A] → [LinearOrder A] → {C : Type} → [Cod M C] → C → Prop :=
+fun M A [SetModel M] [Cod M A] [Puente.Small M A] [LinearOrder A] {C} [Cod M C] z =>
+  ∃ f,
+    (Df M fun t => f t.1 t.2) ∧
+      (∀ (i : C), i ≠ z → ∀ (x y w : A), x < y → y < w → f x y = i → f x w = i → f y w = i → False) ∧
+        ∀ (p : A → Prop), Df M p → Ic.mk M A ≤ num M p → ∃ x y, p x ∧ p y ∧ x < y ∧ f x y ≠ z
+info: Certificado/ControlAmbas.lean:14:0: def Puente.Triples : {M : Type} →
+  [inst : SetModel M] →
+    Ic M → (X : Type) → [inst_1 : Cod M X] → [Puente.Small M X] → [LinearOrder X] → {S : Type} → [Cod M S] → S → Prop :=
+fun {M} [SetModel M] l X [Cod M X] [Puente.Small M X] [LinearOrder X] {S} [Cod M S] o =>
+  ∀ (F : X → X → X → S),
+    (Df M fun z => F z.1 z.2.1 z.2.2) →
+      Symmetric3 F →
+        NoFour F o → ∃ p, Df M p ∧ l ≤ num M p ∧ ∀ (x y z : X), p x → p y → p z → x < y → y < z → F x y z = o
+info: Certificado/ControlAmbas.lean:15:0: 'Control1167.same_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlAmbas.lean:16:0: 'Puente.Mag.Levels.triples_magidor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlAmbas.lean:17:0: 'Puente.Cohen.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlAmbas.lean:18:0: 'Puente.Cohen.Layer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Certificado/ControlAmbas.lean:19:0: 'Puente.Points.Window.Ready.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9508/9512] Built Certificado.Negativa (4.0s)
+✔ [9510/9512] Built YesMetaZFC.Model.SetTheory.Sigma1Substructure (490ms)
+✔ [9511/9516] Built YesMetaZFC.Model.SetTheory.Internal.Hereditary (515ms)
+✔ [9512/9516] Built YesMetaZFC.Model.Values (348ms)
+✔ [9513/9516] Built YesMetaZFC.Model.FirstOrder.Semantics (409ms)
+✔ [9514/9516] Built YesMetaZFC.Model.FirstOrder.Theory (356ms)
+✔ [9515/9517] Built YesMetaZFC.Model.SetTheory.ProjectSemantics (927ms)
+✔ [9516/9527] Built YesMetaZFC.Logic.FirstOrder.Context (330ms)
+✔ [9517/9527] Built YesMetaZFC.Logic.FirstOrder.FreshVariable (526ms)
+✔ [9518/9527] Built YesMetaZFC.Model.SetTheory.ProjectExtensional (386ms)
+✔ [9519/9527] Built YesMetaZFC.Logic.FirstOrder.Derivation.Quantifier (355ms)
+✔ [9520/9527] Built YesMetaZFC.Logic.FirstOrder.Derivation.Substitution (568ms)
+✔ [9521/9534] Built YesMetaZFC.Model.FirstOrder.SubstitutionSemantics (727ms)
+✔ [9522/9534] Built YesMetaZFC.Logic.FirstOrder.QuantifierFragment (546ms)
+✔ [9523/9534] Built YesMetaZFC.Model.FirstOrder.Soundness (418ms)
+✔ [9524/9537] Built YesMetaZFC.Model.FirstOrder.Morphism (493ms)
+✔ [9525/9538] Built YesMetaZFC.Model.Semantics.Instances (801ms)
+✔ [9526/9538] Built YesMetaZFC.SetTheory.Card.SmallUnion (443ms)
+✔ [9527/9538] Built YesMetaZFC.Model.FirstOrder.Elementary (373ms)
+✔ [9528/9538] Built YesMetaZFC.Model.Semantics.Substitution (570ms)
+✔ [9529/9538] Built YesMetaZFC.SetTheory.CumulativeClosure (475ms)
+✔ [9530/9540] Built YesMetaZFC.SetTheory.HereditaryClosure (428ms)
+✔ [9531/9540] Built YesMetaZFC.Model.FirstOrder.Substructure (421ms)
+✔ [9532/9540] Built YesMetaZFC.Model.Semantics.Background (408ms)
+✔ [9533/9540] Built YesMetaZFC.SetTheory.HereditaryAlgebra (438ms)
+✔ [9534/9540] Built YesMetaZFC.Model.SetTheory.ProjectSoundness (347ms)
+✔ [9535/9540] Built YesMetaZFC.Model.SetTheory.ProjectElementary (390ms)
+✔ [9536/9540] Built YesMetaZFC.Model.SetTheory.ProjectEmbedding (370ms)
+✔ [9537/9543] Built YesMetaZFC.Model.SetTheory.Embedding.PredicateTrace (813ms)
+✔ [9538/9543] Built YesMetaZFC.Model.SetTheory.Internal.Isomorphism (521ms)
+✔ [9539/9543] Built YesMetaZFC.SetTheory.Collapse.RelationSyntax (499ms)
+✔ [9540/9543] Built YesMetaZFC.Model.SetTheory.Internal.UniversalClosure (711ms)
+✔ [9541/9543] Built YesMetaZFC.SetTheory.Collapse.RelationExistence (497ms)
+✔ [9542/9547] Built YesMetaZFC.SetTheory.Collapse.RelationIso (435ms)
+✔ [9543/9549] Built YesMetaZFC.SetTheory.FunctionSpaceAlgebra (712ms)
+✔ [9544/9549] Built YesMetaZFC.SetTheory.Card.Cantor (437ms)
+✔ [9545/9550] Built YesMetaZFC.SetTheory.Card.Arithmetic.Exponentiation (435ms)
+✔ [9546/9550] Built YesMetaZFC.SetTheory.Card.PowerBound (396ms)
+✔ [9547/9551] Built YesMetaZFC.SetTheory.Card.Arithmetic.PowerSet (471ms)
+✔ [9548/9551] Built YesMetaZFC.Model.SetTheory.Internal.FunctionCode (447ms)
+✔ [9549/9551] Built YesMetaZFC.SetTheory.Card.PowerFunction (407ms)
+✔ [9550/9553] Built YesMetaZFC.SetTheory.Card.FiniteImage (454ms)
+✔ [9551/9554] Built YesMetaZFC.SetTheory.FinitaryHullSyntax (420ms)
+✔ [9552/9554] Built YesMetaZFC.Model.SetTheory.Internal.SmallSkolemSyntax (980ms)
+✔ [9553/9558] Built YesMetaZFC.Model.SetTheory.Relations.Separation (424ms)
+✔ [9554/9559] Built YesMetaZFC.SetTheory.FinitaryHullStep (486ms)
+✔ [9555/9559] Built YesMetaZFC.Model.SetTheory.Internal.Collapse (540ms)
+✔ [9556/9559] Built YesMetaZFC.SetTheory.FinitaryHull (508ms)
+✔ [9557/9559] Built YesMetaZFC.SetTheory.FinitaryClub (462ms)
+✔ [9558/9568] Built YesMetaZFC.Model.SetTheory.Reflection.RankSkolem (474ms)
+✔ [9559/9568] Built YesMetaZFC.SetTheory.FinitaryTraceSyntax (424ms)
+✔ [9560/9568] Built YesMetaZFC.SetTheory.FinitaryTrace (484ms)
+✔ [9561/9570] Built YesMetaZFC.Model.SetTheory.Embedding.ElementaryTrace (437ms)
+✔ [9562/9570] Built YesMetaZFC.Model.SetTheory.Internal.SeparationHull (458ms)
+✔ [9563/9570] Built YesMetaZFC.Model.SetTheory.Internal.CollectionCode (438ms)
+✔ [9564/9573] Built YesMetaZFC.Model.SetTheory.Relations.CollectCode (1.5s)
+✔ [9565/9574] Built YesMetaZFC.Model.SetTheory.Internal.Uniformization (470ms)
+✔ [9566/9574] Built YesMetaZFC.SetTheory.HereditaryFunction (392ms)
+✔ [9567/9574] Built YesMetaZFC.Model.SetTheory.Source.Theory (626ms)
+✔ [9568/9574] Built YesMetaZFC.SetTheory.CumulativeFunction (443ms)
+✔ [9569/9574] Built YesMetaZFC.Model.SetTheory.Internal.UniformizationSource (521ms)
+✔ [9570/9576] Built YesMetaZFC.Model.SetTheory.Reflection.TransitiveSequence (672ms)
+✔ [9571/9576] Built YesMetaZFC.Model.SetTheory.Source.CollectionBasis (2.3s)
+✔ [9572/9576] Built YesMetaZFC.Model.SetTheory.Source.FinitePartial (494ms)
+✔ [9573/9576] Built YesMetaZFC.SetTheory.Collapse.Uniqueness (424ms)
+✔ [9574/9576] Built YesMetaZFC.Model.SetTheory.Relations.Collection (951ms)
+✔ [9575/9582] Built YesMetaZFC.SetTheory.Collapse.EmbeddingFixed (426ms)
+✔ [9576/9582] Built YesMetaZFC.SetTheory.Definitional.Project.Hierarchy.Levy (352ms)
+✔ [9577/9582] Built YesMetaZFC.SetTheory.HereditarySequences (402ms)
+✔ [9578/9582] Built YesMetaZFC.SetTheory.CumulativeCertificate (449ms)
+✔ [9579/9582] Built YesMetaZFC.SetTheory.CumulativeRelative (449ms)
+✔ [9580/9585] Built YesMetaZFC.SetTheory.CumulativeRelativeAlgebra (465ms)
+✔ [9581/9590] Built YesMetaZFC.Model.SetTheory.Embedding.RankFixed (657ms)
+✔ [9582/9591] Built YesMetaZFC.Model.SetTheory.LevyReflection.Parameters (474ms)
+✔ [9583/9591] Built YesMetaZFC.SetTheory.CumulativeUnion (393ms)
+✔ [9584/9591] Built YesMetaZFC.Model.SetTheory.LevyReflection.Collection (471ms)
+✔ [9585/9591] Built YesMetaZFC.Model.SetTheory.LevyReflection.Step (437ms)
+✔ [9586/9594] Built YesMetaZFC.Model.SetTheory.LevyReflection.Closure (455ms)
+✔ [9587/9595] Built YesMetaZFC.Model.SetTheory.LevyReflection.Relativization (988ms)
+✔ [9588/9595] Built YesMetaZFC.SetTheory.Axioms.DependentChoice (440ms)
+✔ [9589/9595] Built YesMetaZFC.Model.SetTheory.LevyReflection.Decode (514ms)
+✔ [9590/9595] Built YesMetaZFC.SetTheory.KP.TransitiveInduction (391ms)
+✔ [9591/9595] Built YesMetaZFC.Model.SetTheory.DependentChoice (401ms)
+✔ [9592/9595] Built YesMetaZFC.Model.SetTheory.LevyReflection.Bounded (428ms)
+✔ [9593/9595] Built YesMetaZFC.Model.SetTheory.Source.ClosureSyntax (873ms)
+✔ [9594/9598] Built YesMetaZFC.SetTheory.Collapse.RelationSequence (440ms)
+✔ [9595/9600] Built YesMetaZFC.SetTheory.Ord.Arithmetic.Noncommutative (446ms)
+✔ [9596/9600] Built YesMetaZFC.SetTheory.Ord.PrimePower (405ms)
+✔ [9597/9600] Built YesMetaZFC.SetTheory.Descriptive.Topology.Space (442ms)
+✔ [9598/9601] Built YesMetaZFC.SetTheory.Ord.NaturalPrime (500ms)
+✔ [9599/9603] Built YesMetaZFC.SetTheory.Descriptive.Coding.Prefix (420ms)
+✔ [9600/9609] Built YesMetaZFC.SetTheory.Descriptive.Topology.Topology (514ms)
+✔ [9601/9609] Built YesMetaZFC.SetTheory.Card.FiniteSequenceEnd (422ms)
+✔ [9602/9609] Built YesMetaZFC.Model.SetTheory.Nonstandard.StandardCut (409ms)
+✔ [9603/9609] Built YesMetaZFC.SetTheory.Descriptive.Tree.TreeTail (625ms)
+✔ [9604/9609] Built YesMetaZFC.SetTheory.Descriptive.Coding.SequenceCons (413ms)
+✔ [9605/9609] Built YesMetaZFC.SetTheory.Descriptive.Game.GameShift (556ms)
+✔ [9606/9609] Built YesMetaZFC.Model.SetTheory.Relations.Parity (2.7s)
+✔ [9607/9609] Built YesMetaZFC.Model.SetTheory.Embedding.Relative (501ms)
+✔ [9608/9616] Built YesMetaZFC.Model.SetTheory.Internal.FiniteRecordRelative (618ms)
+✔ [9609/9616] Built YesMetaZFC.SetTheory.InnerModel.Order.Selection (403ms)
+✔ [9610/9616] Built YesMetaZFC.SetTheory.InnerModel.Order.Coordinates (436ms)
+✔ [9611/9618] Built YesMetaZFC.SetTheory.InnerModel.Order.Tuple (483ms)
+✔ [9612/9621] Built YesMetaZFC.SetTheory.InnerModel.Order.Relation (450ms)
+✔ [9613/9621] Built YesMetaZFC.SetTheory.InnerModel.Separation.Family (433ms)
+✔ [9614/9621] Built YesMetaZFC.SetTheory.InnerModel.Order.Image (527ms)
+✔ [9615/9626] Built YesMetaZFC.SetTheory.InnerModel.Rudimentary.FamilyBound (584ms)
+✔ [9616/9627] Built YesMetaZFC.SetTheory.InnerModel.Order.Step (484ms)
+✔ [9617/9627] Built YesMetaZFC.SetTheory.InnerModel.Separation.Enclosure (419ms)
+✔ [9618/9628] Built YesMetaZFC.SetTheory.InnerModel.Separation.Definable (395ms)
+✔ [9619/9628] Built YesMetaZFC.SetTheory.InnerModel.Order.Formula (514ms)
+✔ [9620/9628] Built YesMetaZFC.SetTheory.KP.Sigma1Matrix (413ms)
+✔ [9621/9628] Built YesMetaZFC.SetTheory.InnerModel.Rudimentary.SetImage (421ms)
+✔ [9622/9628] Built YesMetaZFC.SetTheory.InnerModel.Separation.Bounded (407ms)
+✔ [9623/9628] Built YesMetaZFC.SetTheory.InnerModel.Order.Sigma1 (625ms)
+✔ [9624/9632] Built YesMetaZFC.SetTheory.InnerModel.Separation.Witness (426ms)
+✔ [9625/9633] Built YesMetaZFC.SetTheory.InnerModel.Order.LocalSuccessor (497ms)
+✔ [9626/9633] Built YesMetaZFC.SetTheory.InnerModel.Jensen.Operator (421ms)
+✔ [9627/9635] Built YesMetaZFC.SetTheory.InnerModel.Order.Projection (433ms)
+✔ [9628/9635] Built YesMetaZFC.SetTheory.InnerModel.Order.State (441ms)
+✔ [9629/9635] Built YesMetaZFC.SetTheory.InnerModel.Recursion.LocalCover (393ms)
+✔ [9630/9637] Built YesMetaZFC.SetTheory.InnerModel.Order.Join (433ms)
+✔ [9631/9641] Built YesMetaZFC.SetTheory.InnerModel.Recursion.LocalExtend (445ms)
+✔ [9632/9641] Built YesMetaZFC.SetTheory.InnerModel.Order.JoinOrder (426ms)
+✔ [9633/9644] Built YesMetaZFC.SetTheory.InnerModel.Order.Operator (405ms)
+✔ [9634/9644] Built YesMetaZFC.SetTheory.InnerModel.Recursion.LocalRestrict (420ms)
+✔ [9635/9644] Built YesMetaZFC.SetTheory.InnerModel.Order.Coherence (492ms)
+✔ [9636/9644] Built YesMetaZFC.SetTheory.InnerModel.Order.OperatorWitness (459ms)
+✔ [9637/9644] Built YesMetaZFC.SetTheory.InnerModel.Jensen.Hierarchy (452ms)
+✔ [9638/9644] Built YesMetaZFC.SetTheory.InnerModel.Order.History (450ms)
+✔ [9639/9647] Built YesMetaZFC.SetTheory.InnerModel.Order.HistorySuccessor (459ms)
+✔ [9640/9651] Built YesMetaZFC.SetTheory.InnerModel.Order.HistoryLimit (565ms)
+✔ [9641/9651] Built YesMetaZFC.SetTheory.InnerModel.Jensen.Class (443ms)
+✔ [9642/9653] Built YesMetaZFC.SetTheory.InnerModel.Order.HistoryLocal (459ms)
+✔ [9643/9653] Built YesMetaZFC.SetTheory.Axioms.Constructible (374ms)
+✔ [9644/9653] Built YesMetaZFC.SetTheory.InnerModel.Jensen.Separation (414ms)
+✔ [9645/9653] Built YesMetaZFC.SetTheory.InnerModel.Order.Macro (502ms)
+✔ [9646/9655] Built YesMetaZFC.SetTheory.Collapse.Cardinality (423ms)
+✔ [9647/9655] Built YesMetaZFC.SetTheory.InnerModel.Jensen.Model (456ms)
+✔ [9648/9655] Built YesMetaZFC.SetTheory.InnerModel.Order.Uniform (455ms)
+✔ [9649/9655] Built YesMetaZFC.Model.SetTheory.Internal.SmallHull (398ms)
+✔ [9650/9657] Built YesMetaZFC.SetTheory.InnerModel.Jensen.Constructibility (620ms)
+✔ [9651/9657] Built YesMetaZFC.SetTheory.Collapse.Sigma1Bound (505ms)
+✔ [9652/9657] Built YesMetaZFC.SetTheory.InnerModel.Order.InternalState (422ms)
+✔ [9653/9657] Built YesMetaZFC.SetTheory.InnerModel.Jensen.ZF.Separation (498ms)
+✔ [9654/9658] Built YesMetaZFC.SetTheory.InnerModel.Condensation.Collapse (514ms)
+✔ [9655/9660] Built YesMetaZFC.SetTheory.InnerModel.Jensen.ZF.Model (440ms)
+✔ [9656/9660] Built YesMetaZFC.SetTheory.InnerModel.Condensation.Size (411ms)
+✔ [9657/9662] Built YesMetaZFC.SetTheory.InnerModel.Order.InitialSigma1 (548ms)
+✔ [9658/9662] Built YesMetaZFC.SetTheory.Definitional.Project.GlobalOrder (390ms)
+✔ [9659/9665] Built YesMetaZFC.SetTheory.GlobalChoice (456ms)
+✔ [9660/9665] Built YesMetaZFC.SetTheory.InnerModel.Order.Statement (466ms)
+✔ [9661/9665] Built YesMetaZFC.SetTheory.Continuum (425ms)
+✔ [9662/9665] Built YesMetaZFC.SetTheory.InnerModel.Jensen.ZF.Choice (392ms)
+✔ [9663/9665] Built YesMetaZFC.SetTheory.GeneralizedContinuum (410ms)
+✔ [9664/9669] Built YesMetaZFC.SetTheory.InnerModel.GCH.Model (434ms)
+✔ [9665/9669] Built YesMetaZFC.Logic.FirstOrder.Derivation.Equality (352ms)
+✔ [9666/9669] Built YesMetaZFC.Logic.FirstOrder.Derivation (310ms)
+✔ [9667/9676] Built YesMetaZFC.Model.Henkin.ProofTheoryCore (409ms)
+✔ [9668/9678] Built YesMetaZFC.Model.Henkin.ProofTheory (308ms)
+✔ [9669/9678] Built YesMetaZFC.Logic.FirstOrder.FunctionMap (653ms)
+✔ [9670/9678] Built YesMetaZFC.Logic.FirstOrder.FormulaComplexity (578ms)
+✔ [9671/9680] Built YesMetaZFC.Model.Henkin.Signature (610ms)
+✔ [9672/9680] Built YesMetaZFC.Model.Henkin.Elimination (1.7s)
+✔ [9673/9680] Built YesMetaZFC.Logic.FirstOrder.NatPairing (396ms)
+✔ [9674/9681] Built YesMetaZFC.Model.Henkin.Transport (615ms)
+✔ [9675/9684] Built YesMetaZFC.Model.Henkin.Construction (492ms)
+✔ [9676/9684] Built YesMetaZFC.Model.Henkin.Embedding (866ms)
+✔ [9677/9684] Built YesMetaZFC.Model.Henkin.Schedule (355ms)
+✔ [9678/9684] Built YesMetaZFC.Model.Henkin.MaximalTheory (422ms)
+✔ [9679/9690] Built YesMetaZFC.Model.Henkin.WitnessSupport (1.4s)
+✔ [9680/9692] Built YesMetaZFC.Model.Henkin.CanonicalModel (629ms)
+✔ [9681/9692] Built YesMetaZFC.Model.Henkin.Conservativity (2.0s)
+✔ [9682/9692] Built YesMetaZFC.Model.Henkin.SyntaxNatCoding (989ms)
+✔ [9683/9692] Built YesMetaZFC.Model.Henkin.TruthLemma (566ms)
+✔ [9684/9692] Built YesMetaZFC.Model.SetTheory.CountableSyntax (345ms)
+✔ [9685/9692] Built YesMetaZFC.Model.Henkin.StrongCompleteness (387ms)
+✔ [9686/9694] Built YesMetaZFC.Model.SetTheory.ProjectCompleteness (364ms)
+✔ [9687/9695] Built Jensen (788ms)
+✔ [9688/9695] Built YesMetaZFC.SetTheory.Ideal.Syntax (517ms)
+✔ [9689/9696] Built Thinning (574ms)
+✔ [9690/9696] Built YesMetaZFC.SetTheory.Ord.SubsetRank (435ms)
+✔ [9691/9696] Built YesMetaZFC.SetTheory.Ideal.Club (478ms)
+✔ [9692/9696] Built Transitions (559ms)
+✔ [9693/9696] Built System (626ms)
+✔ [9694/9697] Built YesMetaZFC.SetTheory.Card.Cofinality.OmegaAddition (429ms)
+✔ [9695/9697] Built Width (573ms)
+✔ [9696/9706] Built YesMetaZFC.SetTheory.Card.Properties.Regularity (377ms)
+✔ [9697/9706] Built YesMetaZFC.SetTheory.Card.SmallEnumeration (393ms)
+✔ [9698/9706] Built YesMetaZFC.Model.SetTheory.TransitiveImage (441ms)
+✔ [9699/9716] Built YesMetaZFC.SetTheory.Card.BoundedComparison (408ms)
+✔ [9700/9716] Built YesMetaZFC.SetTheory.Card.Properties.SuccessorRegularity (404ms)
+✔ [9701/9716] Built YesMetaZFC.SetTheory.IndexedIteration (479ms)
+✔ [9702/9732] Built YesMetaZFC.SetTheory.Ideal.CardinalSquare (457ms)
+✔ [9703/9744] Built YesMetaZFC.SetTheory.Card.Cofinality.Countable (478ms)
+✔ [9704/9744] Built YesMetaZFC.SetTheory.Ideal.CardinalSquareTransfer (408ms)
+✔ [9705/9768] Built YesMetaZFC.SetTheory.Card.FiniteOrdinal (431ms)
+✔ [9706/9768] Built YesMetaZFC.SetTheory.FunctionImage (420ms)
+✔ [9707/9773] Built SquareRank (458ms)
+✔ [9708/9773] Built YesMetaZFC.SetTheory.Ord.FiniteParameterOrder (516ms)
+✔ [9709/9773] Built YesMetaZFC.SetTheory.Card.FiniteFamilySpace (423ms)
+✔ [9710/9773] Built SquareTransfer (433ms)
+✔ [9711/9820] Built YesMetaZFC.SetTheory.KP.OrdinalLimit (660ms)
+✔ [9712/9820] Built SquareStatement (456ms)
+✔ [9713/9820] Built YesMetaZFC.SetTheory.Card.ChoiceCardinality (384ms)
+✔ [9714/9820] Built SquareLadder (439ms)
+✔ [9715/9820] Built YesMetaZFC.SetTheory.Card.FiniteFiber (436ms)
+✔ [9716/9820] Built SquareCompletion (487ms)
+✔ [9717/9820] Built SquarePullback (465ms)
+✔ [9718/9820] Built SquareTrace (428ms)
+✔ [9719/9820] Built SquareRecursion (498ms)
+✔ [9720/9820] Built SquareCompression (483ms)
+✔ [9721/9820] Built SquareTail (486ms)
+✔ [9722/9820] Built SquareReduction (459ms)
+✔ [9723/9820] Built FineClosure (502ms)
+✔ [9724/9824] Built FineUnion (466ms)
+✔ [9725/9826] Built FineCuts (517ms)
+✔ [9726/9826] Built Fragmento.Cierre (22s)
+✔ [9727/9831] Built FineFixed (861ms)
+✔ [9728/9831] Built Fragmento.Cotas (3.4s)
+✔ [9729/9831] Built Fragmento.Herencia (3.3s)
+✔ [9730/9834] Built FineReach (546ms)
+✔ [9731/9834] Built Fragmento.Sentencia (3.7s)
+✔ [9732/9837] Built FineContinuity (473ms)
+✔ [9733/9837] Built Fragmento.Lectura (4.9s)
+✔ [9734/9837] Built Fragmento.Regreso (3.3s)
+✔ [9735/9837] Built FineCaps (554ms)
+✔ [9736/9837] Built Fragmento.Grado (3.4s)
+✔ [9737/9837] Built FinePeak (472ms)
+✔ [9738/9837] Built Fragmento.Cortes (3.3s)
+✔ [9739/9837] Built FineSteering (532ms)
+✔ [9740/9837] Built Fragmento.Espejo (3.4s)
+✔ [9741/9837] Built FineGuide (492ms)
+✔ [9742/9837] Built Fragmento.Cerrado (3.3s)
+✔ [9743/9837] Built FineTail (564ms)
+✔ [9744/9837] Built Fragmento.Absoluta (3.3s)
+✔ [9745/9837] Built Fragmento.Segmento (3.3s)
+✔ [9746/9837] Built FineFinal (495ms)
+✔ [9747/9837] Built Fragmento.Interior (3.4s)
+✔ [9748/9837] Built FineAccumulation (498ms)
+✔ [9749/9837] Built Fragmento.Axiomas (3.3s)
+✔ [9750/9837] Built Fragmento.Reflexion (3.4s)
+✔ [9751/9840] Built FineRow (527ms)
+✔ [9752/9840] Built Fragmento.Ordinal (3.4s)
+✔ [9753/9840] Built FineCopies (518ms)
+✔ [9754/9846] Built Fragmento.Sala (3.4s)
+✔ [9755/9846] Built Fragmento.Minimo (3.4s)
+✔ [9756/9846] Built FineMatch (514ms)
+✔ [9757/9846] Built Fragmento.Critica (3.3s)
+✔ [9758/9846] Built Fragmento.Cadena (3.3s)
+✔ [9759/9846] Built FineProjection (473ms)
+✔ [9760/9846] Built Fragmento.Fijas (3.3s)
+✔ [9761/9846] Built Fragmento.Listas (3.3s)
+✔ [9762/9849] Built FineTransport (491ms)
+✔ [9763/9849] Built Fragmento.Guardia (3.3s)
+✔ [9764/9849] Built FineCondensed (510ms)
+✔ [9765/9849] Built Fragmento.Soportes (3.3s)
+✔ [9766/9849] Built Fragmento.Partitura (3.3s)
+✔ [9767/9849] Built FineWindow (512ms)
+✔ [9768/9849] Built Fragmento.Finita (3.4s)
+✔ [9769/9854] Built Fragmento.Reflejada (3.7s)
+✔ [9770/9856] Built FineRestriction (506ms)
+✔ [9771/9856] Built Fragmento.Una (3.3s)
+✔ [9772/9856] Built Fragmento.Trazas (3.4s)
+✔ [9773/9856] Built Fragmento.Sucesiones (3.3s)
+✔ [9774/9856] Built FineAgreement (477ms)
+✔ [9775/9856] Built Fragmento.Alfabeto (3.4s)
+✔ [9776/9856] Built Fragmento.Singular (3.5s)
+✔ [9777/9856] Built FineTrace (468ms)
+✔ [9778/9858] Built Fragmento.Conservativa (3.8s)
+✔ [9779/9862] Built FineColex (521ms)
+✔ [9780/9862] Built Fragmento.Protege (3.4s)
+✔ [9781/9862] Built Fragmento.Frentes (3.3s)
+✔ [9782/9862] Built FineParameter (527ms)
+✔ [9783/9862] Built Fragmento.CadenaMag (3.4s)
+✔ [9784/9866] Built Fragmento.Etapas (3.8s)
+✔ [9785/9866] Built Fragmento.Bonitos (3.7s)
+✔ [9786/9869] Built FineChain (836ms)
+✔ [9787/9869] Built Fragmento.Cabida (3.9s)
+✔ [9788/9869] Built Fragmento.Sucesor (12s)
+✔ [9789/9869] Built Fragmento.Tamanos (4.9s)
+✔ [9790/9874] Built FineBounded (835ms)
+✔ [9791/9874] Built Fragmento.Hileras (3.6s)
+✔ [9792/9874] Built Fragmento.Potencias (3.3s)
+✔ [9793/9874] Built FineSparse (531ms)
+✔ [9794/9874] Built Fragmento.Fallo (3.3s)
+✔ [9795/9874] Built Fragmento.Cota (3.4s)
+✔ [9796/9874] Built Fragmento.Intervalo (4.0s)
+✔ [9797/9874] Built FineSmallHull (481ms)
+✔ [9798/9874] Built Fragmento.Pequena (3.4s)
+✔ [9799/9878] Built FineCofinal (543ms)
+✔ [9801/9883] Built Fragmento.Elevada (3.3s)
+✔ [9802/9883] Built FineCases (517ms)
+✔ [9803/9883] Built Fragmento.Marco (3.4s)
+✔ [9804/9883] Built Fragmento.Reserva (3.6s)
+✔ [9805/9883] Built Fragmento.Equivalencia (3.8s)
+✔ [9806/9883] Built FineLocation (831ms)
+✔ [9807/9883] Built Fragmento.Escala (3.4s)
+✔ [9808/9883] Built Fragmento.Perfil (3.5s)
+✔ [9809/9883] Built FineHierarchy (542ms)
+✔ [9810/9883] Built Fragmento.Distancia (3.4s)
+✔ [9811/9883] Built FineGeneration (482ms)
+✔ [9812/9883] Built FineMinimality (468ms)
+✔ [9813/9883] Built FineAssembly (524ms)
+✔ [9814/9883] Built FineWitness (452ms)
+✔ [9815/9883] Built MicroQuery (551ms)
+✔ [9816/9883] Built MicroSuccessor (562ms)
+✔ [9817/9883] Built MicroNames (528ms)
+✔ [9818/9883] Built MicroOrder (537ms)
+✔ [9819/9883] Built MicroOperator (600ms)
+✔ [9820/9883] Built MicroRecursion (545ms)
+✔ [9821/9883] Built MicroLimits (487ms)
+✔ [9822/9883] Built MicroInitial (547ms)
+✔ [9823/9883] Built MicroContinuity (482ms)
+✔ [9824/9883] Built MicroHierarchy (508ms)
+✔ [9825/9883] Built MicroRud (496ms)
+✔ [9826/9883] Built MicroClosed (458ms)
+✔ [9827/9883] Built MicroClass (526ms)
+✔ [9828/9883] Built MicroModel (521ms)
+✔ [9829/9883] Built MicroCofinality (684ms)
+✔ [9830/9883] Built ScheduleFinite (565ms)
+✔ [9831/9883] Built ScheduleTasks (588ms)
+✔ [9832/9883] Built ScheduleBatch (516ms)
+✔ [9833/9883] Built ScheduleGrid (530ms)
+✔ [9834/9883] Built ScheduleOrder (521ms)
+✔ [9835/9883] Built ScheduleTop (555ms)
+✔ [9836/9883] Built ScheduleTests (528ms)
+✔ [9837/9883] Built ScheduleDecode (497ms)
+✔ [9838/9883] Built ScheduleMap (566ms)
+✔ [9839/9883] Built ScheduleFiber (509ms)
+✔ [9840/9883] Built ScheduleAbsolute (519ms)
+✔ [9841/9883] Built ScheduleNormalize (487ms)
+✔ [9842/9883] Built ScheduleAnswers (498ms)
+✔ [9843/9883] Built ScheduleProjection (580ms)
+✔ [9844/9883] Built BaseOrigin (537ms)
+✔ [9845/9883] Built BaseTasks (603ms)
+✔ [9846/9883] Built BaseStock (599ms)
+✔ [9847/9883] Built BaseSlice (538ms)
+✔ [9848/9883] Built BaseSpan (536ms)
+✔ [9849/9883] Built BaseExtension (466ms)
+✔ [9850/9883] Built BaseCompact (514ms)
+✔ [9851/9883] Built BaseArchive (551ms)
+✔ [9852/9883] Built BaseBottom (512ms)
+✔ [9853/9883] Built Condensation (514ms)
+✔ [9854/9883] Built CondenseNames (568ms)
+✔ [9855/9883] Built CondenseOrder (470ms)
+✔ [9856/9883] Built CondenseSpan (492ms)
+✔ [9857/9883] Built CondenseSuccessor (450ms)
+✔ [9858/9883] Built CondenseCover (486ms)
+✔ [9859/9883] Built CondenseSection (529ms)
+✔ [9860/9883] Built CondenseHeight (476ms)
+✔ [9861/9883] Built CondenseLocal (484ms)
+✔ [9862/9883] Built CondenseLevels (475ms)
+✔ [9863/9883] Built SquareConstructible (494ms)
+✔ [9864/9883] Built Enlace.Constructible (5.6s)
+✔ [9865/9883] Built Enlace.BienFundado (3.3s)
+✔ [9866/9883] Built Enlace.Tamanos (3.5s)
+ℹ [9867/9883] Built Enlace.Auditoria (3.2s)
+info: Enlace/Auditoria.lean:3:0: jensen_consistency : OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC}) →
+  OAI.PartitionConsistency.Consistent
+    (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC} ∪ {VL, CHall, BoxAll})
+info: Enlace/Auditoria.lean:4:0: positive_of_combinatorics : (∀ (M : Type) [m : Puente.SetModel M] [Countable M],
+    OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0 CHall →
+      OAI.PartitionConsistency.Formula.Realize Puente.SetModel.E Fin.elim0 BoxAll →
+        Erdos1167.Certificate.Internal.Partition Puente.SetModel.E) →
+  OAI.PartitionConsistency.Consistent T → OAI.PartitionConsistency.Consistent (T ∪ {Erdos1167.FO.Q})
+info: Enlace/Auditoria.lean:5:0: 'Puente.Enlace.input' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/Auditoria.lean:6:0: 'Puente.Enlace.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/Auditoria.lean:7:0: 'Puente.Enlace.internalize_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/Auditoria.lean:8:0: 'InfinitaryCombinatorics.Jensen.Square.constructible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/Auditoria.lean:9:0: 'YesMetaZFC.SetTheory.InnerModel.js_gch_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/Auditoria.lean:10:0: 'Puente.Enlace.inner_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/Auditoria.lean:11:0: 'Puente.Enlace.jensen_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/Auditoria.lean:12:0: 'Puente.Enlace.positive_of_combinatorics' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9868/9883] Built Enlace.Continuo (3.6s)
+✔ [9869/9883] Built Enlace.Clubes (3.5s)
+✔ [9870/9883] Built Enlace.Nucleo (3.3s)
+✔ [9871/9883] Built Enlace.Positiva (4.0s)
+✔ [9872/9883] Built Fragmento.Conclusion (3.0s)
+ℹ [9873/9883] Built Enlace.ControlPositivo (3.4s)
+info: Enlace/ControlPositivo.lean:19:0: Erdos1167.Certificate.positive_relative_consistency : Consistent (SetLanguage.ZF ∪ {SetLanguage.AC}) →
+  Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Erdos1167.FO.Q})
+info: Enlace/ControlPositivo.lean:20:0: Erdos1167.Certificate.positive_nonrefutability : Consistent (SetLanguage.ZF ∪ {SetLanguage.AC}) →
+  ¬Derives (SetLanguage.ZF ∪ {SetLanguage.AC}) (Formula.neg Erdos1167.FO.Q)
+info: Enlace/ControlPositivo.lean:21:0: 'Erdos1167.Certificate.positive_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/ControlPositivo.lean:22:0: 'Erdos1167.Certificate.positive_relative_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/ControlPositivo.lean:23:0: 'Erdos1167.Certificate.positive_nonrefutability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/ControlPositivo.lean:24:0: 'Control1167.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/ControlPositivo.lean:25:0: 'Control1167.nonrefutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9874/9883] Built Enlace.Conclusion (3.4s)
+✔ [9875/9883] Built Fragmento.Final (3.4s)
+ℹ [9876/9883] Built Enlace.ControlFinal (3.4s)
+info: Enlace/ControlFinal.lean:32:0: Erdos1167.Certificate.positive_relative_consistency : Consistent (SetLanguage.ZF ∪ {SetLanguage.AC}) →
+  Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Erdos1167.FO.Q})
+info: Enlace/ControlFinal.lean:33:0: Erdos1167.Certificate.negative_relative_consistency : Consistent
+    (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Erdos1167.Certificate.SC}) →
+  Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Formula.neg Erdos1167.FO.Q})
+info: Enlace/ControlFinal.lean:34:0: Erdos1167.Certificate.joint_relative_consistency : Consistent
+    (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Erdos1167.Certificate.SC}) →
+  Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Erdos1167.FO.Q}) ∧
+    Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Formula.neg Erdos1167.FO.Q})
+info: Enlace/ControlFinal.lean:35:0: Erdos1167.Certificate.independence_of_zfc : Consistent
+    (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {Erdos1167.Certificate.SC}) →
+  ¬Derives (SetLanguage.ZF ∪ {SetLanguage.AC}) Erdos1167.FO.Q ∧
+    ¬Derives (SetLanguage.ZF ∪ {SetLanguage.AC}) (Formula.neg Erdos1167.FO.Q)
+info: Enlace/ControlFinal.lean:36:0: Erdos1167.Certificate.positive_nonrefutability : Consistent (SetLanguage.ZF ∪ {SetLanguage.AC}) →
+  ¬Derives (SetLanguage.ZF ∪ {SetLanguage.AC}) (Formula.neg Erdos1167.FO.Q)
+info: Enlace/ControlFinal.lean:37:0: 'Erdos1167.Certificate.positive_relative_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/ControlFinal.lean:38:0: 'Erdos1167.Certificate.negative_relative_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/ControlFinal.lean:39:0: 'Erdos1167.Certificate.joint_relative_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/ControlFinal.lean:40:0: 'Erdos1167.Certificate.independence_of_zfc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/ControlFinal.lean:41:0: 'Erdos1167.Certificate.positive_nonrefutability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/ControlFinal.lean:42:0: 'Control1167.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/ControlFinal.lean:43:0: 'Control1167.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/ControlFinal.lean:44:0: 'Control1167.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/ControlFinal.lean:45:0: 'Control1167.independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Enlace/ControlFinal.lean:46:0: 'Control1167.nonrefutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9877/9883] Built Fragmento.Separacion (3.5s)
+✔ [9878/9883] Built Fragmento.Escalon (3.4s)
+✔ [9879/9883] Built Fragmento.Reunion (3.4s)
+✔ [9880/9883] Built Fragmento.Control (4.0s)
+✔ [9882/9883] Built Enlace.Todos (3.7s)
+Build completed successfully (9883 jobs).

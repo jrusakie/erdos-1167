@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Erdős #1167 · Dos modelos para una misma pregunta</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e35;--muted:#415861;--paper:#fbfaf6;--rule:#c9d2d3;--p:#04645d;--m:#833153;--s:#647887;--col:#203c46;--serif:'Iowan Old Style',Georgia,'STIX Two Text','DejaVu Serif',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{margin:0 auto;max-width:79rem;padding:0 clamp(1.1rem,5vw,4.6rem) 2rem;background:var(--paper);color:var(--ink);font:1rem/1.48 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul{margin:0}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:focus-visible,summary:focus-visible{outline:3px solid #af6303;outline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:.7rem 2rem;flex-wrap:wrap;font-size:.86rem}
+header{border-bottom:1px solid var(--ink);padding:1.55rem 0 1rem}
+header strong{letter-spacing:.08em;text-transform:uppercase}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1.15rem}
+h1,h2,.formula,.result p{font-family:var(--serif);font-weight:500;line-height:1.12}
+h1{font-size:clamp(2rem,4.3vw,3.8rem);letter-spacing:-.04em;margin:2.1rem 0 .76rem}
+h2{font-size:clamp(1.5rem,2.1vw,1.9rem);letter-spacing:-.02em}
+sub,sup{line-height:0}
+.lede{font-size:1.11rem;color:var(--muted);max-width:55rem}
+.pins{position:relative;margin:1.7rem 0 0}
+.pins>span{position:absolute;top:-.86rem;left:0}
+.pick{border-block:1px solid var(--rule);padding:.83rem 0;display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.55rem}
+.pick h2{color:var(--muted);font:600 .92rem/1.32 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.pick nav{gap:.42rem}
+.pick a{border:1px solid var(--rule);border-radius:.28rem;text-decoration:none;padding:.46rem .9rem;display:inline-flex;align-items:baseline;gap:.56rem;font-size:.94rem;background:#fff}
+.pick b{font:600 1.02rem/1.36 var(--serif)}
+.pick a:hover{border-color:var(--ink)}
+.pick a::before{content:'';align-self:center;width:.65rem;height:.65rem;border:1.5px solid currentColor;border-radius:50%}
+.pins:not(:has(:target)) .opt18,#d18:target~.pick .opt18,#limite:target~.pick .optb,#global:target~.pick .opts{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pins:not(:has(:target)) .opt18::before,#d18:target~.pick .opt18::before,#limite:target~.pick .optb::before,#global:target~.pick .opts::before{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+.route{display:none}
+.route.d18,#limite:target~.workspace .route.limite,#global:target~.workspace .route.global{display:block}
+#limite:target~.workspace .route.d18,#global:target~.workspace .route.d18{display:none}
+.assumption,.audit{display:grid;grid-template-columns:1fr 2.6fr;gap:1.4rem;align-items:center;padding:1.55rem 0}
+.assumption h2{font-size:clamp(1.58rem,2.45vw,2.1rem)}
+.assumption p{color:var(--muted)}
+.lanes,.origin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2.4rem)}
+.plus{--tone:var(--p);--bg:#e9f3ef}
+.minus{--tone:var(--m);--bg:#f7ecf0}
+.lane{display:grid;grid-template-rows:auto 1fr auto;min-width:0}
+.lanehead{padding:1rem 1.1rem 1.15rem;background:var(--bg);color:var(--tone);border-top:3px solid currentColor}
+h3{font-size:.92rem;font-weight:650}
+.formula,.result p{font-size:clamp(1.21rem,2vw,1.65rem);letter-spacing:-.01em}
+.formula{margin-top:.4rem}
+.formula span{padding:0 .15em}
+ol{padding:0 0 .25rem 1.85rem;list-style:none;counter-reset:step}
+li{position:relative}
+ol li{counter-increment:step;padding:.95rem .6rem .5rem 1.65rem;border-left:1px solid var(--tone)}
+ol li::before{content:counter(step);position:absolute;left:-.87rem;top:.94rem;width:1.6rem;height:1.6rem;border-radius:50%;border:1px solid var(--tone);background:var(--paper);font:600 .82rem/1.59rem var(--mono);color:var(--tone);text-align:center}
+ol li:last-child{padding-bottom:1.21rem}
+ol li:last-child::after{content:'';position:absolute;bottom:0;left:-.23rem;transform:rotate(45deg);border:solid var(--tone);border-width:0 1px 1px 0;width:.36rem;height:.36rem}
+h4{font-size:1.065rem;font-weight:650}
+ol p,.origin p,.explain,.audit p{font-size:.968rem;color:var(--muted);margin:.23rem 0}
+.terms{display:flex;column-gap:1rem;row-gap:.3rem;flex-wrap:wrap;align-items:baseline;margin-top:.49rem}
+.lemma{color:var(--tone,var(--col));font:500 .827rem/1.4 var(--mono);text-decoration-color:currentColor;overflow-wrap:anywhere}
+.result{margin-top:.12rem;padding:.85rem 1.15rem;color:var(--tone);background:var(--bg)}
+.result p{margin-bottom:.22rem}
+.conjunction{display:grid;grid-template-columns:1fr auto 1fr;gap:1.8rem;align-items:center;border-top:1px solid var(--ink);margin-top:1.45rem;padding:1.27rem 0 .82rem}
+.conjunction h3{color:var(--muted)}
+.conjunction .formula{margin:.46rem 0 .65rem}
+.arrow{font:2.2rem/1 var(--serif)}
+.explain{padding-bottom:1.36rem;border-bottom:1px solid var(--rule)}
+.audit{grid-template-columns:1.1fr 1.6fr;gap:3rem;padding:1.7rem 0}
+.audit h2{margin-bottom:.5rem}
+.bar{display:flex;height:1.32rem;gap:2px;margin-bottom:.6rem}
+.bar i:first-child,.bars li:first-child::before{background:var(--p)}
+.bar i:nth-child(2),.bars li:nth-child(2)::before{background:var(--s)}
+.bar i:last-child,.bars li:last-child::before{background:var(--m)}
+ul{list-style:none;display:flex;flex-flow:row wrap;padding:0;gap:.3rem 1.2rem;margin-bottom:.61rem;font-size:.88rem;font-variant-numeric:tabular-nums}
+.bars li::before{content:'';display:inline-block;width:.56rem;height:.56rem;margin-right:.32rem}
+aside{padding:1.6rem 0;border-top:1px solid var(--rule)}
+aside>p{margin-top:.65rem;max-width:61rem}
+.origin{margin-top:1.2rem}
+.origin h3{font-size:1.02rem;color:var(--tone)}
+.origin .trace{color:var(--ink);font:1.16rem/1.4 var(--serif);margin:.45rem 0}
+.origin p:last-child{margin-top:.75rem}
+.history{font-size:.83rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+footer{padding-top:1.13rem;border-top:1px solid var(--ink);color:var(--muted)}
+@supports(grid-template-rows:subgrid){
+@media screen and (min-width:45.01rem){
+.lanes{grid-template-rows:repeat(6,auto);row-gap:0}
+.lane{grid-row:span 6;grid-template-rows:subgrid}
+.lane ol{display:grid;grid-row:span 4;grid-template-rows:subgrid}
+}}
+@media(max-width:59rem){
+body{padding-inline:1.4rem}
+.lanes,.origin,.audit{column-gap:1rem}.lanehead{padding-inline:.84rem}
+ol{padding-left:1rem}ol li{padding-left:1.25rem;padding-right:.15rem}
+.conjunction{gap:1rem}.conjunction .formula{font-size:1.16rem}
+}
+@media(max-width:45rem){
+body{padding-inline:1.1rem}
+header{padding-top:1rem}h1{margin-top:1.52rem}nav{gap:.5rem .96rem}
+.lede{font-size:1.015rem}.pins{margin-top:1.11rem}
+.pick nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pick a{justify-content:center;flex-wrap:wrap;gap:.2rem .33rem;padding:.48rem .08rem;text-align:center;font-size:.79rem}
+.pick a span{width:100%}
+.pick b{font-size:1.11rem}
+.assumption,.lanes,.conjunction,.audit,.origin{grid-template-columns:minmax(0,1fr)}
+.assumption,.audit{gap:.59rem;padding:1.2rem 0}
+.assumption p{font-size:.95rem}.lanes,.origin{gap:1.37rem}
+.conjunction{gap:.31rem}.arrow{transform:rotate(90deg);font-size:1.5rem;justify-self:start;margin:.47rem 0}
+.terms{row-gap:.4rem}.bar{height:1.1rem}ul{display:grid;grid-template-columns:1fr}
+footer nav{line-height:1.95}
+}
+@media(max-width:23rem){
+body{padding-inline:.75rem}
+.pick nav{grid-template-columns:1fr 1fr 1.24fr;gap:.22rem}
+.pick a{font-size:.77rem}
+.lanehead .formula,.conjunction .formula{font-size:1.04rem}
+}
+@media print{
+body{padding:0;font:10pt/1.35 sans-serif;background:#fff}
+header nav,footer nav,.pick{display:none}header{padding:0 0 .7rem}
+h1{font-size:22pt;margin:1rem 0 .4rem}.lede,.assumption p,ol p,.explain,.origin p,.audit p{font-size:9pt}
+.lanes,.origin{display:grid;grid-template-columns:1fr 1fr}
+h2,.formula,.result p{font-size:14pt}h4{font-size:10pt}
+.lemma{font-size:8pt}ol li,.audit,.conjunction,.origin>div,.result,.assumption{break-inside:avoid}
+ol li{padding-block:.55rem}ol li::before{top:.45rem}
+.lanehead,.result,.bar,.bars li::before{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header><strong>Erdős #1167 &nbsp; / &nbsp; Mapa de la prueba</strong>
+<nav aria-label="Textos de apoyo"><a href="GUIA-1167.md">Guía</a><a href="paper/1167.pdf">Artículo</a><a href="paper/supplement.pdf">Suplemento</a><a href="DICTAMEN.md">Dictamen</a></nav>
+</header>
+<main>
+<h1>Dos modelos para una misma pregunta</h1>
+<p class="lede">Si para toda coloración de los grupos de <i>r</i> + 1 puntos algún color alcanza su objetivo en la escala superior, ¿ocurre lo mismo con los de <i>r</i> puntos en la inferior? <b>Q</b> afirma que sí en todos los casos admisibles. <b>T</b> es ZFC y <b>Con</b> significa que en el cálculo fijado no se deriva un absurdo.</p>
+<div class="pins">
+<span id="d18"></span><span id="limite"></span><span id="global"></span>
+<div class="pick"><h2>Hipótesis para la rama negativa</h2>
+<nav aria-label="Elegir el alcance de la medida">
+<a class="opt18" href="#d18"><b>D₁₈</b> <span>Grado finito</span></a>
+<a class="optb" href="#limite"><b>B</b> <span>Límite fuerte</span></a>
+<a class="opts" href="#global"><b>SC</b> <span>Supercompacto</span></a>
+</nav></div>
+<div class="workspace"><div class="route d18">
+    <div class="assumption"><h2>Con(T + D₁₈)</h2><p>Hay un κ no numerable con una medida hasta θ₁₈(κ). Se parte de θ₀(κ) = κ y en cada paso se toma la potencia cardinal, θᵢ₊₁ = 2<sup>θᵢ</sup>.<br>Para la rama positiva basta olvidar D₁₈ y usar Con(T).</p></div>
+    <div class="lanes"><section class="lane plus"><div class="lanehead"><h3>+ · Rama positiva</h3>
+    <p class="formula">Con(T) <span aria-label="implica">⇒</span> Con(T + Q)</p></div>
+    <ol><li><h4>Un modelo inicial</h4><p>En la metateoría de Lean se construye un modelo numerable y bien fundado de ZFC. Así se prueba el resultado positivo sin usar Con(T).</p><div class="terms"><a class="lemma" href="lean/Enlace/BienFundado.lean" title="Puente.Enlace.ground_wf · lean/Enlace/BienFundado.lean">Enlace.ground_wf</a></div></li><li><h4>Pasar al constructible</h4><p>En la misma interpretación se comprueban los axiomas, los dos esquemas, GCH y las sucesiones coherentes de clubes.</p><div class="terms"><a class="lemma" href="lean/Enlace/BienFundado.lean" title="Puente.Enlace.jensen_wf · lean/Enlace/BienFundado.lean">Enlace.jensen_wf</a> <a class="lemma" href="lean/Enlace/Nucleo.lean" title="Puente.Enlace.witness · lean/Enlace/Nucleo.lean">Enlace.witness</a></div></li><li><h4>Resolver todas las aridades</h4><p>El análisis de casos cubre el par de singulares que requiere caminatas por clubes. Se recupera la implicación universal.</p><div class="terms"><a class="lemma" href="lean/Certificado/Caminatas.lean" title="Puente.Walk.nsu · lean/Certificado/Caminatas.lean">Walk.nsu</a> <a class="lemma" href="lean/Certificado/Particion.lean" title="Puente.Reading.faithful · lean/Certificado/Particion.lean">Reading.faithful</a></div></li><li><h4>Volver al cálculo</h4><p>El modelo satisface Q. Por corrección, ninguna derivación de absurdo puede existir en la teoría ampliada.</p><div class="terms"><a class="lemma" href="lean/Enlace/Nucleo.lean" title="Puente.Enlace.positive_of_nsu · lean/Enlace/Nucleo.lean">Enlace.positive_of_nsu</a> <a class="lemma" href="lean/Enlace/Positiva.lean" title="Erdos1167.Certificate.positive_consistency · lean/Enlace/Positiva.lean">positive_consistency</a></div></li></ol>
+    <div class="result"><p>Con(T + Q)</p><a class="lemma" href="lean/Enlace/Positiva.lean" title="Erdos1167.Certificate.positive_relative_consistency · lean/Enlace/Positiva.lean">positive_relative_consistency</a></div></section><section class="lane minus"><div class="lanehead"><h3>− · Rama negativa</h3>
+    <p class="formula">Con(T + D₁₈) <span aria-label="implica">⇒</span> Con(T + ¬Q)</p></div>
+    <ol><li><h4>Un modelo inicial</h4><p>Por completitud hay un modelo numerable, quizá mal fundado desde fuera. Una sola medida cubre los soportes del grado requerido.</p><div class="terms"><a class="lemma" href="lean/Fragmento/Grado.lean" title="Erdos1167.Certificate.Finite.models · lean/Fragmento/Grado.lean">Finite.models</a></div></li><li><h4>Preparar una medida</h4><p>Un forcing pequeño fija la aritmética necesaria por debajo de κ. La preparación acotada permite una medida en la extensión de Cohen.</p><div class="terms"><a class="lemma" href="lean/Fragmento/Reserva.lean" title="Puente.Bounded.Finite.prepare · lean/Fragmento/Reserva.lean">Bounded.Finite.prepare</a> <a class="lemma" href="lean/Fragmento/Cabida.lean" title="Puente.Bounded.Finite.carry · lean/Fragmento/Cabida.lean">Bounded.Finite.carry</a></div></li><li><h4>Singularizar y comparar</h4><p>Cohen proporciona los tres niveles. Tras Magidor, en un solo modelo fallan los pares y valen las ternas en la potencia final.</p><div class="terms"><a class="lemma" href="lean/Certificado/TresEtapas.lean" title="Puente.Cohen.three · lean/Certificado/TresEtapas.lean">Cohen.three</a> <a class="lemma" href="lean/Certificado/TernasMag.lean" title="Puente.Mag.Levels.triples_magidor · lean/Certificado/TernasMag.lean">Mag.Levels.triples_magidor</a></div></li><li><h4>Volver al cálculo</h4><p>Con r = 2, el color cero pide λ y los demás piden tres. Arriba los objetivos son λ y cuatro. El modelo satisface ¬Q.</p><div class="terms"><a class="lemma" href="lean/Certificado/Negativa.lean" title="Puente.Reading.fails · lean/Certificado/Negativa.lean">Reading.fails</a> <a class="lemma" href="lean/Certificado/Interna.lean" title="Erdos1167.Certificate.Internal.negative_world · lean/Certificado/Interna.lean">Internal.negative_world</a></div></li></ol>
+    <div class="result"><p>Con(T + ¬Q)</p><a class="lemma" href="lean/Fragmento/Final.lean" title="Erdos1167.Certificate.Finite.negative · lean/Fragmento/Final.lean">Finite.negative</a></div></section></div>
+    <section class="conjunction">
+    <div><h3>Dos extensiones por separado</h3><div class="formula">Con(T + Q) ∧ Con(T + ¬Q)</div>
+    <div class="terms"><a class="lemma" href="lean/Fragmento/Final.lean" title="Erdos1167.Certificate.Finite.joint · lean/Fragmento/Final.lean">Finite.joint</a></div></div>
+    <div class="arrow" aria-hidden="true">⟹</div>
+    <div><h3>Independencia relativa</h3><div class="formula">T ⊬ Q &nbsp; y &nbsp; T ⊬ ¬Q</div>
+    <div class="terms"><a class="lemma" href="lean/Certificado/Logica.lean" title="Erdos1167.Certificate.assemble · lean/Certificado/Logica.lean">assemble</a> <a class="lemma" href="lean/Fragmento/Final.lean" title="Erdos1167.Certificate.Finite.independence · lean/Fragmento/Final.lean">Finite.independence</a></div></div></section>
+    <p class="explain">Una prueba de Q en T llevaría al absurdo en T + ¬Q. Una prueba de ¬Q haría lo mismo en T + Q. El resultado depende de Con(T + D₁₈).</p>
+    <section class="audit"><div><h2>Qué comparten las ramas</h2>
+    <p>Declaraciones alcanzadas desde las dos consistencias relativas elegidas. Cada nombre se cuenta una vez en la unión. Las dos pruebas usan el mismo cálculo.</p></div>
+    <div class="bars"><div class="bar" aria-hidden="true"><i style="flex:10806"></i><i style="flex:8840"></i><i style="flex:2718"></i></div><ul><li><b>10 806</b> solo positiva</li><li><b>8 840</b> compartidas</li><li><b>2 718</b> solo negativa</li></ul>
+    <p>22 364 declaraciones en la unión. La prueba completa de independencia alcanza 22 374, incluido el cierre lógico.</p></div></section>
+    </div>
+<div class="route limite">
+    <div class="assumption"><h2>Con(T + B)</h2><p>Hay un κ no numerable con una medida hasta un cardinal límite fuerte estrictamente mayor. Basta el primer límite fuerte por encima de κ.<br>Para la rama positiva basta olvidar B y usar Con(T).</p></div>
+    <div class="lanes"><section class="lane plus"><div class="lanehead"><h3>+ · Rama positiva</h3>
+    <p class="formula">Con(T) <span aria-label="implica">⇒</span> Con(T + Q)</p></div>
+    <ol><li><h4>Un modelo inicial</h4><p>En la metateoría de Lean se construye un modelo numerable y bien fundado de ZFC. Así se prueba el resultado positivo sin usar Con(T).</p><div class="terms"><a class="lemma" href="lean/Enlace/BienFundado.lean" title="Puente.Enlace.ground_wf · lean/Enlace/BienFundado.lean">Enlace.ground_wf</a></div></li><li><h4>Pasar al constructible</h4><p>En la misma interpretación se comprueban los axiomas, los dos esquemas, GCH y las sucesiones coherentes de clubes.</p><div class="terms"><a class="lemma" href="lean/Enlace/BienFundado.lean" title="Puente.Enlace.jensen_wf · lean/Enlace/BienFundado.lean">Enlace.jensen_wf</a> <a class="lemma" href="lean/Enlace/Nucleo.lean" title="Puente.Enlace.witness · lean/Enlace/Nucleo.lean">Enlace.witness</a></div></li><li><h4>Resolver todas las aridades</h4><p>El análisis de casos cubre el par de singulares que requiere caminatas por clubes. Se recupera la implicación universal.</p><div class="terms"><a class="lemma" href="lean/Certificado/Caminatas.lean" title="Puente.Walk.nsu · lean/Certificado/Caminatas.lean">Walk.nsu</a> <a class="lemma" href="lean/Certificado/Particion.lean" title="Puente.Reading.faithful · lean/Certificado/Particion.lean">Reading.faithful</a></div></li><li><h4>Volver al cálculo</h4><p>El modelo satisface Q. Por corrección, ninguna derivación de absurdo puede existir en la teoría ampliada.</p><div class="terms"><a class="lemma" href="lean/Enlace/Nucleo.lean" title="Puente.Enlace.positive_of_nsu · lean/Enlace/Nucleo.lean">Enlace.positive_of_nsu</a> <a class="lemma" href="lean/Enlace/Positiva.lean" title="Erdos1167.Certificate.positive_consistency · lean/Enlace/Positiva.lean">positive_consistency</a></div></li></ol>
+    <div class="result"><p>Con(T + Q)</p><a class="lemma" href="lean/Enlace/Positiva.lean" title="Erdos1167.Certificate.positive_relative_consistency · lean/Enlace/Positiva.lean">positive_relative_consistency</a></div></section><section class="lane minus"><div class="lanehead"><h3>− · Rama negativa</h3>
+    <p class="formula">Con(T + B) <span aria-label="implica">⇒</span> Con(T + ¬Q)</p></div>
+    <ol><li><h4>Un modelo inicial</h4><p>Se obtiene un modelo numerable por completitud. La proyección de la medida da las medidas para los soportes más pequeños.</p><div class="terms"><a class="lemma" href="lean/Fragmento/Sentencia.lean" title="Erdos1167.Certificate.Local.models · lean/Fragmento/Sentencia.lean">Local.models</a> <a class="lemma" href="lean/Fragmento/Sentencia.lean" title="Puente.Bounded.toBound · lean/Fragmento/Sentencia.lean">Bounded.toBound</a></div></li><li><h4>Reflejar antes de forzar</h4><p>La aritmética cardinal local y la reflexión dan el singular auxiliar. Esta vía evita el forcing pequeño inicial.</p><div class="terms"><a class="lemma" href="lean/Fragmento/Singular.lean" title="Puente.Bounded.Reflection.witness · lean/Fragmento/Singular.lean">Bounded.Reflection.witness</a> <a class="lemma" href="lean/Fragmento/Etapas.lean" title="Puente.Bounded.cohen · lean/Fragmento/Etapas.lean">Bounded.cohen</a></div></li><li><h4>Singularizar y comparar</h4><p>Cohen proporciona los tres niveles. Tras Magidor, en un solo modelo fallan los pares y valen las ternas en la potencia final.</p><div class="terms"><a class="lemma" href="lean/Certificado/TresEtapas.lean" title="Puente.Cohen.three · lean/Certificado/TresEtapas.lean">Cohen.three</a> <a class="lemma" href="lean/Certificado/TernasMag.lean" title="Puente.Mag.Levels.triples_magidor · lean/Certificado/TernasMag.lean">Mag.Levels.triples_magidor</a></div></li><li><h4>Volver al cálculo</h4><p>Con r = 2, el color cero pide λ y los demás piden tres. Arriba los objetivos son λ y cuatro. El modelo satisface ¬Q.</p><div class="terms"><a class="lemma" href="lean/Certificado/Negativa.lean" title="Puente.Reading.fails · lean/Certificado/Negativa.lean">Reading.fails</a> <a class="lemma" href="lean/Certificado/Interna.lean" title="Erdos1167.Certificate.Internal.negative_world · lean/Certificado/Interna.lean">Internal.negative_world</a></div></li></ol>
+    <div class="result"><p>Con(T + ¬Q)</p><a class="lemma" href="lean/Fragmento/Conclusion.lean" title="Erdos1167.Certificate.Local.negative · lean/Fragmento/Conclusion.lean">Local.negative</a></div></section></div>
+    <section class="conjunction">
+    <div><h3>Dos extensiones por separado</h3><div class="formula">Con(T + Q) ∧ Con(T + ¬Q)</div>
+    <div class="terms"><a class="lemma" href="lean/Fragmento/Conclusion.lean" title="Erdos1167.Certificate.Local.joint · lean/Fragmento/Conclusion.lean">Local.joint</a></div></div>
+    <div class="arrow" aria-hidden="true">⟹</div>
+    <div><h3>Independencia relativa</h3><div class="formula">T ⊬ Q &nbsp; y &nbsp; T ⊬ ¬Q</div>
+    <div class="terms"><a class="lemma" href="lean/Certificado/Logica.lean" title="Erdos1167.Certificate.assemble · lean/Certificado/Logica.lean">assemble</a> <a class="lemma" href="lean/Fragmento/Conclusion.lean" title="Erdos1167.Certificate.Local.independence · lean/Fragmento/Conclusion.lean">Local.independence</a></div></div></section>
+    <p class="explain">Una prueba de Q en T llevaría al absurdo en T + ¬Q. Una prueba de ¬Q haría lo mismo en T + Q. El resultado depende de Con(T + B).</p>
+    <section class="audit"><div><h2>Qué comparten las ramas</h2>
+    <p>Declaraciones alcanzadas desde las dos consistencias relativas elegidas. Cada nombre se cuenta una vez en la unión. Las dos pruebas usan el mismo cálculo.</p></div>
+    <div class="bars"><div class="bar" aria-hidden="true"><i style="flex:10805"></i><i style="flex:8841"></i><i style="flex:2638"></i></div><ul><li><b>10 805</b> solo positiva</li><li><b>8 841</b> compartidas</li><li><b>2 638</b> solo negativa</li></ul>
+    <p>22 284 declaraciones en la unión. La prueba completa de independencia alcanza 22 294, incluido el cierre lógico.</p></div></section>
+    </div>
+<div class="route global">
+    <div class="assumption"><h2>Con(T + SC)</h2><p>Un mismo κ no numerable admite una medida para cada conjunto soporte en el modelo. Esta es la hipótesis original de la rama negativa.<br>Para la rama positiva basta olvidar SC y usar Con(T).</p></div>
+    <div class="lanes"><section class="lane plus"><div class="lanehead"><h3>+ · Rama positiva</h3>
+    <p class="formula">Con(T) <span aria-label="implica">⇒</span> Con(T + Q)</p></div>
+    <ol><li><h4>Un modelo inicial</h4><p>En la metateoría de Lean se construye un modelo numerable y bien fundado de ZFC. Así se prueba el resultado positivo sin usar Con(T).</p><div class="terms"><a class="lemma" href="lean/Enlace/BienFundado.lean" title="Puente.Enlace.ground_wf · lean/Enlace/BienFundado.lean">Enlace.ground_wf</a></div></li><li><h4>Pasar al constructible</h4><p>En la misma interpretación se comprueban los axiomas, los dos esquemas, GCH y las sucesiones coherentes de clubes.</p><div class="terms"><a class="lemma" href="lean/Enlace/BienFundado.lean" title="Puente.Enlace.jensen_wf · lean/Enlace/BienFundado.lean">Enlace.jensen_wf</a> <a class="lemma" href="lean/Enlace/Nucleo.lean" title="Puente.Enlace.witness · lean/Enlace/Nucleo.lean">Enlace.witness</a></div></li><li><h4>Resolver todas las aridades</h4><p>El análisis de casos cubre el par de singulares que requiere caminatas por clubes. Se recupera la implicación universal.</p><div class="terms"><a class="lemma" href="lean/Certificado/Caminatas.lean" title="Puente.Walk.nsu · lean/Certificado/Caminatas.lean">Walk.nsu</a> <a class="lemma" href="lean/Certificado/Particion.lean" title="Puente.Reading.faithful · lean/Certificado/Particion.lean">Reading.faithful</a></div></li><li><h4>Volver al cálculo</h4><p>El modelo satisface Q. Por corrección, ninguna derivación de absurdo puede existir en la teoría ampliada.</p><div class="terms"><a class="lemma" href="lean/Enlace/Nucleo.lean" title="Puente.Enlace.positive_of_nsu · lean/Enlace/Nucleo.lean">Enlace.positive_of_nsu</a> <a class="lemma" href="lean/Enlace/Positiva.lean" title="Erdos1167.Certificate.positive_consistency · lean/Enlace/Positiva.lean">positive_consistency</a></div></li></ol>
+    <div class="result"><p>Con(T + Q)</p><a class="lemma" href="lean/Enlace/Positiva.lean" title="Erdos1167.Certificate.positive_relative_consistency · lean/Enlace/Positiva.lean">positive_relative_consistency</a></div></section><section class="lane minus"><div class="lanehead"><h3>− · Rama negativa</h3>
+    <p class="formula">Con(T + SC) <span aria-label="implica">⇒</span> Con(T + ¬Q)</p></div>
+    <ol><li><h4>Un modelo inicial</h4><p>Se usa completitud para un modelo numerable de la teoría con SC. El supercompacto es interno a ese modelo.</p><div class="terms"><a class="lemma" href="lean/Certificado/Interna.lean" title="Erdos1167.Certificate.Internal.supercompact_world · lean/Certificado/Interna.lean">Internal.supercompact_world</a> <a class="lemma" href="lean/Certificado/Extraccion.lean" title="Puente.internal_super · lean/Certificado/Extraccion.lean">internal_super</a></div></li><li><h4>Preparar los soportes</h4><p>La preparación da la medida requerida tras Cohen. En esa extensión se elige el singular auxiliar que determina la cofinalidad.</p><div class="terms"><a class="lemma" href="lean/Certificado/ControlCohen.lean" title="Control1167.prepared_cohen · lean/Certificado/ControlCohen.lean">Control1167.prepared_cohen</a> <a class="lemma" href="lean/Certificado/ControlSingular.lean" title="Control1167.after_cohen · lean/Certificado/ControlSingular.lean">Control1167.after_cohen</a></div></li><li><h4>Singularizar y comparar</h4><p>Cohen proporciona los tres niveles. Tras Magidor, en un solo modelo fallan los pares y valen las ternas en la potencia final.</p><div class="terms"><a class="lemma" href="lean/Certificado/TresEtapas.lean" title="Puente.Cohen.three · lean/Certificado/TresEtapas.lean">Cohen.three</a> <a class="lemma" href="lean/Certificado/TernasMag.lean" title="Puente.Mag.Levels.triples_magidor · lean/Certificado/TernasMag.lean">Mag.Levels.triples_magidor</a></div></li><li><h4>Volver al cálculo</h4><p>Con r = 2, el color cero pide λ y los demás piden tres. Arriba los objetivos son λ y cuatro. El modelo satisface ¬Q.</p><div class="terms"><a class="lemma" href="lean/Certificado/Negativa.lean" title="Puente.Reading.fails · lean/Certificado/Negativa.lean">Reading.fails</a> <a class="lemma" href="lean/Certificado/Interna.lean" title="Erdos1167.Certificate.Internal.negative_world · lean/Certificado/Interna.lean">Internal.negative_world</a></div></li></ol>
+    <div class="result"><p>Con(T + ¬Q)</p><a class="lemma" href="lean/Certificado/Negativa.lean" title="Erdos1167.Certificate.negative_relative_consistency · lean/Certificado/Negativa.lean">negative_relative_consistency</a></div></section></div>
+    <section class="conjunction">
+    <div><h3>Dos extensiones por separado</h3><div class="formula">Con(T + Q) ∧ Con(T + ¬Q)</div>
+    <div class="terms"><a class="lemma" href="lean/Enlace/Conclusion.lean" title="Erdos1167.Certificate.joint_relative_consistency · lean/Enlace/Conclusion.lean">joint_relative_consistency</a></div></div>
+    <div class="arrow" aria-hidden="true">⟹</div>
+    <div><h3>Independencia relativa</h3><div class="formula">T ⊬ Q &nbsp; y &nbsp; T ⊬ ¬Q</div>
+    <div class="terms"><a class="lemma" href="lean/Certificado/Logica.lean" title="Erdos1167.Certificate.assemble · lean/Certificado/Logica.lean">assemble</a> <a class="lemma" href="lean/Enlace/Conclusion.lean" title="Erdos1167.Certificate.independence_of_zfc · lean/Enlace/Conclusion.lean">independence_of_zfc</a></div></div></section>
+    <p class="explain">Una prueba de Q en T llevaría al absurdo en T + ¬Q. Una prueba de ¬Q haría lo mismo en T + Q. El resultado depende de Con(T + SC).</p>
+    <section class="audit"><div><h2>Qué comparten las ramas</h2>
+    <p>Declaraciones alcanzadas desde las dos consistencias relativas elegidas. Cada nombre se cuenta una vez en la unión. Las dos pruebas usan el mismo cálculo.</p></div>
+    <div class="bars"><div class="bar" aria-hidden="true"><i style="flex:10805"></i><i style="flex:8841"></i><i style="flex:2584"></i></div><ul><li><b>10 805</b> solo positiva</li><li><b>8 841</b> compartidas</li><li><b>2 584</b> solo negativa</li></ul>
+    <p>22 230 declaraciones en la unión. La prueba completa de independencia alcanza 22 240, incluido el cierre lógico.</p></div></section>
+    </div></div>
+</div>
+<aside aria-label="Lectura del mapa">
+<h2>Cómo leer el mapa</h2>
+<p>Se consideran enteros <i>r</i> ≥ 2, cardinales infinitos λ, ordinales γ ≥ 2 e índices de color <i>i</i> &lt; γ. Un color gana si todos los grupos del tamaño indicado en un conjunto del tamaño exigido tienen ese color. En la escala inferior hay λ puntos y el objetivo del color <i>i</i> es un cardinal κᵢ &gt; <i>r</i>. En la superior hay 2<sup>λ</sup> puntos y el objetivo es κᵢ + 1, con suma cardinal.</p>
+<p>Una medida sobre el soporte <i>X</i> es un ultrafiltro propio, normal, fino y κ-completo en los subconjuntos de <i>X</i> de tamaño menor que κ. La medida y el cardinal se piden dentro de la teoría cuya consistencia se supone. Los dos modelos obtenidos pueden ser distintos.</p>
+<p>Las líneas indican el orden del argumento. Cada nombre subrayado abre el archivo de Lean que lo contiene. Se ha comprobado que esas declaraciones aparecen en las dependencias de la conclusión correspondiente. Se puede consultar el <a href="DEPENDENCIAS.md">análisis de dependencias</a>, la <a href="evidence/alcance.tsv">matriz de uso</a> o el <a href="logs/graph/edges.tsv.gz">grafo completo</a>.</p>
+</aside>
+<aside aria-label="Auditoría de la versión anterior">
+<p class="history">Revisión inicial · 092f3818</p><h2>El primer salto entre el universo ambiente y la teoría</h2>
+<p>El enunciado matemático <i>S</i> equivale a la verdad de <i>Q</i> en el universo de conjuntos de Lean por <a class="lemma" href="lean/FirstOrder/Final.lean" title="Erdos1167.FO.faithful · lean/FirstOrder/Final.lean">Erdos1167.FO.faithful</a>. Esa equivalencia identifica la pregunta. Por sí sola no entrega un modelo de cada signo.</p>
+<div class="origin">
+<div class="plus"><h3>+ · Hipótesis ambientales de la prueba positiva</h3>
+<p class="trace">GCH + □ en todos los singulares ⟹ T ⊬ ¬Q</p>
+<a class="lemma" href="lean/FirstOrder/Textbook.lean" title="Erdos1167.Textbook.not_refutable_of_jensen · lean/FirstOrder/Textbook.lean">Erdos1167.Textbook.not_refutable_of_jensen</a>
+<p><b>Salto pendiente entonces.</b> Con(T) no proporciona esas verdades en el ambiente. Ahora se construye una interpretación en la que se demuestran GCH, el cuadrado requerido y Q. La corrección entrega la consistencia.</p></div>
+<div class="minus"><h3>− · Hipótesis ambiental de la prueba negativa</h3>
+<p class="trace">FO.CohenSupercompact ⟹ Con(T + ¬Q)</p>
+<a class="lemma" href="lean/FirstOrder/Final.lean" title="Erdos1167.FO.consistent_not_Q · lean/FirstOrder/Final.lean">Erdos1167.FO.consistent_not_Q</a>
+<p><b>Salto pendiente entonces.</b> Con(T + SC) no autoriza a introducir esa hipótesis ambiental. Ahora se parte de un modelo numerable obtenido por completitud. La preparación y las dos extensiones se realizan respecto de sus conjuntos internos.</p></div>
+</div>
+</aside>
+</main>
+<footer><span>Lectura local · Programa 4461620d79bf</span>
+<nav aria-label="Controles formales"><a href="ESPECIFICACION.md">Especificación</a><a href="COBERTURA.tsv">Cobertura</a><a href="CONFIANZA.md">Confianza</a><a href="REPRODUCE.md">Reproducción</a></nav>
+</footer>
+</body>
+</html>

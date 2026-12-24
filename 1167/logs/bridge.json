@@ -1,0 +1,18 @@
+{
+  "command": [
+    "bash",
+    "run.sh"
+  ],
+  "cwd": "$ROOT/bridge",
+  "elapsed": 53.78,
+  "end": "2026-12-24T17:39:20+00:00",
+  "exit": 0,
+  "length": 2901,
+  "maxrss_children_so_far": 6225592320,
+  "name": "bridge",
+  "paths_normalized": false,
+  "raw_sha256": "fbc2d363a61410c76399d2259d3657d571c6ac81be2c50c1d0a2253b5ba82db5",
+  "session": "f68bf003b965fa3570dff9e25b719592",
+  "sha256": "fbc2d363a61410c76399d2259d3657d571c6ac81be2c50c1d0a2253b5ba82db5",
+  "start": "2026-12-24T17:38:27+00:00"
+}

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "Check.lean"
+  ],
+  "cwd": "$ROOT/lean",
+  "elapsed": 6.425,
+  "end": "2026-12-24T18:56:14+00:00",
+  "exit": 0,
+  "length": 6333,
+  "maxrss_children_so_far": 6197542912,
+  "name": "check",
+  "paths_normalized": false,
+  "raw_sha256": "508cb1d60df969c6e5c7bd9deed75eed1222cac6f888dd1326564dd5a7d9c7dc",
+  "session": "2815238e404469c25c22a71b3929e620",
+  "sha256": "508cb1d60df969c6e5c7bd9deed75eed1222cac6f888dd1326564dd5a7d9c7dc",
+  "start": "2026-12-24T18:56:07+00:00"
+}

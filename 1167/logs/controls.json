@@ -1,0 +1,20 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "CheckControls.lean"
+  ],
+  "cwd": "$ROOT/lean",
+  "elapsed": 4.076,
+  "end": "2026-12-24T17:03:56+00:00",
+  "exit": 0,
+  "length": 37536,
+  "maxrss_children_so_far": 6200049664,
+  "name": "controls",
+  "paths_normalized": false,
+  "raw_sha256": "8a6581d179a4e0f758838d53bb2d89e5b71677e95f22c3127c3bb6096eb8a3d2",
+  "session": "f68bf003b965fa3570dff9e25b719592",
+  "sha256": "8a6581d179a4e0f758838d53bb2d89e5b71677e95f22c3127c3bb6096eb8a3d2",
+  "start": "2026-12-24T17:03:52+00:00"
+}

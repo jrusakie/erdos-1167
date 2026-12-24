@@ -1,0 +1,20 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "Sharp.lean"
+  ],
+  "cwd": "$ROOT/lean",
+  "elapsed": 4.652,
+  "end": "2026-12-24T18:55:55+00:00",
+  "exit": 0,
+  "length": 275,
+  "maxrss_children_so_far": 6197542912,
+  "name": "sharp",
+  "paths_normalized": false,
+  "raw_sha256": "4136dc243c4bdae6787b2a5bae634627d27d4e81813bdc6532a1b943f71acfb1",
+  "session": "2815238e404469c25c22a71b3929e620",
+  "sha256": "4136dc243c4bdae6787b2a5bae634627d27d4e81813bdc6532a1b943f71acfb1",
+  "start": "2026-12-24T18:55:50+00:00"
+}

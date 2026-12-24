@@ -1,0 +1,18 @@
+{
+  "command": [
+    "$PYTHON3",
+    "checks/protocol.py"
+  ],
+  "cwd": "$ROOT",
+  "elapsed": 0.018,
+  "end": "2026-12-24T16:27:37+00:00",
+  "exit": 0,
+  "length": 93,
+  "maxrss_children_so_far": 56115200,
+  "name": "root-lock",
+  "paths_normalized": false,
+  "raw_sha256": "2a4b426f31d8eb5e058a59b888ae417d3a843a18d65741e7f713e7d7dd331660",
+  "session": "f68bf003b965fa3570dff9e25b719592",
+  "sha256": "2a4b426f31d8eb5e058a59b888ae417d3a843a18d65741e7f713e7d7dd331660",
+  "start": "2026-12-24T16:27:37+00:00"
+}

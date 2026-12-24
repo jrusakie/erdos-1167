@@ -1,0 +1,32 @@
+nodes 29041 distinct labeled edges 893432 modules 1476
+roles {"constructor": 853, "group": 1288, "inductive": 853, "nat-literal": 25179, "quotient": 20, "recursor": 643, "rule": 7370, "rule-constructor": 856, "str-literal": 275, "type": 280576, "value": 575519}
+modules by provider {"Jensen": 102, "YesMetaZFC": 401, "batteries": 8, "lean4": 127, "mathlib": 389, "project": 449}
+Erdos1167.Certificate.independence_of_zfc 22240 {"Jensen": 1591, "YesMetaZFC": 4557, "batteries": 128, "lean4": 5694, "mathlib": 5910, "project": 4360}
+Erdos1167.Certificate.joint_relative_consistency 22233 {"Jensen": 1591, "YesMetaZFC": 4557, "batteries": 128, "lean4": 5693, "mathlib": 5910, "project": 4354}
+Erdos1167.Certificate.positive_relative_consistency 19646 {"Jensen": 1591, "YesMetaZFC": 4557, "batteries": 128, "lean4": 5686, "mathlib": 5794, "project": 1890}
+Erdos1167.Certificate.negative_relative_consistency 11425 {"batteries": 53, "lean4": 4453, "mathlib": 3421, "project": 3498}
+Erdos1167.Certificate.positive_nonrefutability 19653 {"Jensen": 1591, "YesMetaZFC": 4557, "batteries": 128, "lean4": 5687, "mathlib": 5794, "project": 1896}
+Erdos1167.Certificate.Finite.independence 22374 {"Jensen": 1591, "YesMetaZFC": 4557, "batteries": 128, "lean4": 5694, "mathlib": 5911, "project": 4493}
+Erdos1167.Certificate.Finite.joint 22367 {"Jensen": 1591, "YesMetaZFC": 4557, "batteries": 128, "lean4": 5693, "mathlib": 5911, "project": 4487}
+Erdos1167.Certificate.Finite.negative 11558 {"batteries": 53, "lean4": 4453, "mathlib": 3422, "project": 3630}
+Erdos1167.Certificate.Finite.no_gch 12486 {"Jensen": 1, "YesMetaZFC": 806, "batteries": 53, "lean4": 4500, "mathlib": 3422, "project": 3704}
+Erdos1167.Certificate.Finite.retained 12595 {"Jensen": 1, "YesMetaZFC": 806, "batteries": 53, "lean4": 4500, "mathlib": 3422, "project": 3813}
+Erdos1167.Certificate.Finite.not_forced 12614 {"Jensen": 1, "YesMetaZFC": 806, "batteries": 53, "lean4": 4501, "mathlib": 3429, "project": 3824}
+Erdos1167.Certificate.Local.negative 11479 {"batteries": 53, "lean4": 4453, "mathlib": 3421, "project": 3552}
+Erdos1167.Certificate.Local.joint 22287 {"Jensen": 1591, "YesMetaZFC": 4557, "batteries": 128, "lean4": 5693, "mathlib": 5910, "project": 4408}
+Erdos1167.Certificate.Local.independence 22294 {"Jensen": 1591, "YesMetaZFC": 4557, "batteries": 128, "lean4": 5694, "mathlib": 5910, "project": 4414}
+five root masks [(0, 6800), (1, 3), (3, 3), (11, 2582), (16, 1), (17, 4), (23, 10805), (27, 2), (31, 8841)]
+provider	positive only	negative only	shared	outside both	all roots
+Jensen	1591	0	0	0	1591
+YesMetaZFC	4557	0	0	0	4557
+batteries	75	0	53	9	137
+lean4	1240	7	4446	223	5916
+mathlib	2489	116	3305	2866	8776
+project	853	2461	1037	3713	8064
+finite and original negative, original positive
+Erdos1167.Certificate.Finite.negative Erdos1167.Certificate.negative_relative_consistency only first 288 both 11270 only second 155
+Erdos1167.Certificate.Finite.negative Erdos1167.Certificate.positive_relative_consistency only first 2718 both 8840 only second 10806
+Erdos1167.Certificate.Local.negative Erdos1167.Certificate.Finite.negative only first 182 both 11297 only second 261
+Erdos1167.Certificate.Finite.negative Erdos1167.Certificate.Finite.retained only first 15 both 11543 only second 1052
+Erdos1167.Certificate.negative_relative_consistency Erdos1167.Certificate.positive_relative_consistency only first 2584 both 8841 only second 10805
+OK 14 roots, modules, five-root bitmasks, 42 paths to axioms

@@ -1,0 +1,89 @@
+Thu Dec 24 16:27:36 UTC 2026
+INVENTORY CODE.sha256 verified 501 4461620d79bfc90090b451cfedb45fe6fd33d13ee790eb2ab6d5784e09d92e19
+INVENTORY SHA256SUMS verified 504 94aca0a543f740b005c83eb0715d744ee2d3c8360e2d9831aaec284c80a50b8b
+INVENTORY CODE.sha256 verified 501 4461620d79bfc90090b451cfedb45fe6fd33d13ee790eb2ab6d5784e09d92e19
+Clean staged sources
+Reports in $WORKSPACE/logs/verif3
+SESSION f68bf003b965fa3570dff9e25b719592 clean 2026-12-24T16:27:36+00:00
+BEGIN 2026-12-24T16:27:37+00:00 root-lock
+PASS root-lock 0.018 s
+BEGIN 2026-12-24T16:27:37+00:00 statement
+PASS statement 0.024 s
+BEGIN 2026-12-24T16:27:37+00:00 scan-controls
+PASS scan-controls 0.019 s
+BEGIN 2026-12-24T16:27:37+00:00 scan
+PASS scan 0.916 s
+BEGIN 2026-12-24T16:27:38+00:00 axiom-controls
+PASS axiom-controls 0.016 s
+BEGIN 2026-12-24T16:27:38+00:00 external
+PASS external 0.244 s
+BEGIN 2026-12-24T16:27:38+00:00 packages
+PASS packages 0.583 s
+BEGIN 2026-12-24T16:27:39+00:00 build
+PASS build 2154.451 s
+BEGIN 2026-12-24T17:03:33+00:00 external-after
+PASS external-after 0.127 s
+BEGIN 2026-12-24T17:03:33+00:00 packages-after
+PASS packages-after 0.542 s
+BEGIN 2026-12-24T17:03:34+00:00 signatures
+PASS signatures 5.706 s
+BEGIN 2026-12-24T17:03:40+00:00 sharp
+PASS sharp 4.058 s
+BEGIN 2026-12-24T17:03:44+00:00 attacks
+PASS attacks 4.06 s
+BEGIN 2026-12-24T17:03:48+00:00 check
+PASS check 4.163 s
+BEGIN 2026-12-24T17:03:52+00:00 controls
+PASS controls 4.076 s
+BEGIN 2026-12-24T17:03:56+00:00 audit
+PASS audit 7.744 s
+BEGIN 2026-12-24T17:04:04+00:00 dependencies
+PASS dependencies 29.318 s
+BEGIN 2026-12-24T17:04:33+00:00 fresh
+PASS fresh 27.34 s
+BEGIN 2026-12-24T17:05:00+00:00 graph-check
+PASS graph-check 1.603 s
+BEGIN 2026-12-24T17:05:02+00:00 module-map
+PASS module-map 0.865 s
+BEGIN 2026-12-24T17:05:03+00:00 run-lean4lean
+PASS run-lean4lean 311.927 s
+BEGIN 2026-12-24T17:10:15+00:00 run-nanoda
+PASS run-nanoda 72.492 s
+BEGIN 2026-12-24T17:11:27+00:00 agreement
+PASS agreement 0.084 s
+BEGIN 2026-12-24T17:11:27+00:00 mutants
+PASS mutants 20.528 s
+BEGIN 2026-12-24T17:11:48+00:00 leanchecker
+PASS leanchecker 1597.862 s
+BEGIN 2026-12-24T17:38:26+00:00 bridge-packages
+PASS bridge-packages 0.947 s
+BEGIN 2026-12-24T17:38:27+00:00 pinned-comparison
+PASS pinned-comparison 0.027 s
+BEGIN 2026-12-24T17:38:27+00:00 bridge
+PASS bridge 53.78 s
+BEGIN 2026-12-24T17:39:20+00:00 bridge-after
+PASS bridge-after 0.814 s
+CLEAN CHECKS COMPLETE f68bf003b965fa3570dff9e25b719592
+INVENTORY CODE.sha256 verified 501 4461620d79bfc90090b451cfedb45fe6fd33d13ee790eb2ab6d5784e09d92e19
+INVENTORY CODE.sha256 verified 501 4461620d79bfc90090b451cfedb45fe6fd33d13ee790eb2ab6d5784e09d92e19
+INVENTORY SHA256SUMS verified 504 94aca0a543f740b005c83eb0715d744ee2d3c8360e2d9831aaec284c80a50b8b
+ACCEPTED f68bf003b965fa3570dff9e25b719592 245 roots, including the five required claims
+     4305.47 real      2051.41 user      2009.03 sys
+          6225592320  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+           399421211  page reclaims
+             5870352  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                  48  signals received
+              825486  voluntary context switches
+            16175002  involuntary context switches
+          5149120844  instructions retired
+          1545217351  cycles elapsed
+            17351184  peak memory footprint
+Thu Dec 24 17:39:22 UTC 2026

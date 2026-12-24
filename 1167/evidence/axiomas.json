@@ -1,0 +1,328 @@
+{
+  "Erdos1167.Certificate.independence_of_zfc": {
+    "Classical.choice": [
+      "Erdos1167.Certificate.independence_of_zfc",
+      "Erdos1167.Certificate.joint_relative_consistency",
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "Puente.Reading.fails",
+      "Puente.Reading.accept_triples",
+      "Classical.propDecidable",
+      "Classical.choice"
+    ],
+    "Quot.sound": [
+      "Erdos1167.Certificate.independence_of_zfc",
+      "Erdos1167.Certificate.joint_relative_consistency",
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "Erdos1167.Certificate.Internal.sc_iff",
+      "funext",
+      "Quot.sound"
+    ],
+    "propext": [
+      "Erdos1167.Certificate.independence_of_zfc",
+      "Erdos1167.Certificate.assemble",
+      "Erdos1167.Certificate.closed_consistency",
+      "Erdos1167.Certificate.at_zero",
+      "Set.ext",
+      "propext"
+    ]
+  },
+  "Erdos1167.Certificate.joint_relative_consistency": {
+    "Classical.choice": [
+      "Erdos1167.Certificate.joint_relative_consistency",
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "Puente.Reading.fails",
+      "Puente.Reading.accept_triples",
+      "Classical.propDecidable",
+      "Classical.choice"
+    ],
+    "Quot.sound": [
+      "Erdos1167.Certificate.joint_relative_consistency",
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "Erdos1167.Certificate.Internal.sc_iff",
+      "funext",
+      "Quot.sound"
+    ],
+    "propext": [
+      "Erdos1167.Certificate.joint_relative_consistency",
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "Erdos1167.Certificate.Internal.negative_world",
+      "Erdos1167.Certificate.Internal.world_iff",
+      "propext"
+    ]
+  },
+  "Erdos1167.Certificate.positive_relative_consistency": {
+    "Classical.choice": [
+      "Erdos1167.Certificate.positive_relative_consistency",
+      "Erdos1167.Certificate.positive_consistency",
+      "Puente.Enlace.positive_of_nsu",
+      "OAI.PartitionConsistency.consistent_of_model",
+      "Classical.choice"
+    ],
+    "Quot.sound": [
+      "Erdos1167.Certificate.positive_relative_consistency",
+      "Erdos1167.Certificate.positive_consistency",
+      "Puente.Enlace.Arithmetic",
+      "Puente.instLinearOrderOd",
+      "Puente.Od.wo",
+      "funext",
+      "Quot.sound"
+    ],
+    "propext": [
+      "Erdos1167.Certificate.positive_relative_consistency",
+      "Erdos1167.Certificate.positive_consistency",
+      "Puente.Enlace.positive_of_nsu",
+      "OAI.PartitionConsistency.consistent_of_model",
+      "OAI.PartitionConsistency.Derives.sound",
+      "propext"
+    ]
+  },
+  "Erdos1167.Certificate.negative_relative_consistency": {
+    "Classical.choice": [
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "Puente.Reading.fails",
+      "Puente.Reading.accept_triples",
+      "Classical.propDecidable",
+      "Classical.choice"
+    ],
+    "Quot.sound": [
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "Erdos1167.Certificate.Internal.sc_iff",
+      "funext",
+      "Quot.sound"
+    ],
+    "propext": [
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "Erdos1167.Certificate.Internal.negative_world",
+      "Erdos1167.Certificate.Internal.world_iff",
+      "propext"
+    ]
+  },
+  "Erdos1167.Certificate.positive_nonrefutability": {
+    "Classical.choice": [
+      "Erdos1167.Certificate.positive_nonrefutability",
+      "Erdos1167.Certificate.positive_relative_consistency",
+      "Erdos1167.Certificate.positive_consistency",
+      "Puente.Enlace.positive_of_nsu",
+      "OAI.PartitionConsistency.consistent_of_model",
+      "Classical.choice"
+    ],
+    "Quot.sound": [
+      "Erdos1167.Certificate.positive_nonrefutability",
+      "Erdos1167.Certificate.closed_consistency",
+      "Erdos1167.Certificate.at_zero",
+      "Pi.instSubsingleton",
+      "funext",
+      "Quot.sound"
+    ],
+    "propext": [
+      "Erdos1167.Certificate.positive_nonrefutability",
+      "Erdos1167.Certificate.closed_consistency",
+      "Erdos1167.Certificate.at_zero",
+      "Set.ext",
+      "propext"
+    ]
+  },
+  "Erdos1167.Certificate.Finite.independence": {
+    "Classical.choice": [
+      "Erdos1167.Certificate.Finite.independence",
+      "Erdos1167.Certificate.Finite.joint",
+      "Erdos1167.Certificate.Finite.negative",
+      "Erdos1167.Certificate.Finite.profile",
+      "Puente.Bounded.Finite.counter",
+      "Classical.arbitrary",
+      "Classical.choice"
+    ],
+    "Quot.sound": [
+      "Erdos1167.Certificate.Finite.independence",
+      "Erdos1167.Certificate.Finite.joint",
+      "Erdos1167.Certificate.Finite.negative",
+      "Erdos1167.Certificate.Internal.zfc_iff",
+      "Erdos1167.FO.Controls.realize_AC",
+      "funext",
+      "Quot.sound"
+    ],
+    "propext": [
+      "Erdos1167.Certificate.Finite.independence",
+      "Erdos1167.Certificate.Finite.joint",
+      "Erdos1167.Certificate.Finite.negative",
+      "Erdos1167.Certificate.Finite.profile",
+      "Erdos1167.Certificate.Finite.models",
+      "propext"
+    ]
+  },
+  "Erdos1167.Certificate.Finite.joint": {
+    "Classical.choice": [
+      "Erdos1167.Certificate.Finite.joint",
+      "Erdos1167.Certificate.Finite.negative",
+      "Erdos1167.Certificate.Finite.profile",
+      "Puente.Bounded.Finite.counter",
+      "Classical.arbitrary",
+      "Classical.choice"
+    ],
+    "Quot.sound": [
+      "Erdos1167.Certificate.Finite.joint",
+      "Erdos1167.Certificate.Finite.negative",
+      "Erdos1167.Certificate.Internal.zfc_iff",
+      "Erdos1167.FO.Controls.realize_AC",
+      "funext",
+      "Quot.sound"
+    ],
+    "propext": [
+      "Erdos1167.Certificate.Finite.joint",
+      "Erdos1167.Certificate.Finite.negative",
+      "Erdos1167.Certificate.Finite.profile",
+      "Erdos1167.Certificate.Finite.models",
+      "propext"
+    ]
+  },
+  "Erdos1167.Certificate.Finite.negative": {
+    "Classical.choice": [
+      "Erdos1167.Certificate.Finite.negative",
+      "Erdos1167.Certificate.Finite.profile",
+      "Puente.Bounded.Finite.counter",
+      "Classical.arbitrary",
+      "Classical.choice"
+    ],
+    "Quot.sound": [
+      "Erdos1167.Certificate.Finite.negative",
+      "Erdos1167.Certificate.Internal.zfc_iff",
+      "Erdos1167.FO.Controls.realize_AC",
+      "funext",
+      "Quot.sound"
+    ],
+    "propext": [
+      "Erdos1167.Certificate.Finite.negative",
+      "Erdos1167.Certificate.Finite.profile",
+      "Erdos1167.Certificate.Finite.models",
+      "propext"
+    ]
+  },
+  "Erdos1167.Certificate.Finite.no_gch": {
+    "Classical.choice": [
+      "Erdos1167.Certificate.Finite.no_gch",
+      "OAI.PartitionConsistency.consistent_of_model",
+      "Classical.choice"
+    ],
+    "Quot.sound": [
+      "Erdos1167.Certificate.Finite.no_gch",
+      "Erdos1167.Certificate.Internal.zfc_iff",
+      "Erdos1167.FO.Controls.realize_AC",
+      "funext",
+      "Quot.sound"
+    ],
+    "propext": [
+      "Erdos1167.Certificate.Finite.no_gch",
+      "Erdos1167.Certificate.Finite.profile",
+      "Erdos1167.Certificate.Finite.models",
+      "propext"
+    ]
+  },
+  "Erdos1167.Certificate.Finite.retained": {
+    "Classical.choice": [
+      "Erdos1167.Certificate.Finite.retained",
+      "OAI.PartitionConsistency.consistent_of_model",
+      "Classical.choice"
+    ],
+    "Quot.sound": [
+      "Erdos1167.Certificate.Finite.retained",
+      "Erdos1167.Certificate.Internal.sc_iff",
+      "funext",
+      "Quot.sound"
+    ],
+    "propext": [
+      "Erdos1167.Certificate.Finite.retained",
+      "Erdos1167.Certificate.Finite.profile_high",
+      "Puente.internal_super",
+      "propext"
+    ]
+  },
+  "Erdos1167.Certificate.Finite.not_forced": {
+    "Classical.choice": [
+      "Erdos1167.Certificate.Finite.not_forced",
+      "Erdos1167.Certificate.Finite.retained",
+      "OAI.PartitionConsistency.consistent_of_model",
+      "Classical.choice"
+    ],
+    "Quot.sound": [
+      "Erdos1167.Certificate.Finite.not_forced",
+      "Erdos1167.Certificate.Finite.retained",
+      "Erdos1167.Certificate.Internal.sc_iff",
+      "funext",
+      "Quot.sound"
+    ],
+    "propext": [
+      "Erdos1167.Certificate.Finite.not_forced",
+      "Erdos1167.Certificate.consistent_add_neg_iff",
+      "propext"
+    ]
+  },
+  "Erdos1167.Certificate.Local.negative": {
+    "Classical.choice": [
+      "Erdos1167.Certificate.Local.negative",
+      "Puente.Bounded.counter",
+      "Classical.arbitrary",
+      "Classical.choice"
+    ],
+    "Quot.sound": [
+      "Erdos1167.Certificate.Local.negative",
+      "Erdos1167.Certificate.Internal.zfc_iff",
+      "Erdos1167.FO.Controls.realize_AC",
+      "funext",
+      "Quot.sound"
+    ],
+    "propext": [
+      "Erdos1167.Certificate.Local.negative",
+      "Puente.Bounded.toBound",
+      "propext"
+    ]
+  },
+  "Erdos1167.Certificate.Local.joint": {
+    "Classical.choice": [
+      "Erdos1167.Certificate.Local.joint",
+      "Erdos1167.Certificate.Local.negative",
+      "Puente.Bounded.counter",
+      "Classical.arbitrary",
+      "Classical.choice"
+    ],
+    "Quot.sound": [
+      "Erdos1167.Certificate.Local.joint",
+      "Erdos1167.Certificate.Local.negative",
+      "Erdos1167.Certificate.Internal.zfc_iff",
+      "Erdos1167.FO.Controls.realize_AC",
+      "funext",
+      "Quot.sound"
+    ],
+    "propext": [
+      "Erdos1167.Certificate.Local.joint",
+      "Erdos1167.Certificate.Local.negative",
+      "Puente.Bounded.toBound",
+      "propext"
+    ]
+  },
+  "Erdos1167.Certificate.Local.independence": {
+    "Classical.choice": [
+      "Erdos1167.Certificate.Local.independence",
+      "Erdos1167.Certificate.Local.joint",
+      "Erdos1167.Certificate.Local.negative",
+      "Puente.Bounded.counter",
+      "Classical.arbitrary",
+      "Classical.choice"
+    ],
+    "Quot.sound": [
+      "Erdos1167.Certificate.Local.independence",
+      "Erdos1167.Certificate.Local.joint",
+      "Erdos1167.Certificate.Local.negative",
+      "Erdos1167.Certificate.Internal.zfc_iff",
+      "Erdos1167.FO.Controls.realize_AC",
+      "funext",
+      "Quot.sound"
+    ],
+    "propext": [
+      "Erdos1167.Certificate.Local.independence",
+      "Erdos1167.Certificate.Local.joint",
+      "Erdos1167.Certificate.Local.negative",
+      "Puente.Bounded.toBound",
+      "propext"
+    ]
+  }
+}

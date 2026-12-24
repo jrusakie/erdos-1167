@@ -1,0 +1,20 @@
+SESSION e217dbd1af7c94cd86ab68fd69b3cb22 pilot 2026-12-24T11:31:04+00:00
+BEGIN 2026-12-24T11:31:04+00:00 root-lock
+PASS root-lock 0.017 s
+BEGIN 2026-12-24T11:31:04+00:00 statement
+PASS statement 0.022 s
+BEGIN 2026-12-24T11:31:04+00:00 scan-controls
+PASS scan-controls 0.016 s
+BEGIN 2026-12-24T11:31:04+00:00 scan
+exception: lean/AxiomAudit.lean:111: sorryAx
+exception: lean/AxiomAudit.lean:117: unsafe
+exception: lean/Dependencies.lean:192: reduceBool
+exception: lean/Dependencies.lean:192: reduceNat
+exception: lean/Dependencies.lean:196: reduceBool
+exception: lean/Dependencies.lean:196: reduceNat
+exception: lean/Dependencies.lean:234: sorryAx
+forbidden words
+lean/AxiomAudit.lean:120: ofReduceBool
+lean/AxiomAudit.lean:120: ofReduceNat
+
+REJECTED: nonzero exit 1 from scan

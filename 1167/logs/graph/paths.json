@@ -1,0 +1,721 @@
+{
+  "Erdos1167.Certificate.Finite.Degree": {
+    "Erdos1167.Certificate.Finite.layers": [
+      "Erdos1167.Certificate.Finite.Degree",
+      "Erdos1167.Certificate.Finite.layers"
+    ],
+    "Erdos1167.Certificate.Local.oneMeasure": [
+      "Erdos1167.Certificate.Finite.Degree",
+      "Erdos1167.Certificate.Finite.layers",
+      "Erdos1167.Certificate.Finite.layers._f",
+      "Erdos1167.Certificate.Local.oneMeasure"
+    ],
+    "Erdos1167.Certificate.Measure.complete": [
+      "Erdos1167.Certificate.Finite.Degree",
+      "Erdos1167.Certificate.Finite.layers",
+      "Erdos1167.Certificate.Finite.layers._f",
+      "Erdos1167.Certificate.Local.oneMeasure",
+      "Erdos1167.Certificate.Measure.onSet",
+      "Erdos1167.Certificate.Measure.complete"
+    ],
+    "Erdos1167.Certificate.Measure.fine": [
+      "Erdos1167.Certificate.Finite.Degree",
+      "Erdos1167.Certificate.Finite.layers",
+      "Erdos1167.Certificate.Finite.layers._f",
+      "Erdos1167.Certificate.Local.oneMeasure",
+      "Erdos1167.Certificate.Measure.onSet",
+      "Erdos1167.Certificate.Measure.fine"
+    ],
+    "Erdos1167.Certificate.Measure.normal": [
+      "Erdos1167.Certificate.Finite.Degree",
+      "Erdos1167.Certificate.Finite.layers",
+      "Erdos1167.Certificate.Finite.layers._f",
+      "Erdos1167.Certificate.Local.oneMeasure",
+      "Erdos1167.Certificate.Measure.onSet",
+      "Erdos1167.Certificate.Measure.normal"
+    ],
+    "Erdos1167.Certificate.Measure.small": [
+      "Erdos1167.Certificate.Finite.Degree",
+      "Erdos1167.Certificate.Finite.layers",
+      "Erdos1167.Certificate.Finite.layers._f",
+      "Erdos1167.Certificate.Local.oneMeasure",
+      "Erdos1167.Certificate.Measure.onSet",
+      "Erdos1167.Certificate.Measure.small"
+    ],
+    "Erdos1167.Certificate.Measure.ultra": [
+      "Erdos1167.Certificate.Finite.Degree",
+      "Erdos1167.Certificate.Finite.layers",
+      "Erdos1167.Certificate.Finite.layers._f",
+      "Erdos1167.Certificate.Local.oneMeasure",
+      "Erdos1167.Certificate.Measure.onSet",
+      "Erdos1167.Certificate.Measure.ultra"
+    ]
+  },
+  "Erdos1167.Certificate.Finite.independence": {
+    "Erdos1167.Certificate.Finite.joint": [
+      "Erdos1167.Certificate.Finite.independence",
+      "Erdos1167.Certificate.Finite.joint"
+    ],
+    "Erdos1167.Certificate.assemble": [
+      "Erdos1167.Certificate.Finite.independence",
+      "Erdos1167.Certificate.assemble"
+    ],
+    "Erdos1167.FO.Q": [
+      "Erdos1167.Certificate.Finite.independence",
+      "Erdos1167.FO.Q"
+    ],
+    "OAI.PartitionConsistency.Consistent": [
+      "Erdos1167.Certificate.Finite.independence",
+      "OAI.PartitionConsistency.Consistent"
+    ],
+    "OAI.PartitionConsistency.Derives": [
+      "Erdos1167.Certificate.Finite.independence",
+      "OAI.PartitionConsistency.Derives"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.AC": [
+      "Erdos1167.Certificate.Finite.independence",
+      "OAI.PartitionConsistency.SetLanguage.AC"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.ZF": [
+      "Erdos1167.Certificate.Finite.independence",
+      "OAI.PartitionConsistency.SetLanguage.ZF"
+    ]
+  },
+  "Erdos1167.Certificate.Finite.joint": {
+    "Erdos1167.Certificate.Finite.negative": [
+      "Erdos1167.Certificate.Finite.joint",
+      "Erdos1167.Certificate.Finite.negative"
+    ],
+    "Erdos1167.Certificate.positive_relative_consistency": [
+      "Erdos1167.Certificate.Finite.joint",
+      "Erdos1167.Certificate.positive_relative_consistency"
+    ],
+    "Erdos1167.FO.Q": [
+      "Erdos1167.Certificate.Finite.joint",
+      "Erdos1167.FO.Q"
+    ],
+    "OAI.PartitionConsistency.Consistent": [
+      "Erdos1167.Certificate.Finite.joint",
+      "OAI.PartitionConsistency.Consistent"
+    ],
+    "OAI.PartitionConsistency.Derives": [
+      "Erdos1167.Certificate.Finite.joint",
+      "OAI.PartitionConsistency.Consistent",
+      "OAI.PartitionConsistency.Derives"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.AC": [
+      "Erdos1167.Certificate.Finite.joint",
+      "OAI.PartitionConsistency.SetLanguage.AC"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.ZF": [
+      "Erdos1167.Certificate.Finite.joint",
+      "OAI.PartitionConsistency.SetLanguage.ZF"
+    ]
+  },
+  "Erdos1167.Certificate.Finite.negative": {
+    "Erdos1167.Certificate.Finite.Degree": [
+      "Erdos1167.Certificate.Finite.negative",
+      "Erdos1167.Certificate.Finite.Degree"
+    ],
+    "Erdos1167.Certificate.Finite.profile": [
+      "Erdos1167.Certificate.Finite.negative",
+      "Erdos1167.Certificate.Finite.profile"
+    ],
+    "Erdos1167.FO.Q": [
+      "Erdos1167.Certificate.Finite.negative",
+      "Erdos1167.FO.Q"
+    ],
+    "OAI.PartitionConsistency.Consistent": [
+      "Erdos1167.Certificate.Finite.negative",
+      "OAI.PartitionConsistency.Consistent"
+    ],
+    "OAI.PartitionConsistency.Derives": [
+      "Erdos1167.Certificate.Finite.negative",
+      "OAI.PartitionConsistency.Consistent",
+      "OAI.PartitionConsistency.Derives"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.AC": [
+      "Erdos1167.Certificate.Finite.negative",
+      "OAI.PartitionConsistency.SetLanguage.AC"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.ZF": [
+      "Erdos1167.Certificate.Finite.negative",
+      "OAI.PartitionConsistency.SetLanguage.ZF"
+    ],
+    "Puente.Bounded.Collapse.sch": [
+      "Erdos1167.Certificate.Finite.negative",
+      "Erdos1167.Certificate.Finite.profile",
+      "Puente.Bounded.Finite.prepare",
+      "Puente.Bounded.Collapse.witness",
+      "Puente.Bounded.Collapse.sch"
+    ],
+    "Puente.Bounded.Finite.carry": [
+      "Erdos1167.Certificate.Finite.negative",
+      "Erdos1167.Certificate.Finite.profile",
+      "Puente.Bounded.Finite.counter",
+      "Puente.Bounded.Finite.cohen",
+      "Puente.Bounded.Finite.prepared",
+      "Puente.Bounded.Finite.carry"
+    ],
+    "Puente.Bounded.Finite.counter": [
+      "Erdos1167.Certificate.Finite.negative",
+      "Erdos1167.Certificate.Finite.profile",
+      "Puente.Bounded.Finite.counter"
+    ],
+    "Puente.Cohen.three": [
+      "Erdos1167.Certificate.Finite.negative",
+      "Erdos1167.Certificate.Finite.profile",
+      "Puente.Bounded.Finite.counter",
+      "Puente.Cohen.on_checked",
+      "Puente.Cohen.three"
+    ],
+    "Puente.Mag.Levels.triples_magidor": [
+      "Erdos1167.Certificate.Finite.negative",
+      "Erdos1167.Certificate.Finite.profile",
+      "Puente.Bounded.Finite.counter",
+      "Puente.Mag.Levels.triples_magidor"
+    ],
+    "Puente.Reading.accept_triples": [
+      "Erdos1167.Certificate.Finite.negative",
+      "Puente.Reading.fails",
+      "Puente.Reading.accept_triples"
+    ],
+    "Puente.Reading.reject_pairs": [
+      "Erdos1167.Certificate.Finite.negative",
+      "Puente.Reading.fails",
+      "Puente.Reading.reject_pairs"
+    ]
+  },
+  "Erdos1167.Certificate.Finite.no_gch": {
+    "Erdos1167.Certificate.Finite.Degree": [
+      "Erdos1167.Certificate.Finite.no_gch",
+      "Erdos1167.Certificate.Finite.Degree"
+    ],
+    "Erdos1167.Certificate.Finite.profile": [
+      "Erdos1167.Certificate.Finite.no_gch",
+      "Erdos1167.Certificate.Finite.profile"
+    ],
+    "Erdos1167.FO.Q": [
+      "Erdos1167.Certificate.Finite.no_gch",
+      "Erdos1167.FO.Q"
+    ],
+    "OAI.PartitionConsistency.Consistent": [
+      "Erdos1167.Certificate.Finite.no_gch",
+      "OAI.PartitionConsistency.Consistent"
+    ],
+    "OAI.PartitionConsistency.Derives": [
+      "Erdos1167.Certificate.Finite.no_gch",
+      "OAI.PartitionConsistency.Consistent",
+      "OAI.PartitionConsistency.Derives"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.AC": [
+      "Erdos1167.Certificate.Finite.no_gch",
+      "OAI.PartitionConsistency.SetLanguage.AC"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.ZF": [
+      "Erdos1167.Certificate.Finite.no_gch",
+      "OAI.PartitionConsistency.SetLanguage.ZF"
+    ],
+    "Puente.Bounded.Finite.Profile.gap": [
+      "Erdos1167.Certificate.Finite.no_gch",
+      "Puente.Bounded.Finite.Profile.gap"
+    ],
+    "Puente.Enlace.CHall": [
+      "Erdos1167.Certificate.Finite.no_gch",
+      "Puente.Enlace.CHall"
+    ]
+  },
+  "Erdos1167.Certificate.Finite.not_forced": {
+    "Erdos1167.FO.Q": [
+      "Erdos1167.Certificate.Finite.not_forced",
+      "Erdos1167.FO.Q"
+    ],
+    "OAI.PartitionConsistency.Consistent": [
+      "Erdos1167.Certificate.Finite.not_forced",
+      "OAI.PartitionConsistency.Consistent"
+    ],
+    "OAI.PartitionConsistency.Derives": [
+      "Erdos1167.Certificate.Finite.not_forced",
+      "OAI.PartitionConsistency.Derives"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.AC": [
+      "Erdos1167.Certificate.Finite.not_forced",
+      "OAI.PartitionConsistency.SetLanguage.AC"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.ZF": [
+      "Erdos1167.Certificate.Finite.not_forced",
+      "OAI.PartitionConsistency.SetLanguage.ZF"
+    ]
+  },
+  "Erdos1167.Certificate.Finite.retained": {
+    "Erdos1167.Certificate.Finite.profile_high": [
+      "Erdos1167.Certificate.Finite.retained",
+      "Erdos1167.Certificate.Finite.profile_high"
+    ],
+    "Erdos1167.Certificate.SC": [
+      "Erdos1167.Certificate.Finite.retained",
+      "Erdos1167.Certificate.SC"
+    ],
+    "Erdos1167.FO.Q": [
+      "Erdos1167.Certificate.Finite.retained",
+      "Erdos1167.FO.Q"
+    ],
+    "OAI.PartitionConsistency.Consistent": [
+      "Erdos1167.Certificate.Finite.retained",
+      "OAI.PartitionConsistency.Consistent"
+    ],
+    "OAI.PartitionConsistency.Derives": [
+      "Erdos1167.Certificate.Finite.retained",
+      "OAI.PartitionConsistency.Consistent",
+      "OAI.PartitionConsistency.Derives"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.AC": [
+      "Erdos1167.Certificate.Finite.retained",
+      "OAI.PartitionConsistency.SetLanguage.AC"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.ZF": [
+      "Erdos1167.Certificate.Finite.retained",
+      "OAI.PartitionConsistency.SetLanguage.ZF"
+    ],
+    "Puente.Bounded.Slice.unbounded": [
+      "Erdos1167.Certificate.Finite.retained",
+      "Erdos1167.Certificate.Finite.profile_high",
+      "Puente.Bounded.Slice.unbounded"
+    ],
+    "Puente.Bounded.small_super": [
+      "Erdos1167.Certificate.Finite.retained",
+      "Erdos1167.Certificate.Finite.profile_high",
+      "Puente.Bounded.Finite.counter",
+      "Puente.Bounded.Above.lift",
+      "Puente.Bounded.small_super"
+    ],
+    "Puente.Enlace.CHall": [
+      "Erdos1167.Certificate.Finite.retained",
+      "Puente.Enlace.CHall"
+    ]
+  },
+  "Erdos1167.Certificate.Finite.separate_degrees": {
+    "Erdos1167.Certificate.Finite.Degree": [
+      "Erdos1167.Certificate.Finite.separate_degrees",
+      "Erdos1167.Certificate.Finite.Degree"
+    ],
+    "Puente.Bounded.Slice.Segment.zfc": [
+      "Erdos1167.Certificate.Finite.separate_degrees",
+      "Puente.Bounded.Slice.cut_degree",
+      "Puente.Bounded.Slice.Segment.zfc"
+    ],
+    "Puente.Bounded.Slice.cut_degree": [
+      "Erdos1167.Certificate.Finite.separate_degrees",
+      "Puente.Bounded.Slice.cut_degree"
+    ],
+    "Puente.Bounded.Slice.smaller": [
+      "Erdos1167.Certificate.Finite.separate_degrees",
+      "Puente.Bounded.Slice.cut_degree",
+      "Puente.Bounded.Slice.smaller"
+    ]
+  },
+  "Erdos1167.Certificate.Finite.separation": {
+    "Erdos1167.Certificate.Finite.Degree": [
+      "Erdos1167.Certificate.Finite.separation",
+      "Erdos1167.Certificate.Finite.Degree"
+    ],
+    "Erdos1167.Certificate.Local.Hyp": [
+      "Erdos1167.Certificate.Finite.separation",
+      "Erdos1167.Certificate.Local.Hyp"
+    ],
+    "Erdos1167.Certificate.SC": [
+      "Erdos1167.Certificate.Finite.separation",
+      "Erdos1167.Certificate.SC"
+    ],
+    "Puente.Bounded.Slice.Segment.zfc": [
+      "Erdos1167.Certificate.Finite.separation",
+      "Puente.Bounded.Slice.truncate",
+      "Puente.Bounded.Slice.Segment.zfc"
+    ],
+    "Puente.Bounded.Slice.truncate": [
+      "Erdos1167.Certificate.Finite.separation",
+      "Puente.Bounded.Slice.truncate"
+    ]
+  },
+  "Erdos1167.Certificate.Local.Hyp": {
+    "Erdos1167.Certificate.Local.limitAt": [
+      "Erdos1167.Certificate.Local.Hyp",
+      "Erdos1167.Certificate.Local.limitAt"
+    ],
+    "Erdos1167.Certificate.Local.oneMeasure": [
+      "Erdos1167.Certificate.Local.Hyp",
+      "Erdos1167.Certificate.Local.oneMeasure"
+    ],
+    "Erdos1167.Certificate.Measure.complete": [
+      "Erdos1167.Certificate.Local.Hyp",
+      "Erdos1167.Certificate.Local.oneMeasure",
+      "Erdos1167.Certificate.Measure.onSet",
+      "Erdos1167.Certificate.Measure.complete"
+    ],
+    "Erdos1167.Certificate.Measure.fine": [
+      "Erdos1167.Certificate.Local.Hyp",
+      "Erdos1167.Certificate.Local.oneMeasure",
+      "Erdos1167.Certificate.Measure.onSet",
+      "Erdos1167.Certificate.Measure.fine"
+    ],
+    "Erdos1167.Certificate.Measure.normal": [
+      "Erdos1167.Certificate.Local.Hyp",
+      "Erdos1167.Certificate.Local.oneMeasure",
+      "Erdos1167.Certificate.Measure.onSet",
+      "Erdos1167.Certificate.Measure.normal"
+    ],
+    "Erdos1167.Certificate.Measure.small": [
+      "Erdos1167.Certificate.Local.Hyp",
+      "Erdos1167.Certificate.Local.oneMeasure",
+      "Erdos1167.Certificate.Measure.onSet",
+      "Erdos1167.Certificate.Measure.small"
+    ],
+    "Erdos1167.Certificate.Measure.ultra": [
+      "Erdos1167.Certificate.Local.Hyp",
+      "Erdos1167.Certificate.Local.oneMeasure",
+      "Erdos1167.Certificate.Measure.onSet",
+      "Erdos1167.Certificate.Measure.ultra"
+    ]
+  },
+  "Erdos1167.Certificate.Local.independence": {
+    "Erdos1167.FO.Q": [
+      "Erdos1167.Certificate.Local.independence",
+      "Erdos1167.FO.Q"
+    ],
+    "OAI.PartitionConsistency.Consistent": [
+      "Erdos1167.Certificate.Local.independence",
+      "OAI.PartitionConsistency.Consistent"
+    ],
+    "OAI.PartitionConsistency.Derives": [
+      "Erdos1167.Certificate.Local.independence",
+      "OAI.PartitionConsistency.Derives"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.AC": [
+      "Erdos1167.Certificate.Local.independence",
+      "OAI.PartitionConsistency.SetLanguage.AC"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.ZF": [
+      "Erdos1167.Certificate.Local.independence",
+      "OAI.PartitionConsistency.SetLanguage.ZF"
+    ]
+  },
+  "Erdos1167.Certificate.Local.joint": {
+    "Erdos1167.FO.Q": [
+      "Erdos1167.Certificate.Local.joint",
+      "Erdos1167.FO.Q"
+    ],
+    "OAI.PartitionConsistency.Consistent": [
+      "Erdos1167.Certificate.Local.joint",
+      "OAI.PartitionConsistency.Consistent"
+    ],
+    "OAI.PartitionConsistency.Derives": [
+      "Erdos1167.Certificate.Local.joint",
+      "OAI.PartitionConsistency.Consistent",
+      "OAI.PartitionConsistency.Derives"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.AC": [
+      "Erdos1167.Certificate.Local.joint",
+      "OAI.PartitionConsistency.SetLanguage.AC"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.ZF": [
+      "Erdos1167.Certificate.Local.joint",
+      "OAI.PartitionConsistency.SetLanguage.ZF"
+    ]
+  },
+  "Erdos1167.Certificate.Local.negative": {
+    "Erdos1167.Certificate.Local.Hyp": [
+      "Erdos1167.Certificate.Local.negative",
+      "Erdos1167.Certificate.Local.Hyp"
+    ],
+    "Erdos1167.FO.Q": [
+      "Erdos1167.Certificate.Local.negative",
+      "Erdos1167.FO.Q"
+    ],
+    "OAI.PartitionConsistency.Consistent": [
+      "Erdos1167.Certificate.Local.negative",
+      "OAI.PartitionConsistency.Consistent"
+    ],
+    "OAI.PartitionConsistency.Derives": [
+      "Erdos1167.Certificate.Local.negative",
+      "OAI.PartitionConsistency.Consistent",
+      "OAI.PartitionConsistency.Derives"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.AC": [
+      "Erdos1167.Certificate.Local.negative",
+      "OAI.PartitionConsistency.SetLanguage.AC"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.ZF": [
+      "Erdos1167.Certificate.Local.negative",
+      "OAI.PartitionConsistency.SetLanguage.ZF"
+    ],
+    "Puente.Bounded.Reflection.witness": [
+      "Erdos1167.Certificate.Local.negative",
+      "Puente.Bounded.counter",
+      "Puente.Bounded.cohen",
+      "Puente.Bounded.Reflection.witness"
+    ],
+    "Puente.Bounded.cohen": [
+      "Erdos1167.Certificate.Local.negative",
+      "Puente.Bounded.counter",
+      "Puente.Bounded.cohen"
+    ],
+    "Puente.Bounded.counter": [
+      "Erdos1167.Certificate.Local.negative",
+      "Puente.Bounded.counter"
+    ]
+  },
+  "Erdos1167.Certificate.SC": {
+    "Erdos1167.Certificate.Measure.complete": [
+      "Erdos1167.Certificate.SC",
+      "Erdos1167.Certificate.Measure.global",
+      "Erdos1167.Certificate.Measure.onSet",
+      "Erdos1167.Certificate.Measure.complete"
+    ],
+    "Erdos1167.Certificate.Measure.fine": [
+      "Erdos1167.Certificate.SC",
+      "Erdos1167.Certificate.Measure.global",
+      "Erdos1167.Certificate.Measure.onSet",
+      "Erdos1167.Certificate.Measure.fine"
+    ],
+    "Erdos1167.Certificate.Measure.global": [
+      "Erdos1167.Certificate.SC",
+      "Erdos1167.Certificate.Measure.global"
+    ],
+    "Erdos1167.Certificate.Measure.normal": [
+      "Erdos1167.Certificate.SC",
+      "Erdos1167.Certificate.Measure.global",
+      "Erdos1167.Certificate.Measure.onSet",
+      "Erdos1167.Certificate.Measure.normal"
+    ],
+    "Erdos1167.Certificate.Measure.small": [
+      "Erdos1167.Certificate.SC",
+      "Erdos1167.Certificate.Measure.global",
+      "Erdos1167.Certificate.Measure.onSet",
+      "Erdos1167.Certificate.Measure.small"
+    ],
+    "Erdos1167.Certificate.Measure.ultra": [
+      "Erdos1167.Certificate.SC",
+      "Erdos1167.Certificate.Measure.global",
+      "Erdos1167.Certificate.Measure.onSet",
+      "Erdos1167.Certificate.Measure.ultra"
+    ]
+  },
+  "Erdos1167.Certificate.independence_of_zfc": {
+    "Erdos1167.Certificate.assemble": [
+      "Erdos1167.Certificate.independence_of_zfc",
+      "Erdos1167.Certificate.assemble"
+    ],
+    "Erdos1167.Certificate.joint_relative_consistency": [
+      "Erdos1167.Certificate.independence_of_zfc",
+      "Erdos1167.Certificate.joint_relative_consistency"
+    ],
+    "Erdos1167.FO.Q": [
+      "Erdos1167.Certificate.independence_of_zfc",
+      "Erdos1167.FO.Q"
+    ],
+    "OAI.PartitionConsistency.Consistent": [
+      "Erdos1167.Certificate.independence_of_zfc",
+      "OAI.PartitionConsistency.Consistent"
+    ],
+    "OAI.PartitionConsistency.Derives": [
+      "Erdos1167.Certificate.independence_of_zfc",
+      "OAI.PartitionConsistency.Derives"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.AC": [
+      "Erdos1167.Certificate.independence_of_zfc",
+      "OAI.PartitionConsistency.SetLanguage.AC"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.ZF": [
+      "Erdos1167.Certificate.independence_of_zfc",
+      "OAI.PartitionConsistency.SetLanguage.ZF"
+    ]
+  },
+  "Erdos1167.Certificate.joint_relative_consistency": {
+    "Erdos1167.Certificate.negative_relative_consistency": [
+      "Erdos1167.Certificate.joint_relative_consistency",
+      "Erdos1167.Certificate.negative_relative_consistency"
+    ],
+    "Erdos1167.Certificate.positive_relative_consistency": [
+      "Erdos1167.Certificate.joint_relative_consistency",
+      "Erdos1167.Certificate.positive_relative_consistency"
+    ],
+    "Erdos1167.Certificate.weaken_consistency": [
+      "Erdos1167.Certificate.joint_relative_consistency",
+      "Erdos1167.Certificate.weaken_consistency"
+    ],
+    "Erdos1167.FO.Q": [
+      "Erdos1167.Certificate.joint_relative_consistency",
+      "Erdos1167.FO.Q"
+    ],
+    "OAI.PartitionConsistency.Consistent": [
+      "Erdos1167.Certificate.joint_relative_consistency",
+      "OAI.PartitionConsistency.Consistent"
+    ],
+    "OAI.PartitionConsistency.Derives": [
+      "Erdos1167.Certificate.joint_relative_consistency",
+      "OAI.PartitionConsistency.Consistent",
+      "OAI.PartitionConsistency.Derives"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.AC": [
+      "Erdos1167.Certificate.joint_relative_consistency",
+      "OAI.PartitionConsistency.SetLanguage.AC"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.ZF": [
+      "Erdos1167.Certificate.joint_relative_consistency",
+      "OAI.PartitionConsistency.SetLanguage.ZF"
+    ]
+  },
+  "Erdos1167.Certificate.negative_relative_consistency": {
+    "Erdos1167.Certificate.SC": [
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "Erdos1167.Certificate.SC"
+    ],
+    "Erdos1167.FO.Q": [
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "Erdos1167.FO.Q"
+    ],
+    "OAI.PartitionConsistency.Completeness.consistent_iff_has_countable_model": [
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "Erdos1167.Certificate.Internal.negative_world",
+      "Erdos1167.Certificate.Internal.world_iff",
+      "OAI.PartitionConsistency.Completeness.consistent_iff_has_countable_model"
+    ],
+    "OAI.PartitionConsistency.Consistent": [
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "OAI.PartitionConsistency.Consistent"
+    ],
+    "OAI.PartitionConsistency.Derives": [
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "OAI.PartitionConsistency.Consistent",
+      "OAI.PartitionConsistency.Derives"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.AC": [
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "OAI.PartitionConsistency.SetLanguage.AC"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.ZF": [
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "OAI.PartitionConsistency.SetLanguage.ZF"
+    ],
+    "Puente.Cohen.three": [
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "Puente.counterexample",
+      "Puente.Cohen.vertices",
+      "Puente.Cohen.on_checked",
+      "Puente.Cohen.three"
+    ],
+    "Puente.Mag.Levels.triples_magidor": [
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "Puente.counterexample",
+      "Puente.Mag.Levels.triples_magidor"
+    ],
+    "Puente.Reading.accept_triples": [
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "Puente.Reading.fails",
+      "Puente.Reading.accept_triples"
+    ],
+    "Puente.Reading.reject_pairs": [
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "Puente.Reading.fails",
+      "Puente.Reading.reject_pairs"
+    ],
+    "Puente.counterexample": [
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "Puente.counterexample"
+    ],
+    "Puente.internal_super": [
+      "Erdos1167.Certificate.negative_relative_consistency",
+      "Puente.counterexample",
+      "Control1167.after_magidor",
+      "Control1167.after_cohen",
+      "Control1167.prepared_cohen",
+      "Puente.internal_super"
+    ]
+  },
+  "Erdos1167.Certificate.positive_nonrefutability": {
+    "Erdos1167.FO.Q": [
+      "Erdos1167.Certificate.positive_nonrefutability",
+      "Erdos1167.FO.Q"
+    ],
+    "OAI.PartitionConsistency.Consistent": [
+      "Erdos1167.Certificate.positive_nonrefutability",
+      "OAI.PartitionConsistency.Consistent"
+    ],
+    "OAI.PartitionConsistency.Derives": [
+      "Erdos1167.Certificate.positive_nonrefutability",
+      "OAI.PartitionConsistency.Derives"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.AC": [
+      "Erdos1167.Certificate.positive_nonrefutability",
+      "OAI.PartitionConsistency.SetLanguage.AC"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.ZF": [
+      "Erdos1167.Certificate.positive_nonrefutability",
+      "OAI.PartitionConsistency.SetLanguage.ZF"
+    ]
+  },
+  "Erdos1167.Certificate.positive_relative_consistency": {
+    "Erdos1167.Certificate.positive_consistency": [
+      "Erdos1167.Certificate.positive_relative_consistency",
+      "Erdos1167.Certificate.positive_consistency"
+    ],
+    "Erdos1167.FO.Q": [
+      "Erdos1167.Certificate.positive_relative_consistency",
+      "Erdos1167.FO.Q"
+    ],
+    "InfinitaryCombinatorics.Jensen.Square.constructible": [
+      "Erdos1167.Certificate.positive_relative_consistency",
+      "Erdos1167.Certificate.positive_consistency",
+      "Puente.Enlace.positive_of_nsu",
+      "Puente.Enlace.witness",
+      "Puente.Enlace.jensen_wf",
+      "Puente.Enlace.inner_models",
+      "Puente.Enlace.of_vl",
+      "InfinitaryCombinatorics.Jensen.Square.constructible"
+    ],
+    "OAI.PartitionConsistency.Consistent": [
+      "Erdos1167.Certificate.positive_relative_consistency",
+      "OAI.PartitionConsistency.Consistent"
+    ],
+    "OAI.PartitionConsistency.Derives": [
+      "Erdos1167.Certificate.positive_relative_consistency",
+      "OAI.PartitionConsistency.Consistent",
+      "OAI.PartitionConsistency.Derives"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.AC": [
+      "Erdos1167.Certificate.positive_relative_consistency",
+      "OAI.PartitionConsistency.SetLanguage.AC"
+    ],
+    "OAI.PartitionConsistency.SetLanguage.ZF": [
+      "Erdos1167.Certificate.positive_relative_consistency",
+      "OAI.PartitionConsistency.SetLanguage.ZF"
+    ],
+    "Puente.Enlace.witness": [
+      "Erdos1167.Certificate.positive_relative_consistency",
+      "Erdos1167.Certificate.positive_consistency",
+      "Puente.Enlace.positive_of_nsu",
+      "Puente.Enlace.witness"
+    ],
+    "Puente.Reading.faithful": [
+      "Erdos1167.Certificate.positive_relative_consistency",
+      "Erdos1167.Certificate.positive_consistency",
+      "Puente.Enlace.positive_of_nsu",
+      "Puente.Reading.faithful"
+    ],
+    "Puente.Walk.nsu": [
+      "Erdos1167.Certificate.positive_relative_consistency",
+      "Erdos1167.Certificate.positive_consistency",
+      "Puente.Walk.nsu"
+    ],
+    "YesMetaZFC.SetTheory.InnerModel.js_gch_l": [
+      "Erdos1167.Certificate.positive_relative_consistency",
+      "Erdos1167.Certificate.positive_consistency",
+      "Puente.Enlace.positive_of_nsu",
+      "Puente.Enlace.witness",
+      "Puente.Enlace.jensen_wf",
+      "Puente.Enlace.inner_models",
+      "Puente.Enlace.of_vl",
+      "YesMetaZFC.SetTheory.InnerModel.js_gch_l"
+    ]
+  }
+}

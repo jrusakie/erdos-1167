@@ -1,0 +1,15 @@
+dd5888550491ea277d0817b297983bbb4c7593ba20f6652e80283a915d4bc292  Certificado/SoporteCohen.lean
+2e1c172574db04eb196e1d361ccc0f0293c8103292c3e7b12f56550a238153c2  Certificado/Diagramas.lean
+31685aa61efa4b95121b1d92396bbd9fba31c444445624c82706725266ebc973  $ROOT/integracion/oleans/Certificado/Diagramas.olean
+leanchecker found a problem in Certificado.Diagramas
+replaying Certificado.Diagramas
+uncaught exception: while replaying declaration 'Puente.Cohen.continuous':
+(kernel) application type mismatch
+  @Puente.Cohen.local_hit M X A inst✝⁴ inst✝³ inst✝² inst✝¹ inst✝
+argument has type
+  Puente.Small M A
+but function has type
+94f121df6cb2f4546a558836b2a0a554cc837627a2efa686515802c3634c91a2  $ROOT/integracion/prueba-diagrama/Certificado/Diagramas.olean
+leanchecker found a problem in Certificado.Diagramas
+replaying Certificado.Diagramas
+uncaught exception: object file '$ROOT/integracion/prueba-diagrama/Certificado/SoporteCohen.olean' of module Certificado.SoporteCohen does not exist

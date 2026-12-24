@@ -1,0 +1,16 @@
+formal-conjectures e67fd72ee1f47cc0f1056536be90f642ba124d55
+b88510cc60188431b906b87273f0a78fd316cbbdf38e57e66964287d0de4a113 FormalConjectures/ErdosProblems/1167.lean
+ea55d830b0411c4436ff4be4fe29e26e66a9bb14558593081887a1fc76c03337 FormalConjecturesForMathlib/Combinatorics/SetTheory/PartitionRelation.lean
+MATCH erdos_1167, proposition modulo white space
+MATCH cardinalPartitionRel, signature and body modulo white space
+control: mismatch '∀ (r : ℕ), 2 ≤ r →' -> '∀ (r : ℕ), 1 ≤ r →'
+control: mismatch 'ℵ₀ ≤ lam →' -> 'ℵ₀ < lam →'
+control: mismatch '∀ (γ : Ordinal.{u}), 2 ≤ γ →' -> '∀ (γ : Ordinal.{u}),'
+control: mismatch '(r : Cardinal.{u}) < κ α' -> '(r : Cardinal.{u}) ≤ κ α'
+control: mismatch '^ lam) (r + 1) γ' -> '^ lam) r γ'
+control: mismatch '(fun α => κ α + 1)' -> '(fun α => κ α)'
+control: mismatch 'cardinalPartitionRel lam r γ κ\n' -> 'cardinalPartitionRel lam r γ κ\n\n      ∨ True\n'
+control: mismatch '#H = ν i ∧\n        ∀ (s' -> '#H ≤ ν i ∧\n        ∀ (s'
+control: mismatch '(↑s : Set A) ⊆ H → col' -> '(↑s : Set A) ⊂ H → col'
+control: match    '(↑s : Set A) ⊆ H → col' -> '(↑s : Set A) ⊆ H →\n          col'
+control: refused  the statement in a comment: 'def Statement : Prop :=' occurs 0 times in the code
