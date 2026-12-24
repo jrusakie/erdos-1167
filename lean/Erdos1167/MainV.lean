@@ -5,8 +5,8 @@ import Erdos1167.Typical
 /-!
 # The theorem about the model `V`
 
-`V` is the extension of the ground model by `kappa` Cohen subsets of the supercompact cardinal `lam = #L`. What is used about `V`:
-`lam` is supercompact, and there is a `CohenClass K L` (this is what Theorem T1 gives for the Cohen extension).
+`V` is an extension of the ground model by `kappa` Cohen subsets of `lam = #L`. What is used about `V`:
+`lam` is supercompact up to some `ρ ≥ 2 ^ 2 ^ lam`, and there is a `CohenClass K L` (`cohenClass_of_holds` in `Transfer/Cohen.lean` obtains it from the formula `PhiV`).
 Conclusion: there is a coherent sequence `C` such that Magidor's forcing `C.Cnd ⊤` forces the positive relation
 `kappa → (lam + 1, (4)_Γ)³`, in the form of a statement about names.
 -/

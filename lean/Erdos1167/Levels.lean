@@ -2,7 +2,7 @@ import Erdos1167.Names
 import Erdos1167.ErdosRado
 
 /-!
-# T3: levels, branches and clusters
+# Levels, branches and clusters (compare sections 5 and 6 of Part I of the supplement)
 -/
 
 open Cardinal Set
@@ -97,7 +97,7 @@ theorem card_PName {F : Filter L} (S : MagidorSystem L I F) (a : L) {X : Type u}
 
 end Sizes
 
-/-! ### The names of section 5 -/
+/-! ### The names `E(z;y)` and `a(y)` (section 5 of Part I of the supplement) -/
 
 section Defs
 variable {K L I Γ : Type u} [LinearOrder K] [LinearOrder L] [LinearOrder I] {F : Filter L}
@@ -255,7 +255,7 @@ theorem a_val {al ar : ∀ a, PName (S.Q a) (I → Γ)} {f : I → (I → Γ) ×
 
 end Good
 
-/-! ### Lemma 6.1: the two cases -/
+/-! ### Lemma 6.1 of Part I of the supplement: the two cases -/
 
 /-- No condition below `p₀` forces a 4-element set to be homogeneous in a colour `≠ o`. -/
 def NoFour {K Γ M : Type u} [LinearOrder K] [Preorder M] (c : Finset K → PName M Γ) (p₀ : M) (o : Γ) :
@@ -435,7 +435,7 @@ theorem case_right (hF : CardinalInterFilter F #L) {p₀ : S.M} {o : Γ} (h4 : N
     (T₀.lt.trans hyy₁).ne' T₁.lt.ne' (T₀.lt.trans T₁.lt).ne' T₀.lt.ne'
     (by rw [r1]; exact C12.mono hle₃) C120 (by rw [r2]; exact C13) (by rw [r3]; exact C23)
 
-/-- **Lemma 6.1.** For some level `b` above the index of the given condition the set
+/-- **Lemma 6.1 of Part I of the supplement.** For some level `b` above the index of the given condition the set
 `T_b = {v | a^<_b(v) = a^>_b(v) = o}` is unbounded in `chi`. -/
 theorem exists_level_unbounded [WellFoundedLT I] (hF : CardinalInterFilter F #L) {p₀ : S.M} {o : Γ}
     (h4 : NoFour c p₀ o) {y : K} (hy : y ∈ D.Y 2) {a₀ : L} {q₀ : S.Q a₀} {A₀ : Set L} (hA₀ : A₀ ∈ F)

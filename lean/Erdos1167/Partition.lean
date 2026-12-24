@@ -80,4 +80,20 @@ theorem arrow_of_le {μ : Cardinal.{u}} {r : ℕ} {Γ : Type u} {ν : Γ → Car
     obtain ⟨z, hz, rfl⟩ := hsH hy
     simpa using hH' hz
 
+/-- A positive relation is preserved if the first cardinal increases. -/
+theorem Arrow.mono_left {Γ : Type u} {μ μ' : Cardinal.{u}} (h : μ ≤ μ') {r : ℕ} {ν : Γ → Cardinal.{u}} (hA : Arrow μ r ν) : Arrow μ' r ν := by
+  classical
+  intro A hAc f
+  obtain ⟨B, hB⟩ := le_mk_iff_exists_set.1 (h.trans hAc.ge)
+  obtain ⟨i, H, hH, h1⟩ := hA B hB fun s => f (s.map (Function.Embedding.subtype _))
+  refine ⟨i, Subtype.val '' H, by rw [mk_image_eq Subtype.val_injective, hH], fun s hs hsH => ?_⟩
+  have hsB : ∀ x ∈ s, x ∈ B := fun x hx => by
+    obtain ⟨z, -, rfl⟩ := hsH hx
+    exact z.2
+  have h2 : (s.subtype (· ∈ B)).map (Function.Embedding.subtype _) = s := Finset.subtype_map_of_mem hsB
+  rw [← h2]
+  refine h1 _ (by rw [← hs, ← Finset.card_map (Function.Embedding.subtype (· ∈ B)), h2]) fun x hx => ?_
+  obtain ⟨z, hz, hzx⟩ := hsH (Finset.mem_subtype.1 (Finset.mem_coe.1 hx))
+  rwa [← Subtype.ext hzx]
+
 end Erdos1167

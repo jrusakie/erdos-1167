@@ -1,0 +1,404 @@
+% Appendix A of 1167.tex: the interpretation of Lean in models of set theory.
+% Fragment: \input after \appendix. Needs preamble.tex and numbers.tex.
+% Uses the labels sec:neg, thm:main, thm:pos, thm:model of the main file, and the keys Carneiro19, Carneiro24, LeeWerner11.
+\providecommand{\ApVal}[1]{\mathopen{[\mkern-3.2mu[}#1\mathclose{]\mkern-3.2mu]}} % value of a term
+\providecommand{\Aplam}{\operatorname{lam}}
+\providecommand{\Apapp}{\operatorname{app}}
+\providecommand{\Apimax}{\operatorname{imax}}
+\providecommand{\Apc}[1]{\text{\normalfont\ttfamily\small #1}}  % a Lean name in a formula
+\providecommand{\ApSort}[1]{\mathsf{Sort}\,#1}
+\providecommand{\ApS}[1]{\S\ref{#1}}            % a subsection of this appendix
+\providecommand{\ApType}{\mathsf{Type}}
+\providecommand{\ApProp}{\mathsf{Prop}}
+\providecommand{\ApAll}[2]{\forall #1{:}#2.\,}   % \ApAll{x}{A} B
+\providecommand{\ApFun}[2]{\lambda #1{:}#2.\,}   % \ApFun{x}{A} t
+\providecommand{\ApHead}[1]{\par\medskip\noindent\textbf{\boldmath #1}\ \ignorespaces}
+\providecommand{\ApCase}[1]{\emph{#1}\ \ignorespaces}
+
+\section{Theorems of Lean in models of set theory}\label{app:lean}
+
+%=====================================================================
+\subsection{What is claimed}\label{app:claim}
+
+In this paper theorems of Lean are applied in models of set theory. This appendix says in which sense, and proves that this is correct.
+
+\begin{theorem}\label{thm:sound}
+Let $N$ be a transitive model of $\ZFC$ (a set, or a proper class such as the universe itself or a generic extension of it), and let
+$\theta_0<\theta_1<\cdots$ be inaccessible cardinals of $N$. If $\ApType\,n$ is read as $V_{\theta_n}^N$, then every theorem of Lean on which this
+paper relies is true in $N$.
+\end{theorem}
+
+The reading of all other terms is defined in~\ApS{app:model} and~\ApS{app:types}; a statement is \emph{true in $N$} if its value is $1$ for all instances of its
+universe variables. The proof of the theorem is at the end of~\ApS{app:checker}. What the statements that we use say in the usual language of set theory is explained
+in the dictionary,~\ApS{app:dict}. If $N$ is a proper class, the theorem is a scheme: one statement for each of the finitely many theorems of Lean and each choice of numerals
+for the universe variables (in this paper $u=0$). The recursion on terms takes place in the metatheory: each of the finitely many terms gives one definable
+function in $N$, and no truth predicate for $N$ is needed. \emph{Inaccessible} always means strongly inaccessible.
+
+This is the standard set-theoretic interpretation; see Carneiro~\cite{Carneiro19} for Lean~3, and Lee and Werner~\cite{LeeWerner11}.
+We prove it here for the declarations that are used in this paper, because the published soundness proof~\cite{Carneiro19} is about Lean~3, and there
+are three points where the published accounts cannot simply be quoted for Lean~4.
+
+\begin{enumerate}[label=(\arabic*)]
+\item Lean~4 has $\eta$ for structures, nested inductive types, and literals. (The Lean4Lean paper~\cite{Carneiro24} says that the thesis of S.~Ullrich, 2023, covers some
+of these changes. We do not use it.)
+\item The proof is about \emph{derivable} judgements: typing $\Gamma\vdash t:A$ and conversion $\Gamma\vdash t\equiv t'$ are defined together, and rules of conversion have
+premises about types. (In~\cite{Carneiro24} they are one typed judgement $\Gamma\vdash t\equiv t':A$; that the two versions are equivalent is a conjecture there.)
+The kernel converts terms without checking these premises. That it accepts only derivable judgements depends on uniqueness of types and on the inversion of $\forall$.
+Carneiro states both as conjectures~\cite[\S2.4, Conjectures 2.7 and~2.9]{Carneiro24}, because the proof of 2019 has an error in a lemma. He notes that the soundness of the
+model is not affected, but that the conjectures are needed for the correctness of the type checker.
+\item The same section lists strengthening (removing unused variables from a context) as a conjecture (Conjecture~2.10).
+\end{enumerate}
+
+So we do two things. We give a model and a direct proof for the rules that occur. And we do not rely on the conjectures: all declarations on which our theorems depend were
+checked again by a modified checker which tests, before each reduction step, exactly what the model needs (\ApS{app:checker}). Its acceptance implies truth in the model by a
+direct induction on the run. The proofs in this appendix are on paper; they are not formalized.
+
+A reader who accepts that Lean~4 is sound for this interpretation needs only the dictionary,~\ApS{app:dict}; it translates the statements, and its last paragraph shows
+that small forcing preserves inaccessible cardinals. Part~I of the supplement proves the negative side (Section~\ref{sec:neg}) without
+Lean, so that proof does not depend on Theorem~\ref{thm:sound}.
+
+%=====================================================================
+\subsection{What occurs in our declarations}\label{app:occurs}
+
+The file \code{checker/roots.txt} lists all theorems of Lean that are named in this paper, and some controls. The script \code{lean/Dependencies.lean} follows all constants on
+which they depend, through types, values, constructors and recursion rules (output: \code{logs/dependencies.log}). There are \numCompiled{} constants.
+
+\ApHead{Kinds of constants.}
+The axioms are \code{propext}, \code{Classical.choice}, \code{Quot.sound}. No constant is \code{unsafe} or \code{partial}; the two \code{opaque} constants have values;
+\code{Lean.reduceBool} and \code{Lean.reduceNat} do not occur. Projections $t.k$ occur only for structures without indices and without recursion.
+
+\ApHead{The environment.}
+No \emph{mutual} inductive type occurs. The only \emph{nested} one is \code{Lean.Syntax}, and it occurs only in annotations $\Apc{autoParam}\ \alpha\ t$. By definition
+$\Apc{autoParam}\ \alpha\ t$ is $\alpha$, and $\Apc{optParam}\ \alpha\ v$ is $\alpha$. We replace both by $\alpha$ everywhere. The environment that results has \numAll{} constants. It was checked from the beginning, starting with the empty
+environment (\ApS{app:checker}). It contains neither \code{Lean.Syntax} nor \code{autoParam}. In the sequel ``the environment'' is this one. What is checked, and what is
+interpreted, is the statement of each theorem after this replacement. It differs from the original statement by unfolding the definitions \code{autoParam} and \code{optParam}.
+The generation of recursors in the checker also replaces $\Apc{outParam}\ A$ by $A$, looking only at the name; in the environment \code{outParam} is
+$\lambda\alpha.\,\alpha$, and \code{semiOutParam} does not occur (the program tests this).
+
+\ApHead{The form of the inductive types.}
+All \numInd{} inductive types $I$ in the environment have constructors of the following simple form.
+The conditions are about the types as they are written, after \code{autoParam} and \code{optParam} have been unfolded. For \ref{app:F0}--\ref{app:F2} the script makes no other reduction. For~\ref{app:F3} it finds the sort of $I$ by reducing the type of $I$, and it decides whether a field is a proof with the type inference of Lean. It checks the conditions for each
+of these types, and it is tested on examples that violate \ref{app:F0}, \ref{app:F1} and~\ref{app:F2}. (There is no example for~\ref{app:F3}, since this is the condition under which the kernel
+admits elimination into all sorts.)
+\begin{enumerate}[label=\textup{(F\arabic*)},ref=\textup{(F\arabic*)},start=0,leftmargin=2.9em]
+\item\label{app:F0} The type of $I$ is $\forall p\,i,\ \ApSort\ell$. The result of a constructor is $I\,p\,i$, where $p$ are the declared parameters, with the declared universe
+levels, and the terms $i$ for the indices do not mention $I$. (The kernel and Lean4Lean also require this of the result: \code{isValidIndAppIdx} in
+\code{Lean4Lean/\allowbreak Inductive/\allowbreak Add.lean}; the checker \code{nanoda} too, with equality of universe levels up to equivalence.)
+\item\label{app:F1} If the type of a field mentions $I$, it is $\forall y_1\dots y_l,\ I\,p\,e$, where the types of the $y_i$ and the terms $e$ do not mention~$I$. Such a field is
+called \emph{recursive}.
+\item\label{app:F2} No type of a field and no index of the result contains the variable of an earlier recursive field.
+\item\label{app:F3} If the sort of $I$ is $\ApProp$, or can become $\ApProp$ when the universe levels are instantiated, and the recursor of $I$ eliminates into all sorts, then
+$I$ has at most one constructor, and every field is a proof or is one of the arguments of the result. (The only types whose sort is not $\ApProp$ but can become
+$\ApProp$ are \code{PEmpty} and \code{PUnit}; they have no fields.)
+\end{enumerate}
+
+%=====================================================================
+\subsection{The model}\label{app:model}
+
+Let $N$ and $\theta_0<\theta_1<\cdots$ be as in Theorem~\ref{thm:sound}. For each instance of the universe variables finitely many of the $\theta_n$ are enough, since there are
+finitely many declarations. We work in $N$, and fix choice functions on the sets $V_{\theta_n}$. Put
+\[
+U_0=\set{0,1}\quad\text{with }0=\emptyset,\ 1=\set{\emptyset},\qquad\text{and}\qquad U_{n+1}=V_{\theta_n}.
+\]
+
+\ApHead{Functions.}
+We use Aczel's encoding of functions, as in Lee--Werner~\cite{LeeWerner11}. For a set $A$ and a function $f$ on $A$, and for any sets $F$, $a$, let
+\[
+\Aplam(A,f)=\set{(a,y):a\in A,\ y\in f(a)},\qquad \Apapp(F,a)=\set{y:(a,y)\in F}.
+\]
+So $\Apapp(\Aplam(A,f),a)=f(a)$ for $a\in A$. Let
+\[
+\Pi(A,B)=\set{\Aplam(A,f):f\in\textstyle\prod_{a\in A}B(a)}.
+\]
+
+\begin{lemma}[propositions]\label{app:prop}
+If all $B(a)\in\set{0,1}$, then $\Pi(A,B)\in\set{0,1}$, and $\Pi(A,B)=1$ iff all $B(a)=1$.
+\end{lemma}
+\begin{proof}
+The only candidate is $f=(a\mapsto\emptyset)$, and $\Aplam(A,f)=\emptyset$. This is also right for $A=\emptyset$.
+\end{proof}
+So the impredicative universe needs no separate clause, and the value of a term does not depend on its type.
+
+\begin{lemma}[universes]\label{app:univ}
+$U_n\in U_{n+1}$. If $A\in U_m$ and $B(a)\in U_n$ for $a\in A$, then $\Pi(A,B)\in U_{\Apimax(m,n)}$.
+\end{lemma}
+\begin{proof}
+For $n=0$ this is Lemma~\ref{app:prop}. For $n\ge1$ let $k=\max(m,n)$; $A$ and all $B(a)$ belong to $V_{\theta_{k-1}}$, and since $\theta_{k-1}$ is inaccessible, $\abs A<\theta_{k-1}$, and all $B(a)$ belong to
+one $V_\beta$ with $\beta<\theta_{k-1}$. So $\Pi(A,B)\in V_{\theta_{k-1}}$.
+\end{proof}
+
+\ApHead{Values.}
+Instantiate all universe variables by numerals. (If a constant is written with a wrong number of levels, additional levels are ignored, and missing ones are~$0$; undeclared
+constants and undeclared universe variables have the values $\emptyset$ and~$0$. This does not occur in accepted declarations, since the checker visits every subterm.) Tuples are
+functions on finite ordinals $\ge1$, so no tuple is empty, and its length can be read off.
+
+\begin{definition}\label{app:values}
+The value $\ApVal t\rho$ is defined for all raw terms $t$ and all assignments $\rho$ of sets to the free variables, by recursion on the position in the environment and on the size
+of~$t$:
+\begin{gather*}
+\ApVal{x}\rho=\rho(x),\qquad \ApVal{\ApSort n}\rho=U_n,\qquad \ApVal{t\,u}\rho=\Apapp(\ApVal t\rho,\ApVal u\rho),\\
+\ApVal{\ApFun xA t}\rho=\Aplam\bigl(\ApVal A\rho,\ a\mapsto\ApVal t\rho[x:=a]\bigr),\qquad
+\ApVal{\ApAll xA B}\rho=\Pi\bigl(\ApVal A\rho,\ a\mapsto\ApVal B\rho[x:=a]\bigr),\\
+\ApVal{\Apc{let}\ x:=u\ \Apc{in}\ t}\rho=\ApVal t\rho[x:=\ApVal u\rho].
+\end{gather*}
+\begin{itemize}
+\item Annotations (\code{mdata}) are ignored.
+\item A defined, opaque or proved constant has the value of its definiens. The other constants are treated in~\ApS{app:types}; those with arguments are iterated $\Aplam$s over the
+values of their telescopes.
+\item $\ApVal{t.k}\rho$ is the $k$-th field coordinate of $\ApVal t\rho$ if this set is a tuple in the sense of~\ApS{app:types} with such a coordinate, and $\emptyset$ otherwise.
+\item The literal $n$ has the value of $\Apc{succ}^n\,\Apc{zero}$, and a string literal that of the term \code{String.ofList [\ldots]} to which it unfolds.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}[substitution]\label{app:subst}
+$\ApVal{t[u/x]}\rho=\ApVal t\rho[x:=\ApVal u\rho]$.
+\end{lemma}
+\begin{proof}
+By induction on $t$. No typing is involved.
+\end{proof}
+
+\ApHead{Contexts.}
+An assignment $\rho$ \emph{satisfies} a context $\Gamma$ if $\rho(x)\in\ApVal A\rho$ for every $x:A$ in $\Gamma$, and $\rho(x)=\ApVal v\rho\in\ApVal A\rho$ for every $x:A:=v$.
+(Variables of the second kind are created only for $\Apc{let}\ x:A:=v\ \Apc{in}\ t$, after the checker has compared the type of $v$ with $A$. So the second condition holds by
+\ref{app:i} and~\ref{app:iii} of~\ApS{app:checker}.)
+
+%=====================================================================
+\subsection{Quotients, axioms, inductive types}\label{app:types}
+
+\ApHead{Quotients.}
+For $n\ge1$, $\Apc{Quot.\{$n$\}}\,A\,r$ is the set of classes of the equivalence relation on $A$ generated by $\set{(a,b):\Apapp(\Apapp(r,a),b)=1}$, and $\Apc{Quot.mk}\,r\,a$ is the
+class of~$a$. For $n=0$, $\Apc{Quot.\{0\}}\,A\,r=A\in\set{0,1}$ and $\Apc{Quot.mk}\,r\,a=a$.
+\begin{itemize}
+\item $\Apc{Quot.lift}\,f\,h$ maps a class to the common value of $f$ on it; this exists, because the type of $h$ has a member, so $f$ is constant on classes. For $n=0$ it is~$f$.
+\item \code{Quot.ind}: every element is some $\Apc{mk}\,a$.
+\item \code{Quot.sound}: related elements have the same class.
+\end{itemize}
+
+\ApHead{The other axioms.}
+\code{propext}: two elements of $\set{0,1}$ that imply each other are equal. \code{Classical.choice}: if $\Apc{Nonempty}\,A$ has the value $1$, then $A\ne\emptyset$, and we take the
+chosen element.
+
+\ApHead{Inductive types in $\ApSort\ell$, $\ell\ge1$.}
+Fix values of the parameters $p$. Let $J$ be the set of values of the indices, and $c_1,\dots,c_m$ the constructors. By \ref{app:F0}, \ref{app:F1} and~\ref{app:F2}, for every $k$ the
+non-recursive fields of $c_k$ form a telescope by themselves. Let $A_k$ be the set of its value tuples. For $a\in A_k$, each recursive field has a telescope $Y(a)$ and indices
+$e(a)\colon Y(a)\to J$, and the result has an index $i(a)\in J$. None of these depends on~$I$. (That these values belong to $J$, and to the universes used below, is shown in the proof of Theorem~\ref{thm:strict}. For the index $i(a)$ this is~\ref{app:F0}. Without it the construction below would
+fail: for $c:D\,(D\,\Apc{Empty})$ with $D:\ApType\to\ApType$, the fibre at $\Apc{Empty}$ would have to be inhabited iff it is empty.)
+
+For a family $T=(T_i)_{i\in J}$ of sets let $F(T)_i$ be the set of all tuples $(k,a,b)$ such that
+\[
+a\in A_k,\quad i(a)=i,\quad\text{and $b$ contains for each recursive field an element of }\Pi(Y(a),\,T\circ e(a));
+\]
+for a telescope this is the iterated $\Pi$. (The components are in the order of the fields.) $F$ is monotone, because $\Pi(Y,T)\subseteq\Pi(Y,T')$ if $T\subseteq T'$ pointwise.
+$\ApVal{I\,p}$ is its least fixed point, obtained by iteration through the ordinals:
+\[
+T^\xi=\bigcup_{\zeta<\xi}F(T^\zeta).
+\]
+
+\ApCase{Size.} The types of the non-recursive fields and of the variables in $Y(a)$ have values in $U_\ell=V_{\theta_{\ell-1}}$. As $\theta_{\ell-1}$ is inaccessible,
+$A_k\in V_{\theta_{\ell-1}}$, and there is an infinite cardinal $\mu<\theta_{\ell-1}$ with $\abs{Y(a)}\le\mu$ for all $a$ and all recursive fields. So the iteration stops at the latest
+at stage $\mu^+<\theta_{\ell-1}$: if $b$ has all its values in $\bigcup_{\zeta<\mu^+}T^\zeta$, they are all in one $T^\zeta$. By induction on $\xi\le\mu^+$,
+$\bigcup_iT^\xi_i\in V_{\theta_{\ell-1}}$. Hence $\ApVal{I\,p\,i}\in V_{\theta_{\ell-1}}$.
+
+\ApCase{Constructors and recursor.} The constructor $c_k$ maps its fields to the tuple. A tuple determines its constructor, its fields and its index. The recursor is defined by recursion
+on the stage at which a tuple appears: for a recursive field $b_r$ of a tuple, all values of $b_r$ appear earlier. So the computation rules hold, and the values have the right type, by
+induction on the stage. This covers infinitely branching types (\code{Fm}, \code{PSet}), and parameters and indices in larger universes.
+
+\ApCase{Structures,} i.e.\ one constructor, no indices, no recursion: every element of $\ApVal{I\,p}$ is a tuple $(1,a_1,\dots,a_s)$. So
+\[
+\ApVal t=\ApVal{c\,p\,t.1\,\dots\,t.s}\qquad\text{for }\ApVal t\in\ApVal{I\,p}.
+\]
+This is $\eta$ for structures, also for $s=0$.
+
+\ApHead{Inductive types in $\ApSort0$.}
+$\ApVal{I\,p\,i}=1$ iff $i$ belongs to the least set closed under the constructors. Constructors have the value $\emptyset$ after all arguments are given. For motives in $\ApProp$ the
+recursor is rule induction, and all values are~$\emptyset$. If the recursor eliminates into all sorts, we use~\ref{app:F3}, which is the condition that the kernel checks. By it, for $i$ in
+the least set the tuple $a(i)$ of the fields is determined by $i$: a field that is not a proof is one of the arguments of the result, and proofs are~$\emptyset$. (If the sort of $I$ is
+$\ApSort u$ and $u$ is instantiated by~$0$, all fields are proofs, because the kernel requires that their sorts are at most~$u$.) Define the recursor by recursion on the stage of~$i$:
+\[
+R(i)=\Apc{minor}\bigl(a(i),\ y\mapsto R(e(a(i),y))\bigr).
+\]
+
+\ApHead{Arithmetic.}
+The functions \code{Nat.add}, \code{sub}, \code{mul}, \code{pow}, \code{gcd}, \code{mod}, \code{div}, \code{beq}, \code{ble}, \code{land}, \code{shiftLeft}, \code{shiftRight} have a special
+rule: applied to numerals they reduce to the result, a numeral, or a constant of \code{Bool} for \code{beq} and \code{ble}. (\code{Nat.lor} and \code{Nat.xor} also have such a rule; they do
+not occur.) When they are declared, the checker of~\ApS{app:checker} verifies their recursion equations (for \code{gcd} and \code{land}, which are defined by well-founded recursion, the
+functional whose fixed point they are), before the special rule for the function in question is available (\code{Lean4Lean/\allowbreak Primitive.lean}). The checker accepts both sides of these
+equations as equal, so by~\ref{app:iii} below their values are equal, and by induction on $\omega$ the values of these constants are the usual functions.
+
+%=====================================================================
+\subsection{The strict checker and the soundness theorem}\label{app:checker}
+
+Lean4Lean (M.~Carneiro~\cite{Carneiro24}) is an implementation of the kernel of Lean~4 in Lean. We use commit \code{d51e8ada} (branch \code{arena-v4.34.0}) with Lean 4.34.1. First we ran it
+without changes on the environment of~\ApS{app:occurs}, from the empty environment: it accepts the \numAll{} constants (\numDecl{} declarations; \code{logs/lean4lean-original.log}). This is a
+second, independently written checker.
+
+Then we changed it as follows (\code{checker/strict.patch}).
+\begin{enumerate}[label=\textup{(S\arabic*)},ref=\textup{(S\arabic*)},leftmargin=2.9em]
+\item\label{app:S1} Types are always inferred in the checking mode: for every application $f\,u$ the type of $u$ is compared with the domain. (The kernel omits this for terms which it regards
+as already checked.)
+\item\label{app:S2} No $\beta$-step is made in an inferred type without the test~\ref{app:S5}.
+\item\label{app:S3} Positive results of comparisons are stored as pairs. The original uses equivalence classes; there two terms can be identified through a third one that contains a further
+variable $x:A$, which says nothing if $A$ is empty.
+\item\label{app:S4} A projection $s.k$ is reduced to $a_k$ only if $s$ reduces to a complete application $c\,p\,a$ of a constructor, the type of $c\,p\,a$ can be inferred, and the inferred types
+of $s.k$ and $a_k$ are equal.
+\item\label{app:S5} Before a $\beta$-step $(\ApFun xA t)\,u$, the type of $u$ is inferred and compared with~$A$.
+\item\label{app:S6} Before a step of a recursor or of \code{Quot.lift}, \code{Quot.ind}, the types of the redex and of its reduced major premise $c\,p'\,a$ are inferred.
+\item\label{app:S7} In a step of a recursor, the indices in the type of $c\,p'\,a$ are compared with those in the redex.
+\item\label{app:S8} Two terms are identified because their type has only one element only if this type is a complete application $I\,p$.
+\end{enumerate}
+If a test fails, the declaration is rejected or, for~\ref{app:S8} and for incomplete applications in~\ref{app:S4}, the step is not made. The strict checker accepts the same \numAll{} constants
+(\code{logs/lean4lean-strict.log}). Controls: it refuses eight reductions and identifications which the original performs on ill-typed terms, and it rejects a false declaration. (That the
+original performs them is not an error. It applies conversion only to terms that have been checked before.)
+
+\begin{theorem}[soundness of the strict checker]\label{thm:strict}
+Let the strict checker accept the environment. Then for all instances of the universe variables, $\ApVal c\in\ApVal T$ for every constant $c:T$. In particular $\ApVal T=1$ for every theorem
+with the statement~$T$; and $\ApVal{\Apc{False}}=0$.
+\end{theorem}
+
+\begin{proof}
+Induction on the environment. For a definition, a theorem or an opaque constant ${c:T:=v}$, the checker infers the type of $v$ and compares it with $T$; so the claim for $c$ follows from
+\ref{app:i} and~\ref{app:iii} below. For a theorem it also tests that $T$ is a proposition; so $\ApVal T\in\set{0,1}$ has an element, and $\ApVal T=1$. The values of the three axioms and of
+\code{Quot}, given in~\ApS{app:types}, belong to the values of their types. \code{False} has no constructor, so its value is~$0$.
+
+\ApHead{Inductive types.}
+Let $I$ be declared, with its constructors. The type of $I$ is checked in the old environment. The types of the constructors are checked when $I$ is already declared, but has no value yet. By
+\ref{app:F0}, \ref{app:F1} and~\ref{app:F2}, the types of the non-recursive fields, the types in the telescopes $Y$, the terms $e$ and the indices of the result contain neither $I$ nor the
+variable of a recursive field.
+
+For this part of the run we give $I$ a provisional value, for which all $I\,p\,i$ are $1=\set\emptyset$. It belongs to the value of the type of $I$, since $1\in U_n$ for all $n$; and the value
+of the type of each recursive field is $\Pi(Y,1)=1$, so these fields can be given the value~$\emptyset$. The rules which concern the constructors or the recursor of $I$ are not used, since these
+are not yet declared. So \ref{app:i}--\ref{app:iii} hold for the run on the type of a constructor, with this value of~$I$. The values of the terms just listed do not depend on it, nor on the
+values of the recursive fields.
+
+This gives what is used in~\ApS{app:types}: $e(a)(y)\in J$ and $i(a)\in J$; and the types of the non-recursive fields have values in $U_\ell$, because the checker compares the sort of each
+field with that of $I$, if the latter is not $\ApProp$. For a recursive field with telescope types of sorts $s_1,\dots,s_l$ this comparison is
+\[
+\Apimax(s_1,\dots,\Apimax(s_l,\ell))\le\ell;
+\]
+for $\ell\ge1$ it gives $s_j\le\ell$ for all $j$, so the types in $Y(a)$ have values in $U_\ell$. Then $\ApVal I$, the values of the constructors and the value of the recursor are defined, in this
+order, as in~\ApS{app:types}, and belong to the values of their types. The type of the recursor and its rules are generated, not checked; for them the claim is the computation
+in~\ApS{app:types}.
+
+\ApHead{One declaration.}
+For one declaration we show by induction on the run: if $\Gamma$ is the context, and $\rho$ satisfies $\Gamma$, then
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)}]
+\item\label{app:i} if the inferred type of $t$ is $T$, then $\ApVal t\rho\in\ApVal T\rho$;
+\item\label{app:ii} if $t$ is reduced to $t'$, then $\ApVal t\rho=\ApVal{t'}\rho$;
+\item\label{app:iii} if $t$ and $s$ are accepted as equal, then $\ApVal t\rho=\ApVal s\rho$.
+\end{enumerate}
+
+In \ref{app:ii} and~\ref{app:iii} it is \emph{not} assumed that $t$ and $s$ have a type. We only assume that all constants in them are declared. This is so in an accepted run, because the types
+of all subterms of the declaration are inferred before a term made from them is reduced or compared, and the inference looks up every constant. (When an arithmetic function is declared, the checker also compares terms that it
+builds itself. For their constants there are explicit tests in \code{Lean4Lean/\allowbreak Primitive.lean}.)
+
+It is enough that $\rho$ is defined and correct on the smallest set of variables that contains those in $t$ and $s$ and, with each variable, those in its type and, if it was introduced by
+\code{let}, in its defining value. (For such a variable $x:=v$, correct means $\rho(x)=\ApVal v\rho$.) For the run does not consult other variables. This is part of the claim
+\ref{app:i}--\ref{app:iii}, and is carried through the induction. By~\ref{app:S3} it is also true for stored results. (Here the original could fail, see~\ref{app:S3}.) Pairs of subterms with
+loose bound variables are stored only after a comparison of their structure, so they have equal values for all values of these variables.
+
+\ApHead{Proof of \ref{app:i}.}
+\begin{itemize}
+\item \ApCase{Variables and constants:} by the choice of $\rho$, and by the induction hypothesis for the environment and~\ApS{app:types}.
+\item \ApCase{$\mathsf{Sort}$, $\forall$:} by Lemma~\ref{app:univ}. \ApCase{$\lambda$, $\Apc{let}$:} by definition of $\Aplam$, $\Pi$.
+\item \ApCase{Application $f\,u$:} the type of $f$ reduces to $\ApAll xA B$, and $A$ is equal to the inferred type of $u$. By \ref{app:i}--\ref{app:iii},
+$\ApVal f\rho\in\Pi(\ApVal A\rho,\dots)$ and $\ApVal u\rho\in\ApVal A\rho$. So $\Apapp(\ApVal f\rho,\ApVal u\rho)\in\ApVal{B[u/x]}\rho$.
+\item \ApCase{Projections:} $\ApVal t\rho\in\ApVal{I\,p}\rho$. For $\ell\ge1$ this is a tuple whose $k$-th coordinate belongs to the value of the $k$-th field type, evaluated at the preceding
+coordinates. Let $\ell=0$; so $\ApVal t\rho=\emptyset$, $\ApVal{t.j}\rho=\emptyset$ for all~$j$, and $\ApVal{I\,p}\rho=1$. Then the constructor has arguments $a_1,\dots,a_s$ in the values of its field types.
+If the sort of $I\,p$ can be $\ApProp$, the checker requires that the $k$-th field is a proof, and also the earlier fields on which its type depends. So these $a_j$ are $\emptyset=\ApVal{t.j}\rho$. Hence the value of the inferred
+type of $t.k$ is a subset of $\set\emptyset$ that contains $a_k$, and $\ApVal{t.k}\rho=\emptyset$ belongs to it.
+\item \ApCase{Numerals:} by definition. \ApCase{Strings:} the checker verifies the types of \code{String.ofList}, \code{Char.ofNat}, \code{List.nil} and \code{List.cons} before it admits string
+literals.
+\end{itemize}
+
+\ApHead{Proof of \ref{app:ii}.}
+\begin{itemize}
+\item \ApCase{$\beta$:} by~\ref{app:S5}, \ref{app:i} and~\ref{app:iii}, $\ApVal u\rho\in\ApVal A\rho$, so $\Apapp(\Aplam(\ApVal A\rho,f),\ApVal u\rho)=f(\ApVal u\rho)$; then
+Lemma~\ref{app:subst}.
+\item \ApCase{$\delta$, $\zeta$, \code{mdata}:} by definition.
+\item \ApCase{Projections:} let $s$ reduce to $c\,p\,a$, where $c$ is a constructor of an inductive type~$D$; by~\ref{app:S4} and~\ref{app:i} its arguments belong to the domains of~$c$. If the sort of $D$ is
+not~$0$, $\ApVal s\rho=\ApVal{c\,p\,a}\rho$ is the tuple of the $\ApVal{a_k}\rho$, so $\ApVal{s.k}\rho=\ApVal{a_k}\rho$. If it is~$0$, then $\ApVal s\rho=\emptyset$, so
+$\ApVal{s.k}\rho=\emptyset$. As $\ApVal s\rho$ belongs to the value of its inferred type $I\,p'$, and tuples are not empty, the sort of $I\,p'$ is~$0$ as well. So the checker has verified that
+the type $T$ of $s.k$ is a proposition; and by~\ref{app:S4} and~\ref{app:i}, $\ApVal{a_k}\rho\in\ApVal T\rho\subseteq\set\emptyset$.
+\item \ApCase{Recursors:} by~\ref{app:S6} all arguments of the redex belong to the sets over which the recursor is defined, and the major premise has the value of $c\,p'\,a$, whose arguments $a$
+belong to the types of the fields with the parameters~$p'$. These, and the universe levels of $c$, may differ from the parameters $p$ and the levels in the redex. It does not matter:
+  \begin{itemize}
+  \item For $\ell\ge1$ the value is a tuple with the components~$a$. It belongs to $\ApVal{I\,p\,i}\rho$, so its components also belong to the types of the fields with the parameters $p$, and
+  the computation rule in~\ApS{app:types} applies. (The sorts of the two types are both~$0$ or both not~$0$, since tuples are not empty.)
+  \item For $\ell=0$ and motives in $\ApProp$ the left side is $\emptyset$ by~\ref{app:S6}. The right side is the minor premise applied to arguments; the minor premise is a proof, so its
+  value is $\emptyset$, and $\Apapp(\emptyset,x)=\emptyset$; if an argument is not in the domain of a $\Aplam$, the value is also~$\emptyset$.
+  \item For $\ell=0$ and other motives, the inferred type of $c\,p'\,a$ is $I\,p'\,e$, where $e$ are the terms for the indices; by~\ref{app:S7} they have the same values as the indices $i$ in
+  the redex. By~\ref{app:F3} each field that is not a proof is one of them, so the values of the fields $a$ are $a(i)$, and the rule in~\ApS{app:types} applies.
+  \end{itemize}
+\item \ApCase{Rule K:} the major premise $h:I\,p\,i$ is replaced by the constructor $c\,p$, if their types are equal; both are proofs, so they have the same value.
+\item \ApCase{$\eta$ in the major premise:} $h$ is replaced by $c\,p\,h.1\,\dots\,h.s$, see structures in~\ApS{app:types}. The checker makes this step only if the sort of the structure is not~$0$ for any values of the universe
+variables.
+\item \ApCase{Quotients:} by~\ref{app:S6} the major premise $\Apc{mk}\,r'\,a$ belongs to $\Apc{Quot}\,A\,r$; for $n\ge1$ it is a class that contains $a$, so the value of
+$\Apc{Quot.lift}\,f\,h$ at it is $\ApVal{f\,a}$; for $n=0$ it is $a$ itself. (The level of $\Apc{mk}\,r'\,a$ may differ from the level $n$ of the redex; but either both are $0$ or both are not, since a class is not empty.) For \code{Quot.ind} both sides are $\emptyset$, as for motives in $\ApProp$.
+\item \ApCase{Arithmetic:}~\ApS{app:types}.
+\end{itemize}
+
+\ApHead{Proof of \ref{app:iii}.}
+\begin{itemize}
+\item \ApCase{Congruence} (also for two applications of the same constant, which are compared by their arguments before the constant is unfolded): values are defined by recursion on terms; for
+$\ApFun xA t$ and $\ApFun x{A'}t'$ first $\ApVal A\rho=\ApVal{A'}\rho$, and then the bodies are equal for all $a\in\ApVal A\rho$.
+\item \ApCase{Reduction steps:} \ref{app:ii}. \ApCase{Sorts:} equality of levels for all instances.
+\item \ApCase{Proof irrelevance:} $t:p$, $s:p'$, $p:\ApProp$, $p$ equal to $p'$; by~\ref{app:i} both values are elements of $\ApVal p\rho\subseteq\set\emptyset$.
+\item \ApCase{$\eta$ for functions:} the type of $s$ reduces to $\ApAll xA B$, so $\ApVal s\rho\in\Pi(\dots)$, and every $F\in\Pi(A,B)$ is $\Aplam(A,\,a\mapsto\Apapp(F,a))$.
+\item \ApCase{$\eta$ for structures:} the types of $t$ and $s$ are equal, $s=c\,p\,a$, and $t.k$ is equal to $a_k$ for all~$k$; so both are the same tuple, or both are proofs.
+\item \ApCase{Types with one element:} by~\ref{app:S8} the values of $t$ and $s$ belong to $\ApVal{I\,p}\rho$, where $I$ has one constructor, without fields; this set has at most one element.
+\item \ApCase{Numerals and strings:} by definition; $\Apc{succ}\,t$ and $\Apc{succ}\,s$ are compared by $t$ and~$s$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sound}]
+By~\ApS{app:occurs} the theorems on which this paper relies belong to the environment, after \code{autoParam} and \code{optParam} have been unfolded in their statements. The strict checker accepts
+the environment. So by Theorem~\ref{thm:strict}, applied in $N$, their statements have the value~$1$ for all instances of the universe variables (this uses the run of the checker; see the next paragraph), where $\ApType\,n=\ApSort{(n+1)}$ has the value
+$U_{n+1}=V_{\theta_n}^N$.
+\end{proof}
+
+\ApHead{What remains a matter of trust.}
+Theorem~\ref{thm:strict} is a theorem about the algorithm, proved here on paper. As a control of the proof, the answers of the strict checker on random terms, also ill-typed ones, were compared with
+the values of~\ApS{app:model} and~\ApS{app:types}, computed by a program (\code{checker/random-test}). In eight runs (\code{logs/random-test.log}) the checker was asked to compare 1,094,870 pairs of terms and accepted 97,680 of them. Of
+these, 66,026 have equal values for all assignments that were tried, 13,012 belong to contexts that no assignment satisfies, in 18,642 cases the values could not be computed. No pair with different values was found. This is a test, not a proof. There was also no
+violation of~\ref{app:i} in 10,067 inferred types, nor of~\ref{app:ii} in 3,386 reductions, for which the values could be computed. That the compiled program implements the algorithm (the file
+\code{TypeChecker.lean} with the patch, about 1,000 lines; the comparison of universe levels; the generation of recursors for inductive types without nesting) is a question of reading a program, not a
+mathematical conjecture. The recursors generated by the checker are compared with those of Lean, and they agree. The original kernel accepts the declarations as they were compiled (\code{logs/leanchecker.log}).
+
+%=====================================================================
+\subsection{Dictionary}\label{app:dict}
+
+Let $u=0$, so $\ApType=V_{\theta_0}$.
+
+\ApHead{Cardinals, ordinals, finite sets.}
+For $A,B\in V_{\theta_0}$: $\ApVal{\#A\le\#B}=1$ iff there is an injection from $A$ to $B$ (it belongs to $V_{\theta_0}$). So $\ApVal{\Apc{Cardinal.\{0\}}}$, the set of equinumerosity classes of
+$V_{\theta_0}$, is ordered like the cardinals below~$\theta_0$; $+$, $\cdot$, \code{\textasciicircum} are defined by sums, products and function sets of representatives, so they are the usual operations;
+$\aleph_0$ and \code{Order.succ} are the usual ones. In the same way $\ApVal{\Apc{Ordinal.\{0\}}}$, the isomorphism classes of well-orders in $V_{\theta_0}$, corresponds to the ordinals
+below~$\theta_0$; \code{.ord}, \code{.cof} are the initial ordinal and the cofinality, and $\gamma\Apc{.ToType}$ is some well-order of type~$\gamma$. $\ApVal{\Apc{Finset}\,A}$ is in a canonical
+bijection with the set of the finite subsets of~$A$.
+
+\ApHead{The statements that we use} have the following meaning.\nopagebreak
+\begin{itemize}
+\item $\ApVal{\Apc{Statement.\{0\}}}=1$ iff the statement $\mathsf S$ of Theorem~\ref{thm:main} holds in $V_{\theta_0}^N$: all sets, colourings and homogeneous sets that are mentioned have rank below~$\theta_0$. A family $(\kappa_\alpha)_{\alpha<\gamma}$ with
+$\gamma<\theta_0$ and $\kappa_\alpha<\theta_0$ belongs to $V_{\theta_0}$, because $\theta_0$ is regular.
+\item $\Apc{SupercompactUpTo}\ \rho\ L$ says that for every $X\in V_{\theta_0}$ with $\abs X\le\rho$ there is an ultrafilter on $P(X)$ that is $\abs L$-complete, fine, normal, and contains
+$\set{x:\abs x<\abs L}$.
+\item The arithmetic hypotheses of the theorems (\code{IsRegular}, $2^c<\#L$, \code{GCH}, \dots) have their usual meaning below~$\theta_0$.
+\item $\ApVal{\Apc{Formula}\,n}$ is the set of the formulas of the language of set theory with the free variables $0,\dots,n-1$, coded as finite trees; it is the same set in all transitive models.
+$\ApVal{\Apc{ZF}\cup\set{\Apc{AC}}}$ is the set of the axioms of $\ZFC$: \code{IsZFAxiom} has one constructor for each axiom, and one constructor for each of the two schemas, whose argument is an
+arbitrary formula. For $A\in V_{\theta_0}$, $E\subseteq A\times A$:
+\[
+\ApVal{\Apc{Realize}\,E\,v\,\varphi}=1\quad\text{iff}\quad(A,E)\models\varphi[v],
+\]
+by induction on $\varphi$; the recursion equations of \code{Realize} are Tarski's definition. So for $A,E\in N$ the statement $(A,E)\models\varphi[v]$ is absolute.
+\item $\Apc{Derives}\,T\,\varphi$ is a relation between sets of formulas and formulas. By the theorem \code{FO.Controls.derives\_iff}, read in $N$, it holds for a sentence $\varphi$ and a theory $T$ that contains
+$\mathsf{ZF}$ iff $\varphi$ is true in every countable model of $T$; by G\"odel's completeness theorem, this is so iff $\varphi$ has a formal proof from $T$ in one of the usual calculi. So $\Apc{Derives}\,\ZFC\,\varphi$ is equivalent to a statement of arithmetic, and it is absolute.
+In the proof of Theorem~\ref{thm:main} this is needed only for part~(b); for part~(a) we use models.
+\end{itemize}
+
+\ApHead{Extensions.}
+Let $M[G]$ be an extension of $M$ by a forcing $P$ with $\abs P<\theta$ in $M$, $\theta$ inaccessible in~$M$. Then $\theta$ is inaccessible in $M[G]$: a name of a function $f\colon\kappa\to\theta$,
+$\kappa<\theta$, has at most $\abs P$ possible values at each point, so the range is bounded; and by counting names,
+\[
+(2^\kappa)^{M[G]}\le\bigl((2^{\abs P})^{\kappa\cdot\abs P}\bigr)^M<\theta.
+\]
+So if the $\theta_n$ are inaccessible in $M$ and $\abs P<\theta_0$ in $M$, Theorem~\ref{thm:sound} applies to $M[G]$ with the same~$\theta_n$.

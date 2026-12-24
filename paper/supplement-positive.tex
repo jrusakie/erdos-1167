@@ -1,0 +1,310 @@
+% Part II of the supplement: The positive side: a proof in ZFC from GCH and squares.
+% Fragment, to be included with \input after the title of the part. All numbers are typed text.
+\providecommand{\poshead}[1]{\textbf{\boldmath #1}}
+\providecommand{\posstart}{\par\medskip\noindent}
+\providecommand{\posproof}{\par\smallskip\noindent\emph{Proof.}\ }
+% new paragraph inside a list item
+\providecommand{\positempar}{\par\smallskip}
+% displayed statement with a typed label at the left
+\providecommand{\posdisp}[2]{\begin{list}{}{\setlength{\labelwidth}{3.2em}\setlength{\labelsep}{.6em}%
+\setlength{\leftmargin}{3.8em}\setlength{\rightmargin}{1em}\setlength{\topsep}{4pt plus 1pt minus 1pt}%
+\setlength{\partopsep}{0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}}\item[#1]#2\end{list}}
+
+\noindent\poshead{Under $V=L$ the negative stepping-up lemma holds for all parameters.}
+
+\posstart
+\poshead{Erd\H os problem \#1167, the other side.} Part~I shows that the implication of \#1167 can fail. This part shows that it can also hold
+for all parameters. Together: \#1167 is independent of ZFC (if supercompact cardinals are consistent).
+
+\posstart
+\poshead{The result is formally verified.} Theorem 3 is the Lean theorem \code{statement\_of\_gch\_\allowbreak of\_weak\_square}
+(\code{lean/\allowbreak Transfer/\allowbreak KnownCases.lean}): GCH and $\Sq{\kappa}$ for all singular $\kappa$ whose cofinality is the successor of a singular cardinal imply the statement of Formal Conjectures.
+The theorem \code{statement\_of\_gch\_\allowbreak of\_square} (\code{lean/\allowbreak Erdos1167/\allowbreak MainB.lean}) is the version with $\Sq{\kappa}$ for all singular $\kappa$.
+The Lean proof follows
+this part, and it also proves the facts that are cited here, except the theorems of G\"odel and Jensen; several of (K1)--(K7) are proved in Lean for targets $\kappa_\alpha\le\lambda$, the case of a larger target being (K5).
+So this part is an explanation; it is not needed to check that \#1167 is independent. (Section~4 of the paper uses the second theorem, with Jensen's form of $\Sq{\kappa}$. The proof in this part needs only ZFC.)
+
+\posstart
+Labels: \tagged{proved} means proved here in full; \tagged{cited} means quoted from the literature, with the source; \tagged{remark} marks comments on which nothing depends.
+
+\subsection*{0. Statement}
+
+As in Part~I,
+\posdisp{(NSU)}{if $\lambda\narrows(\kappa_\alpha)^r_{\alpha<\gamma}$, then $2^\lambda\narrows(\kappa_\alpha+1)^{r+1}_{\alpha<\gamma}$.}
+``NSU holds for all parameters'' means: for all finite $r\ge2$, all infinite cardinals $\lambda$, all $\gamma\ge2$ and all cardinals $\kappa_\alpha>r$ ($\alpha<\gamma$). This is the
+intended form of \#1167 (and the form of \code{erdos\_1167} in Formal Conjectures). Without $\gamma\ge2$ and $\kappa_\alpha>r$ there are trivial counterexamples.
+
+$\kappa_\alpha+1$ is a cardinal sum, as in EHMR84 (p.~132: \emph{``Note that + always means cardinal addition''}) and in Formal Conjectures. Theorem 3 also holds if $\kappa_\alpha+1$ is read as an ordinal, because for infinite $\kappa_\alpha$
+the negative relation with the target $\kappa_\alpha$ is stronger than the one with the order type $\kappa_\alpha+1$. Corollary 4 also holds in this reading; for its negative half (ZFC does not prove NSU) the reason is a different one, namely that Part~I proves the positive relation with the order type $\lambda+1$.
+Proposition 5 needs the cardinal reading.
+
+\posstart
+\poshead{Theorem 3.} Assume GCH, and assume $\Sq{\kappa}$ for every singular cardinal $\kappa$ whose cofinality is the successor of a singular cardinal.
+Then NSU holds for all parameters. In particular, NSU holds for all parameters if $V=L$.
+
+\posstart
+\poshead{Corollary 4 (independence).} If ``ZFC + there is a supercompact cardinal'' is consistent, then ZFC neither proves nor refutes ``NSU holds for all parameters''. This is so
+already for $r=2$, $\gamma=\omega$.
+
+\posproof
+$V=L$ is consistent with ZFC (G\"odel) and implies GCH and $\Sq{\kappa}$ for all infinite $\kappa$ (Jensen); so by Theorem 3 ZFC does not refute NSU. By Part~I,
+Corollary~2, ZFC does not prove it. \qed
+
+\posstart
+\poshead{Proposition 5.} Assume GCH. Then NSU holds for all parameters if and only if
+\posdisp{(H)}{$\kappa^+\narrows(\kappa,(4)_{\cf\tau})^3$ for all singular cardinals $\kappa$, $\tau$ with $\cf\kappa=\tau^+$.}
+
+\posstart
+\tagged{remark} (H) is a conjecture of Erd\H os, Hajnal and Rado from 1965 (EHR65, p.~131, stated there under GCH: \emph{``We conjecture that (5) is false when (6) holds''}). The first instance, $\kappa=\aleph_{\omega_{\omega+1}}$, $\tau=\aleph_\omega$, is their Problem~2, EHMR84 Problem 25.8 and Erd\H os problem \#1218.
+So under GCH problem \#1167 is equivalent to that conjecture.
+
+\posstart
+\poshead{What is known and what is new.} Almost everything here is known. Under GCH, and apart from the question which cardinals are weakly compact, EHMR84 Theorem 36.2 and Theorem 42.1 (both from Erd\H os--Hajnal--Rado 1965) decide all relations $\kappa\arrows(\lambda_\xi)^r$
+except ``Exception~3'' (p.~260), and the authors say on p.~233 that \emph{``the only problem remaining open with GCH is of the type given in Problem 25.8''}. That case is (H). (Exception~3 is stated for all exponents $\ge3$, but the larger ones reduce to exponent 3; see 2.2 and (K1).) So Proposition 5 is implicit in these sources; we have not seen it stated.
+
+(H) was proved from GCH and square principles in the manuscript [D] (DotCSV, 20 December 2026); the proof in \S3 is that proof, shortened for the full $\Sq{\kappa}$.
+The case analysis in \S2 is given in full, so that Theorem 3 can be checked without going through Chapters VIII and IX of EHMR84.
+In this part only the bookkeeping is ours.
+
+Erd\H os and Hajnal expected in 1974 (\emph{Unsolved and solved problems in set theory}, p.~274) that \emph{``a very general form of the stepping up lemma is true in L''}; this was said about the relation with square brackets.
+For that relation Todorcevic (\emph{Aronszajn trees and partitions}, Israel J. Math. 52 (1985) 53--58) proved from $\Sq{\lambda}$ that $\lambda\narrows[\kappa_\alpha]^r$ implies $\lambda^+\narrows[1+\kappa_\alpha]^{r+1}$ if the $\kappa_\alpha$, $\alpha>0$, are infinite and regular (as reported by Komj\'ath, Bull. Symb. Logic 31 (2025), Problem 17; we have not read the original).
+
+\posstart
+\poshead{Facts used} \tagged{cited}\poshead{.}
+\begin{itemize}
+\item \poshead{(K1)} EHMR84 Lemma 24.1 (p.~132): NSU holds (in ZFC) if $r\ge4$; if all targets are finite; if $r=3$ and two targets are infinite, or some infinite target is regular;
+  and if $r=2$, two targets are infinite and one of them is regular. (For $r\ge4$ this is d) and e) of the lemma.)
+\item \poshead{(K2)} Erd\H os--Hajnal--Rado 1965, Lemma 5E (p.~127) = (24.4) in EHMR84: if $\lambda$ is infinite, $\lambda\narrows(\kappa_\alpha)^2_{\alpha<\gamma}$ and some $\kappa_\alpha$ is infinite and regular, then $2^\lambda\narrows(4,(\kappa_\alpha+1)_{\alpha<\gamma})^3$.
+\item \poshead{(K3)} EHMR84 Corollary 25.7 (p.~144): if $\kappa$ is infinite and $2^\rho\ge\cf\kappa$, then $2^\kappa\narrows(\kappa,(4)_\rho)^3$. Relation (11), p.~142: $2^{2^\rho}\narrows(4)^3_\rho$ for infinite $\rho$.
+\item \poshead{(K4)} Erd\H os--Rado: $(2^\nu)^+\arrows(\nu^+)^2_\nu$ for infinite $\nu$. Erd\H os--Dushnik--Miller and Ramsey: $\lambda\arrows(\lambda,\omega)^2$ for infinite $\lambda$; $\omega\arrows(\omega)^r_k$ for finite $r,k$.
+\item \poshead{(K5)} $2^\lambda\narrows(\lambda^+,r+2)^{r+1}$ for $r\ge2$ (Erd\H os--Hajnal--Rado 1965, Theorem 11, p.~124; EHMR84 Lemma 24.1, relation (6), p.~132). So NSU holds if some target is larger than $\lambda$: any other target $\kappa_\beta$ satisfies $\kappa_\beta+1\ge r+2$.
+\item \poshead{(K6)} EHMR84 Lemma 24.1, relation (3), p.~132 (= Erd\H os--Hajnal--Rado 1965, Lemma 5D): if $\lambda$ is infinite, all $\kappa_\alpha\ge4$, and $\lambda\narrows(\kappa_\alpha)^3_{\alpha<\gamma}$, then $2^\lambda\narrows((5)_8,(\kappa_\alpha+1)_{\alpha<\gamma})^4$.
+\item \poshead{(K7)} $2^\kappa\narrows(\kappa,5)^4$ for singular $\kappa$. Indeed $2^\kappa\narrows(\kappa)^2_{\cf\kappa}$ by EHMR84 Corollary 19.8, relation (15), p.~109; and by EHMR84 Theorem 25.1, relation (4), p.~138, $2^\kappa\narrows(\kappa)^2_\theta$ with $\theta<\kappa$ implies $2^\kappa\narrows(\kappa,5)^4$.
+\end{itemize}
+
+By (K1) NSU holds for $r\ge4$. So only $r=2$ and $r=3$ are left; they are treated in \S2.
+
+\subsection*{1. Tools for pairs}
+
+\noindent
+\poshead{1.1. Lemma (ramification)} \tagged{proved; standard}\poshead{.} Let $\nu<\tau$ be infinite cardinals, $2^\sigma\le\tau$ for all $\sigma<\tau$, $\abs\gamma\le\nu$, $J\subseteq\gamma$, $\abs J<\cf\tau$, and $f\colon[\tau^+]^2\to\gamma$. Then $f$ has a homogeneous set of size $\tau$ in some colour $\alpha\in J$,
+or a homogeneous set of size $\nu^+$ in some colour $\alpha\notin J$.
+
+\posproof
+For $y<\tau^+$ let $P(y)$ be the set of all $x<y$ such that $f(a,x)=f(a,y)$ for all $a\in P(y)\cap x$ (recursion on $x$). Let $\seq{p_\eta : \eta<\xi}$ be the increasing enumeration of $P(y)$ and $c_\eta=f(p_\eta,y)$. Then $p_\eta$ is the least $x$ which is larger than all
+$p_\zeta$, $\zeta<\eta$, and satisfies $f(p_\zeta,x)=c_\zeta$ for all $\zeta<\eta$; and $y$ is the least such $x$ for $\eta=\xi$. So $y$ is determined by the sequence $\seq{c_\eta : \eta<\xi}$. Hence at most $\sum_{\xi<\tau}\abs\gamma^{\abs\xi}\le\sum_{\xi<\tau}2^{\max(\abs\xi,\nu)}\le\tau$ ordinals $y$ have $\abs{P(y)}<\tau$.
+
+Take $y<\tau^+$ with $\abs{P(y)}\ge\tau$. For $\alpha\in\gamma$ let $P_\alpha=\set{a\in P(y) : f(a,y)=\alpha}$. If $a<x$ are in $P_\alpha$, then $f(a,x)=f(a,y)=\alpha$; so $P_\alpha$ is homogeneous. If $\abs{P_\alpha}\le\nu$ for all $\alpha\notin J$, then $\abs{\bigcup_{\alpha\notin J}P_\alpha}\le\nu<\tau$, so $\abs{\bigcup_{\alpha\in J}P_\alpha}\ge\tau$, and since
+$\abs J<\cf\tau$, some $P_\alpha$, $\alpha\in J$, has size $\ge\tau$. \qed
+
+\posstart
+\poshead{1.2. Lemma} \tagged{proved; standard}\poshead{.} Let $\chi$ be regular, $\mu$ infinite, and $\nu^\mu<\chi$ for all cardinals $\nu<\chi$. Then $\chi\arrows(\chi,(\mu^+)_\mu)^2$.
+
+\posproof
+Let $f\colon[\chi]^2\to\set0\cup\set{1+\alpha : \alpha<\mu}$, and suppose that no set of size $\mu^+$ is homogeneous in a colour $1+\alpha$. We have $\mu^+<\chi$, so $S=\set{\delta<\chi : \cf\delta=\mu^+}$ is stationary. For $\delta\in S$ and $\alpha<\mu$ let $A^\alpha_\delta$ be a maximal subset of $\set{a<\delta : f(a,\delta)=1+\alpha}$ that is
+homogeneous in the colour $1+\alpha$. Then $\abs{A^\alpha_\delta}\le\mu$, so $\bigcup_\alpha A^\alpha_\delta$ is bounded in $\delta$. By Fodor's theorem there are $\beta<\chi$ and a stationary $S'\subseteq S\sm(\beta+1)$ with $\bigcup_\alpha A^\alpha_\delta\subseteq\beta$ for $\delta\in S'$. As $\abs\beta^\mu<\chi$, there is a stationary $S''\subseteq S'$ on which the sequence $\seq{A^\alpha_\delta : \alpha<\mu}$ is constant, say $\seq{A^\alpha}$.
+If $\delta<\delta'$ are in $S''$ and $f(\delta,\delta')=1+\alpha$, then $A^\alpha\cup\set\delta$ is homogeneous in the colour $1+\alpha$ and contained in $\set{a<\delta' : f(a,\delta')=1+\alpha}$; this contradicts the maximality of $A^\alpha_{\delta'}=A^\alpha$. So $S''$ is $0$-homogeneous, and $\abs{S''}=\chi$. \qed
+
+\posstart
+\poshead{1.3. Lemma (transfer between $\kappa$ and $\cf\kappa$)} \tagged{proved; standard: (a) is EHMR84 Corollary 21.2, p.~115; for (b) cf.\ EHR65 Lemma 4, pp.~113--114, and EHMR84 \S28 and Theorem 35.4}\poshead{.} Let $\kappa$ be singular, $\chi=\cf\kappa$, $\alpha_1<\gamma$.
+
+(a) If $\chi\narrows(\kappa'_\alpha)^2_{\alpha<\gamma}$ with $\kappa'_{\alpha_1}=\chi$, then $\kappa\narrows(\kappa''_\alpha)^2_{\alpha<\gamma}$, where $\kappa''_{\alpha_1}=\kappa$ and $\kappa''_\alpha=\kappa'_\alpha$ for $\alpha\ne\alpha_1$. (Here $\kappa'_\alpha\ge2$.)
+
+(b) Let $\kappa$ be a strong limit, $\abs\gamma<\kappa$, and $\sup_{\alpha\ne\alpha_1}\kappa_\alpha<\kappa$. If $\kappa\narrows(\kappa_\alpha)^2_{\alpha<\gamma}$ with $\kappa_{\alpha_1}=\kappa$, then $\chi\narrows(\kappa'_\alpha)^2_{\alpha<\gamma}$, where $\kappa'_{\alpha_1}=\chi$ and $\kappa'_\alpha=\kappa_\alpha$ for $\alpha\ne\alpha_1$.
+
+\posproof
+(a) Let $\kappa$ be the disjoint union of sets $B_i$, $i<\chi$, of size $<\kappa$. Give a pair inside one $B_i$ the colour $\alpha_1$, and a pair between $B_i$ and $B_j$ the colour of $\set{i,j}$. A set that is homogeneous in the colour $\alpha_1$ meets fewer than $\chi$ sets $B_i$, so its size is $<\kappa$; a set homogeneous in another colour meets each $B_i$ at most once.
+
+(b) Let $f\colon[\kappa]^2\to\gamma$, and assume $\chi\arrows(\kappa'_\alpha)^2_{\alpha<\gamma}$. Let $\sigma<\kappa$ be infinite with $\sigma\ge\chi$, $\sigma\ge\abs\gamma$ and $\sigma\ge\kappa_\alpha$ for $\alpha\ne\alpha_1$. As $\kappa$ is a strong limit, we can choose cardinals $\nu_i<\kappa$ ($i<\chi$), cofinal in $\kappa$, with $\nu_0\ge2^\sigma$ and $\nu_j\ge2^{d_j}$ for $j>0$, where $d_j=\sup_{i<j}2^{\nu_i}$. Let $A_i\subseteq\kappa$, $i<\chi$, be disjoint with $\abs{A_i}=(2^{\nu_i})^+$.
+By (K4) there is $A'_i\subseteq A_i$ of size $\nu_i^+$ on which $f$ is constant. If the constant is a colour $\alpha\ne\alpha_1$, then $A'_i$ is a homogeneous set of size $\ge\kappa_\alpha$, and we are done. So let it be $\alpha_1$ for all $i$.
+
+For $y\in A'_j$ consider the restriction of $f(\cdot,y)$ to $D_j=\bigcup_{i<j}A'_i$. Since $\abs{D_j}\le d_j$ and $\abs\gamma\le d_j$, there are at most $2^{d_j}\le\nu_j$ possibilities; so there is $A''_j\subseteq A'_j$ of size $\nu_j^+$ such that $f(x,y)=g_j(x)$ for all $x\in D_j$, $y\in A''_j$. (Let $A''_0=A'_0$.) For $x\in A''_i$ there are at most $\abs\gamma^\chi\le2^\sigma\le\nu_i$ possibilities
+for the sequence $\seq{g_j(x) : i<j<\chi}$; so it is constant on a set $A^*_i\subseteq A''_i$ of size $\nu_i^+$. Thus there is $e\colon[\chi]^2\to\gamma$ with $f(x,y)=e(i,j)$ for $x\in A^*_i$, $y\in A^*_j$, $i<j$. By assumption $e$ has a homogeneous set $T$ of size $\chi$ in the colour $\alpha_1$, or of size $\kappa_\alpha$ in a colour $\alpha\ne\alpha_1$. In the first case $\bigcup_{i\in T}A^*_i$ is $f$-homogeneous of size $\kappa$. In the
+second case choose one point in each $A^*_i$, $i\in T$. \qed
+
+\posstart
+\poshead{1.4. Lemma (three colourings of the pairs of $\tau^+$).} Let $\tau$ be singular, $\theta=\cf\tau$, and let $\seq{\tau_j : j<\theta}$ be an increasing sequence of infinite cardinals with supremum $\tau$.
+
+(a) \tagged{proved; known: EHMR84, relation (20.8), p.~113, from Corollary 19.7, p.~108} $\tau^+\narrows(\tau^+,\theta^+)^2$.
+
+(b) \tagged{proved; known: EHMR84 Theorem 19.9, p.~110, and K\"onig's theorem} There is a colouring $[\tau^+]^2\to\theta$ such that every homogeneous set in the colour $j$ has size $\le\tau_j$.
+
+(c) \tagged{proved; Erd\H os--Hajnal--Rado, cf.\ EHMR84 Theorem 20.2, p.~110} If $2^\tau=\tau^+$, there is $e\colon[\tau^+]^2\to\set0\cup\set{1+j : j<\theta}$ such that no 3-element set is homogeneous in a colour $1+j$, and
+\posdisp{(1)}{for every $A\subseteq\tau^+$ with $\abs A=\tau$ there is $t_A<\tau^+$ such that for every $\beta$ with $t_A<\beta<\tau^+$ there is $\alpha\in A$, $\alpha<\beta$, with $e(\alpha,\beta)\ne0$.}
+In particular every $0$-homogeneous set for $e$ is bounded in $\tau^+$; so $\tau^+\narrows(\tau^+,(3)_\theta)^2$.
+
+\posproof
+By K\"onig's theorem there are different functions $h_\xi\in\prod_{j<\theta}\tau_j$, $\xi<\tau^+$. Let $\delta(\xi,\eta)$ be the least $j$ with $h_\xi(j)\ne h_\eta(j)$.
+
+(b) Colour $\set{\xi,\eta}$ with $\delta(\xi,\eta)$. If $X$ is homogeneous in the colour $j$, then $\xi\mapsto h_\xi(j)$ is one-to-one on $X$.
+
+(a) For $\xi<\eta$ and $j=\delta(\xi,\eta)$ let the colour be $0$ if $h_\xi(j)<h_\eta(j)$, and $1$ otherwise. Let $X$ be homogeneous in the colour $0$ and of order type $\sigma=\tau^+$, or homogeneous in the colour $1$ and of order type $\sigma=\theta^+$. By induction on $j<\theta$ we see that $h_\xi(j)$ is constant for all $\xi$ in some end segment of $X$: since $\sigma>\theta$ is regular, all $h_\xi$ with $\xi$ in some end segment $X_j$ of $X$
+agree below $j$; so $h_\xi(j)$ is weakly increasing on $X_j$ (colour $0$) or weakly decreasing (colour $1$); in the first case it takes at most $\tau_j<\sigma$ values, in the second case finitely many; so it is constant on an end segment. As $\sigma>\theta$ is regular, all $h_\xi$ with $\xi$ in some end segment of $X$ are equal: a contradiction.
+
+(c) As $(\tau^+)^\tau=2^\tau=\tau^+$, let $\seq{A_\xi : \xi<\tau^+}$ enumerate all subsets of $\tau^+$ of size $\tau$. For $\beta<\tau^+$ write $\set{\xi<\beta : A_\xi\subseteq\beta}$ as the union of sets $K_{\beta,j}$, $j<\theta$, with $\abs{K_{\beta,j}}\le\tau_j$. By recursion on $\beta$ we choose sets $F_j(\beta)\subseteq\beta$, $j<\theta$, such that $\abs{F_j(\beta)}\le\tau_j$, no pair from $F_j(\beta)$ has $e$-colour $1+j$, and $F_j(\beta)\cap A_\xi\ne\emptyset$ for all $\xi\in K_{\beta,j}$. For $\alpha<\beta$ we let
+$e(\alpha,\beta)=1+j$ for the least $j$ with $\alpha\in F_j(\beta)$, and $e(\alpha,\beta)=0$ if there is no such $j$.
+
+\emph{The sets exist.} Let $e$ be defined on $[\beta]^2$, and let $j<\theta$. For $x<\beta$ let $f(x)=\set{\alpha<x : e(\alpha,x)=1+j}$; this is a subset of $F_j(x)$, so $\abs{f(x)}\le\tau_j$. Call $Y\subseteq\beta$ \emph{free} if no pair from $Y$ has the colour $1+j$. We define disjoint free sets $Y_i\subseteq\beta$ with $\abs{Y_i}\le\tau_j$ for $i<\tau_j^+$. If $Y_{i'}$, $i'<i$, are given, go through the elements $\xi$ of $K_{\beta,j}$ in some well-order, and
+whenever $A_\xi$ does not meet the set constructed so far in this round, add to it one element of $A_\xi\sm\bigcup_{i'<i}Y_{i'}$ that keeps it free, if there is one. The final set is $Y_i$. We claim that some $Y_i$ meets all $A_\xi$, $\xi\in K_{\beta,j}$; it can be taken as $F_j(\beta)$. Otherwise, as $\abs{K_{\beta,j}}\le\tau_j$, there are $\xi\in K_{\beta,j}$ and $M\subseteq\tau_j^+$, $\abs M=\tau_j^+$, with $Y_i\cap A_\xi=\emptyset$ for $i\in M$. The set of all elements of
+$Y_i$ and of $f(y)$, $y\in Y_i$, $i<\tau_j^+$, has size $\le\tau_j^+<\tau=\abs{A_\xi}$. Let $x\in A_\xi$ be outside this set. Let $i\in M$. When $\xi$ was considered in round $i$, the set constructed so far did not meet $A_\xi$, and no element of $A_\xi$ was added to it. So no element of $A_\xi\sm\bigcup_{i'<i}Y_{i'}$ kept it free; in particular $x$ did not. Hence $Y_i\cup\set x$ is not free. As $x\notin f(y)$ for $y\in Y_i$, $f(x)\cap Y_i\ne\emptyset$. This holds for $\tau_j^+$ disjoint sets $Y_i$; so $\abs{f(x)}\ge\tau_j^+$: a contradiction.
+
+\emph{The colouring is as required.} If $\alpha<\alpha'<\beta$ and $e(\alpha,\beta)=e(\alpha',\beta)=1+j$, then $\alpha,\alpha'\in F_j(\beta)$, so $e(\alpha,\alpha')\ne1+j$. If $A=A_\xi$ and $\beta>t_A:=\max(\xi,\sup A)$, then $\xi\in K_{\beta,j}$ for some $j$, and any $\alpha\in A\cap F_j(\beta)$ satisfies $e(\alpha,\beta)\ne0$. If an unbounded $D\subseteq\tau^+$ were $0$-homogeneous, take $A\subseteq D$, $\abs A=\tau$, and $\beta\in D$, $\beta>t_A$: a contradiction to (1). \qed
+
+\subsection*{2. Exponents 2 and 3 under GCH}
+
+\noindent
+\poshead{2.1. Theorem} \tagged{proved from the cited facts}\poshead{.} Assume GCH. Let $\lambda$ be infinite, $\gamma\ge2$, $\kappa_\alpha\ge3$ for $\alpha<\gamma$, and $\lambda\narrows(\kappa_\alpha)^2_{\alpha<\gamma}$. Then $2^\lambda\narrows(\kappa_\alpha+1)^3_{\alpha<\gamma}$, except possibly in the following case:
+\posdisp{(E)}{exactly one target $\kappa$ is infinite; $\lambda=\kappa$ is singular; $\cf\kappa=\tau^+$ with $\tau$ singular; and the number $\mu$ of the other colours satisfies $\cf\tau\le\mu<\tau$.}
+In case (E) the conclusion follows if $\kappa^+\narrows(\kappa,(4)_{\cf\tau})^3$.
+
+\posproof
+The last sentence is clear: $2^\kappa=\kappa^+$; use $\cf\tau\le\mu$ of the finite colours for the $\cf\tau$ colours with target 4. (Every finite target satisfies $\kappa_\alpha+1\ge4$.)
+
+If some $\kappa_\alpha>\lambda$, use (K5). So let all $\kappa_\alpha\le\lambda$. Let $I=\set{\alpha : \kappa_\alpha\ge\omega}$, $F=\gamma\sm I$. If $I=\emptyset$, use (K1).
+
+\posstart
+\poshead{One infinite target.} Let $I=\set{\alpha_1}$, $\kappa=\kappa_{\alpha_1}\le\lambda$, $\mu=\abs F\ge1$.
+
+\emph{$\mu$ is finite.} Then $\lambda\arrows(\kappa_\alpha)^2_{\alpha<\gamma}$: by (K4) $\lambda\arrows(\lambda,\omega)^2$; so if there is no homogeneous set of size $\lambda$ in the colour $\alpha_1$, there is an infinite set without pairs of this colour, and Ramsey's theorem applies to it. So this case does not occur.
+
+\emph{$\mu$ is infinite and $\kappa$ is regular.} We free one finite colour. As $F$ is infinite, there is a sequence $\beta_0,\beta_1,\beta_2,\dots$ of different elements of $F$ with $\kappa_{\beta_0}\le\kappa_{\beta_1}\le\cdots$. Let $\sigma\colon\gamma\to\gamma\sm\set{\beta_0}$ map $\beta_n$ to $\beta_{n+1}$ and every other colour to itself. If $f$ witnesses $\lambda\narrows(\kappa_\alpha)^2_{\alpha<\gamma}$, then $\sigma\circ f$ witnesses $\lambda\narrows(\kappa_\alpha)^2_{\alpha\ne\beta_0}$,
+because $\sigma$ is one-to-one and does not decrease the targets. By (K2) $2^\lambda\narrows(4,(\kappa_\alpha+1)_{\alpha\ne\beta_0})^3$, and we give the new colour the name $\beta_0$; here $\kappa_{\beta_0}+1\ge4$.
+
+\emph{$\mu$ is infinite, $\kappa$ is singular.}
+\begin{itemize}
+\item If $\lambda\le2^\mu$, then $2^\lambda\narrows(4)^3_\mu$ by (K3), and this is enough. So let $\lambda>2^\mu=\mu^+$.
+\item If $\kappa\le\mu^+$, then (K4), $(2^\mu)^+\arrows(\mu^+)^2_\mu$, contradicts $\lambda\narrows(\kappa_\alpha)^2$. So $\kappa>\mu^+$.
+\item If $\lambda>\kappa$, then 1.1 with $\tau:=\kappa$, $\nu:=\mu$, $J:=\set{\alpha_1}$ gives a homogeneous set of size $\kappa$ in the colour $\alpha_1$ or an infinite one in another colour: a contradiction. So $\lambda=\kappa$.
+\item If $\cf\kappa\le\mu^+=2^\mu$, then $2^\kappa\narrows(\kappa,(4)_\mu)^3$ by (K3), and this is enough.
+\item Let $\chi=\cf\kappa>\mu^+$. Under GCH $\kappa$ is a strong limit. By 1.3(b) (note $\abs\gamma=\mu<\kappa$, and the other targets are $<\omega$) $\chi\narrows(\chi,(\kappa_\alpha)_{\alpha\in F})^2$. So by 1.2 there is $\nu<\chi$ with $\nu^\mu\ge\chi$. As $\nu^\mu\le\max(\nu,\mu)^+$ under GCH and $\mu^+<\chi$, it follows that $\chi=\nu^+$ and $\nu^\mu>\nu>\mu$. Under GCH this means $\cf\nu\le\mu$. So $\tau=\nu$ is singular and we are in case (E).
+\end{itemize}
+
+\posstart
+\poshead{At least two infinite targets.} If one of them is regular, use (K1). So let all $\kappa_\alpha$, $\alpha\in I$, be singular; in particular $\lambda>\omega$. We shall show that
+\posdisp{(2)}{there are cardinals $\kappa'_\alpha\le\kappa_\alpha$ ($\alpha<\gamma$), all $\kappa'_\alpha$ with $\alpha\in I$ infinite and at least one of these regular, with $\lambda\narrows(\kappa'_\alpha)^2_{\alpha<\gamma}$.}
+Then $2^\lambda\narrows(\kappa'_\alpha+1)^3_{\alpha<\gamma}$ by (K1), and the theorem follows. Below we only define $\kappa'_\alpha$ for the colours that are used; for the others let $\kappa'_\alpha=\kappa_\alpha$.
+
+Let $\rho=\abs\gamma$. If $\rho$ is infinite and $\lambda\le2^\rho$, colour the pairs of $\lambda$ different elements of $2^\rho$ with the least coordinate at which they differ. No 3-element set is homogeneous. So we can take $\kappa'_\alpha=\omega$ for all $\alpha\in I$. From now on
+\posdisp{(3)}{$\rho$ is finite, or $\lambda>2^\rho=\rho^+$.}
+In particular $\rho<\lambda$. We consider three cases.
+
+\emph{Case 1: $\lambda=\tau^+$.} Then $\rho<\tau$, and $\kappa_\alpha\le\tau$ for $\alpha\in I$. Suppose first that there is an infinite $\nu$ with $\rho\le\nu<\tau$ such that $J=\set{\alpha : \kappa_\alpha>\nu}$ has size $<\cf\tau$. Then 1.1 gives a homogeneous set of size $\tau\ge\kappa_\alpha$ in a colour $\alpha\in J$, or of size $\nu^+>\kappa_\alpha$ in a colour $\alpha\notin J$: a contradiction. So for every $\nu<\tau$ there are at least $\cf\tau$ many $\alpha\in I$ with $\kappa_\alpha>\nu$ (apply this to $\max(\nu,\rho,\omega)<\tau$).
+It follows that $\cf\tau\le\rho<\tau$; so $\tau$ is singular. Let $\seq{\tau_j : j<\theta}$ be as in 1.4. Choose by recursion different $\alpha_j\in I$, $j<\theta$, with $\kappa_{\alpha_j}>\tau_j^+$. Use 1.4(b) with the colour names $\alpha_j$, and let $\kappa'_{\alpha_j}=\tau_j^+$. This gives (2).
+
+\emph{Case 2: $\lambda$ is regular and not a successor cardinal.} Then $\kappa_\alpha<\lambda$ for $\alpha\in I$, and $\rho<\lambda$; so there is an infinite $\nu<\lambda$ with $\nu\ge\rho$ and $\nu\ge\kappa_\alpha$ for all $\alpha$. As $(2^\nu)^+<\lambda$, (K4) gives a homogeneous set of size $\nu^+$: a contradiction. So this case does not occur.
+
+\emph{Case 3: $\lambda$ is singular.} Then $\lambda$ is a strong limit. Let $\chi=\cf\lambda$.
+\begin{itemize}
+\item \emph{3a. $\sup_{\alpha\in I}\kappa_\alpha<\lambda$.} This is impossible, as in Case 2.
+\item \emph{3b. All $\kappa_\alpha<\lambda$, but $\sup_{\alpha\in I}\kappa_\alpha=\lambda$.} Let $\lambda$ be the disjoint union of sets $B_i$, $i<\chi$, with $\chi\le\abs{B_i}<\lambda$. We can choose different $\alpha^*,\alpha_i\in I$ ($i<\chi$) with $\kappa_{\alpha^*}>\chi^+$ and $\kappa_{\alpha_i}>\abs{B_i}^+$, because the $\kappa_\alpha$ are unbounded in $\lambda$, and any set of fewer than $\chi$ of them is bounded. Colour the pairs inside $B_i$ with $\alpha_i$ and all other pairs with $\alpha^*$. This gives (2) with $\kappa'_{\alpha_i}=\abs{B_i}^+$ and $\kappa'_{\alpha^*}=\chi^+$.
+\item \emph{3c. $\kappa_{\alpha_1}=\lambda$ for some $\alpha_1$, and $\kappa_{\alpha_0}>\chi$ for some $\alpha_0\in I\sm\set{\alpha_1}$.} Colour the pairs inside $B_i$ (as in 3b) with $\alpha_1$ and all other pairs with $\alpha_0$. This gives (2) with $\kappa'_{\alpha_1}=\lambda$ and $\kappa'_{\alpha_0}=\chi^+\le\kappa_{\alpha_0}$.
+\item \emph{3d. $\kappa_{\alpha_1}=\lambda$, and $\kappa_\alpha\le\chi$ for all $\alpha\in I\sm\set{\alpha_1}$.} As these $\kappa_\alpha$ are singular, $\kappa_\alpha<\chi$; and there is at least one such $\alpha$, so $\chi>\omega$. By 1.3(b) (note $\rho<\lambda$, and the other targets are $\le\chi<\lambda$) $\chi\narrows(\chi,(\kappa_\alpha)_{\alpha\ne\alpha_1})^2$ (the target $\chi$ belongs to the colour $\alpha_1$). By 1.3(a) it is enough to show
+\posdisp{(4)}{$\chi\narrows(\chi,(\kappa'_\alpha)_{\alpha\ne\alpha_1})^2$ for some $\kappa'_\alpha\le\kappa_\alpha$, where all $\kappa'_\alpha$, $\alpha\in I\sm\set{\alpha_1}$, are infinite and at least one of them is regular.}
+
+\positempar Let $\rho'$ be the number of the colours $\alpha\ne\alpha_1$. If $\rho'$ is infinite and $\chi\le2^{\rho'}$, colour the pairs of $\chi$ with these colours so that no 3-element set is homogeneous, and let $\kappa'_\alpha=\omega$ for $\alpha\in I\sm\set{\alpha_1}$. So let $\rho'$ be finite or $\chi>2^{\rho'}$. Then $\rho'<\chi$, and as $\chi$ is regular, there is an infinite $\mu'<\chi$ with $\mu'\ge\rho'$ and $\mu'\ge\kappa_\alpha$ for all $\alpha\ne\alpha_1$; let $\mu'$ be the least one.
+If $\nu^{\mu'}<\chi$ for all $\nu<\chi$, then 1.2 contradicts $\chi\narrows(\chi,(\kappa_\alpha)_{\alpha\ne\alpha_1})^2$. So $\chi\le\nu^{\mu'}\le\max(\nu,\mu')^+$ for some $\nu<\chi$ (GCH). Hence $\chi=\tau^+$ for $\tau=\max(\nu,\mu')$, and $\cf\tau\le\mu'\le\tau$: this is clear if $\mu'=\tau$, and if $\mu'<\tau=\nu$, then $\tau^{\mu'}>\tau$, which under GCH means $\cf\tau\le\mu'$.
+
+\positempar \emph{$\tau$ is singular.} Suppose that $\tau$ is regular. Then $\mu'=\tau$. We have $\tau>\omega$, because there is a singular $\kappa_\alpha\le\tau$. Also $\rho'<\tau$: this is clear if $\rho'$ is finite, and otherwise it follows from $\tau^+=\chi>2^{\rho'}$. For $\alpha\ne\alpha_1$ we have $\kappa_\alpha<\tau$, because $\kappa_\alpha\le\tau$ is finite or singular. As $\tau$ is regular, the supremum of these fewer than $\tau$ cardinals is $<\tau$. So $\mu'<\tau$ by the choice of $\mu'$: a contradiction.
+
+\positempar Let $\theta=\cf\tau$. If $\kappa_{\alpha_0}>\theta$ for some $\alpha_0\in I\sm\set{\alpha_1}$, then 1.4(a), with the names $\alpha_1$, $\alpha_0$ for the colours $0$, $1$, gives (4) with $\kappa'_{\alpha_0}=\theta^+$. Otherwise $\kappa_\alpha<\theta$ for all $\alpha\in I\sm\set{\alpha_1}$, because $\theta$ is regular; in particular $\theta>\omega$. If also $\rho'<\theta$, then $\mu'<\theta$ by the choice of $\mu'$: this contradicts $\cf\tau\le\mu'$. So $\rho'\ge\theta$. By 1.4(c) ($2^\tau=\tau^+$), with $\alpha_1$ as the name of the colour $0$ and $\theta$ of the other colours
+as names for the colours $1+j$, we get (4) with $\kappa'_\alpha=\omega$ for all $\alpha\in I\sm\set{\alpha_1}$. \qed
+\end{itemize}
+
+\posstart
+\poshead{2.2. Proposition (exponent 3)} \tagged{proved from the cited facts}\poshead{.} Assume GCH. Let $\lambda$ be infinite, $\gamma\ge2$, $\kappa_\alpha\ge4$ for $\alpha<\gamma$, and $\lambda\narrows(\kappa_\alpha)^3_{\alpha<\gamma}$. Then $2^\lambda\narrows(\kappa_\alpha+1)^4_{\alpha<\gamma}$.
+
+\posproof
+By (K5) we may assume that all $\kappa_\alpha\le\lambda$, and by (K1) that exactly one target $\kappa=\kappa_{\alpha_1}$ is infinite and that $\kappa$ is singular. Let $F=\gamma\sm\set{\alpha_1}$; so $F\ne\emptyset$.
+
+\emph{$F$ is infinite.} As in 2.1 we free colours, now eight. There are different $\beta_0,\beta_1,\beta_2,\dots$ in $F$ with $\kappa_{\beta_0}\le\kappa_{\beta_1}\le\cdots$. Let $\sigma$ map $\beta_n$ to $\beta_{n+8}$ and every other colour to itself. If $f$ witnesses $\lambda\narrows(\kappa_\alpha)^3_{\alpha<\gamma}$, then $\sigma\circ f$ witnesses $\lambda\narrows(\kappa_\alpha)^3_{\alpha\ne\beta_0,\dots,\beta_7}$.
+By (K6) $2^\lambda\narrows((5)_8,(\kappa_\alpha+1)_{\alpha\ne\beta_0,\dots,\beta_7})^4$. Give the eight new colours the names $\beta_0,\dots,\beta_7$; here $\kappa_{\beta_n}+1\ge5$.
+
+\emph{$F$ is finite.} We show first that $\lambda=\kappa$. Suppose that $\lambda>\kappa$, and let $f\colon[\kappa^+]^3\to\gamma$ be a restriction of a witness of $\lambda\narrows(\kappa_\alpha)^3$. For $y<\kappa^+$ let $P(y)$ be the set of all $x<y$ such that $f(a,b,x)=f(a,b,y)$ for all $a<b$ in $P(y)\cap x$ (recursion on $x$). Let $\seq{p_\eta : \eta<\xi}$ be the increasing enumeration of $P(y)$ and
+$c_{\zeta,\zeta'}=f(p_\zeta,p_{\zeta'},y)$ for $\zeta<\zeta'<\xi$. As in 1.1, $p_\eta$ is the least $x$ which is larger than all $p_\zeta$, $\zeta<\eta$, and satisfies $f(p_\zeta,p_{\zeta'},x)=c_{\zeta,\zeta'}$ for all $\zeta<\zeta'<\eta$, and $y$ is the least such $x$ for $\eta=\xi$. So $y$ is determined by the sequence $\seq{c_{\zeta,\zeta'}}$. As $\abs\gamma<\omega$, at most $\sum_{\xi<\kappa}\max(2^{\abs\xi},\omega)\le\kappa$ ordinals $y$
+have $\abs{P(y)}<\kappa$. Take $y<\kappa^+$ with $\abs{P(y)}\ge\kappa$, and let $g(a,b)=f(a,b,y)$ for $a<b$ in $P(y)$. By (K4) there is $B\subseteq P(y)$ such that either $\abs B=\kappa$ and $g$ is constantly $\alpha_1$ on $[B]^2$, or $B$ is infinite and $g$ is constant on $[B]^2$ with a value in $F$ (Erd\H os--Dushnik--Miller, and Ramsey's theorem for the finite set $F$). If $a<b<x$ are in $B$, then $f(a,b,x)=f(a,b,y)=g(a,b)$, because $x\in P(y)$.
+So $B$ is homogeneous for $f$, of size $\kappa$ in the colour $\alpha_1$ or infinite in a colour of $F$: a contradiction.
+
+So $\lambda=\kappa$. By (K7) $2^\kappa\narrows(\kappa,5)^4$; use $\alpha_1$ and one element $\beta$ of $F$ as the names of the two colours. Here $\kappa_\beta+1\ge5$. \qed
+
+\subsection*{3. The remaining case}
+
+\noindent
+\poshead{3.1. Theorem (DotCSV [D]).} Let $\kappa$ and $\tau$ be singular cardinals, $\cf\kappa=\chi=\tau^+=2^\tau$, $\theta=\cf\tau$, and assume $\Sq{\kappa}$. Then $\kappa^+\narrows(\kappa,(4)_\theta)^3$.
+
+\posstart
+[D] is the manuscript \emph{Walks and a partition problem at singular cardinals} of 20 December 2026 (\href{https://github.com/dotcsv/ErdosProblems}{\nolinkurl{github.com/dotcsv/ErdosProblems}}, folder \code{problems/1218}). It proves this from weaker forms of square. According to the manuscript, its mathematics and its text are the work of OpenAI Codex, and DotCSV initiated the investigation;
+according to its README, the two conditional implications are checked in Lean. The two tests in 3.3 come from notes of Svyable, as [D] says.
+We give a complete proof, so that nothing here depends on that manuscript. It is shorter because we use the full $\Sq{\kappa}$.
+
+\par\smallskip\noindent\emph{Proof} \tagged{proved}\emph{.}
+
+\posstart
+\poshead{3.2. The function $q$.} Let $\seq{C_t : t<\kappa^+\text{ a limit ordinal}}$ be a $\Sq{\kappa}$-sequence: $C_t$ is a club in $t$ of order type $\le\kappa$, and $C_\delta=C_t\cap\delta$ for every limit point $\delta<t$ of $C_t$. Let $C_{s+1}=\set s$. Let $\seq{m_i : i<\chi}$ be an increasing sequence of infinite cardinals, cofinal in $\kappa$, with $m_0\ge\chi$.
+For a cardinal $\sigma<\kappa$ let $a(\sigma)$ be the least $i$ with $\sigma\le m_i$. For $x<z<\kappa^+$ let the \emph{walk} from $z$ to $x$ be the sequence $z=t_0>t_1>\dots>t_n=x$ with $t_{l+1}=\min(C_{t_l}\sm x)$. It is finite, because the $t_l$ decrease. Let
+\[
+  q(x,z)=\max\set{a(\abs{C_{t_l}\cap x}) : l<n}<\chi .
+\]
+This is defined, since $C_{t_l}\cap x$ is a proper initial segment of $C_{t_l}$, so it has size $<\kappa$.
+\begin{itemize}
+\item \poshead{(5)} $\abs{\set{x<z : q(x,z)\le i}}<\kappa$ for all $z<\kappa^+$, $i<\chi$.
+
+  \positempar\emph{Proof.} If $q(x,z)\le i$, then $t_{l+1}$ is the element of $C_{t_l}$ whose position is the order type of $C_{t_l}\cap x$, an ordinal $<m_i^+$. So $x$ is determined by $z$ and a finite sequence of ordinals $<m_i^+$. There are at most $m_i^+$ such $x$. \qed
+\item \poshead{(6)} For every limit ordinal $\delta<z<\kappa^+$ there are $\eta_z<\delta$ and $s_z<\chi$ such that $q(x,z)=\max\set{s_z,q(x,\delta)}$ for all $x$ with $\eta_z<x<\delta$.
+
+  \positempar\emph{Proof.} Let $z=t_0>\dots>t_n=\delta$ be the walk from $z$ to $\delta$. For $l<n-1$ we have $\delta\notin C_{t_l}$, because $t_{l+1}>\delta$. So $C_{t_l}\cap\delta$ is bounded in $\delta$, since $C_{t_l}$ is closed in $t_l$. Let $\eta_z<\delta$ be a bound for these finitely many sets. If $\eta_z<x<\delta$, then $C_{t_l}\cap x=C_{t_l}\cap\delta$ for $l<n-1$; so the walk from $z$ to $x$ also begins with
+  $t_0,\dots,t_{n-1}$, and these terms contribute $a(\abs{C_{t_l}\cap\delta})$, $l<n-1$. Consider $t=t_{n-1}$; here $\delta\in C_t$.
+
+  \positempar If $C_t\cap\delta$ is bounded in $\delta$, increase $\eta_z$ so that it is a bound for this set too. Then the walk to $x$ passes from $t$ to $\delta$, and (6) holds with $s_z=\max\set{a(\abs{C_{t_l}\cap\delta}) : l<n}=q(\delta,z)$.
+
+  \positempar If $C_t\cap\delta$ is unbounded in $\delta$, then $C_t\cap\delta=C_\delta$. So $C_t\cap x=C_\delta\cap x$ and $\min(C_t\sm x)=\min(C_\delta\sm x)$: from $t$ the walk to $x$ continues in the same way as the walk from $\delta$ to $x$, and with the same first value. So (6) holds with $s_z=\max\set{a(\abs{C_{t_l}\cap\delta}) : l<n-1}$ (and $s_z=0$ if $n=1$). \qed
+\end{itemize}
+
+\posstart
+\poshead{3.3. The colouring.} Let $e\colon[\chi]^2\to\set0\cup\set{1+j : j<\theta}$ be as in 1.4(c), and put $e(i,i)=0$. For $x<y<z<\kappa^+$ let
+\begin{itemize}
+\item $d(x,y,z)=(1,j)$ if $e(q(x,y),q(x,z))=1+j$;
+\item otherwise $d(x,y,z)=(2,j)$ if $e(q(x,z),q(y,z))=1+j$;
+\item and $d(x,y,z)=0$ otherwise.
+\end{itemize}
+
+There are $\theta$ colours different from $0$. No 4-element set $\set{x<y<z<w}$ is homogeneous in the colour $(1,j)$: the triples $xyz$, $xyw$, $xzw$ would give an $e$-homogeneous triple $\set{q(x,y),q(x,z),q(x,w)}$ in the colour $1+j$. (These numbers are different, since $e(i,i)=0$.) No such set is homogeneous in the colour $(2,j)$: the triples $xyw$, $xzw$, $yzw$ would give the homogeneous triple $\set{q(x,w),q(y,w),q(z,w)}$.
+
+\posstart
+\poshead{3.4. There is no $0$-homogeneous set of size $\kappa$.} Suppose that $H\subseteq\kappa^+$ is one.
+
+\emph{(i)} For $z\in H$ the set $\set{q(x,z) : x\in H\cap z}$ is $0$-homogeneous for $e$, by the second test. So it is bounded in $\chi$ by 1.4(c), and $\abs{H\cap z}<\kappa$ by (5). Hence $H$ has order type $\kappa$. Let $\xi=\sup H$. Then $\xi<\kappa^+$ and $\cf\xi=\chi$.
+
+\emph{(ii)} For $x\in H$ the set $\set{q(x,z) : z\in H,\ z>x}$ is $0$-homogeneous for $e$, by the first test. So its supremum $r(x)$ is smaller than $\chi$.
+
+\emph{(iii)} Let $J\subseteq H$ be cofinal in $\xi$ of order type $\chi$. We choose by recursion $x_i\in H$, $i<\chi$, strictly increasing and cofinal in $\xi$, such that
+\posdisp{(7)}{$q(x_{i'},z)\le r(x_{i'})<q(x_i,z)$ for all $i'<i<\chi$ and all $z\in J$ with $z>x_i$.}
+Let $x_{i'}$, $i'<i$, be given, and $k=\sup_{i'<i}r(x_{i'})<\chi$. By (5) $\bigcup_{z\in J}\set{x<z : q(x,z)\le k}$ has size $<\kappa$: the bound in (5) is $m_k^+$, and $\abs J=\chi\le m_0$. Also every proper initial segment of $H$ has size $<\kappa$. So there is $x_i\in H$ outside this union, larger than all $x_{i'}$, $i'<i$, and larger than the $i$-th element of $J$.
+By (7) $r(x_{i'})<r(x_i)$ for $i'<i$.
+
+\emph{(iv)} Let $\delta=\sup_{i<\tau}x_i$. This is a limit ordinal, $\delta<\xi$, and $\cf\delta=\cf\tau=\theta$. Let $z\in J$, $z>\delta$, and take $\eta_z$, $s_z$ from (6). There is $i<\tau$ with $x_i>\eta_z$. Since $\abs J=\chi>\tau$ is regular, there are $i_0<\tau$ and $J'\subseteq J$, $\abs{J'}=\chi$, such that $z>\delta$ and $x_{i_0}>\eta_z$ for all $z\in J'$.
+By (6) $s_z\le q(x_{i_0},z)\le r(x_{i_0})<\chi$ for $z\in J'$. So there are $s<\chi$ and $J''\subseteq J'$, $\abs{J''}=\chi$, with $s_z=s$ for all $z\in J''$. Let $a_i=\max\set{s,q(x_i,\delta)}$ for $i_0\le i<\tau$. By (6)
+\posdisp{(8)}{$q(x_i,z)=a_i$ for all $z\in J''$ and all $i$ with $i_0\le i<\tau$.}
+By (7) the $a_i$ are strictly increasing. So $A=\set{a_i : i_0\le i<\tau}$ has size $\tau$. Let $t_A$ be as in (1).
+
+\emph{(v)} As $\seq{r(x_i) : i<\chi}$ is strictly increasing, there is $i'$ with $\tau\le i'<\chi$ and $r(x_{i'})\ge t_A$. Let $i=i'+1$, and choose $z\in J''$ with $z>x_i$. By (7) $\beta=q(x_i,z)>t_A$. By (1) there is $a_k\in A$ with $e(a_k,\beta)\ne0$. By (8) $a_k=q(x_k,z)$, where $k<\tau<i$. So $x_k<x_i<z$ are elements of $H$ with $e(q(x_k,z),q(x_i,z))\ne0$, and $d(x_k,x_i,z)\ne0$: a contradiction. \qed
+
+\subsection*{4. Proofs of Theorem 3 and Proposition 5}
+
+\noindent
+\emph{Theorem 3.} Let GCH hold. For $r\ge4$ use (K1), for $r=3$ use Proposition 2.2. For $r=2$ use Theorem 2.1; in case (E) $\kappa^+\narrows(\kappa,(4)_{\cf\tau})^3$ holds by $\Sq{\kappa}$ and Theorem 3.1. \qed
+
+\posstart
+\emph{Proposition 5.} The same proof with (H) in place of Theorem 3.1 shows that (H) implies NSU. Conversely, let NSU hold for all parameters, and let $\kappa,\tau$ be singular with $\cf\kappa=\tau^+$. By 1.4(c) $\tau^+\narrows(\tau^+,(3)_{\cf\tau})^2$, so $\kappa\narrows(\kappa,(3)_{\cf\tau})^2$ by 1.3(a). By NSU $\kappa^+=2^\kappa\narrows(\kappa,(4)_{\cf\tau})^3$. (For the first instance this is the discussion in EHMR84, p.~144: relations (14)--(16) there.) \qed
+
+\posstart
+\tagged{remark} In the model of Part~I GCH fails. By Proposition 5, a model in which NSU fails and GCH holds would refute an instance of (H). Whether this is possible is open, as far as we know; it is the question of \#1218 for all such $\kappa$.
+By Corollary 8 of [D] (an application of a theorem of Sargsyan) a counterexample to (H) under GCH would imply that there is a non-tame mouse; so it would need large cardinals.
+
+\subsection*{References}
+
+\begin{itemize}[nosep]\small\raggedright
+\item {}[EHR65] P. Erd\H os, A. Hajnal, R. Rado, \emph{Partition relations for cardinal numbers}, Acta Math. Acad. Sci. Hungar. 16 (1965) 93--196.
+\item {}[EHMR84] P. Erd\H os, A. Hajnal, A. M\'at\'e, R. Rado, \emph{Combinatorial set theory: partition relations for cardinals}, North-Holland / Akad\'emiai Kiad\'o 1984.
+\item {}[J72] R. B. Jensen, \emph{The fine structure of the constructible hierarchy}, Ann. Math. Logic 4 (1972) 229--308. (GCH and $\Sq{\kappa}$ in $L$.)
+\item {}[D] DotCSV, \emph{Walks and a partition problem at singular cardinals}, manuscript, 20 December 2026, \url{https://github.com/dotcsv/ErdosProblems/tree/main/problems/1218}.
+\end{itemize}

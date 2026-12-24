@@ -254,8 +254,8 @@ theorem iterate_le_bethOmega (c : Cardinal.{u}) (n : ℕ) : (fun c : Cardinal.{u
 
 set_option linter.unusedVariables false in
 open Solovay in
-/-- If `lam = #L` is supercompact up to `ℶ_ω(lam)⁺`, then there is a cardinal `μ < lam` of cofinality `ω` with `2 ^ μ = μ⁺` (Solovay's theorem on the
-singular cardinals hypothesis above a supercompact cardinal, and reflection). The hypotheses `hL` and `hLi` are not used in the proof. -/
+/-- Let `lam = #L` be uncountable and a strong limit, and supercompact up to `ℶ_ω(lam)⁺`. Then there is a cardinal `μ < lam` of cofinality `ω` with `2 ^ ℵ₀ < μ` and `2 ^ μ = μ⁺`
+(Solovay's theorem on the singular cardinals hypothesis above a supercompact cardinal, and reflection). The hypotheses `hL` (`lam` is regular) and `hLi` are not used in the proof. -/
 theorem SupercompactUpTo.exists_mu {L : Type u} [LinearOrder L] [WellFoundedLT L] (hsc : SupercompactUpTo (Order.succ (bethOmega #L)) L) (hL : (#L).IsRegular)
     (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L) (hLs : ∀ c < #L, 2 ^ c < #L) :
     ∃ μ : Cardinal.{u}, 2 ^ (ℵ₀ : Cardinal.{u}) < μ ∧ μ < #L ∧ μ.ord.cof = ℵ₀ ∧ 2 ^ μ = Order.succ μ := by

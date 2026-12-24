@@ -1,0 +1,202 @@
+diff --git a/ClosureMain.lean b/ClosureMain.lean
+new file mode 100644
+index 0000000..4495a11
+--- /dev/null
++++ b/ClosureMain.lean
+@@ -0,0 +1,105 @@
++import Lean4Lean.Replay
++
++/-!
++Usage: `lake env <this executable> MODULE,MODULE,... ROOT ROOT ...` in the project whose theorems are to be checked.
++
++The program collects all constants on which the ROOTs depend (through types, values, constructors and recursion rules), replaces `autoParam α t` and `optParam α v` by `α`
++everywhere, and checks all these declarations, beginning with the empty environment, with the type checker of this repository. Constructors and recursors are compared with those
++that are generated.
++-/
++open Lean
++
++namespace ClosureCheck
++
++partial def erase (e : Expr) : Expr :=
++  e.replace fun e =>
++    if (e.isAppOf ``autoParam || e.isAppOf ``optParam) && e.getAppNumArgs ≥ 2 then
++      some (erase (mkAppN e.getAppArgs[0]! (e.getAppArgs.extract 2 e.getAppNumArgs)))
++    else none
++
++def eraseCI : ConstantInfo → ConstantInfo
++  | .axiomInfo i => .axiomInfo { i with type := erase i.type }
++  | .defnInfo i => .defnInfo { i with type := erase i.type, value := erase i.value }
++  | .thmInfo i => .thmInfo { i with type := erase i.type, value := erase i.value }
++  | .opaqueInfo i => .opaqueInfo { i with type := erase i.type, value := erase i.value }
++  | .quotInfo i => .quotInfo { i with type := erase i.type }
++  | .inductInfo i => .inductInfo { i with type := erase i.type }
++  | .ctorInfo i => .ctorInfo { i with type := erase i.type }
++  | .recInfo i => .recInfo { i with type := erase i.type, rules := i.rules.map fun r => { r with rhs := erase r.rhs } }
++
++def exprs (c : ConstantInfo) : List Expr :=
++  c.type :: (c.value? (allowOpaque := true)).toList ++ (match c with | .recInfo i => i.rules.map (·.rhs) | _ => [])
++
++/-- The constants used by `c`, including structure names in projections and the types of literals. -/
++def used (c : ConstantInfo) : Array Name := Id.run do
++  let mut out := #[]
++  for e in exprs c do
++    out := out ++ e.getUsedConstants
++    if (e.find? fun | .lit (.strVal _) => true | _ => false).isSome then out := out ++ #[``String, ``String.ofList, ``Char.ofNat, ``List.cons, ``List.nil]
++    if (e.find? fun | .lit (.natVal _) => true | _ => false).isSome then out := out ++ #[``Nat, ``Nat.zero, ``Nat.succ]
++  match c with
++  | .inductInfo i => out := out ++ i.ctors.toArray ++ i.all.toArray ++ #[mkRecName i.name]
++  | .ctorInfo i => out := out.push i.induct
++  | .recInfo i => out := out ++ i.all.toArray ++ (i.rules.map (·.ctor)).toArray
++  | .quotInfo _ => out := out ++ #[``Quot, ``Quot.mk, ``Quot.lift, ``Quot.ind, ``Eq]
++  | _ => pure ()
++  return out
++
++/-- Structure names in projections. -/
++partial def projNames (e : Expr) : StateM (Std.HashSet Expr × Array Name) Unit := do
++  if (← get).1.contains e then return
++  modify fun (a, b) => (a.insert e, b)
++  match e with
++  | .app a b | .lam _ a b _ | .forallE _ a b _ => projNames a; projNames b
++  | .letE _ a b c _ => projNames a; projNames b; projNames c
++  | .mdata _ a => projNames a
++  | .proj n _ a => modify (fun (x, y) => (x, y.push n)); projNames a
++  | _ => return
++
++partial def closure (find : Name → Option ConstantInfo) (todo : List Name) (m : Std.HashMap Name ConstantInfo) : Std.HashMap Name ConstantInfo :=
++  match todo with
++  | [] => m
++  | n :: rest =>
++    if m.contains n then closure find rest m else
++    match find n with
++    | none => closure find rest m
++    | some c =>
++      let c := eraseCI c
++      let p := (exprs c).toArray.flatMap fun e => (((projNames e).run ({}, #[])).run.2).2
++      closure find ((used c).toList ++ p.toList ++ rest) (m.insert n c)
++
++unsafe def run (args : List String) : IO UInt32 := do
++  let mods :: roots := args | IO.eprintln "usage: MODULES ROOT ..."; return 2
++  initSearchPath (← findSysroot)
++  let corrupt := roots.contains "--corrupt"
++  let roots := (roots.filter (!·.startsWith "--")).map (·.toName)
++  let mods := (mods.splitOn ",").toArray.map fun m => ({ module := m.toName } : Import)
++  let env ← importModules mods {} (trustLevel := 0)
++  for r in roots do
++    if (env.find? r).isNone then IO.eprintln s!"unknown constant {r}"; return 2
++  let mut m := closure (env.find? ·) roots {}
++  if corrupt then
++    -- control: the first root gets the type `False`
++    let r := roots.head!
++    if let some (.thmInfo i) := m[r]? then
++      m := (closure (env.find? ·) [``False] m).insert r (.thmInfo { i with type := .const ``False [], levelParams := i.levelParams })
++  let count (p : ConstantInfo → Bool) := m.fold (init := 0) fun k _ c => if p c then k + 1 else k
++  let ax := m.fold (init := #[]) fun a n c => if c matches .axiomInfo _ then a.push n else a
++  let bad := m.fold (init := #[]) fun a n c => if c.isUnsafe || c.isPartial then a.push n else a
++  let nested := m.fold (init := #[]) fun a n c => match c with | .inductInfo i => if i.numNested > 0 || i.all.length > 1 then a.push n else a | _ => a
++  IO.println s!"roots {roots}"
++  IO.println s!"constants {m.size}: theorems {count (· matches .thmInfo _)}, definitions {count (· matches .defnInfo _)}, inductive types {count (· matches .inductInfo _)}, constructors {count (· matches .ctorInfo _)}, recursors {count (· matches .recInfo _)}"
++  IO.println s!"axioms {ax}; unsafe or partial {bad}; nested or mutual inductive types {nested}; autoParam present {m.contains ``autoParam}; Lean.Syntax present {m.contains ``Lean.Syntax}"
++  -- The checker replaces `outParam A` by `A` when it generates recursors. This is right if `outParam` is the identity.
++  let ident (n : Name) : Bool := match m[n]? with | none => true | some c => match c.value? with | some (.lam _ (.sort _) (.bvar 0) _) => true | _ => false
++  let ann := [``outParam, ``semiOutParam, ``optParam, ``autoParam]
++  IO.println s!"type annotations that occur {ann.filter m.contains}; all are the identity: {ann.all ident}"
++  unless bad.isEmpty && ann.all ident do return 1
++  let t0 ← IO.monoMsNow
++  let (k, _) ← Lean4Lean.Replay.replay { newConstants := m, checkQuot := false } (.empty `closure (stage₁ := false))
++  IO.println s!"checked {k} declarations in {(← IO.monoMsNow) - t0} ms"
++  return 0
++
++end ClosureCheck
++
++unsafe def main (args : List String) : IO UInt32 := ClosureCheck.run args
+diff --git a/StrictTests.lean b/StrictTests.lean
+new file mode 100644
+index 0000000..89989d7
+--- /dev/null
++++ b/StrictTests.lean
+@@ -0,0 +1,60 @@
++import Lean4Lean.Replay
++
++/-!
++Controls for the strict variant. Each term, except the three that are marked `well typed`, is ill typed, and a step of conversion is applied to it. The original checker performs the step (this is correct for its purpose, since
++it applies conversion only to terms that have been checked before). The strict variant must refuse it.
++-/
++open Lean Lean4Lean
++
++unsafe def main : IO UInt32 := do
++  initSearchPath (← findSysroot)
++  let env ← importModules #[{ module := `Init }] {} (trustLevel := 0)
++  let kenv := env.toKernelEnv
++  let nat := mkConst ``Nat; let bool := mkConst ``Bool; let true_ := mkConst ``True; let one := Level.succ .zero
++  let lit (n : Nat) : Expr := .lit (.natVal n)
++  let show_ (name : String) (t s : Expr) (lctx : LocalContext := {}) : IO Unit := do
++    let r := match TypeChecker.M.run kenv (lctx := lctx) (x := TypeChecker.isDefEq t s) with
++      | .ok true => "accepted"
++      | .ok false => "not equal"
++      | .error (.other m) => s!"refused ({m})"
++      | .error _ => "refused (type error)"
++    IO.println s!"{name}: {r}"
++  -- the interpretation of `(fun _ : False => True) 0` is empty, that of `True` is not
++  show_ "beta, argument outside the domain" (.app (.lam `x (mkConst ``False) true_ .default) (lit 0)) true_
++  -- a well typed step, for comparison
++  show_ "beta, well typed" (.app (.lam `x nat true_ .default) (lit 0)) true_
++  -- a projection to a component of an existential statement that is not a proof
++  let p : Expr := .lam `x nat true_ .default
++  let ex := mkAppN (mkConst ``Exists.intro [one]) #[nat, p, lit 3, mkConst ``True.intro]
++  show_ "projection to the witness of an existential statement" (.proj ``Exists 0 ex) (lit 3)
++  let pr := mkAppN (mkConst ``Prod.mk [.zero, .zero]) #[nat, nat, lit 3, lit 4]
++  show_ "projection, well typed" (.proj ``Prod 0 pr) (lit 3)
++  let pr' := mkAppN (mkConst ``Prod.mk [.zero, .zero]) #[nat, nat, lit 3, mkConst ``Bool.true]
++  show_ "projection of an ill typed pair" (.proj ``Prod 0 pr') (lit 3)
++  -- recursor
++  let mot : Expr := .lam `x bool nat .default
++  let rec_ (f t : Expr) := mkAppN (mkConst ``Bool.rec [one]) #[mot, f, t, mkConst ``Bool.true]
++  show_ "recursor, well typed" (rec_ (lit 5) (lit 7)) (lit 7)
++  show_ "recursor, minor premise of another type" (rec_ (mkConst ``Bool.true) (lit 7)) (lit 7)
++  -- quotient
++  let r : Expr := .lam `x nat (.lam `y nat true_ .default) .default
++  let mk (a : Expr) := mkAppN (mkConst ``Quot.mk [one]) #[nat, r, a]
++  let f : Expr := .lam `x nat (.bvar 0) .default
++  show_ "quotient, no proof of compatibility" (mkAppN (mkConst ``Quot.lift [one, one]) #[nat, r, nat, f, mkConst ``True.intro, mk (lit 3)]) (lit 3)
++  -- a variable `x : Nonempty True := Nonempty.intro Nat 5`: the projection `x.0` is a proof, 5 is not
++  let l1 : LocalContext := ({} : LocalContext).mkLetDecl ⟨`x⟩ `x (mkApp (mkConst ``Nonempty [.zero]) (mkConst ``True)) (mkAppN (mkConst ``Nonempty.intro [one]) #[nat, lit 5])
++  show_ "projection to a term of another type" (.proj ``Nonempty 0 (.fvar ⟨`x⟩)) (lit 5) l1
++  -- two elements of a partial application of a predicate with one constructor
++  let two := Level.succ one
++  let op : Expr := .lam `a nat (.lam `b nat (.bvar 0) .default) .default
++  let I := mkAppN (mkConst ``Std.LeftIdentity [one, one]) #[nat, nat, op]
++  let l2 := (({} : LocalContext).mkLocalDecl ⟨`z⟩ `z I).mkLocalDecl ⟨`w⟩ `w I
++  let l2 := (l2.mkLetDecl ⟨`x⟩ `x (.sort two) (.fvar ⟨`z⟩)).mkLetDecl ⟨`y⟩ `y (.sort two) (.fvar ⟨`w⟩)
++  let id_ := mkApp (mkConst ``id [.succ two]) (.sort two)
++  show_ "type with one element, partial application" (.app id_ (.fvar ⟨`x⟩))
++    (mkAppN (mkConst ``Function.comp [.succ two, .succ two, .succ two]) #[.sort two, .sort two, .sort two, id_, id_, .fvar ⟨`y⟩]) l2
++  -- two terms that have been compared with the same variable
++  let x : Expr := .fvar ⟨`x⟩
++  let m : EquivManager := (({} : EquivManager).addEquiv (lit 1) x).addEquiv x (lit 2)
++  IO.println s!"chain of equalities through a variable: {if (m.isEquiv false (lit 1) (lit 2)).1 then "accepted" else "not equal"}"
++  return 0
+diff --git a/lakefile.toml b/lakefile.toml
+index ef08f4e..4ae77aa 100644
+--- a/lakefile.toml
++++ b/lakefile.toml
+@@ -34,3 +34,13 @@ globs = ["Lean4Lean.Experimental.+"]
+ name = "lean4lean"
+ root = "Main"
+ supportInterpreter = true
++
++[[lean_exe]]
++name = "closurecheck"
++root = "ClosureMain"
++supportInterpreter = true
++
++[[lean_exe]]
++name = "stricttests"
++root = "StrictTests"
++supportInterpreter = true
+diff --git a/lean-toolchain b/lean-toolchain
+index 12359f9..ba8ebf2 100644
+--- a/lean-toolchain
++++ b/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.34.0
++leanprover/lean4:v4.34.1

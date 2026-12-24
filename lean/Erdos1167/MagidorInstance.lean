@@ -3,7 +3,7 @@ import Erdos1167.MagidorIndex
 import Erdos1167.Positive
 
 /-!
-# T4: Magidor's forcing has the properties used in the proof
+# Magidor's forcing has the properties used in the proof
 
 `CoherentSeq.system`: the forcing `C.Cnd ⊤` of a coherent sequence `C` with `o(lam) = chi` satisfies all axioms of `MagidorSystem`.
 So the positive relation holds for Magidor's forcing (`positive_relation_magidor`).

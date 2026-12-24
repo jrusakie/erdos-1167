@@ -2,7 +2,7 @@ import Erdos1167.Stepping
 import Erdos1167.ErdosRado
 
 /-!
-# Tools for pairs, part 2 (`positive.md`, 1.2, 1.3, 1.4 (a), (b))
+# Tools for pairs, part 2 (Part II of the supplement, 1.2, 1.3, 1.4 (a), (b))
 
 * `arrow_regular` (Lemma 1.2): `χ → (χ, (μ⁺)_μ)²` for regular `χ` with `ν ^ μ < χ` for all `ν < χ`. The text uses Fodor's theorem; here the
   proof is a closure argument (`PT2.exists_closed`), without stationary sets.
@@ -320,7 +320,7 @@ end PT2
 
 open PT2
 
-/-- Lemma 1.2 of `positive.md`. The proof avoids stationary sets: take a small set `N` that is closed under the choice of maximal homogeneous
+/-- Lemma 1.2 of Part II of the supplement. The proof avoids stationary sets: take a small set `N` that is closed under the choice of maximal homogeneous
 sets, a point `δ ∉ N`, and compare the maximal homogeneous sets in `N` that `δ` sees. -/
 theorem arrow_regular {χ μ : Cardinal.{u}} (hχ : χ.IsRegular) (hμ : ℵ₀ ≤ μ) (h : ∀ ν < χ, ν ^ μ < χ) {M : Type u}
     (hM : #M ≤ μ) : Arrow χ 2 (tg (J := M) χ (Order.succ μ)) := by
@@ -359,7 +359,7 @@ theorem arrow_regular {χ μ : Cardinal.{u}} (hχ : χ.IsRegular) (hμ : ℵ₀ 
   exact hyx (hxS (a, y) hy).2
 
 set_option linter.unusedVariables false in -- `hκ` is not needed, and `ht` follows from `h`
-/-- Lemma 1.3 (a) of `positive.md`. -/
+/-- Lemma 1.3 (a) of Part II of the supplement. -/
 theorem not_arrow_of_cof {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) {Γ : Type u} [DecidableEq Γ] (a₁ : Γ) (t : Γ → Cardinal.{u})
     (ht : ∀ a, 2 ≤ t a) (h1 : t a₁ = κ.ord.cof) (h : ¬ Arrow κ.ord.cof 2 t) :
     ¬ Arrow κ 2 (Function.update t a₁ κ) := by
@@ -392,7 +392,7 @@ theorem not_arrow_of_cof {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) {Γ : Type u}
     have h3 := hpair x hx y hy (by rintro rfl; exact hne rfl)
     rwa [ite_eq_left hne] at h3
 
-/-- Lemma 1.3 (b) of `positive.md`. -/
+/-- Lemma 1.3 (b) of Part II of the supplement. -/
 theorem not_arrow_cof {κ : Cardinal.{u}} (hκ : Singular κ) (hs : ∀ c < κ, 2 ^ c < κ) {Γ : Type u} [DecidableEq Γ]
     (hΓ : #Γ < κ) (a₁ : Γ) (t : Γ → Cardinal.{u}) (h1 : t a₁ = κ) (hσ : ∃ σ < κ, ∀ a ≠ a₁, t a ≤ σ)
     (h : ¬ Arrow κ 2 t) : ¬ Arrow κ.ord.cof 2 (Function.update t a₁ κ.ord.cof) := by
@@ -502,7 +502,7 @@ theorem not_arrow_cof {κ : Cardinal.{u}} (hκ : Singular κ) (hs : ∀ c < κ, 
     rw [mk_image_eq fun i j hij => congrArg Sigma.fst hij, hT] at h2
     exact lt_irrefl _ h2
 
-/-- Lemma 1.4 (a) of `positive.md`. -/
+/-- Lemma 1.4 (a) of Part II of the supplement. -/
 theorem not_arrow_succ {τ : Cardinal.{u}} (hτ : Singular τ) {J : Type u} (hJ : #J = 1) :
     ¬ Arrow (Order.succ τ) 2 (tg (J := J) (Order.succ τ) (Order.succ τ.ord.cof)) := by
   classical
@@ -541,7 +541,7 @@ theorem not_arrow_two_pow {Γ : Type u} (hΓ : ℵ₀ ≤ #Γ) : ¬ Arrow (2 ^ #
     fun j => by simp; norm_num
   simpa using h
 
-/-- Lemma 1.4 (b) of `positive.md`. -/
+/-- Lemma 1.4 (b) of Part II of the supplement. -/
 theorem not_arrow_prod {τ : Cardinal.{u}} (hτ : Singular τ) {J : Type u} (hJ : #J = τ.ord.cof) :
     ∃ t : J → Cardinal.{u}, (∀ j, ℵ₀ ≤ t j ∧ t j < τ) ∧ ¬ Arrow (Order.succ τ) 2 fun j => Order.succ (t j) := by
   obtain ⟨s, hs, hsum⟩ := exists_sum hτ hJ

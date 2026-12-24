@@ -1,7 +1,7 @@
 import Erdos1167.Magidor
 
 /-!
-# T4: the index of a point in the generic club
+# The index of a point in the generic club
 
 If `s` is the set of points of a condition, then the position of `t ∈ s` in the generic club is computed from the orders of the points of `s`:
 `ix s t = (the largest value ix s b, b ∈ s, b < t) + ω ^ o(t)`. This is `1 +` the index of `t` in the increasing enumeration.

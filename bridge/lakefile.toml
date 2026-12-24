@@ -1,0 +1,10 @@
+name = "bridge"
+defaultTargets = ["Bridge"]
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "e67fd72ee1f47cc0f1056536be90f642ba124d55"
+
+[[lean_lib]]
+name = "Bridge"

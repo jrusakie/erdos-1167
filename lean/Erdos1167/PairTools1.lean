@@ -6,8 +6,8 @@ import Erdos1167.Stepping
 * `Arrow.mono`, `not_arrow_of_injective`: monotonicity in the targets, and fewer colours.
 * `ramsey`: the infinite Ramsey theorem for all exponents, with a nonprincipal ultrafilter.
 * `erdos_dushnik_miller`: `lam → (lam, ω)²` for all infinite `lam`, also singular ones.
-* `ramification`: Lemma 1.1 of `positive.md`.
-* `arrow_three`: the analogue of Lemma 1.1 for triples (`positive.md`, 2.2, the case "`F` is finite").
+* `ramification`: Lemma 1.1 of Part II of the supplement.
+* `arrow_three`: the analogue of Lemma 1.1 for triples (Part II of the supplement, 2.2, the case "`F` is finite").
 -/
 
 open Cardinal Set
@@ -572,7 +572,7 @@ theorem exists_endHomogeneous {W C : Type u} [DecidableEq W] {τ : Cardinal.{u}}
 
 end PT1
 
-/-- Lemma 1.1 of `positive.md`. -/
+/-- Lemma 1.1 of Part II of the supplement. -/
 theorem ramification {ν τ : Cardinal.{u}} (hν : ℵ₀ ≤ ν) (hντ : ν < τ) (h2 : ∀ σ < τ, 2 ^ σ ≤ τ) {Γ : Type u}
     (hΓ : #Γ ≤ ν) (J : Set Γ) (hJ : #J < τ.ord.cof) {A : Type u} (hA : #A = Order.succ τ) (f : Finset A → Γ) :
     ∃ (i : Γ) (H : Set A), (∀ s : Finset A, s.card = 2 → ↑s ⊆ H → f s = i) ∧
@@ -622,7 +622,7 @@ theorem ramification {ν τ : Cardinal.{u}} (hν : ℵ₀ ≤ ν) (hντ : ν < 
   obtain ⟨H, hH, hcard⟩ := key i.1 _ h6
   exact ⟨i.1, H, hH, Or.inl ⟨i.2, hcard⟩⟩
 
-/-- The corresponding fact for triples and finitely many colours; see the proof of Proposition 2.2 in `positive.md`. -/
+/-- The corresponding fact for triples and finitely many colours; see the proof of Proposition 2.2 in Part II of the supplement. -/
 theorem arrow_three {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) (h2 : ∀ σ < κ, 2 ^ σ ≤ κ) {F : Type u} (hF : #F < ℵ₀) :
     Arrow (Order.succ κ) 3 (tg (J := F) κ ℵ₀) := by
   classical

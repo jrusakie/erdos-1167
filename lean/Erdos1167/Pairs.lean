@@ -1,7 +1,7 @@
 import Erdos1167.Partition
 
 /-!
-# The negative relation for pairs (Theorem A (a))
+# The negative relation for pairs (Theorem 1 (a) of Part I of the supplement)
 
 Let `τ` be a singular cardinal with `2 ^ τ = τ⁺`, and let `lam` be an infinite cardinal with `cf lam = τ⁺`. Then
 `lam ↛ (lam, (3)_{cf τ})²` (`not_arrow_pairs`). The colouring comes from a colouring of the pairs of `τ⁺`
@@ -316,7 +316,7 @@ private theorem exists_lift {L X J : Type u} [LinearOrder X] (B : L → X) (e : 
     simp only [f, dite_eq_right hex]
 
 set_option linter.unusedVariables false in -- `hlam` follows from `hcl`
-/-- Theorem A (a) with an arbitrary set of `cf τ` colours. -/
+/-- The negative relation for pairs, with an arbitrary set of `cf τ` colours. -/
 theorem not_arrow_pairs {lam τ : Cardinal.{u}} (hτ : ℵ₀ ≤ τ) (hcof : τ.ord.cof < τ) (h2 : 2 ^ τ = Order.succ τ)
     (hlam : ℵ₀ ≤ lam) (hcl : lam.ord.cof = Order.succ τ) {J : Type u} (hJ : #J = τ.ord.cof) :
     ¬ Arrow lam 2 (fun i : Option J => i.elim lam (fun _ => 3)) := by
@@ -396,7 +396,7 @@ theorem exists_colour_equiv : ∃ E : (ω : Ordinal.{u}).ToType ≃ Option (ULif
   · have h1 : typein (α := (ω : Ordinal.{u}).ToType) (· < ·) i ≠ 0 := fun h0 => h (typein_injective _ (h0.trans ho.symm))
     simp [targets, h1, Equiv.optionSubtypeNe_symm_of_ne h]
 
-/-- Theorem A (a). -/
+/-- The negative relation for pairs, for the relation of Formal Conjectures and countably many colours. -/
 theorem not_pairs {lam μ : Cardinal.{u}} (hμ : ℵ₀ < μ) (hcof : μ.ord.cof = ℵ₀) (h2 : 2 ^ μ = Order.succ μ)
     (hlam : ℵ₀ ≤ lam) (hcl : lam.ord.cof = Order.succ μ) :
     ¬ Combinatorics.cardinalPartitionRel lam 2 ω (targets lam 3) := by
@@ -406,7 +406,7 @@ theorem not_pairs {lam μ : Cardinal.{u}} (hμ : ℵ₀ < μ) (hcof : μ.ord.cof
   exact not_arrow_pairs hμ.le (hcof ▸ hμ) h2 hlam hcl (J := ULift.{u} ℕ) (by simp [hcof])
     ((cardinalPartitionRel_iff.1 h).congr E (hE lam 3))
 
-/-- What Theorem A says about the statement in Formal Conjectures: a model that satisfies the hypotheses refutes it. -/
+/-- The two relations of Theorem 1 of Part I of the supplement refute the statement of Formal Conjectures. -/
 theorem not_statement {lam μ : Cardinal.{u}} (hμ : ℵ₀ < μ) (hcof : μ.ord.cof = ℵ₀) (h2 : 2 ^ μ = Order.succ μ)
     (hlam : ℵ₀ ≤ lam) (hcl : lam.ord.cof = Order.succ μ)
     (hpos : Arrow (2 ^ lam) 3 (fun i : Option (ULift.{u} ℕ) => i.elim lam (fun _ => 4))) : ¬ Statement.{u} := by

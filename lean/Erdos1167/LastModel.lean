@@ -8,7 +8,7 @@ They are applied in `V`. Each of them says that certain conditions are dense in 
 
 * `exists_club`: the points of the conditions in `G` form an unbounded subset of `lam` of order type `chi`.
 * `limit_cardinal`: for every `b < lam` there is `d < lam` with `|b| < |d|` such that `W` has no function from `b` onto `d`. Hence `lam` is a limit cardinal in `W`.
-* `dense_decide` (in `MagidorPure.lean`): every function in `W` from `chi` to a set of size at most `2 ^ chi` belongs to `V`. Hence `mu`, `chi = mu⁺ = 2 ^ mu`
+* `dense_decide` (in `MagidorPure.lean`): every function in `W` from `chi` to a set `S ∈ V` with `|S| ≤ 2 ^ chi` in `V` belongs to `V`. Hence `mu`, `chi = mu⁺ = 2 ^ mu`
   and the cofinality of `mu` are the same in `V` and in `W`.
 -/
 

@@ -1,105 +1,82 @@
-# Erdős Problem #1167 is independent of ZFC (if supercompact cardinals are consistent)
+# Erdős problem 1167 · The general negative stepping-up lemma is independent of ZFC
 
-Problem #1167 (Erdős, Hajnal and Rado) asks the following. Let `2 ≤ r < ω`, let `λ` be an infinite
-cardinal, `γ ≥ 2`, and let `κ_α > r` (`α < γ`) be cardinals. Does
+[Paper (PDF)](paper/1167.pdf) · [Supplement (PDF)](paper/supplement.pdf) · [Lean theorems](lean/Check.lean) · [Lean runs](https://github.com/jrusakie/erdos-1167/actions/workflows/lean.yml) · [Statement runs](https://github.com/jrusakie/erdos-1167/actions/workflows/statement.yml)
 
-> `2^λ → (κ_α+1)^{r+1}_{α<γ}` imply `λ → (κ_α)^r_{α<γ}`?
+**Question.** Let $S$ be the statement that for all finite $r\ge2$, all infinite cardinals $\lambda$, all ordinals $\gamma\ge2$ and all cardinals $\kappa_\alpha\gt r$ $(\alpha\lt\gamma)$
 
-(Cardinal addition, so `κ+1 = κ` for infinite `κ`.) This is `erdos_1167` in
-[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1167.lean)
-and [erdosproblems.com/1167](https://www.erdosproblems.com/1167).
+$$2^\lambda\to(\kappa_\alpha+1)^{r+1}_{\alpha\lt\gamma}\quad\text{implies}\quad\lambda\to(\kappa_\alpha)^{r}_{\alpha\lt\gamma}.$$
 
-## The answer
+Problem 1167 of Erdős, Hajnal and Rado asks whether $S$ is true. This is `erdos_1167` in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/ErdosProblems/1167.lean).
 
-* **The implication can fail (Theorem A).** From a supercompact cardinal one gets a model of ZFC in
-  which some `λ` is a singular limit cardinal with `λ ↛ (λ,(3)_ω)²` and `2^λ → (λ,(4)_ω)³`. So the
-  implication fails there for `r = 2`, with one target `λ` and `ω` targets equal to 3.
-* **The implication can hold (Theorem B).** Under GCH and Jensen's square principle at singular cardinals, in particular if `V = L`,
-  it holds for all parameters.
+**Result.** If ZFC with a supercompact cardinal is consistent, then ZFC proves neither $S$ nor its negation.
 
-So, if "ZFC + there is a supercompact cardinal" is consistent, ZFC neither proves nor refutes the statement.
-(For "does not refute" the consistency of ZFC is enough; for this, use the ordinary proof in [`positive.md`](positive.md) instead of the Lean theorem, see `proof.md`, section 2.)
+- **The statement $S$ can fail.** There is a generic extension with a singular cardinal $\lambda$ of uncountable cofinality such that $2^\lambda\to(\lambda,4,4,4,\dots)^3$ but $\lambda\not\to(\lambda,3,3,3,\dots)^2$. So $S$ fails there for $r=2$ and countably many colours.
+- **The statement $S$ can hold.** It follows from GCH and Jensen's square principle at singular cardinals, in particular from $V=L$.
 
-## How it is proved, and how to check it
+The first part is new, as far as we know. The second part is essentially known; only its formal proof is new. See [the paper](paper/1167.pdf), Section 6.
 
-**Start with [`proof.md`](proof.md).** It is short, because most of the proof is machine-checked:
+## What is proved where
 
-* **Theorem B is one Lean theorem**, `statement_of_gch_of_square` (about 5,000 lines). Only the theorems of Gödel and Jensen about `L` are quoted.
-* **Theorem A is a chain of Lean theorems**, about 7,000 lines: the Cohen part, Magidor's forcing with its pure decision property, the
-  facts about supercompact cardinals, the positive relation, the negative relation, and the conclusion `¬ Statement`.
-* **Not in Lean** are the choice of the first model (Laver's theorem and a reflection argument), the two passages from a model of set theory to a generic extension,
-  the theorems of Gödel and Jensen, and the interpretation of Lean in ZFC. They are in sections 3, 4 and 5 of `proof.md` (about three pages). The passages are of the kind
-  "a generic filter meets every dense set of the ground model"; their logic is checked in Lean too, in an abstract form (`Passages.lean`).
+| Statement | Justification |
+|---|---|
+| The Lean proposition is that of Formal Conjectures | [`bridge/`](bridge/): proof by `rfl`, compiled against Formal Conjectures itself |
+| $S$ is expressed by a sentence $Q$ in the language of $\in$ and $=$ | Lean, `FO.faithful`, no hypothesis |
+| Every condition of a certain Cohen forcing forces a formula $\Phi_V$ | Lean, `forced_PhiV`, for every strongly inaccessible $\lambda$ |
+| If $\Phi_V$ is true for $\lambda$, and $\lambda$ is sufficiently supercompact, then a countable model of ZFC violates $Q$, and ZFC does not derive $Q$ | Lean, `FO.exists_model`, `FO.not_provable` |
+| The hypothesis of the last theorem is true in a generic extension of a model with a supercompact cardinal | Paper, Section 3 (two and a half pages), from the forcing theorem and Laver's theorem |
+| If GCH holds, and $\square_\kappa$ for all singular $\kappa$, then ZFC does not derive the negation of $Q$ | Lean, `Textbook.not_refutable_of_jensen` |
+| GCH and $\square_\kappa$ hold in $L$ | Theorems of Gödel and Jensen |
+| The theorems of Lean above are true in every transitive model of ZFC with inaccessible cardinals $\theta_0\lt\theta_1\lt\cdots$, if `Type n` is read as the set of all sets of rank less than $\theta_n$ | Paper, Appendix A |
 
-The Lean project is in [`lean/`](lean/) (Lean 4.34.1, Mathlib v4.34.1, no `sorry`, only the standard axioms
-`propext`, `Classical.choice`, `Quot.sound`):
+So the independence theorem as a whole is **not** a single theorem of Lean. Lean proves that a ZFC proof of $S$ would refute an explicit hypothesis, `FO.CohenSupercompact`. That this hypothesis can be satisfied is proved on paper. ZFC does not prove it, if ZFC is consistent, because it implies that there is a measurable cardinal.
 
+## What to check first
+
+1. **The statement.** [`Partition.lean`](lean/Erdos1167/Partition.lean) contains the definition of the partition relation and the proposition `Statement`. [`checks/compare.py`](checks/compare.py) compares the text with Formal Conjectures, and [`bridge/`](bridge/) compares the propositions in Lean. Both are also run on altered copies, and must report them.
+2. **The sentence $Q$ and the axioms of ZFC.** [`Sentence.lean`](lean/FirstOrder/Sentence.lean) and [`SetLanguage.lean`](lean/vendor/OAI/SetTheory/PartitionConsistency/Logic/SetLanguage.lean). In [`Controls.lean`](lean/FirstOrder/Controls.lean) the theorems `realize_Q` and `realize_extensionality`, …, `realize_AC` say in ordinary notation what they mean in an arbitrary structure.
+3. **The theorems.** [`Check.lean`](lean/Check.lean) restates the four theorems that the paper uses, with all hypotheses written out, and prints the axioms. The formula $\Phi_V$ is `phiV` in [`Cohen.lean`](lean/Transfer/Cohen.lean); the forcing relation for simple formulas is in [`Forcing.lean`](lean/Transfer/Forcing.lean).
+4. **The part on paper.** Sections 3 and 4 of [the paper](paper/1167.pdf): Lemma 3.1, Proposition 3.2, Lemma 3.4, the five steps of the proof, and the short argument for $L$. It quotes the forcing theorem, Laver's theorem and the characterisation of supercompact cardinals by embeddings and by ultrafilters, and for $L$ the theorems of Gödel and Jensen. The dictionary at the end of Appendix A says what the theorems of Lean mean in a model of set theory.
+
+A reader who prefers a proof without Lean finds one for each half in [the supplement](paper/supplement.pdf).
+
+## Reproduce the checks
+
+Needed: [elan](https://lean-lang.org/install/), Git, Bash and Python 3. Lean and Mathlib are pinned to 4.34.1.
+
+```sh
+cd lean && lake exe cache get && cd ..
+bash verify.sh
 ```
-cd lean
-lake exe cache get           # downloads the compiled Mathlib
-lake build                   # a few minutes
-lake env lean Check.lean     # restates the main theorems and prints their axioms
-```
 
-[`lean/README.md`](lean/README.md) lists what a referee has to read.
+This compares the statement with the pinned text of Formal Conjectures, searches the sources for `sorry`, `axiom`, `native_decide` and similar commands, builds the project, checks the theorems and their axioms (`propext`, `Classical.choice`, `Quot.sound`, for every declaration of the project), and replays all modules with `leanchecker`. The [workflow Lean](.github/workflows/lean.yml) does this on fresh machines, together with the two checkers named below; the [workflow Statement](.github/workflows/statement.yml) builds the bridge.
 
-## Other files
+`bash verify.sh --checkers` also checks the theorems, with everything on which they depend, by two other implementations of the kernel: [Lean4Lean](https://github.com/digama0/lean4lean) and [nanoda](https://github.com/ammkrn/nanoda_lib) (this needs `cargo`). See [`checker/`](checker/) for details and [`logs/`](logs/) for the output of our runs. [`lean/README.md`](lean/README.md) lists the definitions that a person has to read, and all modules.
 
-* [`counterexample.md`](counterexample.md), [`positive.md`](positive.md): the same two proofs in the usual mathematical style.
-  They were written first. They explain the ideas and do not use Lean. They are not needed to check that #1167 is independent.
-* [`zfc-results.md`](zfc-results.md): what can be proved about #1167 in ZFC alone, with positive answers to Problems 40.4 and
-  40.6(ii) of the 1984 book. Not used by the main result, and not formalized.
-* [`notes/`](notes/): the reports of the independent AI referees, verbatim, with an [index](notes/README.md). Reviews 8–13 are about `proof.md` and the Lean project; [`response8-13.md`](notes/response8-13.md) says what was changed after them.
-* [`checks/`](checks/): small programs that test finite versions of combinatorial steps of the two `.md` proofs. They are
-  superseded by the Lean project; see [`checks/README.md`](checks/README.md).
-* [`RESEARCH.md`](RESEARCH.md): the research log: status checks, novelty search, routes that failed, reviews.
+These checks cannot show that the definitions are the intended ones, that the part on paper is correct, or that the result is new.
 
-## What is new
+## Proof map
 
-Theorem A is new, as far as we know. It also gives a (consistent) negative answer to a question
-of Erdős, Hajnal, Máté and Rado (1984, p. 144). In Theorem B only the bookkeeping and the formal proof are ours: it
-rests on results of Erdős, Hajnal and Rado (1965), on the book of 1984, and on a theorem from DotCSV's
-manuscript about problem #1218 (20 December 2026).
+| Step | Lean |
+|---|---|
+| Cohen subsets of $\lambda$: generic systems, captured functions | [`Frames`](lean/Erdos1167/Frames.lean), [`Ground`](lean/Erdos1167/Ground.lean), [`Transfer/Cohen`](lean/Transfer/Cohen.lean) |
+| Typical points, from $\lambda$-complete ultrafilters | [`Supercompact`](lean/Erdos1167/Supercompact.lean), [`Typical`](lean/Erdos1167/Typical.lean) |
+| A cardinal $\mu\lt\lambda$ with $\mathrm{cf}(\mu)=\omega$, $2^\omega\lt\mu$ and $2^\mu=\mu^+$ | [`Solovay`](lean/Erdos1167/Solovay.lean) |
+| Magidor's forcing, and the decision of names by lower parts of conditions | [`Magidor`](lean/Erdos1167/Magidor.lean), [`MagidorIndex`](lean/Erdos1167/MagidorIndex.lean), [`MagidorPure`](lean/Erdos1167/MagidorPure.lean), [`MagidorInstance`](lean/Erdos1167/MagidorInstance.lean) |
+| The positive relation for triples | [`Names`](lean/Erdos1167/Names.lean), [`Levels`](lean/Erdos1167/Levels.lean), [`Clusters`](lean/Erdos1167/Clusters.lean), [`Positive`](lean/Erdos1167/Positive.lean) |
+| The negative relation for pairs | [`Pairs`](lean/Erdos1167/Pairs.lean), and `frc_negF` in [`Transfer/Magidor`](lean/Transfer/Magidor.lean) |
+| From forced formulas to a countable model of ZFC | [`Transfer/Magidor`](lean/Transfer/Magidor.lean), [`FirstOrder/NotQ`](lean/FirstOrder/NotQ.lean), [`FirstOrder/Final`](lean/FirstOrder/Final.lean) |
+| The positive side | [`Cases`](lean/Erdos1167/Cases.lean), [`SquareCase`](lean/Erdos1167/SquareCase.lean), [`MainB`](lean/Erdos1167/MainB.lean) |
+| Controls: known cases, the two side conditions, the forcing language, the calculus | [`KnownCases`](lean/Transfer/KnownCases.lean), [`Literal`](lean/Transfer/Literal.lean), [`Sanity`](lean/Transfer/Sanity.lean), [`Controls`](lean/FirstOrder/Controls.lean) |
 
-Problem #1218 is a question under GCH. GCH fails in our model, so #1218 is not decided here.
+## What is not claimed
 
-## How this was made
+- The result is a relative consistency result. We do not know whether a large cardinal is necessary for the failure of $S$.
+- The special cases with two colours, or with infinite targets only, are not decided; nor is the case $r=3$ with finitely many colours and exactly one infinite target, which is singular.
+- Problem 1218 is a question under GCH. GCH fails in the extension that violates $S$, so that problem is not affected.
+- The search for earlier results covered arXiv, Zenodo, GitHub and the papers that cite the book of Erdős, Hajnal, Máté and Rado, on 23 and 24 December 2026. MathSciNet and zbMATH were not available.
 
-At the request of Juan Rusakiewicz Serna (@jrusakie), working in Claude Code:
+## Authorship and sources
 
-* Claude Opus 5.6 (Anthropic) found the counterexample, put together the positive side, wrote the texts and the Lean project.
-* Claude Opus 5.5 (Anthropic) found and proved the results of `zfc-results.md` and did the first part
-  of the literature search.
-* The key theorem of `positive.md` §3 comes from DotCSV's manuscript, whose mathematics is credited
-  there to OpenAI Codex. Our file has a shorter proof under a stronger hypothesis.
-* Other instances of the same Claude models acted as adversarial referees (`notes/`).
+Juan Rusakiewicz Serna, December 2026. The work was done with AI systems, at the request and under the direction of the author. Claude Opus 5.6 (Anthropic) found the model, wrote the proofs and the Lean development, and drafted the text. Instances of GPT-6.3-Astra (OpenAI) and of Claude were used as critical readers. No specialist in set theory has checked the work so far; corrections are welcome as [issues](https://github.com/jrusakie/erdos-1167/issues).
 
-No other model family and no human expert has reviewed the work. That is the reason for the Lean project: the proofs of its theorems do not
-depend on a referee. Their statements have to be read.
-
-## Licence and citation
-
-[Apache License 2.0](LICENSE). Copyright 2026 Juan Rusakiewicz Serna. The definition of the partition relation and the statement of the problem in
-[`Partition.lean`](lean/Erdos1167/Partition.lean) are copied from Formal Conjectures, copyright 2026 The Formal Conjectures Authors, under the same
-licence. Quotations belong to the authors of the works cited. To cite this repository, see [`CITATION.cff`](CITATION.cff).
-
-## References
-
-- [EHR65] P. Erdős, A. Hajnal, R. Rado, *Partition relations for cardinal numbers*, Acta Math. Acad.
-  Sci. Hungar. 16 (1965) 93–196. [Scan](https://users.renyi.hu/~p_erdos/1965-14.pdf).
-- [ErHa71] P. Erdős, A. Hajnal, *Unsolved problems in set theory*, Proc. Sympos. Pure Math. XIII
-  Part I (1971) 17–48. [Scan](https://users.renyi.hu/~p_erdos/1971-28.pdf).
-- [ErHa74] P. Erdős, A. Hajnal, *Unsolved and solved problems in set theory*, Proc. Sympos. Pure
-  Math. XXV (1974) 269–287. [Scan](https://users.renyi.hu/~p_erdos/1974-36.pdf).
-- [Ko25] P. Komjáth, *The Erdős–Hajnal problem list*, Bull. Symb. Logic 31 (2025) 418–461.
-  [Author's copy](https://kope.web.elte.hu/html/p78.pdf). #1167 is Problem 2.
-- [EHMR84] P. Erdős, A. Hajnal, A. Máté, R. Rado, *Combinatorial set theory: partition relations for
-  cardinals*, North-Holland / Akadémiai Kiadó, 1984.
-  [Scan at the MTA library](https://real-eod.mtak.hu/15973/) (PDF page = book page + 2).
-- [Ma78] M. Magidor, *Changing cofinality of cardinals*, Fund. Math. 99 (1978) 61–71.
-- [La78] R. Laver, *Making the supercompactness of κ indestructible under κ-directed closed forcing*, Israel J. Math. 29 (1978) 385–388.
-- [Je72] R. B. Jensen, *The fine structure of the constructible hierarchy*, Ann. Math. Logic 4 (1972) 229–308.
-- [Ca19] M. Carneiro, *The type theory of Lean*, Master thesis, Carnegie Mellon University, 2019.
-  [Repository](https://github.com/digama0/lean-type-theory).
-- [D] DotCSV, *Walks and a partition problem at singular cardinals*, manuscript, 20 December 2026.
-  [Folder on GitHub](https://github.com/dotcsv/ErdosProblems/tree/main/problems/1218).
+[`NOTICE`](NOTICE) lists the code that comes from other projects. The bibliography is in the paper. To cite this work use [`CITATION.cff`](CITATION.cff) and give the revision. Licence: [Apache 2.0](LICENSE).

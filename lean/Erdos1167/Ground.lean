@@ -1,4 +1,4 @@
-import Erdos1167.CohenExt
+import Erdos1167.HighCof
 import Erdos1167.Frames
 
 /-!
@@ -6,7 +6,7 @@ import Erdos1167.Frames
 
 `frames K L B W` is the set of all pairs `(f, pt)`, where `f : W ↪o K` and `pt` is a frame on `W`. The theorems of this file are applied in `V₀`
 with orders `W 0, …, W 3` of type `(ν 0)⁺, …, (ν 3)⁺`, where `2 ^ 2 ^ lam ≤ ν 0`, `expn (ν n) 5 ≤ ν (n + 1)` and `(ν 3)⁺ ≤ kappa`.
-The map `row` is any injection of `K × L` into `B`. They show that the sets `Fr n = frames K L B (W n)` satisfy, in the Cohen extension, the clauses of the structure `CohenExtension`.
+The map `row` is any injection of `K × L` into `B`. In `Transfer/Cohen.lean` they are used to prove that every condition forces the formula `PhiV`, where `Fr n = frames K L B (W n)`.
 -/
 
 open Cardinal Set

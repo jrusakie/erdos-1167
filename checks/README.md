@@ -1,20 +1,26 @@
-# Finite checks
+# The statement, compared as text
 
-These programs were written before the Lean project ([`../lean/`](../lean/)). They test finite analogues of combinatorial steps.
-They prove nothing about infinite cardinals, and the main result does not depend on them. Python 3 is enough, except for the two SAT
-checks, which need `pip install python-sat`. Run them from the root of the repository.
+[`lean/Erdos1167/Partition.lean`](../lean/Erdos1167/Partition.lean) contains copies of a definition and of a proposition from
+[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/e67fd72ee1f47cc0f1056536be90f642ba124d55), commit `e67fd72ee1f47cc0f1056536be90f642ba124d55`.
+[`compare.py`](compare.py) compares them, modulo white space, with the two original files.
 
-| Command | What it tests |
+| Here | Formal Conjectures |
 |---|---|
-| `python3 checks/review4/check_inference.py` | the deductions of `counterexample.md`, 6.1 and 6.4 |
-| `python3 checks/review5/1_sat_lema33.py` | the combinatorics of `counterexample.md`, Lemma 3.3 (python-sat) |
-| `python3 checks/review5/2_transfer.py` | Transfer, `counterexample.md`, Lemma 4.4(b) |
-| `python3 checks/review5/3_niveles.py` | the levels of `counterexample.md`, section 6 |
-| `python3 checks/review5/4_demasiado.py` | does the method prove too much? (it does not) |
-| `python3 checks/review6/gch_check.py` | `positive.md`, Theorem 2.1, against the 1984 book |
-| `python3 checks/review6/book_nsu.py` | the implication of #1167 against the 1984 book, `r = 2,…,5` |
-| `python3 checks/review6/walk_check.py` | `positive.md`, property (6) of walks |
-| `python3 checks/review6/finite_check.py` | `positive.md`, 1.1 and 3.3, on finite sets |
-| `python3 checks/review7/closure.py` | `counterexample.md`, 6.1–6.4, from the clauses of 5.4 only |
-| `python3 checks/review7/lemma1_sat.py 2 3` | Lemma 3.3 again, for arities 2 and 3 (python-sat) |
-| `python3 checks/zfc_results_theorem_a.py` | `zfc-results.md`, Theorem A. **Not** Theorem A of the main result |
+| `Erdos1167.Statement`, body | [`1167.lean`](https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/ErdosProblems/1167.lean), theorem `erdos_1167`: all the text between its name and `:= by sorry` |
+| `Combinatorics.cardinalPartitionRel`, signature and body | [`PartitionRelation.lean`](https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjecturesForMathlib/Combinatorics/SetTheory/PartitionRelation.lean), the definition with the same name |
+
+`upstream/` contains exact copies of the two files, with the ending `.txt`; Lean never reads them. Python 3 is enough:
+
+```
+python3 checks/compare.py              # compare with the copies in upstream/, and print their SHA-256
+python3 checks/compare.py DIRECTORY    # the same with a checkout of formal-conjectures, which must agree with the copies
+python3 checks/compare.py --controls   # also: altered copies of Partition.lean must be reported
+```
+
+The workflow [`statement.yml`](../.github/workflows/statement.yml) downloads the two files at that commit and runs these commands.
+
+**What this does not show.** Equal text can have different meanings under different `open` lines, or in another version of Mathlib. Here
+the files are compiled with Lean and Mathlib 4.34.1, and Formal Conjectures uses 4.36.0. [`bridge/`](../bridge/) compares the
+propositions themselves, in Lean 4.36.0. Neither check concerns the first-order sentence `Q` of the independence theorems; the theorem `faithful` in
+[`lean/FirstOrder/Final.lean`](../lean/FirstOrder/Final.lean) connects that sentence with `Erdos1167.Statement`. Whether the statement
+of Formal Conjectures expresses the problem of Erdős, Hajnal and Rado is a question for the reader.

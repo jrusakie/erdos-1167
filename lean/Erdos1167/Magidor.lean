@@ -2,7 +2,7 @@ import Erdos1167.Names
 import Erdos1167.Coherent
 
 /-!
-# T4: Magidor's forcing, definitions
+# Magidor's forcing, definitions
 
 Magidor's forcing for a coherent sequence of normal ultrafilters, presented as the set of all pairs `(s, A)`:
 `s` is the finite set of points already chosen, `A ⊇ s` is the set of the points that are still allowed.

@@ -2,7 +2,7 @@ import Erdos1167.Basic
 import Erdos1167.ErdosRado
 
 /-!
-# The Cohen part (Theorem T1)
+# The Cohen part (compare section 3 of Part I of the supplement)
 
 "Small" means "of size `< #L`". The two results are
 
@@ -59,7 +59,7 @@ open Frames
 /-! ### Part A: genericity -/
 
 set_option linter.unusedVariables false in
-/-- T1, first part. In `V₀`: genericity of the system given by a frame. -/
+/-- In `V₀`: genericity of the system given by a frame. -/
 theorem forces_isGen {W L B : Type u} [LinearOrder W] [LinearOrder L]
     (hL : (#L).IsRegular) (hLi : ∀ a : L, #(Iio a) < #L)
     (pt : Finset W → L → B) (hpt : IsFrame pt) (y : W)
@@ -1043,7 +1043,7 @@ open Frames
 
 /-! ### Part B: capturing -/
 
-/-- T1, second part. In `V₀`: after shrinking, a given function of `V₀[g]` is captured. -/
+/-- In `V₀`: after shrinking, a given function of `V₀[g]` is captured. -/
 theorem forces_captures {W W' L B : Type u} [LinearOrder W] [WellFoundedLT W]
     [LinearOrder W'] [WellFoundedLT W'] [LinearOrder L] [WellFoundedLT L]
     (hL : (#L).IsRegular) (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L)

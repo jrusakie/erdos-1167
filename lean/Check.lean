@@ -1,151 +1,140 @@
 import Erdos1167
+import FirstOrder.Final
+import FirstOrder.Textbook
 
 /-!
-Run `lake env lean Check.lean` after `lake build`. This file restates the main theorems, and it prints the axioms on which they depend.
-The expected answer is `[propext, Classical.choice, Quot.sound]` each time (17 times). It also prints the main definitions.
+# The theorems of this project
+
+Run `lake env lean Check.lean` after `lake build`. Every statement below is written out again and is proved by a reference to the theorem of the library, or by `Iff.rfl`
+if it only unfolds a definition. So this file compiles only if the theorems say what is written here. At the end the axioms are printed.
+
+The hypotheses are visible: there is no axiom for a large cardinal, for GCH or for a square principle, and no axiom that says something about forcing or about generic filters.
+What is proved on paper and not in Lean is listed in `README.md`.
 -/
 
-open Cardinal Set Combinatorics
+open Cardinal Set Filter Erdos1167
+open OAI.PartitionConsistency OAI.PartitionConsistency.Formula
 universe u
-namespace Erdos1167
 
-/-! ### The statement of the problem (compare with `erdos_1167` in Formal Conjectures) -/
+/-! ### (a) The statement -/
 
+/-- `Statement` is `erdos_1167` of Formal Conjectures. Here `cardinalPartitionRel` is unfolded too, so that only notions of Mathlib remain. The hypothesis is
+`2 ^ lam → (κ α + 1)^{r+1}` and the conclusion is `lam → (κ α)^r`; the index `α` runs through a well-order of type `γ`. -/
 example : Statement.{u} ↔
     ∀ (r : ℕ), 2 ≤ r →
     ∀ (lam : Cardinal.{u}), ℵ₀ ≤ lam →
     ∀ (γ : Ordinal.{u}), 2 ≤ γ →
     ∀ (κ : γ.ToType → Cardinal.{u}), (∀ α, (r : Cardinal.{u}) < κ α) →
-      cardinalPartitionRel ((2 : Cardinal.{u}) ^ lam) (r + 1) γ (fun α => κ α + 1) →
-      cardinalPartitionRel lam r γ κ := Iff.rfl
+      (∀ (A : Type u), #A = 2 ^ lam →
+        ∀ col : {s : Finset A // s.card = r + 1} → γ.ToType,
+          ∃ (i : γ.ToType) (H : Set A), #H = κ i + 1 ∧
+            ∀ (s : Finset A) (hs : s.card = r + 1), (s : Set A) ⊆ H → col ⟨s, hs⟩ = i) →
+      ∀ (A : Type u), #A = lam →
+        ∀ col : {s : Finset A // s.card = r} → γ.ToType,
+          ∃ (i : γ.ToType) (H : Set A), #H = κ i ∧
+            ∀ (s : Finset A) (hs : s.card = r), (s : Set A) ⊆ H → col ⟨s, hs⟩ = i := Iff.rfl
 
-/-! ### Theorem B -/
+/-! ### (b) The first-order sentence -/
 
-example (hG : ∀ c : Cardinal.{u}, ℵ₀ ≤ c → 2 ^ c = Order.succ c) (hsq : ∀ κ : Cardinal.{u}, Singular κ → Square κ) : Statement.{u} :=
-  statement_of_gch_of_square hG hsq
+/-- `FO.Q` is a sentence in the language of set theory (`FirstOrder/Sentence.lean`). In the universe of sets, that is, in Mathlib's `ZFSet` with its membership relation, it is
+true if and only if the statement of Formal Conjectures is true. -/
+example : Realize (fun x y : ZFSet.{u} => x ∈ y) Fin.elim0 FO.Q ↔ Statement.{u} := FO.faithful
 
-#print axioms statement_of_gch_of_square
+/-! ### (c) The first extension -/
 
-/-! ### The definitions in the statements below (the full list is in `README.md`) -/
+/-- Every condition of the Cohen forcing forces the formula `PhiV`. An element of `Cond B c` is a partial function from `B` to the truth values with fewer than `c` arguments, given
+as a domain and a function whose values outside the domain do not matter. All hypotheses are visible: `L` is a well-order whose proper initial segments are smaller than `L`, and its size is regular, uncountable and a strong limit, that is, strongly
+inaccessible. It is not assumed that `#L` is supercompact, measurable or weakly compact. -/
+example : ∀ {L : Type u} [LinearOrder L] [WellFoundedLT L],
+    (#L).IsRegular → ℵ₀ < #L → (∀ a : L, #(Iio a) < #L) → (∀ c < #L, 2 ^ c < #L) →
+    (PhiV (cohenW #L 3) L (cohenW #L 3) (frameSystems (cohenW #L 3) L (cohenW #L 3) (cohenW #L))).Forced (Cond (cohenW #L 3) #L) := @forced_PhiV
 
-#print PName
-#print PName.Val
-#print Cond
-#print Cond.Dec
-#print IsFrame
-#print SamePos
-#print HighCof
-#print ForcesCaptures
-#print CohenExtension
-#print SupercompactUpTo
-#print Forces
-#print MagidorExtension
+/-! ### (d) The hypothesis of the negative side -/
 
-/-! ### Theorem A, applied in `V₀` -/
+#print FO.CohenSupercompact
 
-variable {K L B W W' : Type u} [LinearOrder K] [WellFoundedLT K] [LinearOrder L] [WellFoundedLT L] [LinearOrder W] [WellFoundedLT W]
-  [LinearOrder W'] [WellFoundedLT W']
+/-- The same with `SupercompactUpTo` and `bethOmega` unfolded: the formula `PhiV` is true for some `K`, `L`, `B` and `D`, and there are normal fine measures on
+`{x ⊆ X | #x < #L}` for all sets `X` of size at most `θ⁺`, where `θ` is the supremum of `#L`, `2 ^ #L`, `2 ^ 2 ^ #L`, …. The theorem `PhiV_holds_iff` in `Transfer/Main.lean`
+writes out `(PhiV K L B D).Holds`. -/
+example : FO.CohenSupercompact.{u} ↔
+    ∃ (K L B : Type u) (_ : LinearOrder K) (_ : LinearOrder L) (D : Systems K L B),
+      (PhiV K L B D).Holds ∧
+      ∀ X : Type u, #X ≤ Order.succ (⨆ n : ℕ, (fun c : Cardinal.{u} => 2 ^ c)^[n] #L) →
+        ∃ U : Ultrafilter (Set X),
+          -- `U` is closed under intersections of fewer than `#L` sets
+          CardinalInterFilter (U : Filter (Set X)) #L ∧
+          -- almost every `x` has fewer than `#L` elements
+          (∀ᶠ x : Set X in U, #x < #L) ∧
+          -- every `a` belongs to almost every `x`
+          (∀ a : X, ∀ᶠ x : Set X in U, a ∈ x) ∧
+          -- diagonal intersections
+          ∀ B : X → Set (Set X), (∀ a, B a ∈ U) → ∀ᶠ x : Set X in U, ∀ a ∈ x, x ∈ B a := Iff.rfl
 
-/-- the Cohen forcing is `lam`-directed closed -/
-example (hL : (#L).IsRegular) (D : Set (Cond B #L)) (hD : #D < #L) (hdir : ∀ p ∈ D, ∀ q ∈ D, ∃ r ∈ D, r ≤ p ∧ r ≤ q) :
-    ∃ q : Cond B #L, ∀ p ∈ D, q ≤ p := directed_closed hL D hD hdir
+/-! ### (e) The negative side: ZFC does not prove `Q`
 
-/-- there are frames -/
-example (hW : ℵ₀ ≤ #W) (hWi : ∀ a : W, #(Iio a) < #W) (hWK : #W ≤ #K) (hWB : #W ≤ #B) (hLB : #L ≤ #B) :
-    ∃ (_ : W ↪o K) (pt : Finset W → L → B), IsFrame pt := by
-  obtain ⟨⟨f, pt⟩, h⟩ := frames_nonempty (K := K) (L := L) (B := B) hW hWi hWK hWB hLB
-  exact ⟨f, pt, h⟩
+`SetLanguage.ZF` and `SetLanguage.AC` are the usual axioms, `Derives` is a natural deduction calculus, and `Consistent T` means that no contradiction is derivable from `T`,
+with any number of free variables (`vendor/OAI/SetTheory/PartitionConsistency/Logic/SetLanguage.lean` and `Proofs.lean`). The hypothesis is `FO.CohenSupercompact` in all three theorems. -/
 
-/-- there are points of cofinality `lam` -/
-example (hL : (#L).IsRegular) (hLi : ∀ a : L, #(Iio a) < #L) (hW : (#W).IsRegular) (hWi : ∀ a : W, #(Iio a) < #W) (hLW : #L < #W) (η : W) :
-    ∃ y, η < y ∧ ∀ Z ⊆ Iio y, #Z < #L → ∃ w < y, ∀ z ∈ Z, z < w := exists_highCof_gt hL hLi hW hWi hLW η
+/-- There is a countable structure in which the axioms of ZFC are true and `Q` is false. -/
+example (h : ∃ (K L B : Type u) (_ : LinearOrder K) (_ : LinearOrder L) (D : Systems K L B),
+      (PhiV K L B D).Holds ∧ SupercompactUpTo (Order.succ (bethOmega #L)) L) :
+    ∃ (M : Type) (_ : Countable M) (E : M → M → Prop),
+      (∀ φ ∈ SetLanguage.ZF ∪ {SetLanguage.AC}, Realize E Fin.elim0 φ) ∧ ¬ Realize E Fin.elim0 FO.Q := FO.exists_model h
 
-/-- genericity of the system given by a frame -/
-example (hL : (#L).IsRegular) (hLi : ∀ a : L, #(Iio a) < #L) (pt : Finset W → L → B) (hpt : IsFrame pt) (y : W) (hy : HighCof L y)
-    (Z : Set W) (hyZ : y ∉ Z) (hZ : #Z < #L) (d : L) (r : Finset W → L → Prop) (p : Cond B #L) :
-    ∃ q ≤ p, ∃ w < y, SamePos Z w y ∧ ∀ v : Finset W, ↑v ⊆ insert y Z → v.card ≤ 2 → ∀ x < d, q.Dec (pt (insert w v) x) (r v x) :=
-  forces_isGen hL hLi pt hpt y hy Z hyZ hZ d r p
+/-- `Q` is not derivable from the axioms of ZFC. -/
+example (h : ∃ (K L B : Type u) (_ : LinearOrder K) (_ : LinearOrder L) (D : Systems K L B),
+      (PhiV K L B D).Holds ∧ SupercompactUpTo (Order.succ (bethOmega #L)) L) :
+    ¬ Derives (SetLanguage.ZF ∪ {SetLanguage.AC}) FO.Q := FO.not_provable h
 
-/-- the generic function gives different subsets of `lam` for different elements of `K` -/
-example (hL : ℵ₀ ≤ #L) (row : K × L ↪ B) {y y' : K} (hne : y ≠ y') (p : Cond B #L) :
-    ∃ q ≤ p, ∃ (x : L) (r : Prop), q.Dec (row (y, x)) r ∧ q.Dec (row (y', x)) (¬ r) := ground_rows hL row hne p
+/-- ZFC and the negation of `Q` are consistent. -/
+example (h : ∃ (K L B : Type u) (_ : LinearOrder K) (_ : LinearOrder L) (D : Systems K L B),
+      (PhiV K L B D).Holds ∧ SupercompactUpTo (Order.succ (bethOmega #L)) L) :
+    Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} ∪ {FO.Q.neg}) := FO.consistent_not_Q h
 
-/-- after thinning out, a given function of the extension is captured -/
-example (hL : (#L).IsRegular) (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L) (hLs : ∀ c < #L, 2 ^ c < #L)
-    {ν ν' : Cardinal.{u}} (hν : (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ #L) ≤ ν) (hνν : expn ν 5 ≤ ν')
-    (hW : #W = Order.succ ν') (hWi : ∀ a : W, #(Iio a) < #W) (hW' : #W' = Order.succ ν) (hWi' : ∀ a : W', #(Iio a) < #W')
-    (s : (W ↪o K) × (Finset W → L → B)) (hs : IsFrame s.2) (F : Finset K → L → PName (Cond B #L) L) :
-    ∃ s' : (W' ↪o K) × (Finset W' → L → B), IsFrame s'.2 ∧ ∃ i : ℕ → L → L,
-      (∀ m, Function.Injective (i m)) ∧
-      (∀ ξ, ∃ η, HighCof L η ∧ s'.1 ξ = s.1 η) ∧
-      (∀ (v : Finset W') (u : Finset W), v.card ≤ 3 → u.map s.1.toEmbedding = v.map s'.1.toEmbedding →
-        ∀ x, s.2 u x = s'.2 v (i v.card x)) ∧
-      ForcesCaptures s'.2 (fun t a => F (t.map s'.1.toEmbedding) a) :=
-  ground_step hL hω hLi hLs hν hνν hW hWi hW' hWi' s hs F
+/-! ### (f) From "forced" to "true" inside one universe
 
-#print axioms directed_closed
-#print axioms frames_nonempty
-#print axioms exists_highCof_gt
-#print axioms forces_isGen
-#print axioms ground_rows
-#print axioms ground_step
+This is not used in the paper. There the passage from "forced" to "true in the extension" is made by the forcing theorem and Proposition 3.2. -/
 
-/-! ### Theorem A, applied in `V` -/
+/-- A closed formula that every condition forces is true, if `G` is nonempty and directed, if `G` meets the dense sets in the list `sets`, if every name in `𝒩` has a value given
+by `G`, and if every function between two types is the value of a name in `𝒩`. These properties of `G` and `𝒩` are hypotheses here. -/
+example (Φ : Fm.Closed.{u}) {P : Type u} [Preorder P] {G : Set P} {𝒩 : ∀ X S : Type u, Set (X → PName P S)}
+    (hne : G.Nonempty)
+    (dir : ∀ p ∈ G, ∀ q ∈ G, ∃ r ∈ G, r ≤ p ∧ r ≤ q)
+    (total : ∀ X S, ∀ c ∈ 𝒩 X S, ∃ f : X → S, ∀ x, ∃ q ∈ G, (c x).forces q (f x))
+    (onto : ∀ X S, ∀ f : X → S, ∃ c ∈ 𝒩 X S, ∀ x, ∃ q ∈ G, (c x).forces q (f x))
+    (meets : ∀ D ∈ (Φ.fm (Fm.Sub 𝒩)).sets (Fm.subNm 𝒩), (∀ p, ∃ q ≤ p, q ∈ D) → ∃ p ∈ G, p ∈ D)
+    (h : ∀ p, (Φ.fm (Fm.Sub 𝒩)).forced (Fm.subNm 𝒩) p) : Φ.Holds := holds_of_generic Φ hne dir total onto meets h
 
-example (E : CohenExtension K L B) (hsc : SupercompactUpTo (Order.succ (bethOmega #L)) L) (hL : (#L).IsRegular) (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L)
-    (hLs : ∀ c < #L, 2 ^ c < #L) :
-    #K ≤ 2 ^ #L ∧ ∃ μ : Cardinal.{u}, ℵ₀ < μ ∧ μ < #L ∧ μ.ord.cof = ℵ₀ ∧ 2 ^ μ = Order.succ μ ∧
-      ∃ C : CoherentSeq L (Order.succ μ).ord.ToType,
-        ∀ (o : Colour.{u}) (c : Finset K → PName (C.Cnd ⊤) Colour.{u}) (p₀ : C.Cnd ⊤), ∃ p ≤ p₀, Forces (L := L) c o p :=
-  theorem_V E hsc hL hω hLi hLs
+/-! ### (g) The positive side: ZFC does not refute `Q`
 
-variable {I : Type u} [LinearOrder I] [WellFoundedLT I]
+The hypotheses are GCH and Jensen's principle `□_κ` for all singular cardinals `κ`. -/
 
-/-- no new functions from `chi` to sets of size at most `2 ^ chi` -/
-example (C : CoherentSeq L I) {S : Type u} (hS : #S ≤ 2 ^ #I) (τ : I → PName (C.Cnd ⊤) S) (p : C.Cnd ⊤) :
-    ∃ p' ≤ p, ∀ i, ∃ s, (τ i).Val p' s := CoherentSeq.dense_decide hS ⊤ τ p
+/-- `LimOf α A` means that `α` is a limit of elements of `A`. -/
+example (α : Ordinal.{u}) (A : Set Ordinal.{u}) : Textbook.LimOf α A ↔ α ≠ 0 ∧ ∀ β < α, ∃ γ ∈ A, β < γ ∧ γ < α := Iff.rfl
 
-/-- `lam` remains a limit cardinal -/
-example (C : CoherentSeq L I) [Nonempty I] (hω : ℵ₀ < #L) (b : L) (p : C.Cnd ⊤) :
-    ∃ p' ≤ p, ∃ d : L, #(Iio b) < #(Iio d) ∧ ∀ τ : Iio b → PName (C.Cnd ⊤) (Iio d), ∀ q ≤ p', ∃ r ≤ q, ∃ s : Iio d, ∀ j, ∀ r' ≤ r, ¬ (τ j).forces r' s :=
-  CoherentSeq.limit_cardinal hω b p
+/-- Jensen's `□_κ`, written out. For every limit ordinal `α < κ⁺` the set `C α` is closed and unbounded in `α`; its order type is less than `κ` if `cf α < κ`; and if `β < α` is a
+limit of elements of `C α`, then `C β = C α ∩ β`. -/
+example (κ : Cardinal.{u}) : Textbook.JensenSquare κ ↔
+    ∃ C : Ordinal.{u} → Set Ordinal.{u}, ∀ α < (Order.succ κ).ord, Order.IsSuccLimit α →
+      (C α ⊆ Iio α ∧ (∀ β < α, ∃ γ ∈ C α, β < γ) ∧ ∀ β < α, Textbook.LimOf β (C α) → β ∈ C α) ∧
+      (α.cof < κ → Ordinal.type (α := C α) (· < ·) < Ordinal.lift.{u + 1} κ.ord) ∧
+      ∀ β < α, Textbook.LimOf β (C α) → C β = C α ∩ Iio β := Iff.rfl
 
-/-- Magidor's forcing is not empty, and has at most `2 ^ lam` conditions -/
-example (C : CoherentSeq L I) (hL : ℵ₀ ≤ #L) : Nonempty (C.Cnd ⊤) ∧ #(C.Cnd ⊤) ≤ 2 ^ #L := ⟨C.nonempty_cnd, C.mk_cnd_top_le hL⟩
+/-- The statement of Formal Conjectures follows from the two hypotheses, and `Q.neg` is not derivable from the axioms of ZFC. -/
+example (gch : ∀ c : Cardinal.{u}, ℵ₀ ≤ c → 2 ^ c = Order.succ c)
+    (square : ∀ κ : Cardinal.{u}, ℵ₀ ≤ κ ∧ κ.ord.cof < κ → Textbook.JensenSquare κ) :
+    Statement.{u} ∧ ¬ Derives (SetLanguage.ZF ∪ {SetLanguage.AC}) FO.Q.neg :=
+  ⟨Textbook.statement_of_gch_of_jensen gch square, Textbook.not_refutable_of_jensen gch square⟩
 
-/-- the generic club -/
-example (C : CoherentSeq L I) [Nonempty I] (hI : ℵ₀ < #I) (hIi : ∀ i : I, #(Iio i) < #I) :
-    ∃ pt : C.Cnd ⊤ → L → I → Prop, (∀ p p' a i, p' ≤ p → pt p a i → pt p' a i) ∧
-      (∀ p a a' i i', pt p a i → pt p a' i' → (a < a' ↔ i < i')) ∧
-      (∀ p i, ∃ p' ≤ p, ∃ a, pt p' a i) ∧ (∀ p b, ∃ p' ≤ p, ∃ a i, pt p' a i ∧ b < a) := CoherentSeq.exists_club hI hIi
+/-! ### The axioms
 
-#print axioms theorem_V
-#print axioms CoherentSeq.dense_decide
-#print axioms CoherentSeq.limit_cardinal
-#print axioms CoherentSeq.exists_club
-#print axioms CoherentSeq.nonempty_cnd
-#print axioms CoherentSeq.mk_cnd_top_le
+Expected for each of the eight theorems: `[propext, Classical.choice, Quot.sound]`. -/
 
-/-! ### Theorem A, applied in `W` -/
-
-example {Γ P : Type u} [Preorder P] (E : MagidorExtension K L I Γ P) (e : Γ ≃ Option (ULift.{u} ℕ)) (hK : #K ≤ 2 ^ #L)
-    {μ : Cardinal.{u}} (hμ : ℵ₀ < μ) (hcof : μ.ord.cof = ℵ₀) (h2 : 2 ^ μ = Order.succ μ) (hI : #I = Order.succ μ)
-    (hIi : ∀ i : I, #(Iio i) < #I) : ¬ Statement.{u} := E.not_statement e hK hμ hcof h2 hI hIi
-
-/-- the two relations; `targets a b` is `(a, b, b, b, …)`, indexed by `ω` -/
-example {Γ P : Type u} [Preorder P] (E : MagidorExtension K L I Γ P) (e : Γ ≃ Option (ULift.{u} ℕ)) (hK : #K ≤ 2 ^ #L)
-    {μ : Cardinal.{u}} (hμ : ℵ₀ < μ) (hcof : μ.ord.cof = ℵ₀) (h2 : 2 ^ μ = Order.succ μ) (hI : #I = Order.succ μ)
-    (hIi : ∀ i : I, #(Iio i) < #I) :
-    ℵ₀ < #L ∧ (#L).ord.cof < #L ∧ (∀ c < #L, Order.succ c < #L) ∧
-      ¬ cardinalPartitionRel #L 2 Ordinal.omega0 (targets #L 3) ∧ cardinalPartitionRel (2 ^ #L) 3 Ordinal.omega0 (targets #L 4) :=
-  E.relations e hK hμ hcof h2 hI hIi
-
-#print axioms MagidorExtension.relations
-#print axioms MagidorExtension.not_statement
-
-/-! ### The control of the two passages (sections 4.4 and 5.3 of `proof.md`); the statements are in `Passages.lean` -/
-
-#print axioms Passages.exists_cohenExtension
-#print axioms Passages.exists_magidorExtension
-
-end Erdos1167
+#print axioms FO.faithful
+#print axioms forced_PhiV
+#print axioms FO.exists_model
+#print axioms FO.not_provable
+#print axioms FO.consistent_not_Q
+#print axioms holds_of_generic
+#print axioms Textbook.statement_of_gch_of_jensen
+#print axioms Textbook.not_refutable_of_jensen

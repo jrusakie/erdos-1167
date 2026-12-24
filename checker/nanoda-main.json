@@ -1,0 +1,38 @@
+{
+  "export_file_path": "main.ndjson",
+  "use_stdin": false,
+  "num_threads": 5,
+  "stack_size_bytes": 1073741824,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "Erdos1167.Statement",
+    "Erdos1167.FO.faithful",
+    "Erdos1167.forced_PhiV",
+    "Erdos1167.FO.CohenSupercompact",
+    "Erdos1167.FO.exists_model",
+    "Erdos1167.FO.not_provable",
+    "Erdos1167.Textbook.JensenSquare",
+    "Erdos1167.Textbook.statement_of_gch_of_jensen",
+    "Erdos1167.Textbook.not_refutable_of_jensen"
+  ],
+  "pp_output_path": "main.pp",
+  "pp_to_stdout": false,
+  "pp_options": {
+    "all": false,
+    "explicit": false,
+    "universes": false,
+    "notation": true,
+    "proofs": false,
+    "indent": 2,
+    "width": 140,
+    "declar_sep": "\n\n"
+  },
+  "print_success_message": true
+}

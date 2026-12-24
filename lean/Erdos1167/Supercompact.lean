@@ -4,8 +4,9 @@ import Erdos1167.Coherent
 /-!
 # Supercompact cardinals
 
-If `lam = #L` is supercompact up to `2 ^ #K`, then every `lam`-complete filter on `K` extends to a `lam`-complete ultrafilter. If `lam` is
-supercompact up to `2 ^ lam`, then it carries coherent sequences of normal ultrafilters of every length `I` with `2 ^ #I < lam`.
+If `lam = #L` is supercompact up to `2 ^ #K`, then every proper `lam`-complete filter on `K` extends to a `lam`-complete ultrafilter. If `lam` is
+supercompact up to `2 ^ lam`, regular, uncountable and a strong limit, then it carries coherent sequences of normal ultrafilters of every length `I`, where `I` is a nonempty
+well-order with `2 ^ #I < lam`.
 -/
 
 open Cardinal Set Filter
@@ -189,7 +190,7 @@ theorem exists_rec {J : Type u} {β : Type*} [LinearOrder J] [WellFoundedLT J] [
 section Rec
 variable {L I : Type u} [LinearOrder L] [LinearOrder I] [WellFoundedLT I]
 
-/-- **Step 1.** At every `γ : L` we take a maximal good pair, if there is one. -/
+/-- At every `γ : L` we take a maximal good pair, if there is one. -/
 theorem exists_levels [WellFoundedLT L] [Nonempty I] : ∃ (o : L → I) (U : L → I → Ultrafilter L),
     ∀ γ, Good o U γ (o γ) (U γ) ∧ ((∃ i V, MaxGood o U γ i V) → MaxGood o U γ (o γ) (U γ)) := by
   rcases isEmpty_or_nonempty L with hL | hL
@@ -283,7 +284,7 @@ structure MSys (L : Type u) [LinearOrder L] where
   normal_mem : ∀ P : Set L → S → Prop, (∀ Y, ∀ᶠ x in (D : Filter S), P Y x) →
     ∀ᶠ x in (D : Filter S), ∀ Y ∈ E x, P Y x
 
-/-- **Step 2.** -/
+/-- If `lam` is supercompact up to `2 ^ lam`, then such a system exists. -/
 theorem exists_mSys {ρ : Cardinal.{u}} {L : Type u} [LinearOrder L] [WellFoundedLT L] (hsc : SupercompactUpTo ρ L) (hρ : 2 ^ #L ≤ ρ)
     (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L) : Nonempty (MSys L) := by
   obtain ⟨D, hC, hs, hF, hN⟩ := hsc (L ⊕ Set L) (by
@@ -367,7 +368,7 @@ theorem eventually_tr (W₀ : Ultrafilter L) (Z : M.S → Set L) :
     rwa [h1 Y hY fun δ hδ => (h2 δ hδ).symm.trans (hZ δ hδ)]
   · exact fun h => ⟨_, h3, h, h2⟩
 
-/-- **Step 6**, the transfer principle: every ultrafilter `W₀` on `L` is represented in the ultrapower by a family of
+/-- The transfer principle: every ultrafilter `W₀` on `L` is represented in the ultrapower by a family of
 ultrafilters `W x`. -/
 theorem exists_reflect (W₀ : Ultrafilter L) : ∃ W : M.S → Ultrafilter L, ∀ Z : M.S → Set L,
     ∀ᶠ x in (M.D : Filter M.S), (Z x ∈ W x ↔ M.lim Z ∈ W₀) := by
@@ -427,7 +428,7 @@ def limU (W : M.S → Ultrafilter L) : Ultrafilter L := M.D.bind W
 
 variable {I : Type u}
 
-/-- **Step 3.** The limit of normal measures at `k x` is a normal measure at `lam`. -/
+/-- The limit of normal measures at `k x` is a normal measure at `lam`. -/
 theorem nm_limU (hLs : ∀ c < #L, 2 ^ c < #L) (hI : 2 ^ #I < #L) {W : M.S → Ultrafilter L}
     (h : ∀ᶠ x in (M.D : Filter M.S), NM I (M.k x : WithTop L) (W x)) : NM I (⊤ : WithTop L) (M.limU W) where
   below := mem_of_superset univ_mem fun γ _ => WithTop.coe_lt_top γ
@@ -444,7 +445,7 @@ theorem nm_limU (hLs : ∀ c < #L, 2 ^ c < #L) (hI : 2 ^ #I < #L) {W : M.S → U
   strong := by rw [cardBelow_top]; exact hLs
   large := by rw [cardBelow_top]; exact hI
 
-/-- **Step 4.** The projection of `D` under `k` is a normal measure at `lam`. -/
+/-- The projection of `D` under `k` is a normal measure at `lam`. -/
 theorem nm_map (hLs : ∀ c < #L, 2 ^ c < #L) (hI : 2 ^ #I < #L) : NM I (⊤ : WithTop L) (M.D.map M.k) where
   below := mem_of_superset univ_mem fun γ _ => WithTop.coe_lt_top γ
   tail b _ := M.lt_k b
@@ -452,7 +453,7 @@ theorem nm_map (hLs : ∀ c < #L, 2 ^ c < #L) (hI : 2 ^ #I < #L) : NM I (⊤ : W
   strong := by rw [cardBelow_top]; exact hLs
   large := by rw [cardBelow_top]; exact hI
 
-/-- **Step 6**, (R1)–(R4): normal measures reflect. -/
+/-- Normal measures reflect: if the family `W` represents a normal measure `W₀` at `lam`, then almost every `W x` is a normal measure at `k x`. -/
 theorem nm_reflect [WellFoundedLT L] (hLi : ∀ a : L, #(Iio a) < #L) (hLs : ∀ c < #L, 2 ^ c < #L)
     (hI : 2 ^ #I < #L) {W₀ : Ultrafilter L} (h₀ : NM I (⊤ : WithTop L) W₀) {W : M.S → Ultrafilter L}
     (hW : ∀ Z : M.S → Set L, ∀ᶠ x in (M.D : Filter M.S), (Z x ∈ W x ↔ M.lim Z ∈ W₀)) :
@@ -490,13 +491,13 @@ theorem nm_reflect [WellFoundedLT L] (hLi : ∀ a : L, #(Iio a) < #L) (hLs : ∀
 
 variable [LinearOrder I] {o : L → I} {U : L → I → Ultrafilter L}
 
-/-- **Step 3** for levels. -/
+/-- The relation `Lev` is preserved by limits. -/
 theorem lev_limU {i : I} {V : M.S → I → Ultrafilter L} {W : M.S → Ultrafilter L}
     (h : ∀ᶠ x in (M.D : Filter M.S), Lev o U i (V x) (W x)) :
     Lev o U i (fun j => M.limU fun x => V x j) (M.limU W) :=
   ⟨h.mono fun _ hx => hx.1, fun j hj X => eventually_congr (h.mono fun _ hx => hx.2 j hj X)⟩
 
-/-- **Step 6**, (R5): the level `i₀` of the projection of `D` reflects. -/
+/-- The level `i₀` of the projection of `D` reflects. -/
 theorem lev_reflect (hU : ∀ γ, Good o U γ (o γ) (U γ)) {i₀ : I}
     (hi₀ : ∀ᶠ x in (M.D : Filter M.S), o (M.k x) = i₀) (hI : #I < #L) {W : M.S → Ultrafilter L}
     (hW : ∀ Z : M.S → Set L, ∀ᶠ x in (M.D : Filter M.S), (Z x ∈ W x ↔ M.lim Z ∈ M.D.map M.k)) :
@@ -538,7 +539,7 @@ end SCAux
 set_option linter.unusedVariables false in
 open SCAux in
 /-- If `lam = #L` is supercompact up to `2 ^ lam`, then it carries a coherent sequence of normal ultrafilters of length `I`,
-if `2 ^ #I < lam`. The hypothesis `hL` is not used in the proof. -/
+for every nonempty well-order `I` with `2 ^ #I < lam`. The hypothesis `hL` is not used in the proof. -/
 theorem SupercompactUpTo.exists_coherentSeq {ρ : Cardinal.{u}} {L I : Type u} [LinearOrder L] [WellFoundedLT L] [LinearOrder I] [WellFoundedLT I] [Nonempty I]
     (hsc : SupercompactUpTo ρ L) (hρ : 2 ^ #L ≤ ρ) (hL : (#L).IsRegular) (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L) (hLs : ∀ c < #L, 2 ^ c < #L)
     (hI : 2 ^ #I < #L) : Nonempty (CoherentSeq L I) := by

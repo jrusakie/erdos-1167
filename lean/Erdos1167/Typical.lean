@@ -1,7 +1,7 @@
 import Erdos1167.Basic
 
 /-!
-# Typical points from generic systems and strong compactness (Theorem T2)
+# Typical points from generic systems and strong compactness (compare sections 4 and 5 of Part I of the supplement)
 
 "Small" means "of size `< #L`". The main steps are
 
@@ -437,7 +437,7 @@ theorem conv_lt (hω : ℵ₀ < #L) {X : Set K} {G : Finset K → L → Prop} {y
 end Typical
 
 open Typical in
-/-- T2. In `V`: generic systems and strong compactness give typical points. -/
+/-- In `V`: generic systems and strong compactness give typical points. -/
 theorem typicalPoints_of_cohenClass {K L : Type u} [LinearOrder K] [WellFoundedLT K]
     [LinearOrder L] [WellFoundedLT L]
     (hL : (#L).IsRegular) (hω : ℵ₀ < #L) (hLi : ∀ a : L, #(Iio a) < #L) (hsc : StronglyCompactOn K L)

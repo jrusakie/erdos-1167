@@ -1,0 +1,22 @@
+\input{preamble.tex}
+\newcommand{\runningtitle}{Supplement: two classical proofs}
+\hypersetup{pdftitle={Supplement to Erdos Problem 1167: two classical proofs}}
+\begin{document}
+\topmatter{Supplement to ``Erd\H os Problem 1167'':\\[3pt] two classical proofs}{%
+The paper proves that the implication of Problem 1167 is independent of \(\ZFC\), and most of its proof is a Lean development. This supplement gives a second proof of each half in the usual style of set theory.
+Part~I constructs a model in which the implication fails, starting from a supercompact cardinal; it uses no theorem of Lean and does not refer to the interpretation of Lean in set theory.
+Part~II derives the implication for all parameters from \(\GCH\) and square principles, in \(\ZFC\); so the consistency of \(\ZFC\) is enough for the positive half.
+Nothing in the paper depends on the supplement. The construction in Part~I is the one that is formalised; so the two texts support each other, but they are not two different ideas.}
+
+\medskip\noindent
+The two parts have separate numberings; the numbers are printed as text. Labels in square brackets, such as [EHMR84], refer to the list at the end of Part~II.
+
+\section*{Part I. A model in which the implication fails}
+\addcontentsline{toc}{section}{Part I}
+\input{supplement-negative.tex}
+
+\clearpage
+\section*{Part II. The implication holds under \texorpdfstring{\(V=L\)}{V = L}}
+\addcontentsline{toc}{section}{Part II}
+\input{supplement-positive.tex}
+\end{document}

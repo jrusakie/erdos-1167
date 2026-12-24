@@ -1,0 +1,13 @@
+OAI/
+  Unchanged copies of 15 files from https://github.com/openai/math, directory lean/, commit d8a83e95f2784780115951f4e26343f0de305676,
+  Apache License 2.0 (see LICENSE). They were compared byte by byte with the files of that commit on 23 December 2026.
+
+ForcingToolkit/Names.lean, ForcingToolkit/Choice.lean, ForcingToolkit/Basics.lean
+  Adapted from https://github.com/fireflySentinel-experiments/open-coloring-axiom, commit 2e48a94a6daaba1b42ff55c7404534fb3d89fa0c,
+  files lean/OCA/Final/System.lean, Toolkit.lean, Choice.lean and Basics.lean, Apache License 2.0. These specialise files of openai/math.
+  Changes: the forcing notion is an arbitrary partial order with a largest element, universe levels are general, unused parts are left out.
+
+ForcingToolkit/Sentence.lean, ForcingToolkit/Reading.lean
+  From the Lean development for Erdos Problem 1176 by the same author as this project; the parts that are not used here are left out.
+
+All of these files are checked by Lean like the others. They contain no axioms and no `sorry`.

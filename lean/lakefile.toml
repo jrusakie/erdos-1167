@@ -1,6 +1,6 @@
 name = "erdos1167"
 version = "0.1.0"
-defaultTargets = ["Erdos1167"]
+defaultTargets = ["Erdos1167", "Transfer", "FirstOrder"]
 
 [leanOptions]
 autoImplicit = false
@@ -13,3 +13,21 @@ rev = "v4.34.1"
 
 [[lean_lib]]
 name = "Erdos1167"
+
+[[lean_lib]]
+name = "Transfer"
+globs = ["Transfer.+"]
+
+[[lean_lib]]
+name = "OAI"
+srcDir = "vendor"
+globs = ["OAI.+"]
+
+[[lean_lib]]
+name = "ForcingToolkit"
+srcDir = "vendor"
+globs = ["ForcingToolkit.+"]
+
+[[lean_lib]]
+name = "FirstOrder"
+globs = ["FirstOrder.+"]

@@ -1,65 +1,98 @@
-# Lean files for Erdős Problem #1167
+# The Lean development
 
-Lean 4.34.1 and Mathlib v4.34.1. About 12,500 lines, no `sorry`, no axioms except `propext`, `Classical.choice`, `Quot.sound`. The statement of the problem is copied from Formal Conjectures, commit `e67fd72` (which uses v4.36.0).
+Lean 4.34.1 and Mathlib v4.34.1. No `sorry`; no axioms except `propext`, `Classical.choice`, `Quot.sound`. About 15,800 lines, and 7,100 lines from other projects in `vendor/`.
 
-```
-lake exe cache get           # downloads the compiled Mathlib
-lake build                   # a few minutes
-lake env lean Check.lean     # restates the main theorems and prints their axioms
-lake env lean Dependencies.lean   # counts the constants on which they depend, and lists the nested inductive types
-```
+## What is proved
 
-How the theorems are used is explained in [`../proof.md`](../proof.md).
+Theorems 2.1–2.4 of the paper are restated in [`Check.lean`](Check.lean), with all hypotheses, so this file can be read without the rest. The other theorems that the paper names are printed by [`CheckControls.lean`](CheckControls.lean).
+
+| Theorem of the paper | Lean | File |
+|---|---|---|
+| 2.1. The sentence `Q` expresses the statement of Formal Conjectures | `FO.faithful` | [`FirstOrder/Final.lean`](FirstOrder/Final.lean) |
+| 2.2. Every condition of the Cohen forcing forces `PhiV` | `forced_PhiV` | [`Transfer/Cohen.lean`](Transfer/Cohen.lean) |
+| 2.3. `CohenSupercompact` gives a countable model of ZFC in which `Q` is false | `FO.exists_model`, `FO.not_provable`, `FO.consistent_not_Q` | [`FirstOrder/Final.lean`](FirstOrder/Final.lean) |
+| 2.4. GCH and Jensen's `□_κ` for singular `κ` give the statement, and ZFC does not refute `Q` | `Textbook.statement_of_gch_of_jensen`, `Textbook.not_refutable_of_jensen` | [`FirstOrder/Textbook.lean`](FirstOrder/Textbook.lean) |
+
+All names are in the namespace `Erdos1167`. [`../checker/roots.txt`](../checker/roots.txt) lists these and all other theorems to which the paper refers.
+
+**Not in Lean:** that `CohenSupercompact` is true in some generic extension of a model with a supercompact cardinal (paper, Section 3; it uses the forcing theorem and Laver's theorem); that GCH and `□_κ` hold in
+Gödel's `L`; and the interpretation of Lean in models of set theory (paper, Appendix A).
 
 ## What has to be read by a person
 
-The proofs are checked by Lean. A referee has to read the definitions below, the statements in `Check.lean` (does each of them say what sections 4 and 5 of `proof.md` use?), and sections 3, 4 and 5 of `proof.md`.
+Lean checks the proofs. It does not check that the definitions mean what the paper says. These are the definitions that occur in the four theorems above:
 
 | Definition | File | Meaning |
 |---|---|---|
-| `cardinalPartitionRel`, `Statement` | `Partition.lean` | copied from Formal Conjectures |
-| `GCH`, `Singular`, `IsLimPt`, `Square` | `Stepping.lean` | GCH; singular cardinals; Jensen's `□_κ` |
-| `PName`, `PName.Val` | `Basic.lean` | a name for an element of a set `S`; "`p` forces the value `s`" |
-| `Cond`, `Cond.Dec` | `Basic.lean` | Cohen conditions: partial functions `B → {0,1}` of size `< λ` (the values outside the domain do not matter); "`p` decides a bit" |
-| `IsFrame`, `ForcesCaptures`, `SamePos`, `expn`, `frames` | `Basic.lean`, `Ground.lean` | used in the theorems about `V₀` |
-| `HighCof`, `CohenExtension` | `CohenExt.lean` | what is used about `V = V₀[g]` |
-| `SupercompactUpTo` | `Supercompact.lean` | `λ` is `ρ`-supercompact: normal fine measures on `P_λ(X)` for all `X` of size at most `ρ` |
-| `bethOmega` | `Solovay.lean` | `ℶ_ω(λ)`, the supremum of `λ, 2^λ, 2^{2^λ}, …` |
-| `CoherentSeq`, `cardBelow`, `O`, `Big`, `Next`, `Adm`, `Cnd` | `Coherent.lean`, `Magidor.lean` | coherent sequences of normal ultrafilters, and Magidor's forcing. (Only what is proved about `C.Cnd ⊤` is used, so an error here could not make the result false.) |
-| `Colour`, `Forces` | `TheoremA.lean`, `MainV.lean` | "`p` forces that there is a homogeneous set", as a statement about names |
-| `MagidorExtension` | `MagidorExt.lean` | what is used about `W = V[G]` |
+| `Combinatorics.cardinalPartitionRel`, `Statement` | [`Erdos1167/Partition.lean`](Erdos1167/Partition.lean) | the partition relation, and the statement of the problem; copied from Formal Conjectures |
+| `FO.Q` | [`FirstOrder/Sentence.lean`](FirstOrder/Sentence.lean) | the statement as a sentence with `∈` and `=` |
+| `SetLanguage.ZF`, `SetLanguage.AC` | [`vendor/…/SetLanguage.lean`](vendor/OAI/SetTheory/PartitionConsistency/Logic/SetLanguage.lean) | the axioms of ZFC, with both schemas |
+| `Realize`, `Derives`, `Consistent` | [`vendor/…/Proofs.lean`](vendor/OAI/SetTheory/PartitionConsistency/Logic/Proofs.lean) | truth in a structure; a calculus of natural deduction; no contradiction is derivable |
+| `PName`, `PName.Val`, `Cond` | [`Erdos1167/Basic.lean`](Erdos1167/Basic.lean) | a name for an element of a set; "`p` forces that the value is `s`"; Cohen conditions |
+| `Fm`, `forced`, `Closed.Forced`, `Closed.Holds` | [`Transfer/Forcing.lean`](Transfer/Forcing.lean) | the simple formulas and their forcing relation; "every condition forces `Φ`"; "`Φ` is true" |
+| `Systems`, `phiV` with `limF`, `genF`, `extF`, `capF`, …; `SamePos` | [`Transfer/Cohen.lean`](Transfer/Cohen.lean); [`Basic.lean`](Erdos1167/Basic.lean) | the formula `Φ_V` and its data |
+| `cohenW`, `nu`, `expn`; `frameSystems`, `frames`, `IsFrame`, `pull` | [`Transfer/Cohen.lean`](Transfer/Cohen.lean), [`Basic.lean`](Erdos1167/Basic.lean), [`Ground.lean`](Erdos1167/Ground.lean), [`HighCof.lean`](Erdos1167/HighCof.lean) | the sets and the data for which 2.2 says that `Φ_V` is forced |
+| `SupercompactUpTo`, `bethOmega`, `FO.CohenSupercompact` | [`Supercompact.lean`](Erdos1167/Supercompact.lean), [`Solovay.lean`](Erdos1167/Solovay.lean), [`Final.lean`](FirstOrder/Final.lean) | normal fine measures on all sets up to a given size; `ℶ_ω(λ)`; the hypothesis of 2.3 |
+| `GCH`, `Singular`, `Textbook.JensenSquare` | [`Stepping.lean`](Erdos1167/Stepping.lean), [`Textbook.lean`](FirstOrder/Textbook.lean) | the hypotheses of 2.4 |
 
-## The files
+There are theorems that help to read them. `FO.Controls.realize_Q` and `realize_extensionality`, …, `realize_AC` ([`Controls.lean`](FirstOrder/Controls.lean)) say what `Q` and the axioms mean in an arbitrary structure;
+`FO.Controls.derives_iff` says that the calculus is sound and complete; `PhiV_holds_iff` ([`Transfer/Main.lean`](Transfer/Main.lean)) writes out what it means that `Φ_V` is true. For the paper it matters which atoms and
+quantifiers occur in `phiV`; see the list in Section 3.2. `Cond`, `cohenW`, `nu` and `expn` have to be compared with the definition of `P_λ` and
+`B_λ` in Section 2.3, since Lemma 3.4 is about the same forcing. `frameSystems`, `frames`, `IsFrame` and `pull` are of less importance: the paper uses only that they define some data `D` for which 2.2 is true.
 
-**Theorem A**
+Everything else (coherent sequences, Magidor's forcing, `PhiW`, …) occurs only inside the proofs. An error in such a definition could not make one of the four theorems false.
 
-| File | Content |
+## Files with commands
+
+Run them in this folder after `lake build`, for example `lake env lean Check.lean`. [`../verify.sh`](../verify.sh) runs all of them.
+
+| File | What it does |
 |---|---|
-| `Basic.lean` | definitions |
-| `ErdosRado.lean` | the Erdős–Rado theorem for all finite exponents |
-| `Frames.lean` | the Cohen part: frames are generic, and names of functions are captured after thinning out |
-| `Ground.lean` | the theorems that are applied in `V₀` |
-| `CohenExt.lean` | from `V₀` to `V`: the principle `CohenClass` |
-| `Typical.lean` | converging ultrafilters, transfer, typical points |
-| `Names.lean`, `Levels.lean`, `Clusters.lean`, `Positive.lean` | the positive relation, for every forcing with the properties of Magidor's forcing (`MagidorSystem`) |
-| `Coherent.lean`, `Magidor.lean`, `MagidorPure.lean`, `MagidorIndex.lean`, `MagidorInstance.lean` | Magidor's forcing: conditions, pure decision, no new sequences, the generic club; it is a `MagidorSystem` |
-| `Supercompact.lean` | sufficiently supercompact cardinals extend complete filters to complete ultrafilters, and carry coherent sequences |
-| `Solovay.lean` | below a `ℶ_ω(λ)⁺`-supercompact cardinal `λ` there is `μ` with `cf μ = ω` and `2^μ = μ⁺` |
-| `MainV.lean` | the theorem about `V`, for a given `CohenClass` |
-| `LastModel.lean` | Magidor's forcing is not empty and has at most `2^λ` conditions; `λ` remains a limit cardinal; the generic club |
-| `Partition.lean`, `Pairs.lean` | the statement of the problem; the negative relation for pairs |
-| `MagidorExt.lean` | from `V` to `W`: the two relations, and the statement fails |
-| `TheoremA.lean` | the theorem that is applied in `V` |
-| `Passages.lean` | a control of sections 4.4 and 5.3 of `proof.md`: the two structures exist if a list of facts about the extension holds |
+| [`Check.lean`](Check.lean) | restates the main theorems, proves them by a reference to the library, prints their axioms |
+| [`CheckControls.lean`](CheckControls.lean) | prints the statements and the axioms of the intermediate theorems and of the controls |
+| [`AxiomAudit.lean`](AxiomAudit.lean) | collects the axioms of every declaration of the project and of `vendor/`; fails if there is one that is not allowed |
+| [`Dependencies.lean`](Dependencies.lean) | lists what kinds of declarations the theorems depend on, and checks the form of the inductive types; used in Appendix A of the paper |
 
-**Theorem B**
+## Modules
 
-| File | Content |
+**`Erdos1167/`: the combinatorics**
+
+| Module | Content |
 |---|---|
-| `Stepping.lean` | GCH, `□_κ`, and the statements of the facts (K1)–(K3), (K5)–(K7) from EHMR84 |
-| `PairTools1.lean`, `PairTools2.lean` | Ramsey, Erdős–Dushnik–Miller, ramification, and other tools for pairs |
-| `Delta.lean` | the function `δ` of EHMR84, section 23 |
-| `StepUpA.lean`, `StepUpB.lean`, `StepSimple.lean` | proofs of (K1)–(K7), that is, the cases of EHMR84, Lemma 24.1, that are used, and three more facts |
-| `Cases.lean` | the case analysis under GCH |
-| `SquareCase.lean` | the last case, from `□_κ` |
-| `MainB.lean` | Theorem B |
+| `Partition` | the statement; arrows for cardinals |
+| `Basic` | names, conditions, generic systems ("frames"), captured functions |
+| `ErdosRado`, `HighCof` | the Erdős–Rado theorem; points of large cofinality |
+| `Frames`, `Ground` | Cohen forcing: the systems are generic, and names of functions are captured after thinning out |
+| `Supercompact` | proper complete filters extend to complete ultrafilters; coherent sequences of normal ultrafilters exist |
+| `Solovay` | below `λ` there is `μ` with `cf μ = ω`, `2^ω < μ` and `2^μ = μ⁺` |
+| `Typical` | converging ultrafilters and typical points |
+| `Coherent`, `Magidor`, `MagidorIndex`, `MagidorPure`, `MagidorInstance` | Magidor's forcing: conditions, the generic sequence, pure decision, no new short sequences |
+| `Names`, `Levels`, `Clusters`, `Positive`, `MainV` | the positive relation `2^λ → (λ, 4, 4, …)³` in the extension |
+| `LastModel` | the number of conditions; `λ` remains a limit cardinal; the generic sequence is cofinal |
+| `Pairs` | the negative relation `λ ↛ (λ, 3, 3, …)²`, from a colouring of the pairs of `μ⁺` |
+| `Stepping`, `PairTools1`, `PairTools2`, `Delta`, `StepSimple`, `StepUpA`, `StepUpB` | for the positive side: GCH, squares, and the classical theorems on stepping up |
+| `Cases`, `SquareCase`, `MainB` | the statement follows from GCH and `□_κ` for singular `κ` |
+
+**`Transfer/`: forced statements**
+
+| Module | Content |
+|---|---|
+| `Forcing` | simple formulas, their forcing relation, truth lemma |
+| `Cohen` | the formula `Φ_V`; the Cohen forcing forces it; what follows from it |
+| `Magidor` | the formula `Φ_W`; Magidor's forcing forces it; it contradicts the statement |
+| `Main` | the formulas in plain words; names from tables of decided values |
+| `Literal` | the statement is false without `2 ≤ γ`, and also without `r < κ α` |
+| `Sanity` | the forcing relation is not trivial: examples |
+| `KnownCases` | cases of the statement that are theorems of ZFC; what every counterexample must look like |
+
+**`FirstOrder/`: provability in ZFC**
+
+| Module | Content |
+|---|---|
+| `Sentence`, `Reading` | the sentence `Q`; it means `Statement` |
+| `Tools`, `Forced`, `NotQ`, `Pull` | in the universe of names every condition forces the negation of `Q` |
+| `Final` | the theorems 2.1 and 2.3 |
+| `Textbook` | Cohen conditions as partial functions; one measure is enough; Jensen's principle with ordinals; theorem 2.4 |
+| `Controls` | `Q`, the axioms and the calculus in plain words |
+
+**`vendor/`** contains first-order logic, the axioms of ZFC, and the theory of names over the universe of sets from two other projects; see [`vendor/NOTICE`](vendor/NOTICE).

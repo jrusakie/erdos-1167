@@ -1,7 +1,7 @@
 import Erdos1167.Partition
 
 /-!
-# Definitions for Theorem B: GCH, Jensen's square, and the classical facts on stepping up
+# Definitions for the positive side: GCH, Jensen's square, and the classical facts on stepping up
 
 `Option Γ` is the set of colours `Γ` with one more colour `none`.
 -/
@@ -30,7 +30,7 @@ def Square (κ : Cardinal.{u}) : Prop :=
 /-- The targets `(a, (b)_J)`. -/
 def tg {J : Type u} (a b : Cardinal.{u}) : Option J → Cardinal.{u} := fun i => i.elim a fun _ => b
 
-/-- The remaining case of Theorem B (a conjecture of Erdős, Hajnal and Rado under GCH):
+/-- The remaining case of the positive side (a conjecture of Erdős, Hajnal and Rado under GCH):
 `κ⁺ ↛ (κ, (4)_{cf τ})³` for singular `κ`, `τ` with `cf κ = τ⁺`. -/
 def HypH : Prop := ∀ κ τ : Cardinal.{u}, Singular κ → Singular τ → κ.ord.cof = Order.succ τ →
   ∀ J : Type u, #J = τ.ord.cof → ¬ Arrow (Order.succ κ) 3 (tg (J := J) κ 4)

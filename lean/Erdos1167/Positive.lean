@@ -1,7 +1,7 @@
 import Erdos1167.Clusters
 
 /-!
-# T3, conclusion: the homogeneous set
+# The homogeneous set (compare 6.4 of Part I of the supplement)
 -/
 
 open Cardinal Set
@@ -23,7 +23,7 @@ def Zs (sb : WithTop I → K) (CC : L → I → Set K) (i : I) (ζ : L) : Set K 
 def VV (sb : WithTop I → K) (CC : L → I → Set K) (ζ : L) : Set K :=
   range sb ∪ (⋃ ζ' : Iio ζ, ⋃ i', CC ζ' i') ∪ ⋃ i', CC ζ i'
 
-/-- The configuration of section 6: branches `sb i` (`i < chi`) that split at the level `b`, the top
+/-- The configuration of section 6 of Part I of the supplement: branches `sb i` (`i < chi`) that split at the level `b`, the top
 `sb ⊤ = y`, the clusters `CC ζ i`, the levels `v i` of the clusters, and the condition `p₃`. -/
 structure Conf (o : Γ) (p₃ : S.M) where
   sb : WithTop I → K
@@ -476,7 +476,7 @@ theorem exists_conf [WellFoundedLT I] [WellFoundedLT L] (hF : CardinalInterFilte
 
 end Conf
 
-/-- **T3.** In `V`: typical points give the positive relation in the extension by `𝕄`. -/
+/-- **The positive relation.** In `V`: typical points give the positive relation in the extension by `𝕄`. -/
 theorem positive_relation {K L I Γ : Type u} [LinearOrder K] [WellFoundedLT K]
     [LinearOrder L] [WellFoundedLT L] [LinearOrder I] [WellFoundedLT I]
     (hL : (#L).IsRegular) (hLi : ∀ a : L, #(Iio a) < #L) (hLs : ∀ c < #L, 2 ^ c < #L)

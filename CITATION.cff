@@ -1,12 +1,13 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below."
-title: "Erdős Problem #1167 is independent of ZFC (if supercompact cardinals are consistent)"
-abstract: "From a supercompact cardinal, a model of ZFC in which the negative stepping-up implication of Erdős, Hajnal and Rado fails for pairs; under GCH and Jensen's square principle it holds for all parameters. Most of the proof is formalised in Lean 4. Produced with AI assistance (Claude, Anthropic); see the README. No human expert has reviewed it."
+message: "Please cite this work by the revision that you use."
+title: "Erdős Problem 1167: the general negative stepping-up lemma is independent of ZFC"
+abstract: "If ZFC with a supercompact cardinal is consistent, then ZFC neither proves nor refutes that 2^λ → (κ_α+1)^{r+1} implies λ → (κ_α)^r. The combinatorial and forcing arguments are proved in Lean 4, up to the statement that a countable model of ZFC violates the implication. That the hypothesis of this Lean theorem holds in a generic extension is proved on paper. Prepared with AI systems, as described in the paper."
+type: software
 authors:
   - family-names: Rusakiewicz Serna
     given-names: Juan
     alias: jrusakie
-date-released: "2026-12-22"
+date-released: "2026-12-24"
 license: Apache-2.0
 url: "https://github.com/jrusakie/erdos-1167"
 repository-code: "https://github.com/jrusakie/erdos-1167"

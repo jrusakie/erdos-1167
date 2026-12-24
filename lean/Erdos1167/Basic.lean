@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Definitions for the counterexample in Theorem A (b)
+# Definitions for the counterexample (Theorem 1 (b) of Part I of the supplement)
 
 Everything here is a definition of ZFC combinatorics. No model of set theory is mentioned:
 a colouring that lives in a forcing extension is represented by a *name* (`PName`), that is, by the
@@ -77,7 +77,7 @@ structure MagidorSystem (L I : Type u) [LinearOrder L] [LinearOrder I] (F : Filt
   /-- pure decision: on a measure one set, a name for an element of a small set is a `Q a`-name -/
   pure_decision : ∀ (S : Type u), #S < #L → ∀ (τ : PName M S) (a : L),
     ∃ T : PName (Q a) S, ∃ B ∈ F, ∀ q s, T.forces q s → τ.Val (cond a q B) s
-  /-- `𝕄` adds no new functions from `chi` to a set of size `≤ 2 ^ chi` -/
+  /-- `𝕄` adds no new functions from `chi` to a set of the ground model of size `≤ 2 ^ chi` -/
   no_new : ∀ (S : Type u), #S ≤ 2 ^ #I → ∀ (τ : I → PName M S) (p : M),
     ∃ p' ≤ p, ∃ f : I → S, ∀ i, (τ i).Val p' (f i)
 
@@ -139,7 +139,7 @@ def Extends {K L : Type u} (X' : Set K) (G' G : Finset K → L → Prop) : Prop 
   ∃ i : ℕ → L → L, (∀ n, Function.Injective (i n)) ∧
     ∀ v : Finset K, ↑v ⊆ X' → v.card ≤ 3 → ∀ x, (G v x ↔ G' v (i v.card x))
 
-/-- What the Cohen extension `V = V₀[g]` provides (Theorem T1, applied in `V₀`): a class of generic
+/-- What the Cohen extension `V = V₀[g]` provides (by the theorems of `Ground.lean`, applied in `V₀`): a class of generic
 systems, graded by the size of `X`, such that every function of `V` is captured after shrinking. -/
 structure CohenClass (K L : Type u) [LinearOrder K] [LinearOrder L] where
   sys : ℕ → Set (Set K × (Finset K → L → Prop))

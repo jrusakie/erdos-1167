@@ -1,0 +1,238 @@
+--- a/Lean4Lean/EquivManager.lean
++++ b/Lean4Lean/EquivManager.lean
+@@ -1,46 +1,27 @@
+-import Batteries.Data.UnionFind.Basic
+ import Lean4Lean.PtrEq
+ 
++/-!
++STRICT 3: a set of pairs of expressions that have been compared with a positive result. The original file uses a union-find structure. Its transitive closure may connect two
++expressions through an expression that contains a further free variable `x : A`; if `A` is empty, this says nothing about the two expressions.
++-/
+ namespace Lean4Lean
+ open Lean
+ 
+-abbrev EquivManager.NodeRef := Nat
+-open EquivManager
+-
+ structure EquivManager where
+-  uf : Batteries.UnionFind := {}
+-  toNodeMap : ExprMap NodeRef := {}
++  pairs : Std.HashSet (Expr × Expr) := {}
+ 
+ namespace EquivManager
+ 
+-def find (n : NodeRef) : StateM EquivManager NodeRef := fun m =>
+-  if h : n < m.uf.size then
+-    let ⟨uf, root, _⟩ := m.uf.find ⟨n, h⟩
+-    (root, { m with uf })
+-  else (n, m)
++def addEquiv (m : EquivManager) (e1 e2 : Expr) : EquivManager := { m with pairs := m.pairs.insert (e1, e2) }
+ 
+-def merge (m : EquivManager) (n1 n2 : NodeRef) : EquivManager :=
+-  if h1 : n1 < m.uf.size then
+-    if h2 : n2 < m.uf.size then
+-      { m with uf := m.uf.union ⟨n1, h1⟩ ⟨n2, h2⟩ }
+-    else m
+-  else m
+-
+-def toNode (e : Expr) : StateM EquivManager NodeRef := fun m => do
+-  if let some r := m.toNodeMap[e]? then
+-    return (r, m)
+-  let { uf, toNodeMap } := m
+-  let r := uf.size
+-  (r, { uf := uf.push, toNodeMap := toNodeMap.insert e r })
+-
+ variable (useHash : Bool) in
+ def isEquiv (e1 e2 : Expr) : StateM EquivManager Bool := do
+   if ptrEqExpr e1 e2 then return true
+   if useHash && e1.hash != e2.hash then return false
+   if e1.isBVar && e2.isBVar then return e1.bvarIdx! == e2.bvarIdx!
+-  let r1 ← find (← toNode e1)
+-  let r2 ← find (← toNode e2)
+-  if r1 == r2 then return true
++  if e1 == e2 then return true
++  let m ← get
++  if m.pairs.contains (e1, e2) || m.pairs.contains (e2, e1) then return true
+   let result ←
+     match e1, e2 with
+     | .const c1 l1, .const c2 l2 => pure <| c1 == c2 && l1 == l2
+@@ -53,12 +34,9 @@
+     | .proj _ i1 e1, .proj _ i2 e2 => pure (i1 == i2) <&&> isEquiv e1 e2
+     | .letE _ t1 v1 b1 _, .letE _ t2 v2 b2 _ => isEquiv t1 t2 <&&> isEquiv v1 v2 <&&> isEquiv b1 b2
+     | _, _ => return false
+-  if result then
+-    modify (merge · r1 r2)
++  if result then modify (addEquiv · e1 e2)
+   return result
+ termination_by e1
+ 
+-def addEquiv (m : EquivManager) (e1 e2 : Expr) : EquivManager :=
+-  let (r1, m) := toNode e1 m
+-  let (r2, m) := toNode e2 m
+-  merge m r1 r2
++end EquivManager
++end Lean4Lean
+--- a/Lean4Lean/Inductive/Reduce.lean	2026-12-23 18:18:38
++++ b/Lean4Lean/Inductive/Reduce.lean	2026-12-23 18:22:27
+@@ -78,8 +78,8 @@
+ and minor premises) and then to the fields of the constructor application; any arguments after the
+ major premise are re-applied to the result. -/
+ def inductiveReduceRec [Monad m] (env : Environment) (e : Expr)
+-    (whnf : Expr → m Expr) (inferType : Expr → m Expr) (isDefEq : Expr → Expr → m Bool) :
+-    m (Option Expr) := do
++    (whnf : Expr → m Expr) (inferType : Expr → m Expr) (isDefEq : Expr → Expr → m Bool)
++    (indexError : m Unit) : m (Option Expr) := do
+   let .const recFn ls := e.getAppFn | return none
+   let some (.recInfo info) := env.find? recFn | return none
+   let recArgs := e.getAppArgs
+@@ -96,6 +96,14 @@
+   let majorArgs := major.getAppArgs
+   if rule.nfields > majorArgs.size then return none
+   if ls.length != info.levelParams.length then return none
++  -- STRICT 6: the application up to the major premise is well typed, and so is the constructor application
++  _ ← inferType (mkAppRange (.const recFn ls) 0 (majorIdx + 1) recArgs)
++  let majorType ← whnf (← inferType major)
++  -- STRICT 7: the indices of the constructor application are those of the recursor application
++  let typeArgs := majorType.getAppArgs
++  if typeArgs.size != info.numParams + info.numIndices then indexError
++  for i in [:info.numIndices] do
++    unless ← isDefEq typeArgs[info.numParams + i]! recArgs[info.getFirstIndexIdx + i]! do indexError
+   let mut rhs := rule.rhs.instantiateLevelParams info.levelParams ls
+   -- get the parameters, motives and minor premises from the recursor application (recursor rules
+   -- don't need the indices, as these are determined by the constructor and its parameters/fields)
+--- a/Lean4Lean/Quot.lean	2026-12-23 18:18:38
++++ b/Lean4Lean/Quot.lean	2026-12-23 18:22:27
+@@ -102,13 +102,16 @@
+ Quot.ind p (Quot.mk r a) ... ⟶ p a ...
+ ```
+ -/
+-def quotReduceRec [Monad m] (e : Expr) (whnf : Expr → m Expr) : m (Option Expr) := do
++def quotReduceRec [Monad m] (e : Expr) (whnf : Expr → m Expr) (check : Expr → m Unit) : m (Option Expr) := do
+   let .const fn _ := e.getAppFn | return none
+   let cont mkPos argPos := do
+     let args := e.getAppArgs
+     if h : mkPos < args.size then
+       let mk ← whnf args[mkPos]
+       if !mk.isAppOfArity ``Quot.mk 3 then return none
++      -- STRICT 6: the application up to the major premise, and the major premise after reduction, are well typed
++      check (mkAppRange e.getAppFn 0 (mkPos + 1) args)
++      check mk
+       let mut r := Expr.app args[argPos]! mk.appArg!
+       let elimArity := mkPos + 1
+       if elimArity < args.size then
+--- a/Lean4Lean/TypeChecker.lean
++++ b/Lean4Lean/TypeChecker.lean
+@@ -138,7 +138,7 @@
+ exhaustion: it may also throw `.deterministicTimeout` or `.deepRecursion` on a typeable term).
+ Setting `inferOnly := true` optimizes to avoid unnecessary checks in the case that `e` is already
+ known to be well-typed. -/
+-def inferType (e : Expr) (inferOnly := true) : RecM Expr := fun m => m.inferType e inferOnly
++def inferType (e : Expr) (_inferOnly := true) : RecM Expr := fun m => m.inferType e false -- STRICT 1: always check
+ 
+ /-- Infers the type of lambda expression `e`. -/
+ def inferLambda (e : Expr) (inferOnly : Bool) : RecM Expr := loop #[] e where
+@@ -152,7 +152,7 @@
+       loop fvars body
+   | e => do
+     let r ← inferType (e.instantiateRev fvars) inferOnly
+-    let r := r.cheapBetaReduce
++    -- STRICT 2: no beta step without a test here
+     return (← getLCtx).mkForall fvars r
+ 
+ /-- Infers the type of for-all expression `e`. -/
+@@ -216,7 +216,7 @@
+       loop (fvars.push fv) body
+   | e => do
+     let r ← inferType (e.instantiateRev fvars) inferOnly
+-    let r := r.cheapBetaReduce
++    -- STRICT 2: no beta step without a test here
+     return (← getLCtx).mkForall fvars r
+ 
+ /-- Gets the universe level of the sort that `e`'s type is defeq to, failing if `e` is not
+@@ -366,9 +366,9 @@
+ def reduceRecursor (e : Expr) : RecM (Option Expr) := do
+   let env ← getEnv
+   if env.quotInit then
+-    if let some r ← quotReduceRec e whnf then
++    if let some r ← quotReduceRec e whnf (fun e => do _ ← inferType e) then
+       return r
+-  if let some r ← inductiveReduceRec env e whnf inferType isDefEq then
++  if let some r ← inductiveReduceRec env e whnf inferType isDefEq (throw <| .other "strict: indices in a recursor step") then
+     return r
+   return none
+ 
+@@ -388,6 +388,9 @@
+   let .const mkC _ := mk | return none
+   let env ← getEnv
+   let .ctorInfo mkInfo ← env.get mkC | return none
++  -- STRICT 4: the constructor application is complete and well typed
++  if args.size != mkInfo.numParams + mkInfo.numFields then return none
++  _ ← inferType c
+   return args[mkInfo.numParams + idx]?
+ 
+ /-- Reduces a projection of `struct` at index `idx` (when `struct` is reducible to a constructor
+@@ -423,16 +426,23 @@
+     e.withAppRev fun f0 rargs => do
+     -- the head may still be a let variable/binding, projection, or mdata-wrapped expression
+     let f ← whnfCore f0 cheapProj
+-    if let .lam _ _ body _ := f then
++    if let .lam _ dom body _ := f then
++      -- STRICT 5: every argument of a beta step has the type of the bound variable
++      let test (m : Nat) (dom : Expr) : RecM Unit := do
++        let a := rargs[rargs.size - 1 - m]!
++        let d := dom.instantiateRange (rargs.size - m) rargs.size rargs
++        unless ← isDefEq d (← inferType a) do
++          throw <| .other "strict: beta step with an argument of another type"
+       let rec loop m (f : Expr) : RecM Expr :=
+         let rec cont := do
+           let r := f.instantiateRange (rargs.size - m) rargs.size rargs
+           let r := r.mkAppRevRange 0 (rargs.size - m) rargs
+           save <|← whnfCore r cheapProj
+-        if let .lam _ _ body _ := f then
+-          if m < rargs.size then loop (m + 1) body
++        if let .lam _ dom body _ := f then
++          if m < rargs.size then do test m dom; loop (m + 1) body
+           else cont
+         else cont
++      test 0 dom
+       loop 1 body
+     else if f == f0 then
+       if let some r ← reduceRecursor e then
+@@ -449,6 +459,9 @@
+     save <|← whnfCore (body.instantiate1 val) cheapProj
+   | .proj _ idx s =>
+     if let some m ← reduceProj idx s cheapProj then
++      -- STRICT 4: the projection is well typed, and the field has the same type
++      unless ← isDefEq (← inferType e) (← inferType m) do
++        throw <| .other "strict: projection step to a term of another type"
+       save <|← whnfCore m cheapProj
+     else
+       save e
+@@ -835,14 +848,10 @@
+ 
+ /-- C++ `lazy_delta_proj_reduction`: for `t.idx =?= s.idx`, lazily delta-unfold the two
+ structures, and once that stalls compare the projected *fields* rather than the structures. -/
+-def lazyDeltaProjReduction (t s : Expr) (idx : Nat) : RecM Bool := do
++def lazyDeltaProjReduction (t s : Expr) (_idx : Nat) : RecM Bool := do
+   loop t s (← readThe Context).fuel.lazyDelta
+ where
+-  finish tn sn := do
+-    if let some tf ← reduceProjCore idx tn then
+-      if let some sf ← reduceProjCore idx sn then
+-        return ← isDefEqCore tf sf
+-    isDefEqCore tn sn
++  finish tn sn := isDefEqCore tn sn -- STRICT 4: fields are compared only after a tested reduction
+   loop tn sn
+   | 0 => throw .deterministicTimeout
+   | fuel+1 => do
+@@ -872,8 +881,9 @@
+   let tType ← whnf (← inferType t)
+   let .const I _ := tType.getAppFn | return false
+   let env ← getEnv
+-  let .inductInfo { isRec := false, ctors := [c], numIndices := 0, .. } ← env.get I
++  let .inductInfo { isRec := false, ctors := [c], numIndices := 0, numParams, .. } ← env.get I
+     | return false
++  if tType.getAppNumArgs != numParams then return false -- STRICT 8: `tType` is not a partial application
+   let .ctorInfo { numFields := 0, .. } ← env.get c | return false
+   isDefEqCore tType (← inferType s)
+ 

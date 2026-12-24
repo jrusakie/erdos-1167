@@ -1,7 +1,7 @@
 import Erdos1167.Levels
 
 /-!
-# T3, continued: sequences of typical points, branches and clusters
+# Sequences of typical points, branches and clusters (compare 6.2 and 6.3 of Part I of the supplement)
 -/
 
 open Cardinal Set

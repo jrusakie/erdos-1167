@@ -2,10 +2,10 @@ import Erdos1167.Stepping
 import Erdos1167.Pairs
 
 /-!
-# The remaining case of Theorem B: `κ⁺ ↛ (κ, (4)_{cf τ})³` from Jensen's square
+# The remaining case of the positive side: `κ⁺ ↛ (κ, (4)_{cf τ})³` from Jensen's square
 
 Let `κ`, `τ` be singular cardinals with `cf κ = τ⁺ = 2 ^ τ`, and assume `□_κ`. Then `κ⁺ ↛ (κ, (4)_{cf τ})³` (`not_arrow_of_square`).
-This is section 3 of `positive.md`; the proof is due to DotCSV (manuscript *Walks and a partition problem at singular cardinals*, 2026).
+This is section 3 of Part II of the supplement; the proof is due to DotCSV (manuscript *Walks and a partition problem at singular cardinals*, 2026).
 
 * `exists_scale`: the function `a : cardinals < κ → cf κ` of 3.2.
 * `exists_clubs`: the sets `C t` of `□_κ`, completed by `C (s + 1) = {s}`.
@@ -534,7 +534,7 @@ theorem exists_mix {J : Type u} (hJ : ℵ₀ ≤ #J) : ∃ mix : Option J → Op
 end SQ
 
 open SQ in
-/-- The remaining case of Theorem B: `κ⁺ ↛ (κ, (4)_{cf τ})³` if `κ` and `τ` are singular, `cf κ = τ⁺ = 2 ^ τ`, and `□_κ` holds. -/
+/-- The remaining case of the positive side: `κ⁺ ↛ (κ, (4)_{cf τ})³` if `κ` and `τ` are singular, `cf κ = τ⁺ = 2 ^ τ`, and `□_κ` holds. -/
 theorem not_arrow_of_square {κ τ : Cardinal.{u}} (hκ : Singular κ) (hτ : Singular τ) (hcf : κ.ord.cof = Order.succ τ)
     (h2 : 2 ^ τ = Order.succ τ) (hsq : Square κ) {J : Type u} (hJ : #J = τ.ord.cof) :
     ¬ Arrow (Order.succ κ) 3 (tg (J := J) κ 4) := by

@@ -3,7 +3,7 @@ import Erdos1167.PairTools2
 import Erdos1167.Pairs
 
 /-!
-# Theorem B: the case analysis (sections 2 and 4 of `positive.md`)
+# The positive side: the case analysis (sections 2 and 4 of Part II of the supplement)
 
 `statement_of_facts`: GCH, the classical facts (K1)–(K7) on stepping up and `HypH` imply the statement of problem 1167.
 
@@ -872,7 +872,7 @@ end Cases
 
 /-! ### All exponents -/
 
-/-- GCH, the classical facts (K1)–(K7) and `HypH` imply the statement of problem 1167 (Theorem B without the square principle). -/
+/-- GCH, the classical facts (K1)–(K7) and `HypH` imply the statement of problem 1167. No square principle is assumed. -/
 theorem statement_of_facts (hG : GCH.{u}) (h1 : K1big.{u}) (h1f : K1fin.{u}) (h13 : K1three.{u}) (h12 : K1two.{u})
     (h2 : K2.{u}) (h3 : K3.{u}) (h3' : K3'.{u}) (h5 : K5.{u}) (h6 : K6.{u}) (h7 : K7.{u}) (hH : HypH.{u}) :
     Statement.{u} := by

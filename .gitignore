@@ -1,12 +1,6 @@
-# Local tooling and downloaded/copyrighted sources (cited by URL in RESEARCH.md)
-.venv/
-sources/
-.backup/
 .DS_Store
-submission/
+.venv/
+__pycache__/
 
 # Lean build products
-lean/.lake/
-
-# Internal work notes
-lean/blueprints/
+.lake/

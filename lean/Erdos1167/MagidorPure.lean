@@ -1,7 +1,7 @@
 import Erdos1167.Magidor
 
 /-!
-# T4: pure decision for Magidor's forcing
+# Pure decision for Magidor's forcing
 
 The main result is `exists_pure`: if `α` carries a measure, `a < α` and `τ` is a name for an element of a set of size `< |α|`,
 then there is one measure one set `B` such that densely many lower parts `w` below `a` decide `τ` together with `B`.

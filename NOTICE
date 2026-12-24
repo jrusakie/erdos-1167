@@ -1,0 +1,28 @@
+Erdős problem 1167: the general negative stepping-up lemma is independent of ZFC
+Copyright 2026 Juan Rusakiewicz Serna. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Material from other projects
+
+lean/Erdos1167/Partition.lean
+  The definition Combinatorics.cardinalPartitionRel and the proposition Erdos1167.Statement are copied from
+  https://github.com/google-deepmind/formal-conjectures, commit e67fd72ee1f47cc0f1056536be90f642ba124d55, files
+  FormalConjecturesForMathlib/Combinatorics/SetTheory/PartitionRelation.lean and FormalConjectures/ErdosProblems/1167.lean.
+  Copyright 2026 The Formal Conjectures Authors. Apache License 2.0. The theorem is written as a definition of a proposition.
+
+checks/upstream/
+  Unchanged copies of the same two files, as text. Lean does not read them.
+
+lean/vendor/OAI/, lean/vendor/ForcingToolkit/
+  First-order logic, the axioms of ZFC, and names over the universe of sets, from https://github.com/openai/math and
+  https://github.com/fireflySentinel-experiments/open-coloring-axiom. Apache License 2.0. The commits and the changes are listed
+  in lean/vendor/NOTICE.
+
+Mathematical sources of the formal proofs
+
+  lean/Erdos1167/SquareCase.lean follows an argument of DotCSV, "Walks and a partition problem at singular cardinals"
+  (manuscript, 20 December 2026, https://github.com/dotcsv/ErdosProblems/tree/main/problems/1218).
+  lean/Erdos1167/Delta.lean, StepSimple.lean, StepUpA.lean and StepUpB.lean follow P. Erdős, A. Hajnal, A. Máté, R. Rado,
+  "Combinatorial set theory: partition relations for cardinals", North-Holland, 1984.
+  Magidor.lean and the files that depend on it formalise the forcing of M. Magidor, "Changing cofinality of cardinals",
+  Fund. Math. 99 (1978). Solovay.lean formalises an argument of R. M. Solovay, "Strongly compact cardinals and the GCH" (1974).
+  The other sources are cited in the paper.
