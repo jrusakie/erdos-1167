@@ -1,0 +1,79 @@
+--- a/ClosureMain.lean
++++ b/ClosureMain.lean
+@@ -68,21 +68,46 @@
+       let p := (exprs c).toArray.flatMap fun e => (((projNames e).run ({}, #[])).run.2).2
+       closure find ((used c).toList ++ p.toList ++ rest) (m.insert n c)
+ 
++-- Local harness. Change the index of the consistency proof, keeping
++-- the original type and all the other declarations untouched.
++def switchVariable : Expr → Option Expr
++  | .lam n t b bi => (switchVariable b).map (fun r => Expr.lam n t r bi)
++  | .app (.app f (.bvar 0)) (.bvar 1) => some (.app (.app f (.bvar 1)) (.bvar 1))
++  | _ => none
++
++-- Use the very entry point called by Replay.addDecl. Read its structured
++-- exception tag before pretty-printing, without changing any checker rule.
++-- Each copy has a fresh name and sees the same immutable environment.
++def trial (env : Lean.Kernel.Environment) (n : Name) (typeTest : Bool) : IO Unit := do
++  let some (.thmInfo t) := env.constants.find? n | throw <| IO.userError s!"missing {n}"
++  let name := n ++ `testCopy
++  let copy := { t with name := name, all := [name] }
++  match Lean4Lean.addDecl env (.thmDecl copy) true with
++  | .error _ => throw <| IO.userError s!"valid control failed {n}"
++  | .ok _ => IO.println s!"VALID {n}"
++  let bad ← if typeTest then pure { copy with type := .const ``False [] } else do
++    let some v := switchVariable t.value | throw <| IO.userError s!"control shape {n}"
++    pure { copy with value := v }
++  match Lean4Lean.addDecl env (.thmDecl bad) true with
++  | .error (.declTypeMismatch ..) =>
++    unless typeTest do throw <| IO.userError s!"unexpected declaration error in {n}"
++    IO.println s!"REJECTED {n} declTypeMismatch"
++  | .error (.appTypeMismatch ..) =>
++    if typeTest then throw <| IO.userError s!"unexpected application error in {n}"
++    IO.println s!"REJECTED {n} appTypeMismatch"
++  | .error _ => throw <| IO.userError s!"different rejection {n}"
++  | .ok _ => throw <| IO.userError s!"invalid declaration accepted {n}"
++
+ unsafe def run (args : List String) : IO UInt32 := do
+   let mods :: roots := args | IO.eprintln "usage: MODULES ROOT ..."; return 2
+   initSearchPath (← findSysroot)
+-  let corrupt := roots.contains "--corrupt"
+-  let roots := (roots.filter (!·.startsWith "--")).map (·.toName)
++  let roots := roots.map (·.toName)
++  if roots.isEmpty then return 2
+   let mods := (mods.splitOn ",").toArray.map fun m => ({ module := m.toName } : Import)
+   let env ← importModules mods {} (trustLevel := 0)
+   for r in roots do
+     if (env.find? r).isNone then IO.eprintln s!"unknown constant {r}"; return 2
+-  let mut m := closure (env.find? ·) roots {}
+-  if corrupt then
+-    -- control: the first root gets the type `False`
+-    let r := roots.head!
+-    if let some (.thmInfo i) := m[r]? then
+-      m := (closure (env.find? ·) [``False] m).insert r (.thmInfo { i with type := .const ``False [], levelParams := i.levelParams })
++  let m := closure (env.find? ·) roots {}
+   let count (p : ConstantInfo → Bool) := m.fold (init := 0) fun k _ c => if p c then k + 1 else k
+   let ax := m.fold (init := #[]) fun a n c => if c matches .axiomInfo _ then a.push n else a
+   let bad := m.fold (init := #[]) fun a n c => if c.isUnsafe || c.isPartial then a.push n else a
+@@ -96,7 +121,20 @@
+   IO.println s!"type annotations that occur {ann.filter m.contains}; all are the identity: {ann.all ident}"
+   unless bad.isEmpty && ann.all ident do return 1
+   let t0 ← IO.monoMsNow
+-  let (k, _) ← Lean4Lean.Replay.replay { newConstants := m, checkQuot := false } (.empty `closure (stage₁ := false))
++  let (k, rebuilt) ← Lean4Lean.Replay.replay { newConstants := m, checkQuot := false } (.empty `closure (stage₁ := false))
++  for r in roots do
++    let some (.thmInfo t) := rebuilt.constants.find? r | IO.eprintln s!"unreplayed theorem {r}"; return 2
++    let some (.thmInfo u) := m[r]? | IO.eprintln s!"theorem missing from closure {r}"; return 2
++    unless t.type == u.type && t.value == u.value do IO.eprintln s!"changed theorem {r}"; return 2
++    IO.println s!"REPLAYED {r}"
++  trial rebuilt roots.head! true
++  trial rebuilt `Erdos1167.Certificate.weaken_consistency false
++  if let some path ← IO.getEnv "L4L_INVENTORY" then
++    let f ← IO.FS.Handle.mk path .write
++    for n in (m.toList.map Prod.fst) do
++      unless (rebuilt.constants.find? n).isSome do IO.eprintln s!"missing declaration {n}"; return 2
++      f.putStrLn n.toString
++    f.flush
+   IO.println s!"checked {k} declarations in {(← IO.monoMsNow) - t0} ms"
+   return 0
+ 

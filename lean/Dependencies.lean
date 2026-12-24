@@ -1,11 +1,4 @@
-import Transfer.Main
-import Transfer.Literal
-import Transfer.Sanity
-import Transfer.KnownCases
-import Erdos1167
-import FirstOrder.Final
-import FirstOrder.Controls
-import FirstOrder.Textbook
+import Enlace.Todos
 
 /-!
 # What the theorems depend on

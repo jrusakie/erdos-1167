@@ -1,5 +1,3 @@
-# 2026-12-24 00:36 UTC  lake env lean CheckControls.lean
-self test: 10 cases passed
 @Fm.truth : ∀ {P : Type u_1} [inst : Preorder P] {G : Set P} {𝒩 : (X S : Type u_1) → Set (X → PName P S)},
   G.Nonempty →
     (∀ p ∈ G, ∀ q ∈ G, ∃ r ∈ G, r ≤ p ∧ r ≤ q) →
@@ -536,4 +534,3 @@ Textbook.not_refutable_of_jensen : GCH →
         (OAI.PartitionConsistency.SetLanguage.ZF ∪ {OAI.PartitionConsistency.SetLanguage.AC})
         (OAI.PartitionConsistency.Formula.neg FO.Q)
 'Erdos1167.Textbook.not_refutable_of_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
-72 lists of axioms, one for each theorem; no axiom except propext, Classical.choice, Quot.sound

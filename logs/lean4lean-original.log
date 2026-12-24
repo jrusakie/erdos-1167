@@ -1,16 +1,147 @@
-# 2026-12-24 00:51 UTC  checker/lean4lean.sh, original variant
+# 2026-12-24 12:23 UTC  checker/lean4lean.sh, original variant
 Lean4Lean commit d51e8adaabaaed19d838adbece49757d2a770b3c
 Build completed successfully (62 jobs).
 == the theorems in roots.txt
-roots [Erdos1167.FO.faithful, Erdos1167.forced_PhiV, Erdos1167.FO.exists_model, Erdos1167.FO.not_provable, Erdos1167.FO.consistent_not_Q, Erdos1167.FO.not_refutable, Erdos1167.statement_of_gch_of_square, Erdos1167.Textbook.statement_of_gch_of_jensen, Erdos1167.Textbook.not_refutable_of_jensen, Erdos1167.holds_of_generic, Erdos1167.exists_name_of_table, Erdos1167.default_needed, Erdos1167.PhiV_holds_iff, Erdos1167.stepF_holds_iff, Erdos1167.PhiW_holds_iff, Erdos1167.exists_forced_PhiW, Erdos1167.exists_forced_PhiW_full, Erdos1167.not_statement_of_holds, Erdos1167.not_statement_of_generic, Erdos1167.positive_relation_magidor, Erdos1167.SupercompactUpTo.exists_mu, Erdos1167.Textbook.denseIn_toAdd, Erdos1167.Textbook.forced_PhiV_add, Erdos1167.Textbook.supercompactUpTo_of_one, Erdos1167.Textbook.square_of_jensen, Erdos1167.not_statement_without_two_colours, Erdos1167.not_statement_with_small_target, Erdos1167.forced_unit_iff, Erdos1167.not_forced_both, Erdos1167.newF_not_holds, Erdos1167.newF_forced, Erdos1167.fr_four_empty, Erdos1167.FO.Controls.realize_Q, Erdos1167.FO.Controls.realize_extensionality, Erdos1167.FO.Controls.realize_emptySet, Erdos1167.FO.Controls.realize_pairing, Erdos1167.FO.Controls.realize_union, Erdos1167.FO.Controls.realize_powerSet, Erdos1167.FO.Controls.realize_infinity, Erdos1167.FO.Controls.realize_foundation, Erdos1167.FO.Controls.realize_separation, Erdos1167.FO.Controls.realize_replacement, Erdos1167.FO.Controls.realize_AC, Erdos1167.FO.Controls.derives_iff, Erdos1167.KnownCases.palette_or_quartet, Erdos1167.KnownCases.countable_target, Erdos1167.KnownCases.pairs_three_cases, Erdos1167.KnownCases.two_infinite_or_large, Erdos1167.KnownCases.large_exponent, Erdos1167.KnownCases.remaining_cases, Erdos1167.KnownCases.two_pow_lt_of_arrow, Erdos1167.KnownCases.counterexample_shape, Erdos1167.KnownCases.cof_gt_of_arrow, Erdos1167.KnownCases.shape_of_holds, Erdos1167.KnownCases.statement_of_gch_of_weak_square, Erdos1167.CoherentSeq.dense_decide, Erdos1167.CoherentSeq.exists_club]
-constants 16912: theorems 10991, definitions 4403, inductive types 463, constructors 583, recursors 463
+binary sha256 18109fbdeca7f114f9d7fbfada73aeb88a8e7f819b5cd7dc33e2039be3f50ce3
+roots [Erdos1167.Certificate.independence_of_zfc, Erdos1167.Certificate.joint_relative_consistency, Erdos1167.Certificate.positive_relative_consistency, Erdos1167.Certificate.negative_relative_consistency, Erdos1167.Certificate.positive_nonrefutability, Erdos1167.Certificate.positive_consistency, Control1167.positive, Control1167.negative, Control1167.joint, Control1167.independence, Control1167.nonrefutation, Erdos1167.Certificate.assemble, Erdos1167.Certificate.consistent_iff_closed_of_ZF, Erdos1167.Certificate.zero_variables_insufficient, Erdos1167.Certificate.Internal.sc_iff, Erdos1167.Certificate.Internal.zfc_iff, Erdos1167.Certificate.Internal.q_iff, Erdos1167.Certificate.Internal.supercompact_world, Erdos1167.Certificate.Measure.faithful_SC, Erdos1167.Certificate.Measure.supercompact_iff, Erdos1167.Certificate.Measure.local_iff, Erdos1167.Certificate.Names.local_graph, Erdos1167.Certificate.Names.cohen_ordinary, Erdos1167.Certificate.Squares.jensen_of_hasSquare, Erdos1167.Certificate.Transfer.positive_interface, Erdos1167.Certificate.Transfer.negative_interface, Puente.Tables.local_graph, Puente.Tables.onto, Puente.Fragment.Form.truth, Puente.Fragment.Form.simple_ordinary, Puente.Fragment.Form.closed_ordinary, Puente.Enlace.input, Puente.Enlace.output, Puente.Enlace.internalize_iff, InfinitaryCombinatorics.Jensen.Square.constructible, YesMetaZFC.SetTheory.InnerModel.js_gch_l, Puente.Enlace.jensen_consistency, Puente.Enlace.unconditional_jensen, Puente.Enlace.continuum, Puente.Enlace.walks, Puente.Enlace.positive_of_nsu, Puente.Walk.nsu, Puente.Reading.faithful, Puente.internal_super, Puente.Prepare.Schedule.Base.master_exists, Puente.Prepare.Schedule.Base.action, Puente.Action.normal, Puente.Prepare.Schedule.Factor.normal, Puente.Prepare.Schedule.Projects.upper_gen, Puente.Solovay.sch, Puente.PartialSC.witness, Puente.Mag.coherent_sequence, Puente.Mag.Sequence.Name.pure, Puente.Mag.Sequence.old, Puente.Mag.Sequence.no_fold, Puente.Mag.Sequence.limit, Puente.Mag.Sequence.cof, Puente.Mag.Sequence.obstruction, Puente.Cohen.three, Puente.Cohen.Layer.transfer, Puente.Points.Window.Ready.extend, Puente.Mag.Levels.triples_magidor, Puente.counterexample, Puente.Reading.reject_pairs, Puente.Reading.accept_triples, Puente.Reading.failure, Control1167.internal_preparation, Control1167.prepared_cohen, Control1167.after_cohen, Control1167.after_magidor, Control1167.same_world, Erdos1167.FO.faithful, Erdos1167.forced_PhiV, Erdos1167.FO.exists_model, Erdos1167.FO.not_provable, Erdos1167.FO.consistent_not_Q, Erdos1167.FO.not_refutable, Erdos1167.statement_of_gch_of_square, Erdos1167.Textbook.statement_of_gch_of_jensen, Erdos1167.Textbook.not_refutable_of_jensen, Erdos1167.holds_of_generic, Erdos1167.exists_name_of_table, Erdos1167.default_needed, Erdos1167.PhiV_holds_iff, Erdos1167.stepF_holds_iff, Erdos1167.PhiW_holds_iff, Erdos1167.exists_forced_PhiW, Erdos1167.exists_forced_PhiW_full, Erdos1167.not_statement_of_holds, Erdos1167.not_statement_of_generic, Erdos1167.positive_relation_magidor, Erdos1167.SupercompactUpTo.exists_mu, Erdos1167.Textbook.denseIn_toAdd, Erdos1167.Textbook.forced_PhiV_add, Erdos1167.Textbook.supercompactUpTo_of_one, Erdos1167.Textbook.square_of_jensen, Erdos1167.not_statement_without_two_colours, Erdos1167.not_statement_with_small_target, Erdos1167.forced_unit_iff, Erdos1167.not_forced_both, Erdos1167.newF_not_holds, Erdos1167.newF_forced, Erdos1167.fr_four_empty, Erdos1167.FO.Controls.realize_Q, Erdos1167.FO.Controls.realize_extensionality, Erdos1167.FO.Controls.realize_emptySet, Erdos1167.FO.Controls.realize_pairing, Erdos1167.FO.Controls.realize_union, Erdos1167.FO.Controls.realize_powerSet, Erdos1167.FO.Controls.realize_infinity, Erdos1167.FO.Controls.realize_foundation, Erdos1167.FO.Controls.realize_separation, Erdos1167.FO.Controls.realize_replacement, Erdos1167.FO.Controls.realize_AC, Erdos1167.FO.Controls.derives_iff, Erdos1167.KnownCases.palette_or_quartet, Erdos1167.KnownCases.countable_target, Erdos1167.KnownCases.pairs_three_cases, Erdos1167.KnownCases.two_infinite_or_large, Erdos1167.KnownCases.large_exponent, Erdos1167.KnownCases.remaining_cases, Erdos1167.KnownCases.two_pow_lt_of_arrow, Erdos1167.KnownCases.counterexample_shape, Erdos1167.KnownCases.cof_gt_of_arrow, Erdos1167.KnownCases.shape_of_holds, Erdos1167.KnownCases.statement_of_gch_of_weak_square, Erdos1167.CoherentSeq.dense_decide, Erdos1167.CoherentSeq.exists_club]
+constants 28072: theorems 19050, definitions 6923, inductive types 629, constructors 831, recursors 629
 axioms #[propext, Classical.choice, Quot.sound]; unsafe or partial #[]; nested or mutual inductive types #[]; autoParam present false; Lean.Syntax present false
 type annotations that occur [outParam]; all are the identity: true
-checked 15866 declarations in 5945 ms
+REPLAYED Erdos1167.Certificate.independence_of_zfc
+REPLAYED Erdos1167.Certificate.joint_relative_consistency
+REPLAYED Erdos1167.Certificate.positive_relative_consistency
+REPLAYED Erdos1167.Certificate.negative_relative_consistency
+REPLAYED Erdos1167.Certificate.positive_nonrefutability
+REPLAYED Erdos1167.Certificate.positive_consistency
+REPLAYED Control1167.positive
+REPLAYED Control1167.negative
+REPLAYED Control1167.joint
+REPLAYED Control1167.independence
+REPLAYED Control1167.nonrefutation
+REPLAYED Erdos1167.Certificate.assemble
+REPLAYED Erdos1167.Certificate.consistent_iff_closed_of_ZF
+REPLAYED Erdos1167.Certificate.zero_variables_insufficient
+REPLAYED Erdos1167.Certificate.Internal.sc_iff
+REPLAYED Erdos1167.Certificate.Internal.zfc_iff
+REPLAYED Erdos1167.Certificate.Internal.q_iff
+REPLAYED Erdos1167.Certificate.Internal.supercompact_world
+REPLAYED Erdos1167.Certificate.Measure.faithful_SC
+REPLAYED Erdos1167.Certificate.Measure.supercompact_iff
+REPLAYED Erdos1167.Certificate.Measure.local_iff
+REPLAYED Erdos1167.Certificate.Names.local_graph
+REPLAYED Erdos1167.Certificate.Names.cohen_ordinary
+REPLAYED Erdos1167.Certificate.Squares.jensen_of_hasSquare
+REPLAYED Erdos1167.Certificate.Transfer.positive_interface
+REPLAYED Erdos1167.Certificate.Transfer.negative_interface
+REPLAYED Puente.Tables.local_graph
+REPLAYED Puente.Tables.onto
+REPLAYED Puente.Fragment.Form.truth
+REPLAYED Puente.Fragment.Form.simple_ordinary
+REPLAYED Puente.Fragment.Form.closed_ordinary
+REPLAYED Puente.Enlace.input
+REPLAYED Puente.Enlace.output
+REPLAYED Puente.Enlace.internalize_iff
+REPLAYED InfinitaryCombinatorics.Jensen.Square.constructible
+REPLAYED YesMetaZFC.SetTheory.InnerModel.js_gch_l
+REPLAYED Puente.Enlace.jensen_consistency
+REPLAYED Puente.Enlace.unconditional_jensen
+REPLAYED Puente.Enlace.continuum
+REPLAYED Puente.Enlace.walks
+REPLAYED Puente.Enlace.positive_of_nsu
+REPLAYED Puente.Walk.nsu
+REPLAYED Puente.Reading.faithful
+REPLAYED Puente.internal_super
+REPLAYED Puente.Prepare.Schedule.Base.master_exists
+REPLAYED Puente.Prepare.Schedule.Base.action
+REPLAYED Puente.Action.normal
+REPLAYED Puente.Prepare.Schedule.Factor.normal
+REPLAYED Puente.Prepare.Schedule.Projects.upper_gen
+REPLAYED Puente.Solovay.sch
+REPLAYED Puente.PartialSC.witness
+REPLAYED Puente.Mag.coherent_sequence
+REPLAYED Puente.Mag.Sequence.Name.pure
+REPLAYED Puente.Mag.Sequence.old
+REPLAYED Puente.Mag.Sequence.no_fold
+REPLAYED Puente.Mag.Sequence.limit
+REPLAYED Puente.Mag.Sequence.cof
+REPLAYED Puente.Mag.Sequence.obstruction
+REPLAYED Puente.Cohen.three
+REPLAYED Puente.Cohen.Layer.transfer
+REPLAYED Puente.Points.Window.Ready.extend
+REPLAYED Puente.Mag.Levels.triples_magidor
+REPLAYED Puente.counterexample
+REPLAYED Puente.Reading.reject_pairs
+REPLAYED Puente.Reading.accept_triples
+REPLAYED Puente.Reading.failure
+REPLAYED Control1167.internal_preparation
+REPLAYED Control1167.prepared_cohen
+REPLAYED Control1167.after_cohen
+REPLAYED Control1167.after_magidor
+REPLAYED Control1167.same_world
+REPLAYED Erdos1167.FO.faithful
+REPLAYED Erdos1167.forced_PhiV
+REPLAYED Erdos1167.FO.exists_model
+REPLAYED Erdos1167.FO.not_provable
+REPLAYED Erdos1167.FO.consistent_not_Q
+REPLAYED Erdos1167.FO.not_refutable
+REPLAYED Erdos1167.statement_of_gch_of_square
+REPLAYED Erdos1167.Textbook.statement_of_gch_of_jensen
+REPLAYED Erdos1167.Textbook.not_refutable_of_jensen
+REPLAYED Erdos1167.holds_of_generic
+REPLAYED Erdos1167.exists_name_of_table
+REPLAYED Erdos1167.default_needed
+REPLAYED Erdos1167.PhiV_holds_iff
+REPLAYED Erdos1167.stepF_holds_iff
+REPLAYED Erdos1167.PhiW_holds_iff
+REPLAYED Erdos1167.exists_forced_PhiW
+REPLAYED Erdos1167.exists_forced_PhiW_full
+REPLAYED Erdos1167.not_statement_of_holds
+REPLAYED Erdos1167.not_statement_of_generic
+REPLAYED Erdos1167.positive_relation_magidor
+REPLAYED Erdos1167.SupercompactUpTo.exists_mu
+REPLAYED Erdos1167.Textbook.denseIn_toAdd
+REPLAYED Erdos1167.Textbook.forced_PhiV_add
+REPLAYED Erdos1167.Textbook.supercompactUpTo_of_one
+REPLAYED Erdos1167.Textbook.square_of_jensen
+REPLAYED Erdos1167.not_statement_without_two_colours
+REPLAYED Erdos1167.not_statement_with_small_target
+REPLAYED Erdos1167.forced_unit_iff
+REPLAYED Erdos1167.not_forced_both
+REPLAYED Erdos1167.newF_not_holds
+REPLAYED Erdos1167.newF_forced
+REPLAYED Erdos1167.fr_four_empty
+REPLAYED Erdos1167.FO.Controls.realize_Q
+REPLAYED Erdos1167.FO.Controls.realize_extensionality
+REPLAYED Erdos1167.FO.Controls.realize_emptySet
+REPLAYED Erdos1167.FO.Controls.realize_pairing
+REPLAYED Erdos1167.FO.Controls.realize_union
+REPLAYED Erdos1167.FO.Controls.realize_powerSet
+REPLAYED Erdos1167.FO.Controls.realize_infinity
+REPLAYED Erdos1167.FO.Controls.realize_foundation
+REPLAYED Erdos1167.FO.Controls.realize_separation
+REPLAYED Erdos1167.FO.Controls.realize_replacement
+REPLAYED Erdos1167.FO.Controls.realize_AC
+REPLAYED Erdos1167.FO.Controls.derives_iff
+REPLAYED Erdos1167.KnownCases.palette_or_quartet
+REPLAYED Erdos1167.KnownCases.countable_target
+REPLAYED Erdos1167.KnownCases.pairs_three_cases
+REPLAYED Erdos1167.KnownCases.two_infinite_or_large
+REPLAYED Erdos1167.KnownCases.large_exponent
+REPLAYED Erdos1167.KnownCases.remaining_cases
+REPLAYED Erdos1167.KnownCases.two_pow_lt_of_arrow
+REPLAYED Erdos1167.KnownCases.counterexample_shape
+REPLAYED Erdos1167.KnownCases.cof_gt_of_arrow
+REPLAYED Erdos1167.KnownCases.shape_of_holds
+REPLAYED Erdos1167.KnownCases.statement_of_gch_of_weak_square
+REPLAYED Erdos1167.CoherentSeq.dense_decide
+REPLAYED Erdos1167.CoherentSeq.exists_club
+VALID Erdos1167.Certificate.independence_of_zfc
+REJECTED Erdos1167.Certificate.independence_of_zfc declTypeMismatch
+VALID Erdos1167.Certificate.weaken_consistency
+REJECTED Erdos1167.Certificate.weaken_consistency appTypeMismatch
+checked 26612 declarations in 14051 ms
 exit 0
-== control: the first theorem of roots.txt gets the type False (must be rejected)
-uncaught exception: at Erdos1167.FO.faithful: (kernel) declaration type mismatch, 'Erdos1167.FO.faithful' has type
-exit 1
+VERIFIED INVENTORY 28072 fa63514cedbac22b5dd63b298323abe0eba6c3687226af6494f7e440e195978d
 == controls for the conversion steps
 beta, argument outside the domain: accepted
 beta, well typed: accepted

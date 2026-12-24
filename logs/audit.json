@@ -1,0 +1,20 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "AxiomAudit.lean"
+  ],
+  "cwd": "$ROOT/lean",
+  "elapsed": 9.631,
+  "end": "2026-12-24T12:22:50+00:00",
+  "exit": 0,
+  "length": 938,
+  "maxrss_children_so_far": 6200115200,
+  "name": "audit",
+  "paths_normalized": false,
+  "raw_sha256": "e8d5993365e1bad787b634657e3be354ee164e80abd72d60b5d21a02a0d284fa",
+  "session": "6cedc1ac21d9db11e8744b45c9bc629d",
+  "sha256": "e8d5993365e1bad787b634657e3be354ee164e80abd72d60b5d21a02a0d284fa",
+  "start": "2026-12-24T12:22:41+00:00"
+}

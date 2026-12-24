@@ -1,0 +1,6 @@
+root inventory verified 128 9aa6685e539561dbbe4f31185b0fbe6cf894787c647083ce2a92495448aa6555
+PIN lean4lean d51e8adaabaaed19d838adbece49757d2a770b3c 34793734aa008f6faa9ee6cc1a30df1f3def085c https://github.com/digama0/lean4lean
+PIN lean4export 076e8e57707e813375e8f9da8bf989799ace9680 453ea26e6e04de481ae90be77bf1677e6759465c https://github.com/leanprover/lean4export
+PIN batteries f2effa3d803fda822b1f97b806c47cf2adfbcbc2 d6c196fbbaafd91f64547af4d95a36bd17d50c38 https://github.com/leanprover-community/batteries
+lean4lean, original: 26612 declarations checked; controls passed
+lean4lean, strict: 26612 declarations checked; controls passed

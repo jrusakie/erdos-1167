@@ -1,7 +1,7 @@
 {
   "export_file_path": "main.ndjson",
   "use_stdin": false,
-  "num_threads": 5,
+  "num_threads": 2,
   "stack_size_bytes": 1073741824,
   "permitted_axioms": [
     "propext",
@@ -12,6 +12,13 @@
   "nat_extension": true,
   "string_extension": true,
   "pp_declars": [
+    "Erdos1167.Certificate.independence_of_zfc",
+    "Erdos1167.Certificate.joint_relative_consistency",
+    "Erdos1167.Certificate.positive_relative_consistency",
+    "Erdos1167.Certificate.negative_relative_consistency",
+    "Erdos1167.Certificate.positive_nonrefutability",
+    "Erdos1167.Certificate.SC",
+    "Erdos1167.FO.Q",
     "Erdos1167.Statement",
     "Erdos1167.FO.faithful",
     "Erdos1167.forced_PhiV",

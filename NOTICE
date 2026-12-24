@@ -27,3 +27,45 @@ Mathematical sources of the formal proofs
   Magidor.lean and the files that depend on it formalise the forcing of M. Magidor, "Changing cofinality of cardinals",
   Fund. Math. 99 (1978). Solovay.lean formalises an argument of R. M. Solovay, "Strongly compact cardinals and the GCH" (1974).
   The other sources are cited in the paper.
+
+Local research extension, not part of the 092f3818 source
+
+  lean/vendor/Puente/ contains reusable excerpts from jrusakie/erdos-1176,
+  aebbeadb3e40f85d37f23c5462c4382b608ce089, Apache 2.0. Original attributions
+  and AI assistance are preserved in those files and NOTICE-1176. The graph
+  sentence and its proof are omitted. The common OAI sources are identical.
+  lean/Certificado/Interfaz.lean quotes two definitions from Google DeepMind
+  formal-papers, 6dd67a89b48d42cb9023f599d9554b65ef5cd032, Apache 2.0.
+  lean/Certificado/Cuadrado.lean adapts the ordered-type conversion from
+  FirstOrder/Textbook.lean. New work in Certificado was produced by Codex.
+
+lean/Certificado/Diferencias.lean and related internal stepping-up lemmas
+  Adapted from lean/Erdos1167/Delta.lean and StepUpA/B.lean, at revision
+  092f3818bfd7bc0543532812620abf56ee525f65 of jrusakie/erdos-1167.
+  Copyright 2026 Juan Rusakiewicz Serna, Apache License 2.0.
+  Point types and order instances changed. Only the finite conclusions of
+  the external cardinality calculations are used in internal comparisons.
+
+Relative independence certificate v4
+
+  The two definitions in Interfaz.lean and six in MedidaInterfaz.lean
+  are from Google DeepMind formal-papers, revision
+  6dd67a89b48d42cb9023f599d9554b65ef5cd032, Apache 2.0.
+  They were extracted for interface comparisons. Imports, comments and
+  placement were adapted. The original source paths are in the files.
+
+  New proofs and control software, including the internal forcing
+  construction in lean/Certificado and the interpretation in lean/Enlace,
+  were prepared by OpenAI Codex (GPT-6) for this revision.
+  See PROVENANCE.md for the division of work and earlier AI contributions.
+  The public revision's citation and notice are preserved in evidence/base.
+
+  The verified build uses external, separately obtained sources of
+  YesMetaZFC (lanxinge and its contributors) and the Jensen development
+  retrieved from EgoFakeFantasy/InfinitaryCombinatorics. These sources
+  retain their respective notices and terms. No license to material
+  outside the stated license scope of either external project is implied.
+  The distribution contains the source selection and local port recipe,
+  not those source trees. Versions and paths are in checks/external.tsv,
+  checks/external.py and PROVENANCE.md.
+

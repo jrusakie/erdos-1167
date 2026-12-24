@@ -1,0 +1,20 @@
+{
+  "command": [
+    "bash",
+    "checker/nanoda.sh",
+    "$WORK/build-nanoda",
+    "$REPORT"
+  ],
+  "cwd": "$ROOT",
+  "elapsed": 53.854,
+  "end": "2026-12-24T12:30:22+00:00",
+  "exit": 0,
+  "length": 418,
+  "maxrss_children_so_far": 6372032512,
+  "name": "run-nanoda",
+  "paths_normalized": false,
+  "raw_sha256": "4ee93fe38772d7aa89637a91f9a020686e04e7feb1f9e573d1a7fb8ad75eda98",
+  "session": "6cedc1ac21d9db11e8744b45c9bc629d",
+  "sha256": "4ee93fe38772d7aa89637a91f9a020686e04e7feb1f9e573d1a7fb8ad75eda98",
+  "start": "2026-12-24T12:29:28+00:00"
+}

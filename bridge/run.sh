@@ -8,12 +8,17 @@ trap 'rm -rf "$tmp"' EXIT
 
 python3 make_bridge.py --check
 lean --version
-lake exe cache get | tr '\r' '\n' | tail -n 1   # the compiled Mathlib
+if [ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]; then
+  lake exe cache get
+else
+  echo "Using pinned compiled Mathlib cache"
+fi
 lake build Bridge | grep -v '^✔'                 # compiles the needed files of formal-conjectures
 
 # `erdos_1167` itself is included as a control: its proof is `sorry`, which must be visible here.
 cat > "$tmp/Axioms.lean" <<'EOF'
 import Bridge
+/-! Check the two identities and an external negative control. -/
 #check statement_eq
 #print axioms relation_eq
 #print axioms statement_eq

@@ -1,13 +1,29 @@
 cff-version: 1.2.0
-message: "Please cite this work by the revision that you use."
-title: "Erdős Problem 1167: the general negative stepping-up lemma is independent of ZFC"
-abstract: "If ZFC with a supercompact cardinal is consistent, then ZFC neither proves nor refutes that 2^λ → (κ_α+1)^{r+1} implies λ → (κ_α)^r. The combinatorial and forcing arguments are proved in Lean 4, up to the statement that a countable model of ZFC violates the implication. That the hypothesis of this Lean theorem holds in a generic extension is proved on paper. Prepared with AI systems, as described in the paper."
+message: >-
+  Cite the version and preserve the AI disclosures in PROVENANCE.md.
+repository-code: "https://github.com/jrusakie/erdos-1167"
+title: "Erdős Problem 1167. A Lean certificate for relative independence"
 type: software
 authors:
   - family-names: Rusakiewicz Serna
     given-names: Juan
     alias: jrusakie
-date-released: "2026-12-24"
+version: "4.0.0"
+abstract: >-
+  In Lean's metatheory, syntactic consistency of ZFC suffices for consistency
+  with the general negative stepping-up implication. Syntactic consistency
+  of ZFC plus the existence of a supercompact cardinal suffices for
+  consistency with the negation and hence for non-derivability of either
+  sign from ZFC. This certificate was generated and checked by
+  OpenAI Codex (GPT-6) on top of the original AI-assisted work.
 license: Apache-2.0
-url: "https://github.com/jrusakie/erdos-1167"
-repository-code: "https://github.com/jrusakie/erdos-1167"
+references:
+  - type: software
+    authors:
+      - family-names: Rusakiewicz Serna
+        given-names: Juan
+    title: "Erdős Problem 1167: the general negative stepping-up lemma is independent of ZFC"
+    commit: 092f3818bfd7bc0543532812620abf56ee525f65
+    repository-code: "https://github.com/jrusakie/erdos-1167"
+    year: 2026
+

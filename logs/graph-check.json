@@ -1,0 +1,20 @@
+{
+  "command": [
+    "$PYTHON3",
+    "checks/graph.py",
+    "$WORK/raw",
+    "$REPORT/graph"
+  ],
+  "cwd": "$ROOT",
+  "elapsed": 1.659,
+  "end": "2026-12-24T12:23:52+00:00",
+  "exit": 0,
+  "length": 662,
+  "maxrss_children_so_far": 6282166272,
+  "name": "graph-check",
+  "paths_normalized": false,
+  "raw_sha256": "36b2109a334cb09ba0dffaf5f1fce7ca32536432d369a105346f46cdba4bd847",
+  "session": "6cedc1ac21d9db11e8744b45c9bc629d",
+  "sha256": "36b2109a334cb09ba0dffaf5f1fce7ca32536432d369a105346f46cdba4bd847",
+  "start": "2026-12-24T12:23:50+00:00"
+}

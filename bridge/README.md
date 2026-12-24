@@ -1,15 +1,8 @@
-# The statement, compared in Lean
+# The Formal Conjectures bridge
 
-`Bridge.lean` imports the file `ErdosProblems/1167.lean` of [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/e67fd72ee1f47cc0f1056536be90f642ba124d55) itself, at commit `e67fd72`, and proves by `rfl`
-that the proposition asserted by `erdos_1167` there is the proposition `Statement` of this repository.
+The [upstream problem](https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/ErdosProblems/1167.lean) and [partition definition](https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjecturesForMathlib/Combinatorics/SetTheory/PartitionRelation.lean) are pinned to `e67fd72ee1f47cc0f1056536be90f642ba124d55`. This separate project uses Lean 4.36.0. The mathematical certificate uses Lean 4.34.1. No object files are mixed across versions.
 
-```
-bash bridge/run.sh      # Lean 4.36.0; downloads the compiled Mathlib and compiles a part of Formal Conjectures; about 12 GB
-```
+[make_bridge.py](make_bridge.py) extracts the two definitions from the [local source](../lean/Erdos1167/Partition.lean) and checks that [Bridge.lean](Bridge.lean) and [Altered.lean](Altered.lean) match the intended valid and altered inputs. The valid consumer checks definitional equality for both the relation and the statement. In the altered consumer the bound `r < κ i` becomes `r ≤ κ i`. The only expected error is a type mismatch at the final comparison. The unsolved theorem in the conjectures repository is printed as a control. Its proof is not used for either identity.
 
-- `make_bridge.py` writes `Bridge.lean` and `Altered.lean` from [`lean/Erdos1167/Partition.lean`](../lean/Erdos1167/Partition.lean). `run.sh` tests that they are up to date.
-- `Altered.lean` differs in one symbol: `<` in the hypothesis on `κ` is `≤`. It must fail, and `run.sh` tests that it fails at the last `rfl` and nowhere above the last theorem.
-- `run.sh` prints the axioms. The two theorems of the bridge do not depend on `sorryAx`, although the proof of `erdos_1167` in Formal Conjectures is `sorry`: only its type is used.
+Full verification, run from the distribution root with `bash verify.sh`, checks the exact upstream file bytes in addition to the statement comparison, builds this bridge in a fresh directory, checks the two axiom lists and diagnoses the intentional error. [Bridge log](../logs/bridge.log) · [Textual comparison](../logs/pinned-comparison.log) · [Logical interpretation](../ESPECIFICACION.md).
 
-This folder is a separate project, because Formal Conjectures uses Lean and Mathlib 4.36.0 and the proofs here use 4.34.1. The two definitions are copied as text into `Bridge.lean`, so what is compared is their meaning in 4.36.0.
-The comparison of the text for both versions is in [`checks/`](../checks/). The [workflow "Statement"](../.github/workflows/statement.yml) runs both on GitHub.

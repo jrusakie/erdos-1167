@@ -1,0 +1,18 @@
+{
+  "command": [
+    "lake",
+    "build"
+  ],
+  "cwd": "$ROOT/lean",
+  "elapsed": 1974.911,
+  "end": "2026-12-24T12:22:12+00:00",
+  "exit": 0,
+  "length": 87670,
+  "maxrss_children_so_far": 6188728320,
+  "name": "build",
+  "paths_normalized": false,
+  "raw_sha256": "e55e8bd42a736ee727998248c089d1c95469d40f8eab2fbe366ebe3216ec329b",
+  "session": "6cedc1ac21d9db11e8744b45c9bc629d",
+  "sha256": "e55e8bd42a736ee727998248c089d1c95469d40f8eab2fbe366ebe3216ec329b",
+  "start": "2026-12-24T11:49:17+00:00"
+}

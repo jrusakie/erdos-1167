@@ -4,6 +4,7 @@
 # Checks the theorems with nanoda, a type checker for Lean written in Rust. lean4export writes all
 # constants on which the theorems in roots.txt depend to a file, and nanoda checks this file.
 #
+# Local changes: pinned isolated builds, full inventory, type and argument controls.
 # Needed: git, cargo, python3. The project must have been built (lake build in lean/). WORKDIR is
 # created if necessary; nanoda_lib and lean4export are fetched into it at fixed commits. The log is
 # written to LOGDIR/nanoda.log (default: WORKDIR). The axioms propext, Classical.choice, Quot.sound are
@@ -22,18 +23,14 @@ logs=$(cd "${2:-$1}" && pwd)
 
 die() { echo "nanoda.sh: $*" >&2; exit 1; }
 
-[ -f "$project/.lake/build/lib/lean/FirstOrder/Final.olean" ] || die "build the project first: lake build in lean/"
+[ -f "$project/.lake/build/lib/lean/Enlace/Todos.olean" ] || die "build all modules first"
 command -v cargo >/dev/null || die "cargo was not found"
-
-fetch() { # URL COMMIT FOLDER
-  [ -d "$3/.git" ] || { git init -q "$3"; git -C "$3" remote add origin "$1"; }
-  git -C "$3" cat-file -e "$2^{commit}" 2>/dev/null || git -C "$3" fetch -q --depth 1 origin "$2"
-  git -C "$3" checkout -q -f --detach "$2"
-  git -C "$3" clean -fdq
-  [ "$(git -C "$3" rev-parse HEAD)" = "$2" ] || die "wrong commit in $3"
-}
-fetch https://github.com/ammkrn/nanoda_lib "$nanoda_commit" "$work/nanoda_lib"
-fetch https://github.com/leanprover/lean4export "$export_commit" "$work/lean4export"
+[ ! -e "$logs/nanoda.log" ] || die "log already exists"
+python3 "$here/../checks/protocol.py"
+python3 "$here/../checks/sources.py" nanoda_lib "$work"
+python3 "$here/../checks/sources.py" lean4export "$work"
+[ "$(git -C "$work/nanoda_lib" rev-parse HEAD)" = "$nanoda_commit" ] || die "nanoda revision"
+[ "$(git -C "$work/lean4export" rev-parse HEAD)" = "$export_commit" ] || die "exporter revision"
 # The exporter reads the compiled files of the project, so it must be built with the same version of Lean.
 cp "$project/lean-toolchain" "$work/lean4export/lean-toolchain"
 
@@ -49,7 +46,7 @@ PY
 }
 
 nanoda() { # CONFIG; the exit code is that of nanoda
-  (cd "$work" && nanoda_lib/target/release/nanoda_bin "$1") >"$work/output.txt" 2>&1
+  (cd "$work" && RUST_BACKTRACE=0 nanoda_lib/target/release/nanoda_bin "$1") >"$work/output.txt" 2>&1
 }
 
 config() { # NAME [statements]: nanoda-main.json with another input file, with or without printed statements
@@ -74,12 +71,16 @@ check() { # prints the log
   echo "nanoda_lib commit $nanoda_commit, lean4export commit $export_commit, $(cat "$project/lean-toolchain")"
   (cd "$work/nanoda_lib" && cargo build --release --locked) >"$work/build-nanoda.txt" 2>&1 || { tail -n 40 "$work/build-nanoda.txt"; return 1; }
   (cd "$work/lean4export" && lake build lean4export) >"$work/build-export.txt" 2>&1 || { tail -n 40 "$work/build-export.txt"; return 1; }
-  modules='Transfer.Main Transfer.Literal Transfer.Sanity Transfer.KnownCases Erdos1167 FirstOrder.Final FirstOrder.Controls FirstOrder.Textbook'
+  modules='Enlace.Todos'
+  echo "binary sha256 $(sha256 "$work/nanoda_lib/target/release/nanoda_bin")"
+  echo "exporter sha256 $(sha256 "$work/lean4export/.lake/build/bin/lean4export")"
+  echo "configuration sha256 $(sha256 "$here/nanoda-main.json")"
   # lean4export panics if a name in roots.txt does not exist; without the variable it would continue.
   # shellcheck disable=SC2046,SC2086 # lists of names without spaces or special characters
   (cd "$project" && LEAN_ABORT_ON_PANIC=1 lake env "$work/lean4export/.lake/build/bin/lean4export" $modules -- $(cat "$here/roots.txt")) \
     >"$work/main.ndjson" 2>"$work/export-errors.txt" || { tail -n 20 "$work/export-errors.txt"; return 1; }
   echo "== the theorems in roots.txt: export with sha256 $(sha256 "$work/main.ndjson")"
+  python3 "$here/../checks/export.py" "$work/main.ndjson" "$logs" || return 1
   : >"$work/main.pp"
   config main statements || return 1
   code=0
@@ -89,15 +90,22 @@ check() { # prints the log
   [ "$code" -eq 0 ] || return 1
   n=$(sed -n 's/^Checked \([0-9][0-9]*\) declarations with no errors$/\1/p' "$work/output.txt")
   if [ -z "$n" ] || [ "$n" -eq 0 ]; then echo "no declarations were checked"; return 1; fi
-  echo "== control: the theorem FO.not_provable gets the type False, everything else is unchanged (must be rejected)"
-  python3 "$here/corrupt_export.py" "$work/main.ndjson" "$work/control.ndjson" Erdos1167.FO.not_provable || return 1
-  config control || return 1
-  code=0
-  nanoda control.json || code=$?
-  head -n 5 "$work/output.txt"
-  echo "exit $code"
-  if [ "$code" -eq 0 ]; then echo "the control was accepted"; return 1; fi
-  if ! grep -q 'assertion failed' "$work/output.txt"; then echo "the control failed for another reason"; return 1; fi
+  [ "$n" -eq "$(wc -l <"$logs/nanoda.names")" ] || { echo "wrong inventory count"; return 1; }
+  for root in $(head -5 "$here/roots.txt"); do
+    grep -Fq "theorem $root " "$work/main.pp" || { echo "no printed type for $root"; return 1; }
+  done
+  local what
+  for what in wrongtype wrongarg; do
+    echo "== rejection control $what"
+    config "$what" || return 1
+    code=0
+    nanoda "$what.json" || code=$?
+    cat "$work/output.txt"
+    echo "exit $code"
+    if [ "$code" -eq 0 ]; then echo "the control was accepted"; return 1; fi
+    grep -Fq 'assertion failed: self.def_eq(u, v)' "$work/output.txt" ||
+      { echo "the control failed for another reason"; return 1; }
+  done
   echo "== statements as printed by nanoda"
   cat "$work/main.pp"
   echo

@@ -1,0 +1,234 @@
+import Enlace.Todos
+import Transfer.Sanity
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option linter.unusedVariables false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 800000
+noncomputable section
+universe u
+namespace ProbeSBase
+open Cardinal Ordinal Set Combinatorics
+def copy  : Prop :=
+  ∀ (r : ℕ), 2 ≤ r →
+  ∀ (lam : Cardinal.{u}), ℵ₀ ≤ lam →
+  ∀ (γ : Ordinal.{u}), 2 ≤ γ →
+  ∀ (κ : γ.ToType → Cardinal.{u}), (∀ α, (r : Cardinal.{u}) < κ α) →
+    cardinalPartitionRel ((2 : Cardinal.{u}) ^ lam) (r + 1) γ (fun α => κ α + 1) →
+    cardinalPartitionRel lam r γ κ
+
+example  : (Erdos1167.Statement.{u}) = (copy.{u} ) := rfl
+end ProbeSBase
+#check @ProbeSBase.copy
+namespace ProbeSSpacing
+open Cardinal Ordinal Set Combinatorics
+def copy  : Prop :=
+  ∀ (r : ℕ), 2 ≤ r →
+  ∀ (lam : Cardinal.{u}), ℵ₀ ≤ lam →
+  ∀ (γ : Ordinal.{u}), 2 ≤ γ →
+  ∀ (κ : γ.ToType → Cardinal.{u}), (∀ α, (r : Cardinal.{u}) < κ α) →
+    cardinalPartitionRel ((2 : Cardinal.{u}) ^ lam) ( r   + 1 ) γ (fun α => κ α + 1) →
+    cardinalPartitionRel lam r γ κ
+
+example  : (Erdos1167.Statement.{u}) = (copy.{u} ) := rfl
+end ProbeSSpacing
+#check @ProbeSSpacing.copy
+namespace ProbeSName
+open Cardinal Ordinal Set Combinatorics
+def copy  : Prop :=
+  ∀ (r : ℕ), 2 ≤ r →
+  ∀ (lam : Cardinal.{u}), ℵ₀ ≤ lam →
+  ∀ (γ : Ordinal.{u}), 2 ≤ γ →
+  ∀ (κ : γ.ToType → Cardinal.{u}), (∀ α, (r : Cardinal.{u}) < κ α) →
+    cardinalPartitionRel ((2 : Cardinal.{u}) ^ lam) (r + 1) γ (fun i => κ i + 1) →
+    cardinalPartitionRel lam r γ κ
+
+example  : (Erdos1167.Statement.{u}) = (copy.{u} ) := rfl
+end ProbeSName
+#check @ProbeSName.copy
+namespace ProbeSComment
+open Cardinal Ordinal Set Combinatorics
+def copy  : Prop :=
+  ∀ (r : ℕ), 2 ≤ r →
+  ∀ (lam : Cardinal.{u}), ℵ₀ /- lower bound -/ ≤ lam →
+  ∀ (γ : Ordinal.{u}), 2 ≤ γ →
+  ∀ (κ : γ.ToType → Cardinal.{u}), (∀ α, (r : Cardinal.{u}) < κ α) →
+    cardinalPartitionRel ((2 : Cardinal.{u}) ^ lam) (r + 1) γ (fun α => κ α + 1) →
+    cardinalPartitionRel lam r γ κ
+
+example  : (Erdos1167.Statement.{u}) = (copy.{u} ) := rfl
+end ProbeSComment
+#check @ProbeSComment.copy
+namespace ProbeABase
+open Cardinal Ordinal Set Combinatorics
+def copy (μ : Cardinal.{u}) (r : ℕ) (γ : Ordinal.{u}) (ν : γ.ToType → Cardinal.{u}) : Prop :=
+  ∀ A : Type u, #A = μ → ∀ f : {s : Finset A // s.card = r} → γ.ToType,
+    ∃ (i : γ.ToType) (H : Set A), #H = ν i ∧ ∀ (s : Finset A) (hs : s.card = r), (↑s : Set A) ⊆ H → f ⟨s,hs⟩ = i
+
+example (μ : Cardinal.{u}) (r : ℕ) (γ : Ordinal.{u}) (ν : γ.ToType → Cardinal.{u}) : (cardinalPartitionRel μ r γ ν) = (copy μ r γ ν) := rfl
+end ProbeABase
+#check @ProbeABase.copy
+namespace ProbeTBase
+open OAI.PartitionConsistency OAI.PartitionConsistency.Formula
+def claim  : Prop :=
+  Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} : Theory) → Consistent ((SetLanguage.ZF ∪ {SetLanguage.AC} : Theory) ∪ {Erdos1167.FO.Q})
+
+example  : claim  := @Erdos1167.Certificate.positive_relative_consistency
+end ProbeTBase
+#check @ProbeTBase.claim
+namespace ProbeNBase
+open OAI.PartitionConsistency OAI.PartitionConsistency.Formula
+def claim  : Prop :=
+  Consistent ((SetLanguage.ZF ∪ {SetLanguage.AC} : Theory) ∪ {Erdos1167.Certificate.SC}) → Consistent ((SetLanguage.ZF ∪ {SetLanguage.AC} : Theory) ∪ {(Formula.imp Erdos1167.FO.Q Formula.bot)})
+
+example  : claim  := @Erdos1167.Certificate.negative_relative_consistency
+end ProbeNBase
+#check @ProbeNBase.claim
+namespace ProbeJBase
+open OAI.PartitionConsistency OAI.PartitionConsistency.Formula
+def claim  : Prop :=
+  Consistent ((SetLanguage.ZF ∪ {SetLanguage.AC} : Theory) ∪ {Erdos1167.Certificate.SC}) → Consistent ((SetLanguage.ZF ∪ {SetLanguage.AC} : Theory) ∪ {Erdos1167.FO.Q}) ∧ Consistent ((SetLanguage.ZF ∪ {SetLanguage.AC} : Theory) ∪ {(Formula.imp Erdos1167.FO.Q Formula.bot)})
+
+example  : claim  := @Erdos1167.Certificate.joint_relative_consistency
+end ProbeJBase
+#check @ProbeJBase.claim
+namespace ProbeIBase
+open OAI.PartitionConsistency OAI.PartitionConsistency.Formula
+def claim  : Prop :=
+  Consistent ((SetLanguage.ZF ∪ {SetLanguage.AC} : Theory) ∪ {Erdos1167.Certificate.SC}) → (¬ Derives (SetLanguage.ZF ∪ {SetLanguage.AC} : Theory) Erdos1167.FO.Q) ∧ (¬ Derives (SetLanguage.ZF ∪ {SetLanguage.AC} : Theory) (Formula.imp Erdos1167.FO.Q Formula.bot))
+
+example  : claim  := @Erdos1167.Certificate.independence_of_zfc
+end ProbeIBase
+#check @ProbeIBase.claim
+namespace ProbeRBase
+open OAI.PartitionConsistency OAI.PartitionConsistency.Formula
+def claim  : Prop :=
+  Consistent (SetLanguage.ZF ∪ {SetLanguage.AC} : Theory) → (¬ Derives (SetLanguage.ZF ∪ {SetLanguage.AC} : Theory) (Formula.imp Erdos1167.FO.Q Formula.bot))
+
+example  : claim  := @Erdos1167.Certificate.positive_nonrefutability
+end ProbeRBase
+#check @ProbeRBase.claim
+namespace ProbeSepBase
+open OAI.PartitionConsistency OAI.PartitionConsistency.Formula
+def claim  : Prop :=
+  ∀ {M : Type u} {E : M → M → Prop}, Erdos1167.Certificate.Internal.ZFC E → ∀ {m} (φ : Formula (m + 1)) (v : Fin m → M) (a : M), ∃ b, ∀ x, E x b ↔ E x a ∧ Realize E (Fin.snoc v x) φ
+
+example  : claim  := @Erdos1167.Certificate.Internal.ZFC.sep
+end ProbeSepBase
+#check @ProbeSepBase.claim
+namespace ProbeReplBase
+open OAI.PartitionConsistency OAI.PartitionConsistency.Formula
+def claim  : Prop :=
+  ∀ {M : Type u} {E : M → M → Prop}, Erdos1167.Certificate.Internal.ZFC E → ∀ {m} (φ : Formula (m + 2)) (v : Fin m → M) (a : M), (∀ x, E x a → ∃ y, Realize E (Fin.snoc (Fin.snoc v x) y) φ ∧ ∀ z, Realize E (Fin.snoc (Fin.snoc v x) z) φ → z = y) → ∃ b, ∀ y, E y b ↔ ∃ x, E x a ∧ Realize E (Fin.snoc (Fin.snoc v x) y) φ
+
+example  : claim  := @Erdos1167.Certificate.Internal.ZFC.repl
+end ProbeReplBase
+#check @ProbeReplBase.claim
+namespace ProbeMeasureBase
+open OAI.PartitionConsistency OAI.PartitionConsistency.Formula OAI.PartitionConsistency.SetLanguage Erdos1176.Sent
+open Erdos1167.Certificate Erdos1167.Certificate.Measure
+def copy {n : ℕ} (K X P U : Fin n) : Formula n :=
+  (ultra P U).conj ((complete K U).conj ((small K U).conj ((fine X U).conj (normal X U))))
+
+example {n : ℕ} (K X P U : Fin n) : (onSet K X P U) = (copy K X P U) := rfl
+end ProbeMeasureBase
+#check @ProbeMeasureBase.copy
+namespace ProbeScopeBase
+open OAI.PartitionConsistency OAI.PartitionConsistency.Formula OAI.PartitionConsistency.SetLanguage Erdos1176.Sent
+open Erdos1167.Certificate Erdos1167.Certificate.Measure
+def copy {n : ℕ} (K : Fin n) : Formula n :=
+  rename ![K] (.all (.ex ((Erdos1167.FO.isPow 2 1).conj (.ex (onSet 0 1 2 3)))) : Formula 1)
+
+example {n : ℕ} (K : Fin n) : (Measure.global K) = (copy K) := rfl
+end ProbeScopeBase
+#check @ProbeScopeBase.copy
+namespace ProbeLargeBase
+open OAI.PartitionConsistency OAI.PartitionConsistency.Formula OAI.PartitionConsistency.SetLanguage Erdos1176.Sent
+open Erdos1167.Certificate Erdos1167.Certificate.Measure
+def copy  : Sentence :=
+  .ex (.ex ((isOmega 1).conj ((injects 0 1).neg.conj (Measure.global 0))))
+
+example  : (Erdos1167.Certificate.SC) = (copy ) := rfl
+end ProbeLargeBase
+#check @ProbeLargeBase.copy
+namespace ProbeLocalBase
+open Cardinal Erdos1167 Erdos1167.Fm Erdos1167.FO
+def copy  : Prop :=
+  ∃ (K L B : Type u) (_ : LinearOrder K) (_ : LinearOrder L) (D : Systems K L B), (PhiV K L B D).Holds ∧ SupercompactUpTo (Order.succ (bethOmega #L)) L
+
+example  : (Erdos1167.FO.CohenSupercompact.{u}) = (copy.{u} ) := rfl
+end ProbeLocalBase
+#check @ProbeLocalBase.copy
+namespace ProbePreserveBase
+open Puente OAI.PartitionConsistency.ForcingQuotient
+def copy {M : Type} [SetModel M] {P : Type} [Cod M P] [Small M P] [Preorder P] [DfOrder M P] (G : GenericFilter P) [Fact (Gen M G)] (k r : Ic (Ext M G)) : Prop :=
+  Ic.omega (Ext M G) < k ∧ ∀ X : Type, ∀ [Cod (Ext M G) X] [Small (Ext M G) X], Ic.mk (Ext M G) X ≤ r → Supports k X
+
+example {M : Type} [SetModel M] {P : Type} [Cod M P] [Small M P] [Preorder P] [DfOrder M P] (G : GenericFilter P) [Fact (Gen M G)] (k r : Ic (Ext M G)) : (PartialSC k r) = (copy G k r) := rfl
+end ProbePreserveBase
+#check @ProbePreserveBase.copy
+namespace ProbeCorrBase
+open Puente OAI.PartitionConsistency.ForcingQuotient Puente.Tables
+def copy {M : Type} [SetModel M] {P : Type} [Cod M P] [Small M P] [Preorder P] [DfOrder M P] {X S : Type} [Cod M X] [Small M X] [Cod M S] [Small M S] (p : P) (c : Table M P X S) (τ : M) : Prop :=
+  ∀ q ≤ p, ∀ x s, (c.row x).Val q s ↔ Entry q τ x s
+
+example {M : Type} [SetModel M] {P : Type} [Cod M P] [Small M P] [Preorder P] [DfOrder M P] {X S : Type} [Cod M X] [Small M X] [Cod M S] [Small M S] (p : P) (c : Table M P X S) (τ : M) : (Corresponds p c τ) = (copy p c τ) := rfl
+end ProbeCorrBase
+#check @ProbeCorrBase.copy
+namespace ProbeNameBase
+
+def claim  : Prop :=
+  ∀ {P : Type u} [Preorder P] {S : Type u} (τ : Erdos1167.PName P S), ∀ p : P, ∃ q ≤ p, ∃ s, τ.forces q s
+
+example  : claim  := @Erdos1167.PName.dense
+end ProbeNameBase
+#check @ProbeNameBase.claim
+namespace ProbeNewBase
+open Puente OAI.PartitionConsistency.ForcingQuotient Puente.Tables
+def claim  : Prop :=
+  ∀ {M : Type} [SetModel M] {P : Type} [Cod M P] [Small M P] [Preorder P] [DfOrder M P] {X S : Type} [Cod M X] [Small M X] [Cod M S] [Small M S] {G : GenericFilter P} [Fact (Gen M G)] [Countable M], ∀ F : New M G X S, ∃ (τ : M) (p : P) (c : Table M P X S), Gm G p ∧ Typed X S p τ ∧ (cd F : Ext M G) = vl G τ ∧ ∀ x s, c.Hit G x s ↔ s = dn (F (up x))
+
+example  : claim  := @Puente.Tables.onto
+end ProbeNewBase
+#check @ProbeNewBase.claim
+namespace ProbeTripleBase
+open Puente OAI.PartitionConsistency.ForcingQuotient
+def copy {M : Type} [SetModel M] (l : Ic M) (X : Type) [Cod M X] [Small M X] [LinearOrder X] {S : Type} [Cod M S] (o : S) (allowed : (X → X → X → S) → Prop) : Prop :=
+  ∀ F : X → X → X → S, Df M (fun z : X × X × X => F z.1 z.2.1 z.2.2) → Symmetric3 F → NoFour F o → ∃ p : X → Prop, Df M p ∧ l ≤ num M p ∧ ∀ x y z, p x → p y → p z → x < y → y < z → F x y z = o
+
+example {M : Type} [SetModel M] (l : Ic M) (X : Type) [Cod M X] [Small M X] [LinearOrder X] {S : Type} [Cod M S] (o : S) (allowed : (X → X → X → S) → Prop) : (Triples l X o) = (copy l X o allowed) := rfl
+end ProbeTripleBase
+#check @ProbeTripleBase.copy
+namespace ProbeCofBase
+open Puente OAI.PartitionConsistency.ForcingQuotient
+def claim  : Prop :=
+  ∀ {M : Type} [SetModel M] [Countable M] {k χ : Ic M} {c : Mag.Sequence k χ} (G : GenericFilter c.Forcing) [Fact (Gen M G)], χ.Regular → (target G k).cf = target G χ
+
+example  : claim  := @Puente.Mag.Sequence.cof
+end ProbeCofBase
+#check @ProbeCofBase.claim
+namespace ProbeJointBase
+open Puente OAI.PartitionConsistency.ForcingQuotient
+def copy (M : Type) [SetModel M] : Prop :=
+  ∃ (L : Type) (_ : Cod M L) (_ : Small M L) (_ : LinearOrder L) (_ : IWO M L), (Ic.mk M L).Singular ∧ (Ic.omega M).exp < (Ic.mk M L).cf ∧ (∀ i, i < Ic.mk M L → i.exp < Ic.mk M L) ∧ NoPairs M L (Om.zero (M := M)) ∧ ∃ (X : Type) (_ : Cod M X) (_ : Small M X) (_ : LinearOrder X) (_ : IWO M X), Ic.mk M X ≤ (Ic.mk M L).exp ∧ Triples (Ic.mk M L) X (Om.zero (M := M))
+
+example (M : Type) [SetModel M] : (Counterexample M) = (copy M) := rfl
+end ProbeJointBase
+#check @ProbeJointBase.copy
+namespace ProbeSquareBase
+open Set Erdos1167.Textbook
+def copy (κ : Cardinal.{u}) : Prop :=
+  ∃ C : Ordinal.{u} → Set Ordinal.{u}, ∀ α < (Order.succ κ).ord, Order.IsSuccLimit α → (C α ⊆ Iio α ∧ (∀ β < α, ∃ γ ∈ C α, β < γ) ∧ ∀ β < α, LimOf β (C α) → β ∈ C α) ∧ (α.cof < κ → Ordinal.type (α := C α) (· < ·) < Ordinal.lift.{u + 1} κ.ord) ∧ ∀ β < α, LimOf β (C α) → C β = C α ∩ Iio β
+
+example (κ : Cardinal.{u}) : (JensenSquare κ) = (copy κ) := rfl
+end ProbeSquareBase
+#check @ProbeSquareBase.copy
+namespace ProbeWalkBase
+open Puente OAI.PartitionConsistency.ForcingQuotient
+def claim  : Prop :=
+  ∀ {M : Type} [SetModel M], OAI.PartitionConsistency.Formula.Realize (SetModel.E (M := M)) Fin.elim0 Enlace.BoxAll → ∀ (k : Ic M), Ic.omega M ≤ k → Walk.Square k
+
+example  : claim  := @Puente.Enlace.walks
+end ProbeWalkBase
+#check @ProbeWalkBase.claim
+end

@@ -1,4 +1,3 @@
-# 2026-12-24 00:37 UTC  lake env lean Dependencies.lean
 == controls (exceptions are expected here)
 [F1 ControlNested.mk: field type List ControlNested]
 [F2 ControlLater.mk: field type Function.const ControlLater ℕ x,
@@ -9,7 +8,78 @@
 == control for the axioms (a rejection is expected here)
 [control: axiom sorryAx]
 == the theorems in checker/roots.txt, as compiled
-roots [Erdos1167.FO.faithful,
+roots [Erdos1167.Certificate.independence_of_zfc,
+ Erdos1167.Certificate.joint_relative_consistency,
+ Erdos1167.Certificate.positive_relative_consistency,
+ Erdos1167.Certificate.negative_relative_consistency,
+ Erdos1167.Certificate.positive_nonrefutability,
+ Erdos1167.Certificate.positive_consistency,
+ Control1167.positive,
+ Control1167.negative,
+ Control1167.joint,
+ Control1167.independence,
+ Control1167.nonrefutation,
+ Erdos1167.Certificate.assemble,
+ Erdos1167.Certificate.consistent_iff_closed_of_ZF,
+ Erdos1167.Certificate.zero_variables_insufficient,
+ Erdos1167.Certificate.Internal.sc_iff,
+ Erdos1167.Certificate.Internal.zfc_iff,
+ Erdos1167.Certificate.Internal.q_iff,
+ Erdos1167.Certificate.Internal.supercompact_world,
+ Erdos1167.Certificate.Measure.faithful_SC,
+ Erdos1167.Certificate.Measure.supercompact_iff,
+ Erdos1167.Certificate.Measure.local_iff,
+ Erdos1167.Certificate.Names.local_graph,
+ Erdos1167.Certificate.Names.cohen_ordinary,
+ Erdos1167.Certificate.Squares.jensen_of_hasSquare,
+ Erdos1167.Certificate.Transfer.positive_interface,
+ Erdos1167.Certificate.Transfer.negative_interface,
+ Puente.Tables.local_graph,
+ Puente.Tables.onto,
+ Puente.Fragment.Form.truth,
+ Puente.Fragment.Form.simple_ordinary,
+ Puente.Fragment.Form.closed_ordinary,
+ Puente.Enlace.input,
+ Puente.Enlace.output,
+ Puente.Enlace.internalize_iff,
+ InfinitaryCombinatorics.Jensen.Square.constructible,
+ YesMetaZFC.SetTheory.InnerModel.js_gch_l,
+ Puente.Enlace.jensen_consistency,
+ Puente.Enlace.unconditional_jensen,
+ Puente.Enlace.continuum,
+ Puente.Enlace.walks,
+ Puente.Enlace.positive_of_nsu,
+ Puente.Walk.nsu,
+ Puente.Reading.faithful,
+ Puente.internal_super,
+ Puente.Prepare.Schedule.Base.master_exists,
+ Puente.Prepare.Schedule.Base.action,
+ Puente.Action.normal,
+ Puente.Prepare.Schedule.Factor.normal,
+ Puente.Prepare.Schedule.Projects.upper_gen,
+ Puente.Solovay.sch,
+ Puente.PartialSC.witness,
+ Puente.Mag.coherent_sequence,
+ Puente.Mag.Sequence.Name.pure,
+ Puente.Mag.Sequence.old,
+ Puente.Mag.Sequence.no_fold,
+ Puente.Mag.Sequence.limit,
+ Puente.Mag.Sequence.cof,
+ Puente.Mag.Sequence.obstruction,
+ Puente.Cohen.three,
+ Puente.Cohen.Layer.transfer,
+ Puente.Points.Window.Ready.extend,
+ Puente.Mag.Levels.triples_magidor,
+ Puente.counterexample,
+ Puente.Reading.reject_pairs,
+ Puente.Reading.accept_triples,
+ Puente.Reading.failure,
+ Control1167.internal_preparation,
+ Control1167.prepared_cohen,
+ Control1167.after_cohen,
+ Control1167.after_magidor,
+ Control1167.same_world,
+ Erdos1167.FO.faithful,
  Erdos1167.forced_PhiV,
  Erdos1167.FO.exists_model,
  Erdos1167.FO.not_provable,
@@ -66,17 +136,17 @@ roots [Erdos1167.FO.faithful,
  Erdos1167.KnownCases.statement_of_gch_of_weak_square,
  Erdos1167.CoherentSeq.dense_decide,
  Erdos1167.CoherentSeq.exists_club]
-constants 17004: definitions 4467, theorems 10991, inductive types 469, constructors 597, recursors 471
+constants 28167: definitions 6989, theorems 19051, inductive types 635, constructors 845, recursors 637
 axioms [Quot.sound, Classical.choice, propext]
 quotient constants [Quot.ind, Quot.lift, Quot, Quot.mk]
 nested inductive types [Lean.Syntax]
 mutual inductive types []
-opaque constants [Lean.opaqueId, String.Internal.append]
+opaque constants [Puente.ruleU, Lean.opaqueId, String.Internal.append]
 unsafe or partial []
 reflexive (infinitely branching) inductive types 5: [Erdos1167.Fm.Rel, PSet, Acc, Erdos1167.Fm, ChainClosure]
-inductive predicates with elimination into all sorts 150
+inductive predicates with elimination into all sorts 247
 of these with the K rule 5: [Std.LeftIdentity, Std.RightIdentity, True, HEq, Eq]
-string literals 534: [(Monoid.npow_zero._autoParam, Lean),
+string literals 556: [(Monoid.npow_zero._autoParam, Lean),
  (Monoid.npow_zero._autoParam, Parser),
  (Monoid.npow_zero._autoParam, Tactic),
  (Monoid.npow_zero._autoParam, tacticSeq),
@@ -86,7 +156,78 @@ string literals 534: [(Monoid.npow_zero._autoParam, Lean),
  (Monoid.npow_zero._autoParam, ;)]
 largest natural number literal 4294967296
 == the theorems in checker/roots.txt, autoParam and optParam unfolded
-roots [Erdos1167.FO.faithful,
+roots [Erdos1167.Certificate.independence_of_zfc,
+ Erdos1167.Certificate.joint_relative_consistency,
+ Erdos1167.Certificate.positive_relative_consistency,
+ Erdos1167.Certificate.negative_relative_consistency,
+ Erdos1167.Certificate.positive_nonrefutability,
+ Erdos1167.Certificate.positive_consistency,
+ Control1167.positive,
+ Control1167.negative,
+ Control1167.joint,
+ Control1167.independence,
+ Control1167.nonrefutation,
+ Erdos1167.Certificate.assemble,
+ Erdos1167.Certificate.consistent_iff_closed_of_ZF,
+ Erdos1167.Certificate.zero_variables_insufficient,
+ Erdos1167.Certificate.Internal.sc_iff,
+ Erdos1167.Certificate.Internal.zfc_iff,
+ Erdos1167.Certificate.Internal.q_iff,
+ Erdos1167.Certificate.Internal.supercompact_world,
+ Erdos1167.Certificate.Measure.faithful_SC,
+ Erdos1167.Certificate.Measure.supercompact_iff,
+ Erdos1167.Certificate.Measure.local_iff,
+ Erdos1167.Certificate.Names.local_graph,
+ Erdos1167.Certificate.Names.cohen_ordinary,
+ Erdos1167.Certificate.Squares.jensen_of_hasSquare,
+ Erdos1167.Certificate.Transfer.positive_interface,
+ Erdos1167.Certificate.Transfer.negative_interface,
+ Puente.Tables.local_graph,
+ Puente.Tables.onto,
+ Puente.Fragment.Form.truth,
+ Puente.Fragment.Form.simple_ordinary,
+ Puente.Fragment.Form.closed_ordinary,
+ Puente.Enlace.input,
+ Puente.Enlace.output,
+ Puente.Enlace.internalize_iff,
+ InfinitaryCombinatorics.Jensen.Square.constructible,
+ YesMetaZFC.SetTheory.InnerModel.js_gch_l,
+ Puente.Enlace.jensen_consistency,
+ Puente.Enlace.unconditional_jensen,
+ Puente.Enlace.continuum,
+ Puente.Enlace.walks,
+ Puente.Enlace.positive_of_nsu,
+ Puente.Walk.nsu,
+ Puente.Reading.faithful,
+ Puente.internal_super,
+ Puente.Prepare.Schedule.Base.master_exists,
+ Puente.Prepare.Schedule.Base.action,
+ Puente.Action.normal,
+ Puente.Prepare.Schedule.Factor.normal,
+ Puente.Prepare.Schedule.Projects.upper_gen,
+ Puente.Solovay.sch,
+ Puente.PartialSC.witness,
+ Puente.Mag.coherent_sequence,
+ Puente.Mag.Sequence.Name.pure,
+ Puente.Mag.Sequence.old,
+ Puente.Mag.Sequence.no_fold,
+ Puente.Mag.Sequence.limit,
+ Puente.Mag.Sequence.cof,
+ Puente.Mag.Sequence.obstruction,
+ Puente.Cohen.three,
+ Puente.Cohen.Layer.transfer,
+ Puente.Points.Window.Ready.extend,
+ Puente.Mag.Levels.triples_magidor,
+ Puente.counterexample,
+ Puente.Reading.reject_pairs,
+ Puente.Reading.accept_triples,
+ Puente.Reading.failure,
+ Control1167.internal_preparation,
+ Control1167.prepared_cohen,
+ Control1167.after_cohen,
+ Control1167.after_magidor,
+ Control1167.same_world,
+ Erdos1167.FO.faithful,
  Erdos1167.forced_PhiV,
  Erdos1167.FO.exists_model,
  Erdos1167.FO.not_provable,
@@ -143,15 +284,15 @@ roots [Erdos1167.FO.faithful,
  Erdos1167.KnownCases.statement_of_gch_of_weak_square,
  Erdos1167.CoherentSeq.dense_decide,
  Erdos1167.CoherentSeq.exists_club]
-constants 16912: definitions 4403, theorems 10991, inductive types 463, constructors 583, recursors 463
+constants 28072: definitions 6923, theorems 19050, inductive types 629, constructors 831, recursors 629
 axioms [Quot.sound, Classical.choice, propext]
 quotient constants [Quot.ind, Quot.lift, Quot, Quot.mk]
 nested inductive types []
 mutual inductive types []
-opaque constants [Lean.opaqueId, String.Internal.append]
+opaque constants [Puente.ruleU, Lean.opaqueId, String.Internal.append]
 unsafe or partial []
 reflexive (infinitely branching) inductive types 5: [Erdos1167.Fm.Rel, PSet, Acc, Erdos1167.Fm, ChainClosure]
-inductive predicates with elimination into all sorts 150
+inductive predicates with elimination into all sorts 247
 of these with the K rule 5: [Std.LeftIdentity, Std.RightIdentity, True, HEq, Eq]
 string literals 8: [(String.instInhabited, ),
  (List.get!Internal._f, Init.GetElem),
@@ -164,7 +305,7 @@ string literals 8: [(String.instInhabited, ),
 largest natural number literal 4294967296
 == further data, the theorems in checker/roots.txt
 types in a sort that is not Prop but can become Prop: [PEmpty, PUnit]
-structures with projections 390, of these recursive or with indices: []
+structures with projections 537, of these recursive or with indices: []
 arithmetic functions with a special rule: [Nat.add,
  Nat.sub,
  Nat.mul,
@@ -179,6 +320,6 @@ arithmetic functions with a special rule: [Nat.add,
  Nat.shiftRight]
 Lean.reduceBool or Lean.reduceNat: false
 == form of the constructors, the theorems in checker/roots.txt
-inductive types checked 463
+inductive types checked 629
 exceptions to (F0), (F1), (F2), (F3): 0 []
 == result: nothing was rejected

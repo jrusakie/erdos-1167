@@ -1,32 +1,16 @@
-# Other checkers
+# Replaying the 128 roots
 
-The scripts in this folder check the theorems in [`roots.txt`](roots.txt), and all constants on which they depend, with programs other than the kernel of Lean. They begin with the empty environment, so
-nothing in Lean or Mathlib is taken for granted. The project must have been built first.
+Use `bash verify.sh` from the package root. The [full procedure](../REPRODUCE.md) builds the project first and reconciles each checker with [roots.txt](roots.txt). The shell drivers here are stages of that procedure. Running a driver by itself is insufficient for acceptance.
 
-```
-bash checker/lean4lean.sh WORKDIR [LOGDIR]
-bash checker/nanoda.sh WORKDIR [LOGDIR]        # needs cargo
-```
+| File | Purpose |
+| --- | --- |
+| [roots.txt](roots.txt) | Five principal claims first, followed by new links, comparisons, previous theorems and controls |
+| [lean4lean.sh](lean4lean.sh) | Builds and runs the reference checker and a stricter variant at the same commit |
+| [driver.patch](driver.patch) | Selects the normalized closure and supplies conversion tests |
+| [inventory.patch](inventory.patch) | Enumerates the rebuilt names and tests two altered declarations through the typed checker API |
+| [strict.patch](strict.patch) | Strengthens selected inference, reduction and comparison steps |
+| [nanoda.sh](nanoda.sh) and [configuration](nanoda-main.json) | Export and Rust verification of the full unnormalized closure. The pinned [export auditor](../checks/export.py) prepares both corrupt copies |
+| [corrupt_export.py](corrupt_export.py) | Historical single-case utility retained from the original tree. The acceptance pipeline uses the two controls in `checks/export.py` |
 
-`WORKDIR` can be a new folder; the checkers are fetched into it at fixed commits and compiled. Both scripts also run a control, that is, an altered input that the checker must reject; `lean4lean.sh` also runs small conversion tests with a known answer. Each script fails if a control does not
-behave as expected.
+The [coverage record](../logs/coverage.json) relates the actual input, names, executables, outputs and negative tests. The two variants of Lean4Lean share code. Neither is treated as an independent proof of kernel soundness. See [trust boundaries](../CONFIANZA.md) and [negative controls](../MUTACIONES.tsv).
 
-| File | Content |
-|---|---|
-| `roots.txt` | the theorems to which the paper refers |
-| `lean4lean.sh` | runs [Lean4Lean](https://github.com/digama0/lean4lean) (M. Carneiro; an implementation of the kernel in Lean), and a stricter variant of it |
-| `driver.patch` | adds to Lean4Lean a program that checks the dependencies of given theorems, and the controls |
-| `strict.patch` | the stricter variant: the types of the terms in a reduction step are compared. The paper, Appendix A, proves that the theorems accepted by it are true in the set-theoretic interpretation |
-| `nanoda.sh`, `nanoda-main.json`, `corrupt_export.py` | runs [nanoda](https://github.com/ammkrn/nanoda_lib) (an implementation in Rust), its configuration, and the control |
-| `random-test/` | see below |
-
-**Random test.** `random-test/` contains a program that evaluates random terms, also ill-typed ones, by the set-theoretic interpretation of Appendix A, and compares the values with the answers of the strict variant.
-It is a test of the proof in that appendix. To run it, execute `lean4lean.sh`, copy the three `.lean` files into `WORKDIR/lean4lean`, append `lakefile_additions.toml` to the file `lakefile.toml` there, and run in `WORKDIR/lean4lean`
-
-```
-lake build WorkDecls workfuzz worklevel
-lake env .lake/build/bin/workfuzz 901 1200 100000 8     # seed, number of terms, number of pairs, percentage of noise (steps that ignore the types)
-lake env .lake/build/bin/worklevel
-```
-
-`BAD 0` means that no contradiction was found. The output for eight seeds is in [`../logs/random-test.log`](../logs/random-test.log).

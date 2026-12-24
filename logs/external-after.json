@@ -1,0 +1,19 @@
+{
+  "command": [
+    "$PYTHON3",
+    "checks/external.py",
+    "--check"
+  ],
+  "cwd": "$ROOT",
+  "elapsed": 0.125,
+  "end": "2026-12-24T12:22:12+00:00",
+  "exit": 0,
+  "length": 162,
+  "maxrss_children_so_far": 6188728320,
+  "name": "external-after",
+  "paths_normalized": false,
+  "raw_sha256": "4e5eaeac187e021c95087fccbcd25b99442fff6643dbf1a70e301ada52362b17",
+  "session": "6cedc1ac21d9db11e8744b45c9bc629d",
+  "sha256": "4e5eaeac187e021c95087fccbcd25b99442fff6643dbf1a70e301ada52362b17",
+  "start": "2026-12-24T12:22:12+00:00"
+}

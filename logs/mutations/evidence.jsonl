@@ -1,0 +1,22 @@
+{"case": "Root0", "expected": "missing or duplicate required root Erdos1167.Certificate.independence_of_zfc", "actual": "missing or duplicate required root Erdos1167.Certificate.independence_of_zfc"}
+{"case": "Root1", "expected": "missing or duplicate required root Erdos1167.Certificate.joint_relative_consistency", "actual": "missing or duplicate required root Erdos1167.Certificate.joint_relative_consistency"}
+{"case": "Root2", "expected": "missing or duplicate required root Erdos1167.Certificate.positive_relative_consistency", "actual": "missing or duplicate required root Erdos1167.Certificate.positive_relative_consistency"}
+{"case": "Root3", "expected": "missing or duplicate required root Erdos1167.Certificate.negative_relative_consistency", "actual": "missing or duplicate required root Erdos1167.Certificate.negative_relative_consistency"}
+{"case": "Root4", "expected": "missing or duplicate required root Erdos1167.Certificate.positive_nonrefutability", "actual": "missing or duplicate required root Erdos1167.Certificate.positive_nonrefutability"}
+{"case": "ReportNewLog", "expected": "pass", "actual": "pass"}
+{"case": "ReportStale", "expected": "stale report", "actual": "stale report"}
+{"case": "ReportEmpty", "expected": "empty verifier output", "actual": "empty verifier output"}
+{"case": "ReportFailure", "expected": "failed stage diagnostic", "actual": "failed stage diagnostic"}
+{"case": "ReportMissing", "expected": "missing stage diagnostic", "actual": "missing stage diagnostic"}
+{"case": "ReportEdit", "expected": "altered log diagnostic", "actual": "altered log diagnostic"}
+{"case": "ReportHash", "expected": "hash mismatch source.txt", "actual": "hash mismatch source.txt"}
+{"case": "ReportExtra", "expected": "SHA256SUMS: missing", "actual": "SHA256SUMS: missing ['unlisted.txt'], unexpected []"}
+{"case": "ReportNoList", "expected": "missing SHA256SUMS", "actual": "missing SHA256SUMS"}
+{"case": "ReportDouble", "expected": "pass", "actual": "pass"}
+{"case": "ReportSwap", "expected": "missing or repeated nanoda control runs", "actual": "missing or repeated nanoda control runs"}
+{"case": "ReportAccident", "expected": "unexpected nanoda diagnostic wrongarg", "actual": "unexpected nanoda diagnostic wrongarg out of memory"}
+{"case": "ReportExit", "expected": "abnormal exit for wrongarg", "actual": "abnormal exit for wrongarg"}
+{"case": "ReportInconsistent", "expected": "incomplete nanoda diagnostic wrongtype", "actual": "incomplete nanoda diagnostic wrongtype"}
+{"case": "ReportMembership", "expected": "incomplete inventory", "actual": "incomplete inventory"}
+{"case": "ReportSkipped", "expected": "performed stages: missing", "actual": "performed stages: missing ['run-nanoda'], unexpected []"}
+{"case": "ReportIncomplete", "expected": "signatures: missing", "actual": "signatures: missing ['Erdos1167.Certificate.independence_of_zfc'], unexpected ['other']"}

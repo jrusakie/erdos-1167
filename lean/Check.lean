@@ -1,3 +1,4 @@
+import Enlace.ControlFinal
 import Erdos1167
 import FirstOrder.Final
 import FirstOrder.Textbook
@@ -9,8 +10,21 @@ Run `lake env lean Check.lean` after `lake build`. Every statement below is writ
 if it only unfolds a definition. So this file compiles only if the theorems say what is written here. At the end the axioms are printed.
 
 The hypotheses are visible: there is no axiom for a large cardinal, for GCH or for a square principle, and no axiom that says something about forcing or about generic filters.
-What is proved on paper and not in Lean is listed in `README.md`.
+The original conditional statements follow the five new conclusions. See also Enlace.ControlFinal.
 -/
+
+open Erdos1167
+
+#check @Erdos1167.Certificate.independence_of_zfc
+#check @Erdos1167.Certificate.joint_relative_consistency
+#check @Erdos1167.Certificate.positive_relative_consistency
+#check @Erdos1167.Certificate.negative_relative_consistency
+#check @Erdos1167.Certificate.positive_nonrefutability
+#print axioms Certificate.independence_of_zfc
+#print axioms Certificate.joint_relative_consistency
+#print axioms Certificate.positive_relative_consistency
+#print axioms Certificate.negative_relative_consistency
+#print axioms Certificate.positive_nonrefutability
 
 open Cardinal Set Filter Erdos1167
 open OAI.PartitionConsistency OAI.PartitionConsistency.Formula

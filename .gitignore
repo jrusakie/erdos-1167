@@ -1,6 +1,5 @@
+/.verify/
+/lean/.lake/
+/bridge/.lake/
 .DS_Store
-.venv/
 __pycache__/
-
-# Lean build products
-.lake/

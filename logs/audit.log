@@ -1,10 +1,12 @@
-# 2026-12-24 00:37 UTC  lake env lean AxiomAudit.lean
+native controls: [ControlBool depends on the axiom Lean.trustCompiler,
+ ControlBool depends on the axiom Lean.ofReduceBool]
+native controls: [ControlNat depends on the axiom Lean.trustCompiler, ControlNat depends on the axiom Lean.ofReduceNat]
 controls, must be rejected: [Control1 depends on the axiom sorryAx], [Control2 depends on the axiom sorryAx], [Control3 is an axiom,
  Control3 depends on the axiom Control3], [Control4 depends on the axiom Control3], [Control5 is unsafe]
 control, must be accepted: []
-AxiomAudit.lean:114:0: warning: declaration uses `sorry`
-AxiomAudit.lean:114:0: warning: declaration uses `sorry`
-copies `f._unsafe_rec` made by the compiler, not used by any other constant: 11
-modules 68, constants 3641, theorems 2514; constants visited, with those of Lean and Mathlib: 18115
-constants that depend on [propext: 3053, Classical.choice: 2333, Quot.sound: 2724], on no axiom: 572
+AxiomAudit.lean:108:0: warning: declaration uses `sorry`
+AxiomAudit.lean:108:0: warning: declaration uses `sorry`
+copies `f._unsafe_rec` made by the compiler, not used by any other constant: 35
+modules 387, constants 9554, theorems 6599; constants visited, with those of Lean and Mathlib: 30595
+constants that depend on [propext: 8411, Classical.choice: 7038, Quot.sound: 7858], on no axiom: 1113
 result: nothing was rejected

@@ -1,0 +1,133 @@
+key	group	original	change	expected	detector
+SBase	statement	SBase	unchanged consumer	pass	Lean explicit comparison
+SColours	statement	SBase	drop the lower bound on γ	type mismatch	Lean explicit comparison
+SWeak	statement	SBase	allow a target of size r	type mismatch	Lean explicit comparison
+SNoBound	statement	SBase	delete the target bound	type mismatch	Lean explicit comparison
+SDegree	statement	SBase	use r in the upper arrow	type mismatch	Lean explicit comparison
+SReverse	statement	SBase	reverse the implication	type mismatch	Lean explicit comparison
+SSuccessor	statement	SBase	replace cardinal addition by successor cardinal	type mismatch	Lean explicit comparison
+SOrdinal	statement	SBase	ordinal successor then take size (same semantics, different computation)	type mismatch	Lean explicit comparison
+SPermutation	statement	SBase	commute two independent universal blocks	type mismatch	Lean explicit comparison
+SFinite	statement	SBase	restrict to finitely many colours	type mismatch	Lean explicit comparison
+SInfinite	statement	SBase	restrict to infinite targets	type mismatch	Lean explicit comparison
+SSpacing	statement	SBase	whitespace only	pass	Lean explicit comparison
+SName	statement	SBase	rename a bound variable	pass	Lean explicit comparison
+SComment	statement	SBase	inert comment	pass	Lean explicit comparison
+ABase	colour	ABase	unchanged consumer	pass	Lean explicit comparison
+AOther	colour	ABase	separate size index from colour index	type mismatch	Lean explicit comparison
+ANoHom	colour	ABase	erase the colour test	type mismatch	Lean explicit comparison
+ALower	colour	ABase	allow at least the requested size (equivalence needs proof)	type mismatch	Lean explicit comparison
+TBase	theory	TBase	unchanged consumer	pass	Lean explicit comparison
+TChoice	theory	TBase	remove AC in the base	type mismatch	Lean explicit comparison
+TDifferent	theory	TBase	replace base with one axiom	type mismatch	Lean explicit comparison
+TBack	theory	TBase	reverse relative consistency	type mismatch	Lean explicit comparison
+TStrong	theory	TBase	add SC to the positive premise	type mismatch	Lean explicit comparison
+TTransitive	theory	TBase	require a transitive set model	type mismatch	Lean explicit comparison
+TFree	theory	TBase	test consistency at zero variables only	type mismatch	Lean explicit comparison
+NBase	consistency	NBase	unchanged consumer	pass	Lean explicit comparison
+NSentence	consistency	NBase	change the negated sentence	type mismatch	Lean explicit comparison
+NSign	consistency	NBase	change polarity	type mismatch	Lean explicit comparison
+NAmbient	consistency	NBase	add the old ambient Cohen hypothesis	type mismatch	Lean explicit comparison
+NNoSC	consistency	NBase	infer the negative conclusion from bare consistency	type mismatch	Lean explicit comparison
+JBase	consistency	JBase	unchanged consumer	pass	Lean explicit comparison
+JSplit	consistency	JBase	give each branch a separate premise	type mismatch	Lean explicit comparison
+JForget	consistency	JBase	drop the negative branch	type mismatch	Lean explicit comparison
+IBase	consistency	IBase	unchanged consumer	pass	Lean explicit comparison
+IBoth	consistency	IBase	replace joint nonderivability by disjunction	type mismatch	Lean explicit comparison
+RBase	consistency	RBase	unchanged consumer	pass	Lean explicit comparison
+ROther	consistency	RBase	change nonrefutability into unprovability	type mismatch	Lean explicit comparison
+SepBase	theory	SepBase	unchanged consumer	pass	Lean explicit comparison
+SepZero	theory	SepBase	allow parameter-free instances only	type mismatch	Lean explicit comparison
+ReplBase	theory	ReplBase	unchanged consumer	pass	Lean explicit comparison
+ReplZero	theory	ReplBase	allow parameter-free instances only	type mismatch	Lean explicit comparison
+MeasureBase	supercompactness	MeasureBase	unchanged consumer	pass	Lean explicit comparison
+MeasureFine	supercompactness	MeasureBase	omit fineness	type mismatch	Lean explicit comparison
+MeasureNormal	supercompactness	MeasureBase	omit diagonal closure	type mismatch	Lean explicit comparison
+MeasureComplete	supercompactness	MeasureBase	omit completeness	type mismatch	Lean explicit comparison
+MeasureBound	supercompactness	MeasureBase	allow a second size bound from X	type mismatch	Lean explicit comparison
+MeasureProper	supercompactness	MeasureBase	permit an improper measure	type mismatch	Lean explicit comparison
+ScopeBase	supercompactness	ScopeBase	unchanged consumer	pass	Lean explicit comparison
+ScopeSmall	supercompactness	ScopeBase	restrict the support quantifier to smaller sets	type mismatch	Lean explicit comparison
+LargeBase	supercompactness	LargeBase	unchanged consumer	pass	Lean explicit comparison
+LargeCount	supercompactness	LargeBase	remove uncountability	type mismatch	Lean explicit comparison
+LargeHidden	supercompactness	LargeBase	insert the conclusion into the hypothesis	type mismatch	Lean explicit comparison
+LocalBase	supercompactness	LocalBase	unchanged consumer	pass	Lean explicit comparison
+LocalLimit	supercompactness	LocalBase	replace successor of beth omega with the limit	type mismatch	Lean explicit comparison
+PreserveBase	supercompactness	PreserveBase	unchanged consumer	pass	Lean explicit comparison
+PreserveGround	supercompactness	PreserveBase	quantify only over checked supports	type mismatch	Lean explicit comparison
+CorrBase	Cohen	CorrBase	unchanged consumer	pass	Lean explicit comparison
+CorrGlobal	Cohen	CorrBase	replace local agreement by global agreement	type mismatch	Lean explicit comparison
+CorrCurrent	Cohen	CorrBase	forget all stronger conditions	type mismatch	Lean explicit comparison
+NameBase	Cohen	NameBase	unchanged consumer	pass	Lean explicit comparison
+NameDense	Cohen	NameBase	replace dense decision with immediate decision	type mismatch	Lean explicit comparison
+NewBase	Cohen	NewBase	unchanged consumer	pass	Lean explicit comparison
+NewOld	Cohen	NewBase	admit only functions represented by a ground function	type mismatch	Lean explicit comparison
+TripleBase	Magidor	TripleBase	unchanged consumer	pass	Lean explicit comparison
+TripleFew	Magidor	TripleBase	restrict the family of allowed colourings	type mismatch	Lean explicit comparison
+TripleSize	Magidor	TripleBase	demand only a smaller witness	type mismatch	Lean explicit comparison
+TripleNoFour	Magidor	TripleBase	remove the alternative of a monochromatic four-set	type mismatch	Lean explicit comparison
+CofBase	Magidor	CofBase	unchanged consumer	pass	Lean explicit comparison
+CofSmall	Magidor	CofBase	replace the new cofinality by omega	type mismatch	Lean explicit comparison
+CofLarge	Magidor	CofBase	replace the new cofinality by the lifted cardinal	type mismatch	Lean explicit comparison
+JointBase	Magidor	JointBase	unchanged consumer	pass	Lean explicit comparison
+JointWeak	Magidor	JointBase	permit equality with the continuum	type mismatch	Lean explicit comparison
+JointStrong	Magidor	JointBase	lose the strict strong limit bound	type mismatch	Lean explicit comparison
+JointPower	Magidor	JointBase	drop the embedding size comparison	type mismatch	Lean explicit comparison
+SquareBase	Jensen	SquareBase	unchanged consumer	pass	Lean explicit comparison
+SquareCoherence	Jensen	SquareBase	erase coherence	type mismatch	Lean explicit comparison
+SquareSize	Jensen	SquareBase	compare cardinalities non-strictly instead of strict order type	type mismatch	Lean explicit comparison
+SquareOrder	Jensen	SquareBase	relax the order cutoff	type mismatch	Lean explicit comparison
+WalkBase	Jensen	WalkBase	unchanged consumer	pass	Lean explicit comparison
+WalkExternal	Jensen	WalkBase	replace the internal hypothesis by ambient square	type mismatch	Lean explicit comparison
+SingleColour	statement	S	allow one colour	counterexample	Control1167.Boundary.one_colour
+SmallTargets	statement	S	allow targets equal to r	counterexample	Control1167.Boundary.weak_targets
+DifferentIndex	colour	same index	separate indices or omit homogeneity	counterexample	Control1167.Attacks.colour_index
+ForgetOrder	statement	cardinal addition	size of ordinal successor	equivalence	Control1167.Attacks.forgotten_order
+StrictOrdinal	Jensen	strict order bound	strict cardinal bound	equivalence	Control1167.Attacks.strict_cutoff
+WeakOrdinal	Jensen	non-strict order bound	non-strict cardinal bound	counterexample	Control1167.Attacks.wrong_cutoff
+NoDefault	Cohen	total name	omit default at incompatible conditions	counterexample	Erdos1167.default_needed
+DenseNow	Cohen	dense refinements	demand the witness immediately	counterexample	Control1167.Attacks.dense_not_immediate
+NewBit	Cohen	new predicate	require old definability	counterexample	Puente.Cohen.genuinely_new
+NewFunction	Cohen	forced truth of newF	test only old functions	separation pair	Erdos1167.newF_forced
+OldFunction	Cohen	ground truth of newF	test only old functions	separation pair	Erdos1167.newF_not_holds
+ZeroContext	theory	all finite contexts	empty context alone for unrestricted theories	counterexample	Erdos1167.Certificate.zero_variables_insufficient
+K0Valid	kernel	locked roots	unchanged closure	pass	fresh
+K0Type	kernel	Erdos1167.Certificate.independence_of_zfc	type changed to False	declTypeMismatch	fresh
+K0Argument	kernel	Erdos1167.Certificate.weaken_consistency	replace hypothesis with inclusion in application	appTypeMismatch	fresh
+K1Valid	kernel	locked roots	unchanged closure	pass	lean4lean-original
+K1Type	kernel	Erdos1167.Certificate.independence_of_zfc	type changed to False	declTypeMismatch	lean4lean-original
+K1Argument	kernel	Erdos1167.Certificate.weaken_consistency	replace hypothesis with inclusion in application	appTypeMismatch	lean4lean-original
+K2Valid	kernel	locked roots	unchanged closure	pass	lean4lean-strict
+K2Type	kernel	Erdos1167.Certificate.independence_of_zfc	type changed to False	declTypeMismatch	lean4lean-strict
+K2Argument	kernel	Erdos1167.Certificate.weaken_consistency	replace hypothesis with inclusion in application	appTypeMismatch	lean4lean-strict
+K3Valid	kernel	locked roots	unchanged closure	pass	nanoda
+K3Type	kernel	Erdos1167.Certificate.independence_of_zfc	type changed to False	assertion failed: self.def_eq(u, v)	nanoda
+K3Argument	kernel	Erdos1167.Certificate.weaken_consistency	replace hypothesis with inclusion in application	assertion failed: self.def_eq(u, v)	nanoda
+AxiomPostulate	kernel	allowed axiom environment	insert a new postulate	Control3 is an axiom	Lean axiom audit
+AxiomUsePostulate	kernel	allowed axiom environment	reference that postulate in a proof	Control4 depends on the axiom Control3	Lean axiom audit
+AxiomHole	kernel	allowed axiom environment	depend on a proof using sorryAx	Control2 depends on the axiom sorryAx	Lean axiom audit
+AxiomNativeBool	kernel	allowed axiom environment	typed alias of Boolean evaluation axiom	ControlBool depends on the axiom Lean.ofReduceBool	Lean axiom audit
+AxiomNativeNat	kernel	allowed axiom environment	typed alias of natural evaluation axiom	ControlNat depends on the axiom Lean.ofReduceNat	Lean axiom audit
+AxiomUnsafe	kernel	allowed axiom environment	insert an unsafe definition	Control5 is unsafe	Lean axiom audit
+Root0	reproduction	all locked names	omit Erdos1167.Certificate.independence_of_zfc	missing or duplicate required root Erdos1167.Certificate.independence_of_zfc	root lock
+Root1	reproduction	all locked names	omit Erdos1167.Certificate.joint_relative_consistency	missing or duplicate required root Erdos1167.Certificate.joint_relative_consistency	root lock
+Root2	reproduction	all locked names	omit Erdos1167.Certificate.positive_relative_consistency	missing or duplicate required root Erdos1167.Certificate.positive_relative_consistency	root lock
+Root3	reproduction	all locked names	omit Erdos1167.Certificate.negative_relative_consistency	missing or duplicate required root Erdos1167.Certificate.negative_relative_consistency	root lock
+Root4	reproduction	all locked names	omit Erdos1167.Certificate.positive_nonrefutability	missing or duplicate required root Erdos1167.Certificate.positive_nonrefutability	root lock
+ReportNewLog	reproduction	fresh and complete	unaltered log	pass	report, signature or inventory validator
+ReportStale	reproduction	fresh and complete	reuse previous session	stale report	report, signature or inventory validator
+ReportEmpty	reproduction	fresh and complete	checker exits 0 with no output	empty verifier output	report, signature or inventory validator
+ReportFailure	reproduction	fresh and complete	checker prints success but exits 7	failed stage diagnostic	report, signature or inventory validator
+ReportMissing	reproduction	fresh and complete	drop report for required stage	missing stage diagnostic	report, signature or inventory validator
+ReportEdit	reproduction	fresh and complete	append a byte to checker log	altered log diagnostic	report, signature or inventory validator
+ReportHash	reproduction	fresh and complete	alter input digest	hash mismatch source.txt	report, signature or inventory validator
+ReportExtra	reproduction	fresh and complete	add unlisted file to complete release	SHA256SUMS: missing	report, signature or inventory validator
+ReportNoList	reproduction	fresh and complete	delete release inventory	missing SHA256SUMS	report, signature or inventory validator
+ReportDouble	reproduction	fresh and complete	two worker diagnostics for one bad type, one for bad argument	pass	report, signature or inventory validator
+ReportSwap	reproduction	fresh and complete	reverse negative nanoda runs	missing or repeated nanoda control runs	report, signature or inventory validator
+ReportAccident	reproduction	fresh and complete	replace argument diagnostic with unrelated panic	unexpected nanoda diagnostic wrongarg	report, signature or inventory validator
+ReportExit	reproduction	fresh and complete	remove argument exit code	abnormal exit for wrongarg	report, signature or inventory validator
+ReportInconsistent	reproduction	fresh and complete	remove one thread diagnostic but keep its header	incomplete nanoda diagnostic wrongtype	report, signature or inventory validator
+ReportMembership	reproduction	fresh and complete	omit final theorem from checker inventory	incomplete inventory	report, signature or inventory validator
+ReportSkipped	reproduction	fresh and complete	skip nanoda stage	performed stages: missing	report, signature or inventory validator
+ReportIncomplete	reproduction	fresh and complete	omit a printed signature	signatures: missing	report, signature or inventory validator

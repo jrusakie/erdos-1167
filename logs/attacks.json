@@ -1,0 +1,20 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "Attacks.lean"
+  ],
+  "cwd": "$ROOT/lean",
+  "elapsed": 5.465,
+  "end": "2026-12-24T12:22:29+00:00",
+  "exit": 0,
+  "length": 736,
+  "maxrss_children_so_far": 6188728320,
+  "name": "attacks",
+  "paths_normalized": false,
+  "raw_sha256": "b09cad21ff60ffbff7da6d3ff2a5afcbf6e7bd5fd7fe9d22a541f159077d9510",
+  "session": "6cedc1ac21d9db11e8744b45c9bc629d",
+  "sha256": "b09cad21ff60ffbff7da6d3ff2a5afcbf6e7bd5fd7fe9d22a541f159077d9510",
+  "start": "2026-12-24T12:22:24+00:00"
+}

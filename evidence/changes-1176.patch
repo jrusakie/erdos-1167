@@ -1,0 +1,611 @@
+--- a/lean/Puente/Lectura.lean
++++ b/lean/vendor/Puente/Lectura.lean
+@@ -1,5 +1,9 @@
++/- Adapted for #1167 from jrusakie/erdos-1176, revision aebbeadb3e40f85d37f23c5462c4382b608ce089.
++   Original lean/Puente/Lectura.lean, Apache 2.0. Audit development (Claude Opus 5.6).
++   Only general set-theoretic material retained. Imports use the shared
++   membership language and omit the problem-specific graph argument. -/
+ import Puente.Crudo
+-import Erdos1176.Proof.Sentence
++import ForcingToolkit.Sentence
+ 
+ /-!
+ # Reading the formulas of set theory in an arbitrary structure
+--- a/lean/Puente/LecturaQ.lean
++++ b/lean/vendor/Puente/LecturaBase.lean
+@@ -1,11 +1,8 @@
++/- Adapted for #1167 from jrusakie/erdos-1176, revision aebbeadb3e40f85d37f23c5462c4382b608ce089.
++   Original lean/Puente/LecturaQ.lean, Apache 2.0. Audit development (Claude Opus 5.6).
++   Only general set-theoretic material retained. Imports use the shared
++   membership language and omit the problem-specific graph argument. -/
+ import Puente.Traduccion
+-
+-/-!
+-# Reading Problem 1176 in an arbitrary model of ZFC
+-
+-Audit development (Claude Opus 5.6). `not_Q_of` lists what has to be found in a model `N`, which may be
+-ill founded, for the sentence `Q` of the original development to fail in `N`.
+--/
+ 
+ namespace Puente
+ open OAI.PartitionConsistency OAI.PartitionConsistency.Formula OAI.PartitionConsistency.SetLanguage Erdos1176.Sent
+@@ -62,96 +59,5 @@
+   simp only [injects, realize_rename, Realize, rd_injection, rd_mapsTo', isPr_iff, exists_eq_right]
+   rfl
+ 
+-theorem rd_isOmegaOne (A w : Fin n) : Realize SetModel.E v (isOmegaOne A w) ↔
+-    Realize SetModel.E v (ordinal A) ∧ ¬ Inj (v A) (v w) ∧ ∀ x, x ε v A → Inj x (v w) := by
+-  simp only [isOmegaOne, realize_rename, Realize, rd_injects, rd_bAll, ordinal, rd_transitiveSet, rd_membershipLinear,
+-    rd_membershipWellFounded]
+-  rfl
+-
+-theorem rd_adj (e x y : Fin n) : Realize SetModel.E v (adj e x y) ↔ upair (v x) (v y) ε v e := by
+-  simp only [adj, realize_rename, Realize, rd_unorderedPair']
+-  constructor
+-  · rintro ⟨p, h, h'⟩
+-    have h' : p = upair (v x) (v y) := h'
+-    rw [← h']; exact h
+-  · exact fun h => ⟨_, h, rfl⟩
+-
+-theorem rd_isGraph (V e : Fin n) : Realize SetModel.E v (isGraph V e) ↔
+-    ∀ p, p ε v e → ∃ x, x ε v V ∧ ∃ y, y ε v V ∧ x ≠ y ∧ p = upair x y := by
+-  simp only [isGraph, realize_rename, Realize, rd_unorderedPair', rd_bEx, rd_bAll]
+-  rfl
+-
+-theorem rd_proper (f V C e : Fin n) : Realize SetModel.E v (proper f V C e) ↔ IsMap (v f) (v V) (v C) ∧
+-    ∀ x, x ε v V → ∀ y, y ε v V → upair x y ε v e → ¬ ∃ z, pr x z ε v f ∧ pr y z ε v f := by
+-  simp only [proper, realize_rename, Realize, rd_mapsTo', rd_bAll, rd_adj, rd_edge']
+-  rfl
+-
+-theorem rd_colorable (V C e : Fin n) : Realize SetModel.E v (colorable V C e) ↔ ∃ f, IsMap f (v V) (v C) ∧
+-    ∀ x, x ε v V → ∀ y, y ε v V → upair x y ε v e → ¬ ∃ z, pr x z ε f ∧ pr y z ε f := by
+-  simp only [colorable, realize_rename, Realize, rd_proper]
+-  rfl
+-
+-theorem rd_spans (V E c f n a : N) : Realize SetModel.E ![V, E, c, f, n, a] spans ↔
+-    ∃ x, x ε V ∧ ∃ y, y ε V ∧ ∃ p, p ε E ∧ p = upair x y ∧ pr x n ε f ∧ pr y n ε f ∧ pr p a ε c := by
+-  simp only [spans, Realize, rd_bEx, rd_unorderedPair', rd_edge']
+-  rfl
+-
+-/-- What refutes `Q` in the model `N`: a graph on `A = ω₁`. -/
+-theorem not_Q_of (A Eg : N) (htr : ∀ x y, x ε A → y ε x → y ε A)
+-    (hlin : ∀ x y, x ε A → y ε A → x = y ∨ x ε y ∨ y ε x) (htr' : ∀ x y z, z ε A → x ε y → y ε z → x ε z)
+-    (hctb : ∀ x, x ε A → Inj x (omega N))
+-    (hgr : ∀ p, p ε Eg → ∃ x, x ε A ∧ ∃ y, y ε A ∧ x ≠ y ∧ p = upair x y)
+-    (hnc : ∀ f, IsMap f A (omega N) → ∃ x, x ε A ∧ ∃ y, y ε A ∧ upair x y ε Eg ∧ ∃ z, pr x z ε f ∧ pr y z ε f)
+-    (hng : ∀ c, IsMap c Eg A → ∃ f, IsMap f A (omega N) ∧ ∀ n, n ε omega N → ∃ a, a ε A ∧
+-      ∀ x y, x ε A → y ε A → upair x y ε Eg → pr x n ε f → pr y n ε f → ¬ pr (upair x y) a ε c) :
+-    ¬ Realize (SetModel.E (M := N)) Fin.elim0 Q := by
+-  intro hQ
+-  have hne : ∀ x y, upair x y ε Eg → x ≠ y := by
+-    rintro x y h rfl
+-    obtain ⟨x', _, y', _, hxy, e⟩ := hgr _ h
+-    have h1 := (eq_upair_iff.1 e x').2 (Or.inl rfl)
+-    have h2 := (eq_upair_iff.1 e y').2 (Or.inr rfl)
+-    rw [mem_upair, or_self] at h1 h2
+-    exact hxy (h1.trans h2.symm)
+-  have h1 := hQ (omega N) ((rd_isOmega _ _).2 rfl) A ((rd_isOmegaOne _ _ _).2 ⟨?_, ?_, ?_⟩) A Eg ((rd_isGraph _ _ _).2 hgr)
+-    ((rd_colorable _ _ _ _).2 ?_) (fun h => ?_)
+-  · obtain ⟨c, hc, h⟩ := h1
+-    obtain ⟨f, hf, h'⟩ := hng c ((rd_mapsTo' _ _ _ _).1 hc)
+-    have h2 := h f ((rd_mapsTo' _ _ _ _).2 hf)
+-    obtain ⟨n, hn, h3⟩ := (rd_bEx _ _ _).1 h2
+-    obtain ⟨a, ha, h4⟩ := h' n hn
+-    have h5 := (rd_bAll _ _ _).1 h3 a ha
+-    rw [realize_rename] at h5
+-    have e : (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc Fin.elim0 (omega N) : Fin 1 → N) A :
+-      Fin 2 → N) A : Fin 3 → N) Eg : Fin 4 → N) c : Fin 5 → N) f : Fin 6 → N) n : Fin 7 → N) a : Fin 8 → N) ∘
+-        ![2, 3, 4, 5, 6, 7] = ![A, Eg, c, f, n, a] := by
+-      funext i; fin_cases i <;> rfl
+-    rw [e] at h5
+-    obtain ⟨x, hx, y, hy, p, hp, rfl, h6, h7, h8⟩ := (rd_spans _ _ _ _ _ _).1 h5
+-    exact h4 x y hx hy hp h6 h7 h8
+-  · refine ⟨(rd_transitiveSet _ _).2 htr, (rd_membershipLinear _ _).2 ⟨fun x _ => mem_irrefl x,
+-      fun x y z _ _ hz => htr' x y z hz, hlin⟩, (rd_membershipWellFounded _ _).2 fun s _ hs =>
+-        (foundation' hs).imp fun x hx => ⟨hx.1, fun y hy h => hx.2 y h hy⟩⟩
+-  · rintro ⟨f, hf, hinj⟩
+-    obtain ⟨x, hx, y, hy, hxy, z, h1, h2⟩ := hnc f hf
+-    exact hne x y hxy (hinj x y z hx hy h1 h2)
+-  · exact hctb
+-  · obtain ⟨F, hF⟩ := image_ex (M := N) (α := El A) (f := fun x => pr x.1 x.1) (by fun_prop)
+-    have hF' : ∀ x y, pr x y ε F ↔ x ε A ∧ x = y := fun x y => by
+-      rw [hF]
+-      constructor
+-      · rintro ⟨p, e, a, rfl⟩
+-        have := pr_inj.1 e
+-        exact ⟨this.1 ▸ a.2, this.1.trans this.2.symm⟩
+-      · rintro ⟨h, rfl⟩; exact ⟨_, rfl, ⟨x, h⟩, rfl⟩
+-    refine ⟨F, ⟨fun p hp => ?_, fun x hx => ⟨x, (hF' _ _).2 ⟨hx, rfl⟩, fun z hz => ((hF' _ _).1 hz).2.symm⟩,
+-      fun x y hx h => ((hF' _ _).1 h).2 ▸ hx⟩, ?_⟩
+-    · obtain ⟨_, rfl, a, rfl⟩ := (hF p).1 hp; exact ⟨a.1, a.1, a.2, rfl⟩
+-    · rintro x _ y _ h ⟨z, h1, h2⟩
+-      exact hne x y h (((hF' _ _).1 h1).2.trans ((hF' _ _).1 h2).2.symm)
+-  · obtain ⟨f, hf, h⟩ := (rd_colorable _ _ _ _).1 h
+-    obtain ⟨x, hx, y, hy, h1, h2⟩ := hnc f hf
+-    exact h x hx y hy h1 h2
+-
+ end
+ end Puente
+--- a/lean/Puente/NoQ.lean
++++ b/lean/vendor/Puente/Chequeados.lean
+@@ -1,37 +1,13 @@
+-import Puente.LecturaQ
++/- Adapted for #1167 from jrusakie/erdos-1176, revision aebbeadb3e40f85d37f23c5462c4382b608ce089.
++   Original lean/Puente/NoQ.lean, Apache 2.0. Audit development (Claude Opus 5.6).
++   Only general set-theoretic material retained. Imports use the shared
++   membership language and omit the problem-specific graph argument. -/
++import Puente.LecturaBase
+ import Puente.Numeros
+-
+-/-!
+-# From the combinatorial core to the failure of Problem 1176 in the generic extension
+-
+-Audit development (Claude Opus 5.6). `Core M W P ed` is the whole combinatorial content: `P` is a
+-preordered set of the model `M`, `W` a well-order of `M` with countable initial segments, and `ed p u v` says that
+-`p` puts the edge `uv` into the graph. The two main clauses are the monochromatic edge and the column of a name.
+-Nothing is assumed about `M`, except that it is a countable model of ZFC.
+--/
+ 
+ namespace Puente
+ open OAI.PartitionConsistency OAI.PartitionConsistency.Formula OAI.PartitionConsistency.ForcingQuotient
+ open Erdos1176.Sent
+-
+-/-- The combinatorial core. -/
+-structure Core (M : Type) [SetModel M] (W P : Type) [Cod M W] [Small M W] [LinearOrder W] [IWO M W]
+-    [Cod M P] [Small M P] [Preorder P] [DfOrder M P] (ed : P → W → W → Prop) : Prop where
+-  ne : Nonempty P
+-  ctb : ∀ a : W, Ctb M (fun b => b < a)
+-  two : ∃ a b : W, a ≠ b
+-  df : Df M (fun z : P × W × W => ed z.1 z.2.1 z.2.2)
+-  lt : ∀ {p u v}, ed p u v → u < v
+-  mono : ∀ {p q u v}, q ≤ p → ed p u v → ed q u v
+-  mono_edge : ∀ F : P → W → Om M → Prop, Df M (fun z : P × W × Om M => F z.1 z.2.1 z.2.2) →
+-    (∀ {p q v n}, q ≤ p → F p v n → F q v n) → ∀ p, (∀ q, q ≤ p → ∀ v, ∃ r, r ≤ q ∧ ∃ n, F r v n) →
+-    ∃ q, q ≤ p ∧ ∃ u v n, ed q u v ∧ F q u n ∧ F q v n
+-  column : ∀ Z : P → W → W → Prop, Df M (fun z : P × W × W => Z z.1 z.2.1 z.2.2) →
+-    (∀ {p q u v}, q ≤ p → Z p u v → Z q u v) → ∃ (col : P → W → Om M → Prop) (bit : Om M → Prop),
+-      Df M (fun z : P × W × Om M => col z.1 z.2.1 z.2.2) ∧ (∀ {p q v n}, q ≤ p → col p v n → col q v n) ∧
+-      (∀ {p v n m}, col p v n → col p v m → n = m) ∧ (∀ p v, ∃ q, q ≤ p ∧ ∃ n, col q v n) ∧
+-      ∀ {p u v n}, ed p u v → col p u n → col p v n →
+-        (bit n → ∀ q, q ≤ p → ∃ r, r ≤ q ∧ Z r u v) ∧ (¬ bit n → ∀ q, q ≤ p → ¬ Z q u v)
+ 
+ section
+ variable {M : Type} [SetModel M] {P : Type} [Cod M P] [Small M P] [Preorder P] [hP : DfOrder M P]
+@@ -194,282 +170,6 @@
+   · exact h1
+   · have := key h1; rw [h] at this; exact (mem_irrefl _ this).elim
+ 
+-/-- Initial segments of `W` are countable in the extension. -/
+-theorem chk_ctb {a : W} (ha : Ctb M (fun b => b < a)) : Inj (vl G (chk M P a)) (omega (Ext M G)) := by
+-  obtain ⟨e, he⟩ := ha
+-  have hl := hW.wo.df
+-  have h1 := chk_df (M := M) (P := P) (W := W)
+-  have h2 := numN_df (M := M) (P := P)
+-  let R : M → P → Prop := fun x _ => ∃ n : Om M, x = opN P (chk M P (e n)) (numN M P n) ∧ e n < a ∧ ∀ k, k < n → e k ≠ e n
+-  have hR : Df M (fun z : M × P => R z.1 z.2) := by
+-    have h3 : Df M (fun x : (M × P) × Om M => e x.2 < a) :=
+-      hl.comp (f := fun x : (M × P) × Om M => (e x.2, a)) (by fun_prop)
+-    have h4 : Df M (fun x : (M × P) × Om M => (chk M P (e x.2) : M)) :=
+-      h1.comp (f := fun x : (M × P) × Om M => e x.2) (by fun_prop)
+-    simp only [R, ne_eq]
+-    fun_prop
+-  have hc : ∀ {π : M} {r : P}, Ch (nm R) π r ↔ R π r := by
+-    refine ch_nm hR (img (fun n : Om M => opN P (chk M P (e n)) (numN M P n))) ?_
+-    have h4 : Df M (fun n : Om M => (chk M P (e n) : M)) := h1.comp (by fun_prop)
+-    rintro _ _ ⟨n, rfl, _⟩
+-    exact (mem_img (by fun_prop)).2 ⟨n, rfl⟩
+-  have hm : ∀ {x y : Ext M G}, pr x y ε vl G (nm R) ↔ ∃ n, x = vl G (chk M P (e n)) ∧ y = vl G (numN M P n) ∧ e n < a ∧
+-      ∀ k, k < n → e k ≠ e n := fun {x y} => by
+-    rw [mem_vl]
+-    constructor
+-    · rintro ⟨π, r, h, _, h'⟩
+-      obtain ⟨n, rfl, h3, h4⟩ := hc.1 h
+-      rw [← pr_vl, pr_inj] at h'
+-      exact ⟨n, h'.1, h'.2, h3, h4⟩
+-    · rintro ⟨n, rfl, rfl, h3, h4⟩
+-      obtain ⟨p, hp⟩ := Gm.ne G
+-      exact ⟨_, p, hc.2 ⟨n, rfl, h3, h4⟩, hp, pr_vl _ _⟩
+-  refine ⟨vl G (nm R), ⟨fun p hp => ?_, fun x hx => ?_, fun x y _ h => ?_⟩, fun x y z _ _ h h' => ?_⟩
+-  · obtain ⟨π, r, h, _, rfl⟩ := mem_vl.1 hp
+-    obtain ⟨n, rfl, h3, _⟩ := hc.1 h
+-    exact ⟨_, _, mem_chk.2 ⟨_, h3, rfl⟩, (pr_vl _ _).symm⟩
+-  · obtain ⟨b, hb, rfl⟩ := mem_chk.1 hx
+-    obtain ⟨n, hn, h'⟩ := (inferInstance : IWO M (Om M)).min (p := fun n => e n = b) (by fun_prop) (he b hb)
+-    refine ⟨vl G (numN M P n), hm.2 ⟨n, by rw [hn], rfl, by rwa [hn], fun k hk hk' => ?_⟩, fun z hz => ?_⟩
+-    · exact absurd (h' k (hk'.trans hn)) (not_le.2 hk)
+-    · obtain ⟨m, h3, rfl, _, h5⟩ := hm.1 hz
+-      have h3 := vl_chk_inj h3
+-      rcases lt_trichotomy m n with h | h | h
+-      · exact absurd (h' m h3.symm) (not_le.2 h)
+-      · rw [h]
+-      · exact (h5 n h (hn.trans h3)).elim
+-  · obtain ⟨n, _, rfl, _⟩ := hm.1 h; exact vl_num_mem n
+-  · obtain ⟨n, rfl, rfl, _⟩ := hm.1 h
+-    obtain ⟨m, rfl, h4, _⟩ := hm.1 h'
+-    rw [vl_num_inj h4]
+-
+-/-- The name of the graph. -/
+-noncomputable def edN (M : Type) [SetModel M] {P : Type} [Cod M P] [Small M P] {W : Type} [Cod M W] [Small M W]
+-    [LinearOrder W] [IWO M W] (ed : P → W → W → Prop) : M :=
+-  nm (fun x (q : P) => ∃ u v : W, x = upN P (chk M P u) (chk M P v) ∧ ed q u v)
+-
+-variable {ed : P → W → W → Prop}
+-
+-theorem mem_edN (hd : Df M (fun z : P × W × W => ed z.1 z.2.1 z.2.2)) {x : Ext M G} : x ε vl G (edN M ed) ↔
+-    ∃ u v q, Gm G q ∧ ed q u v ∧ x = upair (vl G (chk M P u)) (vl G (chk M P v)) := by
+-  have h1 := chk_df (M := M) (P := P) (W := W)
+-  have hu : Df M (fun z : M × M => upN P z.1 z.2) := by unfold upN; fun_prop
+-  have hc : ∀ {π : M} {r : P}, Ch (edN M ed) π r ↔ ∃ u v : W, π = upN P (chk M P u) (chk M P v) ∧ ed r u v := by
+-    refine ch_nm (R := fun π (r : P) => ∃ u v : W, π = upN P (chk M P u) (chk M P v) ∧ ed r u v) ?_
+-      (img (fun z : W × W => upN P (chk M P z.1) (chk M P z.2))) ?_
+-    · have h2 : Df M (fun x : ((M × P) × W) × W => ed x.1.1.2 x.1.2 x.2) :=
+-        hd.comp (f := fun x : ((M × P) × W) × W => (x.1.1.2, x.1.2, x.2)) (by fun_prop)
+-      have h3 : Df M (fun x : ((M × P) × W) × W => upN P (chk M P x.1.2) (chk M P x.2)) :=
+-        hu.comp (f := fun x : ((M × P) × W) × W => ((chk M P x.1.2 : M), (chk M P x.2 : M))) (by fun_prop)
+-      fun_prop
+-    · rintro _ _ ⟨u, v, rfl, _⟩
+-      exact (mem_img (hu.comp (f := fun z : W × W => ((chk M P z.1 : M), (chk M P z.2 : M))) (by fun_prop))).2 ⟨(u, v), rfl⟩
+-  rw [mem_vl]
+-  constructor
+-  · rintro ⟨π, r, h, hr, rfl⟩
+-    obtain ⟨u, v, rfl, h'⟩ := hc.1 h
+-    exact ⟨u, v, r, hr, h', (upair_vl _ _).symm⟩
+-  · rintro ⟨u, v, q, hq, h, rfl⟩
+-    exact ⟨_, q, hc.2 ⟨u, v, rfl, h⟩, hq, upair_vl _ _⟩
+-
+-theorem upair_eq {N : Type} [SetModel N] {x y x' y' : N} (h : upair x y = upair x' y') :
+-    (x = x' ∧ y = y') ∨ (x = y' ∧ y = x') := by
+-  have h1 := eq_upair_iff.1 h
+-  have a := (h1 x).1 (mem_upair.2 (Or.inl rfl))
+-  have b := (h1 y).1 (mem_upair.2 (Or.inr rfl))
+-  have c := mem_upair.1 ((h1 x').2 (Or.inl rfl))
+-  have d := mem_upair.1 ((h1 y').2 (Or.inr rfl))
+-  rcases a with rfl | rfl
+-  · rcases b with rfl | rfl
+-    · rcases d with rfl | rfl <;> exact Or.inl ⟨rfl, rfl⟩
+-    · exact Or.inl ⟨rfl, rfl⟩
+-  · rcases b with rfl | rfl
+-    · exact Or.inr ⟨rfl, rfl⟩
+-    · rcases c with rfl | rfl <;> exact Or.inr ⟨rfl, rfl⟩
+-
+-/-- No colouring with colours in `ω`. -/
+-theorem no_coloring [Countable M] (h : Core M W P ed) (f : Ext M G) (hf : IsMap f (vl G (wN M P W)) (omega (Ext M G))) :
+-    ∃ x, x ε vl G (wN M P W) ∧ ∃ y, y ε vl G (wN M P W) ∧ upair x y ε vl G (edN M ed) ∧ ∃ z, pr x z ε f ∧ pr y z ε f := by
+-  by_contra hn
+-  obtain ⟨φ, rfl⟩ := vl_surj f
+-  have h1 := chk_df (M := M) (P := P) (W := W)
+-  have h2 := numN_df (M := M) (P := P)
+-  -- a condition that forces this
+-  let w : Fin 4 → M := ![φ, wN M P W, omN P, edN M ed]
+-  have ew : ∀ (G' : GenericFilter P), vl (M := M) G' ∘ w = ![vl G' φ, vl G' (wN M P W), vl G' (omN P), vl G' (edN M ed)] := by
+-    intro G'; funext i; fin_cases i <;> rfl
+-  have ht : Realize (EN (M := M) G) (vl G ∘ w) (proper 0 1 2 3) := by
+-    rw [ew]
+-    refine (rd_proper (N := Ext M G) _ 0 1 2 3).2 ⟨?_, fun x hx y hy hxy hz => hn ⟨x, hx, y, hy, hxy, hz⟩⟩
+-    change IsMap (vl G φ) (vl G (wN M P W)) (vl G (omN P))
+-    rwa [vl_omN]
+-  obtain ⟨p, _, hp⟩ := (tr hG.out _ _).1 ht
+-  -- the same in other extensions
+-  have key : ∀ q, q ≤ p → ∀ (G' : GenericFilter P) [Fact (Gen M G')], Gm G' q →
+-      IsMap (vl G' φ) (vl G' (wN M P W)) (omega (Ext M G')) ∧ ∀ x, x ε vl G' (wN M P W) → ∀ y, y ε vl G' (wN M P W) →
+-        upair x y ε vl G' (edN M ed) → ¬ ∃ z, pr x z ε vl G' φ ∧ pr y z ε vl G' φ := by
+-    intro q hq G' hG' hqG
+-    have h3 := (tr hG'.out (proper 0 1 2 3) w).2 ⟨p, hqG.up hq, hp⟩
+-    rw [ew] at h3
+-    have h4 := (rd_proper (N := Ext M G') _ 0 1 2 3).1 h3
+-    refine ⟨?_, h4.2⟩
+-    have h5 : IsMap (vl G' φ) (vl G' (wN M P W)) (vl G' (omN P)) := h4.1
+-    rwa [vl_omN] at h5
+-  have hFd : Df M (fun z : P × W × Om M => MemF z.1 (opN P (chk M P z.2.1) (numN M P z.2.2)) φ) := by
+-    have h3 : Df M (fun z : P × W × Om M => (chk M P z.2.1 : M)) := h1.comp (by fun_prop)
+-    fun_prop
+-  obtain ⟨q, hq, u, v, n, hed, h3, h4⟩ := h.mono_edge (fun q v n => MemF q (opN P (chk M P v) (numN M P n)) φ) hFd
+-    (fun hq h => h.mono hq) p fun q hq v => by
+-      obtain ⟨G', hq', hG'⟩ := exists_gen M q
+-      have : Fact (Gen M G') := ⟨hG'⟩
+-      obtain ⟨h3, _⟩ := key q hq G' hq'
+-      have hv : vl G' (chk M P v) ε vl G' (wN M P W) := mem_wN.2 ⟨v, rfl⟩
+-      obtain ⟨y, hy, _⟩ := h3.tot _ hv
+-      have h4 := h3.ran _ _ hv hy
+-      rw [← vl_omN (M := M)] at h4
+-      obtain ⟨n, rfl⟩ := mem_omN.1 h4
+-      rw [pr_vl] at hy
+-      obtain ⟨r, hr, h5⟩ := vl_mem_vl.1 hy
+-      obtain ⟨s, _, h6, h7⟩ := hq'.dir hr
+-      exact ⟨s, h6, n, h5.mono h7⟩
+-  obtain ⟨G', hq', hG'⟩ := exists_gen M q
+-  have : Fact (Gen M G') := ⟨hG'⟩
+-  refine (key q hq G' hq').2 _ (mem_wN.2 ⟨u, rfl⟩) _ (mem_wN.2 ⟨v, rfl⟩) ((mem_edN h.df).2 ⟨u, v, q, hq', hed, rfl⟩)
+-    ⟨vl G' (numN M P n), ?_, ?_⟩
+-  · rw [pr_vl]; exact vl_mem_vl.2 ⟨q, hq', h3⟩
+-  · rw [pr_vl]; exact vl_mem_vl.2 ⟨q, hq', h4⟩
+-
+-/-- Every colouring of the edges has a partition of the vertices each of whose classes misses a colour. -/
+-theorem no_good (h : Core M W P ed) (c : Ext M G) (hc : IsMap c (vl G (edN M ed)) (vl G (wN M P W))) :
+-    ∃ f, IsMap f (vl G (wN M P W)) (omega (Ext M G)) ∧ ∀ n, n ε omega (Ext M G) → ∃ a, a ε vl G (wN M P W) ∧
+-      ∀ x y, x ε vl G (wN M P W) → y ε vl G (wN M P W) → upair x y ε vl G (edN M ed) → pr x n ε f → pr y n ε f →
+-        ¬ pr (upair x y) a ε c := by
+-  obtain ⟨χ, rfl⟩ := vl_surj c
+-  obtain ⟨a₀, a₁, ha⟩ := h.two
+-  have h1 := chk_df (M := M) (P := P) (W := W)
+-  have h2 := numN_df (M := M) (P := P)
+-  let Z : P → W → W → Prop := fun q u v => MemF q (opN P (upN P (chk M P u) (chk M P v)) (chk M P a₀)) χ
+-  have hZ : Df M (fun z : P × W × W => Z z.1 z.2.1 z.2.2) := by
+-    have h3 : Df M (fun z : P × W × W => (chk M P z.2.1 : M)) := h1.comp (by fun_prop)
+-    have h4 : Df M (fun z : P × W × W => (chk M P z.2.2 : M)) := h1.comp (by fun_prop)
+-    simp only [Z]; unfold upN; fun_prop
+-  obtain ⟨col, bit, hcol, hmono, hfun, hden, hbit⟩ := h.column Z hZ fun hq h => h.mono hq
+-  let R : M → P → Prop := fun x q => ∃ v n, x = opN P (chk M P v) (numN M P n) ∧ col q v n
+-  have hR : Df M (fun z : M × P => R z.1 z.2) := by
+-    have h3 : Df M (fun z : ((M × P) × W) × Om M => col z.1.1.2 z.1.2 z.2) :=
+-      hcol.comp (f := fun z : ((M × P) × W) × Om M => (z.1.1.2, z.1.2, z.2)) (by fun_prop)
+-    have h4 : Df M (fun z : ((M × P) × W) × Om M => (chk M P z.1.2 : M)) := h1.comp (by fun_prop)
+-    fun_prop
+-  have hc' : ∀ {π : M} {r : P}, Ch (nm R) π r ↔ R π r := by
+-    refine ch_nm hR (img (fun z : W × Om M => opN P (chk M P z.1) (numN M P z.2))) ?_
+-    have h4 : Df M (fun z : W × Om M => (chk M P z.1 : M)) := h1.comp (by fun_prop)
+-    rintro _ _ ⟨v, n, rfl, _⟩
+-    exact (mem_img (by fun_prop)).2 ⟨(v, n), rfl⟩
+-  have hm : ∀ {x y : Ext M G}, pr x y ε vl G (nm R) ↔ ∃ v n q, Gm G q ∧ col q v n ∧ x = vl G (chk M P v) ∧
+-      y = vl G (numN M P n) := fun {x y} => by
+-    rw [mem_vl]
+-    constructor
+-    · rintro ⟨π, r, h, hr, h'⟩
+-      obtain ⟨v, n, rfl, h3⟩ := hc'.1 h
+-      rw [← pr_vl, pr_inj] at h'
+-      exact ⟨v, n, r, hr, h3, h'.1, h'.2⟩
+-    · rintro ⟨v, n, r, hr, h3, rfl, rfl⟩
+-      exact ⟨_, r, hc'.2 ⟨v, n, rfl, h3⟩, hr, pr_vl _ _⟩
+-  have hm' : ∀ {v : W} {n : Om M}, pr (vl G (chk M P v)) (vl G (numN M P n)) ε vl G (nm R) → ∃ q, Gm G q ∧ col q v n := by
+-    intro v n h
+-    obtain ⟨v', n', q, hq, h3, h4, h5⟩ := hm.1 h
+-    rw [vl_chk_inj h4, vl_num_inj h5]; exact ⟨q, hq, h3⟩
+-  refine ⟨vl G (nm R), ⟨fun p hp => ?_, fun x hx => ?_, fun x y _ h => ?_⟩, fun n hn => ?_⟩
+-  · obtain ⟨π, r, h, hr, rfl⟩ := mem_vl.1 hp
+-    obtain ⟨v, n, rfl, h3⟩ := hc'.1 h
+-    exact ⟨_, _, mem_wN.2 ⟨v, rfl⟩, (pr_vl _ _).symm⟩
+-  · obtain ⟨v, rfl⟩ := mem_wN.1 hx
+-    obtain ⟨q, hq, n, h3⟩ := hG.out.meet (fun q => ∃ n, col q v n) (by
+-      have : Df M (fun z : P × Om M => col z.1 v z.2) :=
+-        hcol.comp (f := fun z : P × Om M => (z.1, v, z.2)) (by fun_prop)
+-      fun_prop) fun p => hden p v
+-    refine ⟨vl G (numN M P n), hm.2 ⟨v, n, q, hq, h3, rfl, rfl⟩, fun z hz => ?_⟩
+-    obtain ⟨v', m, q', hq', h4, h5, rfl⟩ := hm.1 hz
+-    cases vl_chk_inj h5
+-    obtain ⟨r, _, h6, h7⟩ := hq.dir hq'
+-    rw [hfun (hmono h6 h3) (hmono h7 h4)]
+-  · obtain ⟨_, n, _, _, _, _, rfl⟩ := hm.1 h; exact vl_num_mem n
+-  · rw [← vl_omN (M := M) (P := P)] at hn
+-    obtain ⟨n, rfl⟩ := mem_omN.1 hn
+-    -- the values of `c` on the edges of the class `n`
+-    have key : ∀ x y a, upair x y ε vl G (edN M ed) → pr x (vl G (numN M P n)) ε vl G (nm R) →
+-        pr y (vl G (numN M P n)) ε vl G (nm R) → pr (upair x y) a ε vl G χ →
+-        (bit n → a = vl G (chk M P a₀)) ∧ (¬ bit n → a ≠ vl G (chk M P a₀)) := by
+-      intro x y a hxy hx hy hca
+-      have hxy' := hxy
+-      obtain ⟨u, v, q, hq, h3, e⟩ := (mem_edN h.df).1 hxy
+-      have hu : pr (vl G (chk M P u)) (vl G (numN M P n)) ε vl G (nm R) ∧
+-          pr (vl G (chk M P v)) (vl G (numN M P n)) ε vl G (nm R) := by
+-        rcases upair_eq e with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+-        · exact ⟨hx, hy⟩
+-        · exact ⟨hy, hx⟩
+-      obtain ⟨q1, hq1, h4⟩ := hm' hu.1
+-      obtain ⟨q2, hq2, h5⟩ := hm' hu.2
+-      obtain ⟨r, hr, h6, h7⟩ := hq.dir hq1
+-      obtain ⟨s, hs, h8, h9⟩ := hr.dir hq2
+-      have h10 := hbit (h.mono (h8.trans h6) h3) (hmono (h8.trans h7) h4) (hmono h9 h5)
+-      rw [e] at hca hxy'
+-      constructor
+-      · intro hb
+-        obtain ⟨t, ht, _, h11⟩ := hG.out.below hs (D := fun t => Z t u v)
+-          (hZ.comp (f := fun t => (t, u, v)) (by fun_prop)) (h10.1 hb)
+-        refine hc.uniq hxy' hca ?_
+-        rw [upair_vl, pr_vl]; exact vl_mem_vl.2 ⟨t, ht, h11⟩
+-      · rintro hb rfl
+-        rw [upair_vl, pr_vl] at hca
+-        obtain ⟨t, ht, h11⟩ := vl_mem_vl.1 hca
+-        obtain ⟨t', _, h12, h13⟩ := hs.dir ht
+-        exact h10.2 hb t' h12 (h11.mono h13)
+-    by_cases hb : bit n
+-    · refine ⟨vl G (chk M P a₁), mem_wN.2 ⟨a₁, rfl⟩, fun x y _ _ hxy hx hy hca => ha ?_⟩
+-      exact (vl_chk_inj ((key x y _ hxy hx hy hca).1 hb)).symm
+-    · exact ⟨vl G (chk M P a₀), mem_wN.2 ⟨a₀, rfl⟩, fun x y _ _ hxy hx hy hca => (key x y _ hxy hx hy hca).2 hb rfl⟩
+-
+-/-- **Problem 1176 fails in the generic extension.** -/
+-theorem not_Q_N [Countable M] (h : Core M W P ed) : ¬ Realize (EN (M := M) G) Fin.elim0 Q := by
+-  refine not_Q_of (N := Ext M G) (vl G (wN M P W)) (vl G (edN M ed)) ?_ ?_ ?_ ?_ ?_ (no_coloring h) (no_good h)
+-  · rintro x y hx hy
+-    obtain ⟨a, rfl⟩ := mem_wN.1 hx
+-    obtain ⟨b, _, rfl⟩ := mem_chk.1 hy
+-    exact mem_wN.2 ⟨b, rfl⟩
+-  · rintro x y hx hy
+-    obtain ⟨a, rfl⟩ := mem_wN.1 hx
+-    obtain ⟨b, rfl⟩ := mem_wN.1 hy
+-    rcases lt_trichotomy a b with h1 | rfl | h1
+-    · exact Or.inr (Or.inl (mem_chk.2 ⟨a, h1, rfl⟩))
+-    · exact Or.inl rfl
+-    · exact Or.inr (Or.inr (mem_chk.2 ⟨b, h1, rfl⟩))
+-  · rintro x y z hz hx hy
+-    obtain ⟨a, rfl⟩ := mem_wN.1 hz
+-    obtain ⟨b, hb, rfl⟩ := mem_chk.1 hy
+-    obtain ⟨d, hd, rfl⟩ := mem_chk.1 hx
+-    exact mem_chk.2 ⟨d, hd.trans hb, rfl⟩
+-  · rintro x hx
+-    obtain ⟨a, rfl⟩ := mem_wN.1 hx
+-    exact chk_ctb (h.ctb a)
+-  · rintro p hp
+-    obtain ⟨u, v, q, _, h1, rfl⟩ := (mem_edN h.df).1 hp
+-    exact ⟨_, mem_wN.2 ⟨u, rfl⟩, _, mem_wN.2 ⟨v, rfl⟩, fun e => (h.lt h1).ne (vl_chk_inj e), rfl⟩
+-
+ end
+ 
+-/-- Every condition forces the negation of Problem 1176. -/
+-theorem forces_not_Q {M : Type} [SetModel M] [Countable M] {P : Type} [Cod M P] [Small M P] [Preorder P] [DfOrder M P]
+-    {W : Type} [Cod M W] [Small M W] [LinearOrder W] [IWO M W] {ed : P → W → W → Prop} (h : Core M W P ed) (p : P) :
+-    (atom M P).Force Fin.elim0 p Q.neg.toBasic := by
+-  refine force_dense Q.neg.toBasic fun q _ => ?_
+-  obtain ⟨G, hq, hG⟩ := exists_gen M q
+-  have : Fact (Gen M G) := ⟨hG⟩
+-  have e : vl (M := M) G ∘ Fin.elim0 = (Fin.elim0 : Fin 0 → Ext M G) := Subsingleton.elim _ _
+-  have h1 : Realize (EN (M := M) G) Fin.elim0 Q.neg := not_Q_N h
+-  rw [← e] at h1
+-  obtain ⟨r, hr, h2⟩ := (tr hG Q.neg _).1 h1
+-  obtain ⟨s, _, h3, h4⟩ := hq.dir hr
+-  exact ⟨s, h3, (atom M P).force_mono _ _ h4 h2⟩
+-
+ end Puente
+--- a/lean/Puente/Suelo.lean
++++ b/lean/vendor/Puente/Suelo.lean
+@@ -1,4 +1,8 @@
+-import Puente.NoQ
++/- Adapted for #1167 from jrusakie/erdos-1176, revision aebbeadb3e40f85d37f23c5462c4382b608ce089.
++   Original lean/Puente/Suelo.lean, Apache 2.0. Audit development (Claude Opus 5.6).
++   Only general set-theoretic material retained. Imports use the shared
++   membership language and omit the problem-specific graph argument. -/
++import Puente.Chequeados
+ import Puente.Comparacion
+ 
+ /-!
+--- a/lean/Puente/GCH.lean
++++ b/lean/vendor/Puente/GCH.lean
+@@ -1,12 +1,8 @@
+-import Puente.Final
+-
+-/-!
+-# The generalized continuum hypothesis, and the relative consistency over ZFC + GCH
+-
+-Audit development (Claude Opus 5.6). `GCH` is a sentence of the pure language of membership. The main theorem
+-`relative_consistency_GCH` reduces the consistency of `ZFC + GCH + ¬Q` to that of `ZFC + GCH`, by a translation of
+-derivations.
+--/
++/- Adapted for #1167 from jrusakie/erdos-1176, revision aebbeadb3e40f85d37f23c5462c4382b608ce089.
++   Original lean/Puente/GCH.lean, Apache 2.0. Audit development (Claude Opus 5.6).
++   Only general set-theoretic material retained. Imports use the shared
++   membership language and omit the problem-specific graph argument. -/
++import Puente.Conservacion
+ 
+ namespace Puente
+ open OAI.PartitionConsistency OAI.PartitionConsistency.Formula OAI.PartitionConsistency.SetLanguage
+@@ -159,25 +155,6 @@
+ 
+ end
+ 
+-/-- A model of ZFC + GCH has a preordered set that forces GCH and the negation of Problem 1176. -/
+-theorem forced_both {M : Type} [SetModel M] [Countable M] (hM : Gch M) :
+-    ∃ (P₀ R : M) (h : IsOrd P₀ R), Forced h (GCH.conj Q.neg) := by
+-  obtain ⟨⟨W, P, ed, h⟩, hT⟩ := exists_coreIn' M
+-  obtain ⟨P₀, R, ho, i, j, hi, hj, hij, hji, hle⟩ := exists_copy (M := M) P h.ne
+-  let _ := ordOf ho
+-  have := dfOrder_ordOf ho
+-  have hT' : Tame M (El P₀) := hT.transport hi hj hij hle
+-  exact ⟨P₀, R, ho, fun p => ⟨forces_of_ext (φ := GCH) (fun G _ => gch_N hM hT') p,
+-    forces_not_Q (h.transport hi hj hij hji hle) p⟩⟩
+-
+-/-! ## The theorems -/
+-
+-/-- **ZFC + GCH derives that some preordered set forces GCH and the negation of Problem 1176.** -/
+-theorem gch_derives_forceable : Derives (ZFC ∪ {GCH}) (forceable (GCH.conj Q.neg)) := by
+-  refine derives_of_models (Or.inl emptySet_mem) fun M _ _ E hE => ?_
+-  let _ : SetModel M := ⟨E, fun φ hφ => hE φ (Or.inl hφ)⟩
+-  exact (rd_forceable (M := M) _).2 (forced_both (gch_iff.1 (hE GCH (Or.inr rfl))))
+-
+ /-- Relative consistency by translation, with an additional axiom in the base theory. -/
+ theorem consistent_of_forceable_over {A ψ : Sentence} (h : Derives (ZFC ∪ {A}) (forceable ψ))
+     (hc : Consistent (ZFC ∪ {A})) : Consistent (ZFC ∪ {ψ}) := by
+@@ -193,29 +170,4 @@
+     exact (rd_star (M := M) ψ .bot).1 h4 P₀ R ho h5 ⟨x, hx⟩
+   exact hc 0 (by rw [at_zero]; exact h3.impE h2)
+ 
+-/-- **Relative consistency over ZFC + GCH**, by translation of derivations. -/
+-theorem relative_consistency_GCH : Consistent (ZFC ∪ {GCH}) → Consistent (ZFC ∪ {GCH.conj Q.neg}) :=
+-  consistent_of_forceable_over gch_derives_forceable
+-
+-/-- The same with the two sentences as separate axioms. -/
+-theorem relative_consistency_GCH' (hc : Consistent (ZFC ∪ {GCH})) : Consistent (ZFC ∪ {GCH, Q.neg}) := by
+-  intro n hd
+-  have h1 : Derives (ZFC ∪ {GCH, Q.neg}) .bot := derives_bot_zero (Or.inl emptySet_mem) hd
+-  have h2 : Derives (ZFC ∪ {GCH.conj Q.neg}) .bot := derives_of_models (Or.inl emptySet_mem) fun M _ _ E hE => by
+-    refine h1.sound E _ fun φ hφ => ?_
+-    have h3 : Realize E Fin.elim0 (GCH.conj Q.neg) := hE _ (Or.inr rfl)
+-    rcases hφ with hφ | rfl | rfl
+-    · exact hE φ (Or.inl hφ)
+-    · exact h3.1
+-    · exact h3.2
+-  exact relative_consistency_GCH hc 0 (by rwa [at_zero])
+-
+-/-- What remains of the title: Gödel's theorem, as a hypothesis. -/
+-theorem relative_consistency_of_L (godel : Consistent ZFC → Consistent (ZFC ∪ {GCH})) :
+-    Consistent ZFC → Consistent (ZFC ∪ {GCH, Q.neg}) := fun h => relative_consistency_GCH' (godel h)
+-
+-#print axioms gch_derives_forceable
+-#print axioms relative_consistency_GCH
+-#print axioms relative_consistency_GCH'
+-
+ end Puente
+--- a/lean/Puente/Godel.lean
++++ b/lean/vendor/Puente/Godel.lean
+@@ -1,23 +1,19 @@
++/- Adapted for #1167 from jrusakie/erdos-1176, revision aebbeadb3e40f85d37f23c5462c4382b608ce089.
++   Original lean/Puente/Godel.lean, Apache 2.0. Audit development (Claude Opus 5.6).
++   Only general set-theoretic material retained. Imports use the shared
++   membership language and omit the problem-specific graph argument. -/
+ import Puente.EtapaL
+ import Puente.GCH
+ 
+ set_option linter.style.haveILetI false
+-
+-/-!
+-# Gödel's theorem on GCH, by translation of derivations, and the final relative consistency
+-
+-Audit development (Claude Opus 5.6). `onF` and `eF` are formulas of the language of membership which define, in
+-*every* model of ZFC, the class of the ordinals and the constructible relation on it. `itp φ` is the relativization of
+-`φ` to that structure. ZFC derives `itp φ` for all the axioms `φ` of ZFC + GCH.
+--/
+ 
+ namespace Puente
+ open OAI.PartitionConsistency OAI.PartitionConsistency.Formula OAI.PartitionConsistency.SetLanguage Erdos1176.Sent
+ 
+ /-! ## The formulas -/
+ 
+-/-- The rule with bounded quantifiers, `x` belongs to the set coded by `y`, with its formula. Variables: `y`, `x`. -/
+-def ruleU : Uni (n := 2) (fun _ U lt E v => Phi (fun z => U z ∧ lt z v.1.2) lt E v.2) :=
++/-- The rule with bounded quantifiers, `x` belongs to the set coded by `y`, with its formula. The checked body is opaque here to avoid expanding the compiled syntax in conversion. Variables: `y`, `x`. -/
++opaque ruleU : Uni (n := 2) (fun _ U lt E v => Phi (fun z => U z ∧ lt z v.1.2) lt E v.2) :=
+   Uni.bd (n := 2) (f := fun _ v => v.1.2) (by isv) (Uni.phi (n := 2) (f := fun _ v => v.2) (by isv))
+ 
+ /-- The rule, as a formula with the two symbols `<` and `E`. -/
+@@ -196,34 +192,5 @@
+   have h1 : Derives ZFC (itp .bot) := derives_itp (derives_bot_zero (Or.inl emptySet_mem) hd)
+   exact hc 0 (by rw [at_zero]; exact h1)
+ 
+-/-- The translation of a derivation from ZFC + GCH + ¬Q: relativization of "every preordered set that forces GCH and the
+-negation of Problem 1176 forces `φ`". -/
+-theorem derives_translation {φ : Sentence} (h : Derives (ZFC ∪ {GCH.conj Q.neg}) φ) :
+-    Derives ZFC (itp (star (GCH.conj Q.neg) φ)) :=
+-  derives_itp ((derives_star h).weaken Set.subset_union_left)
+-
+-/-- ZFC refutes the translation of falsity. -/
+-theorem refutes_translation : Derives ZFC (itp (star (GCH.conj Q.neg) .bot)).neg := by
+-  refine derives_itp (φ := (star (GCH.conj Q.neg) .bot).neg) ?_
+-  refine derives_of_models (Or.inl emptySet_mem) fun M _ _ E hE => ?_
+-  let _ : SetModel M := ⟨E, fun φ hφ => hE φ (Or.inl hφ)⟩
+-  intro h4
+-  obtain ⟨P₀, R, ho, h5⟩ := (rd_forceable (M := M) (GCH.conj Q.neg)).1 (models_of_derives gch_derives_forceable E hE)
+-  obtain ⟨x, hx⟩ := ho.ne
+-  exact (rd_star (M := M) (GCH.conj Q.neg) .bot).1 h4 P₀ R ho h5 ⟨x, hx⟩
+-
+-/-- **Con(ZFC) → Con(ZFC + GCH + ¬Q)**, with no hypothesis left. -/
+-theorem main_relative_consistency (hc : Consistent ZFC) : Consistent (ZFC ∪ {GCH, Q.neg}) :=
+-  relative_consistency_of_L consistent_GCH hc
+-
+--- The translation of falsity is falsity, by computation.
+-example : itp (.bot : Sentence) = .bot := rfl
+-
+-#print axioms derives_itp_axiom
+-#print axioms derives_itp
+-#print axioms consistent_GCH
+-#print axioms derives_translation
+-#print axioms refutes_translation
+-#print axioms main_relative_consistency
+ 
+ end Puente

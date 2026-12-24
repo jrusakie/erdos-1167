@@ -4,11 +4,12 @@ usage: scan_sources.py [--self-test]
 
 All .lean files under lean/ are read, except lean/.lake. Comments and strings are removed first; the
 terms inside {...} of an interpolated string (s!"...", m!"...", f!"...") are kept. The scan fails if a
-word of FORBIDDEN occurs in the rest. The exceptions are listed in EXCEPTIONS by file name and word,
+word of FORBIDDEN occurs in the rest. The exceptions are listed in EXCEPTIONS by digest, relative file name, line and word,
 and every use of an exception is printed. This is a check of the text; lean/AxiomAudit.lean checks the
 compiled declarations.
 """
 from pathlib import Path
+import hashlib
 import re
 import sys
 
@@ -25,8 +26,13 @@ FORBIDDEN = {name: re.compile(p) for name, p in [(w, WORD.format(w)) for w in (
 
 # The programs that inspect the compiled declarations name some of these words. They are not imported by the library.
 EXCEPTIONS = {
-    'AxiomAudit.lean': {'sorryAx', 'unsafe'},
-    'Dependencies.lean': {'sorryAx', 'reduceBool', 'reduceNat'},
+    'AxiomAudit.lean': {(111,'sorryAx'), (117,'unsafe'), (120,'ofReduceBool'), (120,'ofReduceNat')},
+    'Dependencies.lean': {(234,'sorryAx'), (192,'reduceBool'), (192,'reduceNat'), (196,'reduceBool'), (196,'reduceNat')},
+}
+# Pin the complete standalone programs, not just the names or line numbers of controls.
+INSPECTORS = {
+    'AxiomAudit.lean': '6e9a104db75202104579e26121390775a5b4db3cb5ccf5537c54b4143c184ce5',
+    'Dependencies.lean': 'fcb9f3141f8926c839088e5bfaac971c7a8bf624b931e3dff39e275c73a62b17',
 }
 
 CHAR = re.compile(r"'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|.)|[^\\'])'", re.S)
@@ -172,8 +178,10 @@ def main(args):
             found = scan(text)
         except ValueError as e:
             raise SystemExit(f'lean/{name}: {e}')
+        if name in INSPECTORS and hashlib.sha256(p.read_bytes()).hexdigest()!=INSPECTORS[name]:
+            raise SystemExit('changed audit program '+name)
         for line, word in found:
-            if word in EXCEPTIONS.get(name, ()):
+            if (line,word) in EXCEPTIONS.get(name, ()):
                 print(f'exception: lean/{name}:{line}: {word}')
             else:
                 bad.append(f'lean/{name}:{line}: {word}')

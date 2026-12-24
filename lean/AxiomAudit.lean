@@ -1,11 +1,4 @@
-import Erdos1167
-import Transfer.Main
-import Transfer.Literal
-import Transfer.Sanity
-import Transfer.KnownCases
-import FirstOrder.Final
-import FirstOrder.Controls
-import FirstOrder.Textbook
+import Enlace.Todos
 
 /-!
 # The axioms of all declarations
@@ -32,7 +25,8 @@ def allowed : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
 
 /-- The libraries of `lakefile.toml`, with their source folders. -/
 def libraries : Array (Name × System.FilePath) :=
-  #[(`Erdos1167, "."), (`Transfer, "."), (`FirstOrder, "."), (`OAI, "vendor"), (`ForcingToolkit, "vendor")]
+  #[(`Erdos1167, "."), (`Transfer, "."), (`FirstOrder, "."), (`OAI, "vendor"), (`ForcingToolkit, "vendor"),
+    (`Puente, "vendor"), (`Certificado, "."), (`Enlace, ".")]
 
 /-- The constants on which `c` depends directly. The type of an inductive type is taken together with the types of its constructors, and its own names are left out;
 so the relation has no cycles. -/
@@ -121,6 +115,14 @@ run_cmd Elab.Command.liftCoreM do
   let c ← rejected `Control3 [.axiomDecl { name := `Control3, levelParams := [], type := false_, isUnsafe := false }]
   let d ← rejected `Control4 [.axiomDecl { name := `Control3, levelParams := [], type := false_, isUnsafe := false }, thm `Control4 (.const `Control3 [])]
   let e ← rejected `Control5 [.defnDecl { name := `Control5, levelParams := [], type := .const ``Nat [], value := mkNatLit 0, hints := .opaque, safety := .unsafe }]
+  -- The installed version contains two evaluation postulates. Add a typed alias for
+  -- each in a temporary environment. No native computation is invoked.
+  for (n, original) in [(`ControlBool, ``Lean.ofReduceBool), (`ControlNat, ``Lean.ofReduceNat)] do
+    let i ← getConstInfo original
+    let damage ← rejected n [.thmDecl { name := n, levelParams := [], type := i.type, value := .const original [] }]
+    logInfo m!"native controls: {damage}"
+    unless damage.any (fun s => s.contains original.toString) do
+      throwError "native evaluation dependency not rejected"
   -- a theorem of Mathlib that uses all three allowed axioms must be accepted
   let f ← rejected ``Cardinal.mul_eq_self []
   logInfo m!"controls, must be rejected: {a}, {b}, {c}, {d}, {e}\ncontrol, must be accepted: {f}"

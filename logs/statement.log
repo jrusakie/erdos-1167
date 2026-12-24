@@ -1,4 +1,3 @@
-# 2026-12-24 00:33 UTC  python3 checks/compare.py --controls
 formal-conjectures e67fd72ee1f47cc0f1056536be90f642ba124d55
 b88510cc60188431b906b87273f0a78fd316cbbdf38e57e66964287d0de4a113 FormalConjectures/ErdosProblems/1167.lean
 ea55d830b0411c4436ff4be4fe29e26e66a9bb14558593081887a1fc76c03337 FormalConjecturesForMathlib/Combinatorics/SetTheory/PartitionRelation.lean
